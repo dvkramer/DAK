@@ -61,9 +61,17 @@ built on its MIT-licensed source. The upstream LICENSE and copyright are unchang
   `dak.jsonc` and the project config directory is `.dak/`; the log file
   is `dak.log`, shell captures live under the `dak` cache dir, the plan
   dir is `~/.dak/plan`, and the git project-ID cache file is named
-  `dak`. Legacy `opencode.json(c)` files and `.opencode/` project dirs
-  are still read (they rank below the `dak` names) so existing user
-  configs keep working; DAK only writes the `dak` names.
+  `dak`. The legacy fallback that also read `opencode.json(c)` files
+  and `.opencode/` project dirs was removed on 2026-12-17 (Daniel's
+  directive: DAK has no users and no installed base, so there is no
+  compatibility shim): config discovery reads the `dak` names only, in
+  the core TypeScript discovery and plugin-source shadowing, the CLI's
+  MCP-add path resolution and updater policy read, and the Rust client
+  (MCP `config_path`, the TUI host's global plugin-config read, and
+  theme discovery, which now searches `.dak/` directories). Verified
+  2026-12-17: core config tests pass (307 tests across
+  `packages/core/test/config`, including a discovery test asserting
+  opencode-named configs are not picked up).
 
 - User-visible prose (stage 1f, part 1): `OpenCode` -> `DAK` in the
   app's own voice across `packages/tui`, `packages/cli`, `packages/core`,
@@ -191,6 +199,12 @@ references, not branding.
 
 ## Deliberately still upstream naming (later passes)
 
+- The Rust plugin loader's project plugin directories
+  (`packages/cli-rs/crates/plugin`: it still searches `.opencode/`
+  directories for plugins, and the cli-rs parity scenarios still use
+  opencode-named config fixtures). Plugin-directory discovery is the
+  next removal pass after config discovery; the loader's many fixture
+  tests move with it.
 - Logo artwork in `packages/identity` and `.github/assets`
 - `opencode.ai` links throughout the docs and the translated READMEs
 - Install channels (Homebrew tap, the opencode.ai installer) — the README

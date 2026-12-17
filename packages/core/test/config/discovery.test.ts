@@ -61,9 +61,9 @@ describe("ConfigDiscovery.discover", () => {
           const ancestor = path.join(root, "ws", "org", "repo")
           const nested = path.join(ancestor, "packages", "feature")
           yield* Effect.promise(async () => {
-            await fs.mkdir(path.join(ancestor, ".opencode"), { recursive: true })
+            await fs.mkdir(path.join(ancestor, ".dak"), { recursive: true })
             await fs.mkdir(nested, { recursive: true })
-            await fs.writeFile(path.join(nested, "opencode.json"), "{}")
+            await fs.writeFile(path.join(nested, "dak.json"), "{}")
           })
 
           const resolved: string[] = []
@@ -81,20 +81,20 @@ describe("ConfigDiscovery.discover", () => {
 
           const ws = path.join(root, "ws")
           const fixtureResolved = resolved.filter((item) => inFixture(ws, item))
-          expect(fixtureResolved).not.toContain(path.join(nested, "opencode.jsonc"))
-          expect(fixtureResolved).not.toContain(path.join(nested, ".opencode"))
-          expect(fixtureResolved).not.toContain(path.join(ancestor, "opencode.json"))
-          expect(fixtureResolved).toContain(path.join(nested, "opencode.json"))
-          expect(fixtureResolved).toContain(path.join(ancestor, ".opencode"))
+          expect(fixtureResolved).not.toContain(path.join(nested, "dak.jsonc"))
+          expect(fixtureResolved).not.toContain(path.join(nested, ".dak"))
+          expect(fixtureResolved).not.toContain(path.join(ancestor, "dak.json"))
+          expect(fixtureResolved).toContain(path.join(nested, "dak.json"))
+          expect(fixtureResolved).toContain(path.join(ancestor, ".dak"))
 
-          expect(dirChecks.filter((item) => inFixture(ws, item))).toEqual([path.join(ancestor, ".opencode")])
+          expect(dirChecks.filter((item) => inFixture(ws, item))).toEqual([path.join(ancestor, ".dak")])
 
           const wsDirect = sources.direct.filter((item) => inFixture(ws, item))
-          expect(wsDirect).toContain(AbsolutePath.make(path.join(nested, "opencode.jsonc")))
-          expect(wsDirect).toContain(AbsolutePath.make(path.join(nested, "opencode.json")))
+          expect(wsDirect).toContain(AbsolutePath.make(path.join(nested, "dak.jsonc")))
+          expect(wsDirect).toContain(AbsolutePath.make(path.join(nested, "dak.json")))
           const wsProject = sources.project.filter((entry) => inFixture(ws, entry.path))
-          expect(wsProject).toContainEqual({ path: AbsolutePath.make(path.join(ancestor, ".opencode")), present: true })
-          expect(wsProject).toContainEqual({ path: AbsolutePath.make(path.join(nested, ".opencode")), present: false })
+          expect(wsProject).toContainEqual({ path: AbsolutePath.make(path.join(ancestor, ".dak")), present: true })
+          expect(wsProject).toContainEqual({ path: AbsolutePath.make(path.join(nested, ".dak")), present: false })
         }),
       ),
     ),
@@ -108,7 +108,7 @@ describe("ConfigDiscovery.discover", () => {
           const guarded = path.join(root, "guarded")
           const project = path.join(guarded, "project")
           yield* Effect.promise(async () => {
-            await fs.mkdir(path.join(guarded, ".opencode"), { recursive: true })
+            await fs.mkdir(path.join(guarded, ".dak"), { recursive: true })
             await fs.mkdir(project, { recursive: true })
           })
 
@@ -119,7 +119,7 @@ describe("ConfigDiscovery.discover", () => {
                 : base.readDirectory(target, options),
           }))
           expect(sources.project).toContainEqual({
-            path: AbsolutePath.make(path.join(guarded, ".opencode")),
+            path: AbsolutePath.make(path.join(guarded, ".dak")),
             present: true,
           })
         }),
@@ -127,7 +127,7 @@ describe("ConfigDiscovery.discover", () => {
     ),
   )
 
-  it.live("discovers dak.json and .dak project directories", () =>
+  it.live("discovers dak.json and .dak project directories and ignores opencode-named configs", () =>
     Effect.acquireDisposable(Effect.promise(() => tmpdir())).pipe(
       Effect.flatMap((tmp) =>
         Effect.gen(function* () {
@@ -135,8 +135,10 @@ describe("ConfigDiscovery.discover", () => {
           const project = path.join(root, "proj")
           yield* Effect.promise(async () => {
             await fs.mkdir(path.join(project, ".dak"), { recursive: true })
+            await fs.mkdir(path.join(project, ".opencode"), { recursive: true })
             await fs.writeFile(path.join(project, "dak.json"), "{}")
             await fs.writeFile(path.join(project, "opencode.json"), "{}")
+            await fs.writeFile(path.join(project, "opencode.jsonc"), "{}")
           })
 
           const sources = yield* discoverWith(root, project, project)
@@ -144,12 +146,13 @@ describe("ConfigDiscovery.discover", () => {
             path: AbsolutePath.make(path.join(project, ".dak")),
             present: true,
           })
-          expect(sources.direct).toContain(AbsolutePath.make(path.join(project, "dak.json")))
-          expect(sources.direct).toContain(AbsolutePath.make(path.join(project, "opencode.json")))
-          // dak.json ranks above the legacy opencode.json in priority order (later wins).
-          expect(sources.direct.indexOf(AbsolutePath.make(path.join(project, "dak.json")))).toBeGreaterThan(
-            sources.direct.indexOf(AbsolutePath.make(path.join(project, "opencode.json"))),
+          // DAK has no legacy fallback: opencode-named files and directories are not picked up.
+          expect(sources.project.map((entry) => entry.path)).not.toContain(
+            AbsolutePath.make(path.join(project, ".opencode")),
           )
+          expect(sources.direct).toContain(AbsolutePath.make(path.join(project, "dak.json")))
+          expect(sources.direct).not.toContain(AbsolutePath.make(path.join(project, "opencode.json")))
+          expect(sources.direct).not.toContain(AbsolutePath.make(path.join(project, "opencode.jsonc")))
         }),
       ),
     ),
@@ -161,14 +164,14 @@ describe("ConfigDiscovery.discover", () => {
         Effect.gen(function* () {
           const root = yield* Effect.promise(() => fs.realpath(tmp.path))
           const project = path.join(root, "cased")
-          yield* Effect.promise(() => fs.mkdir(path.join(project, ".opencode"), { recursive: true }))
+          yield* Effect.promise(() => fs.mkdir(path.join(project, ".dak"), { recursive: true }))
 
           const sources = yield* discoverWith(root, project, project, (base) => ({
             readDirectory: (target, options) =>
-              target === project ? Effect.succeed([".OPENCODE"]) : base.readDirectory(target, options),
+              target === project ? Effect.succeed([".DAK"]) : base.readDirectory(target, options),
           }))
           expect(sources.project).toContainEqual({
-            path: AbsolutePath.make(path.join(project, ".opencode")),
+            path: AbsolutePath.make(path.join(project, ".dak")),
             present: true,
           })
         }),

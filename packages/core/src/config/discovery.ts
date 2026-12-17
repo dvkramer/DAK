@@ -10,9 +10,8 @@ import { AbsolutePath } from "../schema.js"
 import type { Options } from "../config.js"
 import { ConfigHost } from "#config-host"
 
-// Legacy `opencode.json(c)` names stay readable so existing configs keep working;
-// `dak.json(c)` ranks above them and is what DAK writes.
-export const names = ["opencode.json", "opencode.jsonc", "dak.json", "dak.jsonc"]
+// DAK reads only its own config names; there is no legacy `opencode.json(c)` fallback.
+export const names = ["dak.json", "dak.jsonc"]
 
 /** Eligible sources in priority order, including paths that may appear later. */
 export interface Sources {
@@ -70,7 +69,7 @@ export function stripPreferenceMetadata(json: string) {
 /** Windows Group Policy key whose `Config` string value holds managed config; only administrators can write HKLM. */
 export const registryKey = "HKLM\\SOFTWARE\\Policies\\dak"
 
-/** The project's personal config dir under the global config dir, layered above the repo's own `.opencode` dirs. */
+/** The project's personal config dir under the global config dir, layered above the repo's own `.dak` dirs. */
 export const overlay = Effect.fn("ConfigDiscovery.overlay")(function* (options?: Options) {
   const fs = yield* FSUtil.Service
   const global = yield* Global.Service
@@ -107,7 +106,7 @@ export const discover = Effect.fn("ConfigDiscovery.discover")(function* (options
       : globalRoots.slice(0, configDirectories.length).includes(current)
         ? [location.directory]
         : yield* fs.up({ targets: ["."], start: location.directory }).pipe(Effect.orDie)
-  const candidates = [".claude", ".agents", ".opencode", ".dak", ...names.toReversed()]
+  const candidates = [".claude", ".agents", ".dak", ...names.toReversed()]
   const discovered = yield* Effect.forEach(
     directories,
     (directory) =>
@@ -167,9 +166,9 @@ export const discover = Effect.fn("ConfigDiscovery.discover")(function* (options
     registry: platformManaged && process.platform === "win32",
     global: globalEnabled ? globalDirectory : undefined,
     explicit: options?.file ? AbsolutePath.make(path.resolve(options.file)) : undefined,
-    direct: visible.filter((item) => ![".agents", ".claude", ".opencode", ".dak"].includes(path.basename(item))).toReversed(),
+    direct: visible.filter((item) => ![".agents", ".claude", ".dak"].includes(path.basename(item))).toReversed(),
     project: yield* Effect.forEach(
-      visibleEntries.filter((entry) => path.basename(entry.item) === ".opencode" || path.basename(entry.item) === ".dak").toReversed(),
+      visibleEntries.filter((entry) => path.basename(entry.item) === ".dak").toReversed(),
       (entry) =>
         entry.missing
           ? Effect.succeed({ path: entry.item, present: false })

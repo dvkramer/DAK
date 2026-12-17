@@ -43,10 +43,6 @@ export async function resolveConfigPath(directory: string) {
     path.join(directory, "dak.jsonc"),
     path.join(directory, ".dak", "dak.json"),
     path.join(directory, ".dak", "dak.jsonc"),
-    path.join(directory, "opencode.json"),
-    path.join(directory, "opencode.jsonc"),
-    path.join(directory, ".opencode", "opencode.json"),
-    path.join(directory, ".opencode", "opencode.jsonc"),
   ]
   for (const candidate of candidates) {
     if (
