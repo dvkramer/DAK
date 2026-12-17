@@ -1,9 +1,7 @@
 <p align="center">
   <a href="https://github.com/dvkramer/DAK">
     <picture>
-      <source srcset=".github/assets/logo-ornate-dark.svg" media="(prefers-color-scheme: dark)">
-      <source srcset=".github/assets/logo-ornate-light.svg" media="(prefers-color-scheme: light)">
-      <img src=".github/assets/logo-ornate-light.svg" alt="شعار OpenCode">
+      <img src="packages/identity/mark.svg" width="96" alt="شعار OpenCode">
     </picture>
   </a>
 </p>

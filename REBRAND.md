@@ -106,6 +106,27 @@ built on its MIT-licensed source. The upstream LICENSE and copyright are unchang
   files parse, and `cargo check -p dak-i18n` passes (run from
   `packages/desktop`).
 
+- Kramer OS look (stage 3): the app icon set and identity marks are
+  built from the Kramer OS logo (`~/workspace/kramer-os/assets/logo-alpha.png`:
+  the silver/blue Kramer "K" on the Kramer dark navy `#131620`). The
+  mark was regenerated at every size in `packages/identity`
+  (`mark-512x512`, `mark-192x192`, `mark-96x96`, and the `mark*.svg`
+  wrappers, which embed the Kramer art), the desktop app icons
+  (`apps/desktop/assets/icon`, `icon-prod`, `icon-dev`: art-512,
+  icon-1024, Tauri-style size sets, Linux hicolor sizes, `icon.ico`,
+  `icon.icns`, and the macOS `icon.icon` asset, whose group/layer are
+  now named DAK), the web PWA icons, and the `packages/ui` favicons
+  the CLI's embedded web UI serves. The README headers (root and all
+  21 translations) now show that mark instead of the upstream ornate
+  wordmark, which was removed from `.github/assets`. The default
+  desktop theme is named DAK (in `assets/theme.json`, the `oc-2`
+  entry in `assets/themes.json`, and the picker default in
+  `dak-ui/src/themes.rs`), and its accent ramp is the Kramer blue
+  family around `#0085fc` (the logo's blue): blue-400 `#66b5fd`,
+  blue-500 `#339dfd`, blue-600 `#0085fc`, blue-700 `#006bd1`, with
+  the `oc-2` interactive icon tinted the same blue. The theme id
+  `oc-2` itself stays (a saved-settings identifier, not branding).
+
 ## Exceptions: upstream names that stay until a DAK replacement exists
 
 Renaming these today would break installs or point users at packages and
@@ -221,7 +242,6 @@ references, not branding.
   opencode-named config fixtures). Plugin-directory discovery is the
   next removal pass after config discovery; the loader's many fixture
   tests move with it.
-- Logo artwork in `packages/identity` and `.github/assets`
 - `opencode.ai` links throughout the docs and the translated READMEs
 - Install channels (Homebrew tap, the opencode.ai installer) — the README
   install section still installs upstream opencode until DAK publishes

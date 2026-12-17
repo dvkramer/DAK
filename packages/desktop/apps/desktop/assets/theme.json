@@ -1,5 +1,5 @@
 {
- "name": "OpenCode",
+ "name": "DAK",
  "blend": {
   "mode": "srgb",
   "over": "background-bg-base"
@@ -119,10 +119,10 @@
   "blue-100": "#f5f8ffff",
   "blue-200": "#ecf1feff",
   "blue-300": "#c3d4fdff",
-  "blue-400": "#a2bcffff",
-  "blue-500": "#7698fdff",
-  "blue-600": "#3b5cf6ff",
-  "blue-700": "#0b34f4ff",
+  "blue-400": "#66b5fdff",
+  "blue-500": "#339dfdff",
+  "blue-600": "#0085fcff",
+  "blue-700": "#006bd1ff",
   "blue-800": "#3250dfff",
   "blue-900": "#2c47c8ff",
   "blue-1000": "#263fa9ff",
@@ -252,7 +252,7 @@
   "avatar-bg-purple": "#361f83ff",
   "avatar-bg-red": "#7a1f23ff",
   "avatar-bg-yellow": "#68552bff",
-  "avatar-border-blue": "#7698fdff",
+  "avatar-border-blue": "#339dfdff",
   "avatar-border-cyan": "#0096b8ff",
   "avatar-border-gray": "#aeaeaeff",
   "avatar-border-green": "#49c970ff",
