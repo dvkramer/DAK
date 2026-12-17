@@ -10,6 +10,13 @@ built on its MIT-licensed source. The upstream LICENSE and copyright are unchang
 - CLI command: the `opencode` bin entry is now `dak` (`packages/cli/bin/dak.cjs`)
 - README header: DAK name and tagline, build badge points at dvkramer/DAK,
   upstream Discord/npm badges removed
+- The compiled binary is named `dak` (`binary` in
+  `packages/cli/script/build.ts`), and the CLI presents itself as DAK:
+  `dak --version`, and `--help` reads "DAK command line interface" /
+  "dak <subcommand>" (via the `OPENCODE_CLI_NAME` build define and the
+  command descriptions in `packages/cli/src/commands/commands.ts`).
+  Verified from a real build on 2026-12-17:
+  `dist/cli-linux-x64/bin/dak`, 266,279,088 bytes
 
 ## Deliberately still upstream naming (later passes)
 

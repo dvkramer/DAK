@@ -58,7 +58,7 @@
       "name": "@opencode/cli",
       "version": "2.6.1",
       "bin": {
-        "opencode": "./bin/opencode.cjs",
+        "dak": "./bin/dak.cjs",
         "opencode2": "./bin/opencode2.cjs",
       },
       "dependencies": {
