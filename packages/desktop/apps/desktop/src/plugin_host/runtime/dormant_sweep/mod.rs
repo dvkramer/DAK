@@ -9,9 +9,9 @@ mod activity;
 mod settings;
 mod warmth;
 
-use opencode_plugin_runtime::dormant::Record;
+use dak_plugin_runtime::dormant::Record;
 #[cfg(feature = "perf-monitor")]
-use opencode_plugin_runtime::dormant::Wait;
+use dak_plugin_runtime::dormant::Wait;
 use rune::Tx;
 
 use super::dormant::{code_block_languages, doze, launcher_needs, shows_launchers};
@@ -39,7 +39,7 @@ impl super::dormant::Dormant {
     /// Approximate heap bytes retained by dormant contribution records, sleeping plugin buffers,
     /// catch-up event queues, warmth tables, and precompile metadata.
     pub(crate) fn estimated_bytes(&self) -> usize {
-        use opencode_plugin_runtime::dormant::json_value_bytes;
+        use dak_plugin_runtime::dormant::json_value_bytes;
 
         let mut total = self
             .records

@@ -2,16 +2,16 @@
 //! with how it connects (API key, account, environment, config) and its accounts or Disconnect,
 //! then the popular providers to connect and Show more providers, which opens the connect list.
 
-use opencode_i18n::t;
-use opencode_kit::integration::{ConnectionStatus, Integration};
-use opencode_ui::focus::FocusExt;
-use opencode_ui::popup::{self, Item, Menu as PopupMenu, MenuButton as _, PopupHost};
-use opencode_ui::widgets::{self, DialogSize, Fit, badge, button, dialog_window, sized_modal};
+use dak_i18n::t;
+use dak_kit::integration::{ConnectionStatus, Integration};
+use dak_ui::focus::FocusExt;
+use dak_ui::popup::{self, Item, Menu as PopupMenu, MenuButton as _, PopupHost};
+use dak_ui::widgets::{self, DialogSize, Fit, badge, button, dialog_window, sized_modal};
 use rune::machine::Effects;
 use rune::{Align, Color, Cursor, Cx, El, Key, KeyEvent, Link, LinkPaint, TextEdit, TextStyle, Tx, col, el, icon, row, spacer, text};
 use rune_kit::ButtonVariant;
 use rune_theme_opencode::icons as ic;
-use opencode_ui::palette::{Pal, kit};
+use dak_ui::palette::{Pal, kit};
 
 use super::{BODY, NAME, catalog, header_with, page, section};
 use crate::PROVIDER_REMOVAL_OVERLAY_ID;
@@ -141,7 +141,7 @@ fn ask_disconnect_provider(s: &mut dyn SettingsHost, id: &str, name: &str, tx: &
             .find(|i| i.id == id)
             .and_then(|i| i.connections.iter().find(|c| c.credential))
             .map_or(t!("usage.workspace.fallback"), |c| c.label.as_str());
-        opencode_i18n::plural!("settings.providers.disconnect.consoleDescription", count, workspace = workspace)
+        dak_i18n::plural!("settings.providers.disconnect.consoleDescription", count, workspace = workspace)
     } else {
         t!("settings.providers.disconnect.description").to_owned()
     };
@@ -295,11 +295,11 @@ fn toggle_console_providers(s: &mut dyn SettingsHost, tx: &mut Tx) {
 
 #[inline(never)]
 fn console_toggle_face(p: &Pal, count: usize, expanded: bool) -> El {
-    let count_label = opencode_i18n::plural!("settings.providers.console.available", count);
+    let count_label = dak_i18n::plural!("settings.providers.console.available", count);
     row().key("settings-provider-console-toggle").role("button").label(count_label.clone()).expanded(expanded)
         .h(28.0).px(4.0).gap(2.0).center_y().radius(4.0).cursor(Cursor::Pointer).focus_default(p).hover_group_focus().hover(p.hover)
         .child(text(count_label).font(super::NAME_REGULAR).color(p.muted).group_color(p.text))
-        .child(opencode_ui::style::turn_icon(icon(&ic::CHEVRON_DOWN, 14.0).color(p.icon_muted), if expanded { 0.0 } else { -std::f32::consts::FRAC_PI_2 }).mirror_in_rtl())
+        .child(dak_ui::style::turn_icon(icon(&ic::CHEVRON_DOWN, 14.0).color(p.icon_muted), if expanded { 0.0 } else { -std::f32::consts::FRAC_PI_2 }).mirror_in_rtl())
 }
 
 #[inline(never)]
@@ -307,7 +307,7 @@ fn console_item_face(p: &Pal, prov: &ProviderRow) -> El {
     row().key(format!("settings-provider-console-item-{}", prov.id)).role("button").label(prov.name.clone())
         .w_full().min_h(24.0).px(10.0).gap(2.0).center_y().radius(4.0).cursor(Cursor::Pointer).focus_default(p).hover(p.hover).hover_group_focus()
         .child(text(prov.name.clone()).font(super::NAME_REGULAR).color(p.text).truncate())
-        .child(opencode_ui::style::turn_icon(icon(&ic::CHEVRON_DOWN, 14.0).color(p.icon), -std::f32::consts::FRAC_PI_2).mirror_in_rtl().group_opacity(0.0, 1.0))
+        .child(dak_ui::style::turn_icon(icon(&ic::CHEVRON_DOWN, 14.0).color(p.icon), -std::f32::consts::FRAC_PI_2).mirror_in_rtl().group_opacity(0.0, 1.0))
 }
 
 #[inline(never)]

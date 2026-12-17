@@ -148,13 +148,13 @@ fn status(lp: &Plugin, dev: bool) -> String {
     }
     let mut parts = vec![meta];
     parts.extend(lp.manifest.description.clone().filter(|d| !d.is_empty()));
-    if !opencode_plugin_runtime::capabilities::is_privileged_tier(lp.tier) {
-        let declared = opencode_plugin_runtime::capabilities::CapabilitySet::declared(&lp.manifest);
+    if !dak_plugin_runtime::capabilities::is_privileged_tier(lp.tier) {
+        let declared = dak_plugin_runtime::capabilities::CapabilitySet::declared(&lp.manifest);
         if declared.is_empty() {
-            parts.push(opencode_i18n::t!("rune.plugins.capabilities.readOnly").to_owned());
+            parts.push(dak_i18n::t!("rune.plugins.capabilities.readOnly").to_owned());
         } else {
-            let list = opencode_plugin_runtime::capabilities::summary(declared);
-            parts.push(opencode_i18n::t!("rune.plugins.capabilities.list", list = &list));
+            let list = dak_plugin_runtime::capabilities::summary(declared);
+            parts.push(dak_i18n::t!("rune.plugins.capabilities.list", list = &list));
         }
     }
     parts.extend(lp.life.why().map(str::to_owned));
@@ -188,7 +188,7 @@ fn controls(p: &Pal, lp: &Plugin, dev: bool) -> El {
     });
     let inspect = dev.then(|| {
         let id = id.clone();
-        let label = opencode_i18n::t!("rune.plugins.inspect");
+        let label = dak_i18n::t!("rune.plugins.inspect");
         row()
             .key(format!("plugin-inspect-{id}"))
             .role("button")
@@ -206,7 +206,7 @@ fn controls(p: &Pal, lp: &Plugin, dev: bool) -> El {
             .child(text(label).font(UI_MED).color(p.text))
     });
     let reload = matches!(lp.life, Life::Running(_) | Life::Errored { .. } | Life::Dormant).then(|| {
-        let label = opencode_i18n::t!("rune.plugins.reload");
+        let label = dak_i18n::t!("rune.plugins.reload");
         row()
             .key(format!("plugin-reload-{id}"))
             .role("button")

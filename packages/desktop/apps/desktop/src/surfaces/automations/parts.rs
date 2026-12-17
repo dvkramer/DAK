@@ -1,8 +1,8 @@
 //! Shared workbench sections, metadata and copy controls.
 
-use opencode_i18n::t;
-use opencode_kit::servers::ServerKey;
-use opencode_ui::palette::{Pal, kit};
+use dak_i18n::t;
+use dak_kit::servers::ServerKey;
+use dak_ui::palette::{Pal, kit};
 use rune::{Anim, Direction, El, TextStyle, Tx, col, el, icon, row, text};
 use rune_kit::syntax::{Highlighter, SyntaxTheme};
 use rune_theme_opencode::icons as ic;

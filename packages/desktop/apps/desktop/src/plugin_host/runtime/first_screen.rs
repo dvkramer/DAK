@@ -28,9 +28,9 @@
 //! - **Home and a draft:** only matching route/chrome slots (`home.main`,
 //!   `new-session.composer.after`, `window.*`, `sidebar.*`) and the every-route items above.
 
-use opencode_kit::model::{Message, Part, preview};
-use opencode_plugin_runtime::dormant::{Entry, Record};
-use opencode_storage::Lookup;
+use dak_kit::model::{Message, Part, preview};
+use dak_plugin_runtime::dormant::{Entry, Record};
+use dak_storage::Lookup;
 
 use crate::App;
 use crate::panels::SessionPane;
@@ -167,7 +167,7 @@ pub(super) fn shown_panel_tabs<'a>(app: &'a App, session: &str) -> Vec<(&'a str,
 /// Returns `true` conservatively when a viewer entry lacks a plain non-empty `extensions` list
 /// and at least one file path tab is open.
 pub(super) fn needs_file_viewer(
-    record: &opencode_plugin_runtime::dormant::Record,
+    record: &dak_plugin_runtime::dormant::Record,
     file_instances: &[&str],
 ) -> bool {
     let Some(viewers) = record.window.get("file_viewers").filter(|es| !es.is_empty()) else {
@@ -236,7 +236,7 @@ fn pairing_keep_screen_active(app: &App) -> bool {
 /// already-resolved dormant records.
 pub(super) struct Plan {
     pub full: Vec<&'static str>,
-    pub app_only: Vec<(&'static str, opencode_plugin_runtime::dormant::Record)>,
+    pub app_only: Vec<(&'static str, dak_plugin_runtime::dormant::Record)>,
 }
 
 /// Returns the cached dormant `Record` when a remembered `ServerSource` plugin or `pairing`
@@ -246,7 +246,7 @@ pub(super) struct Plan {
 fn app_half_only_record<'a>(
     app: &'a App,
     found: &sources::Found,
-) -> Option<&'a opencode_plugin_runtime::dormant::Record> {
+) -> Option<&'a dak_plugin_runtime::dormant::Record> {
     if crate::flag("--plugins-eager")
         || found.tier != crate::plugin_host::Tier::Bundled
         || found.manifest.app.is_none()
@@ -275,7 +275,7 @@ fn app_half_only_record<'a>(
 /// re-hashing their records, then starts only their `app_half` before frame 0.
 pub(super) fn boot_app_halves(
     app: &mut App,
-    mut app_only: Vec<(&'static str, opencode_plugin_runtime::dormant::Record)>,
+    mut app_only: Vec<(&'static str, dak_plugin_runtime::dormant::Record)>,
 ) {
     if app_only.is_empty() {
         return;
@@ -332,7 +332,7 @@ pub(super) fn plan(app: &App, builtins: &[sources::Found]) -> Plan {
     };
     let has = |id: &str, kinds: &[&str]| sources::contributions(id).iter().any(|k| kinds.contains(k));
     let mut out: Vec<&'static str> = Vec::new();
-    let mut app_only: Vec<(&'static str, opencode_plugin_runtime::dormant::Record)> = Vec::new();
+    let mut app_only: Vec<(&'static str, dak_plugin_runtime::dormant::Record)> = Vec::new();
     let pairing_awake = pairing_keep_screen_active(app);
     for id in sources::builtin_ids() {
         let server_source = has(id, &["ServerSource"]) && crate::plugin_host::server_sources::remembers(id);
@@ -462,7 +462,7 @@ pub(super) fn messages_have_code_block(messages: &[Message], languages: &[&str],
         *scanned += text.len();
         languages.iter().any(|lang| fenced(text.as_bytes(), lang))
     };
-    let check_prose = |scanned: &mut usize, text: &opencode_kit::model::ProseText| -> bool {
+    let check_prose = |scanned: &mut usize, text: &dak_kit::model::ProseText| -> bool {
         if text.is_settled() && !text.may_have_fence() {
             return false;
         }
@@ -475,7 +475,7 @@ pub(super) fn messages_have_code_block(messages: &[Message], languages: &[&str],
         }
         check_str(scanned, &text.as_cow())
     };
-    let check_reasoning = |scanned: &mut usize, text: &opencode_kit::model::ReasoningText| -> bool {
+    let check_reasoning = |scanned: &mut usize, text: &dak_kit::model::ReasoningText| -> bool {
         if text.is_settled() && !text.may_have_fence() {
             return false;
         }
@@ -542,7 +542,7 @@ pub(super) fn debug_bar_shown() -> bool {
     if std::env::var_os("DAK_DESKTOP_MEMORY_LOG").is_some_and(|v| !v.is_empty()) {
         return true;
     }
-    let ns = opencode_storage::plugin_namespace("debug");
+    let ns = dak_storage::plugin_namespace("debug");
     let value = match crate::storage::plugin_value(&ns, "bar") {
         Lookup::Pending => crate::storage::boot_packet().map_or(Lookup::Pending, |boot| boot.plugin_value(&ns, "bar")),
         ready => ready,

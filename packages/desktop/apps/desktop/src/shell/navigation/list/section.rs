@@ -1,11 +1,11 @@
 use std::rc::Rc;
 
-use opencode_i18n::{plural, t};
-use opencode_kit::model::SharedStr;
-use opencode_kit::servers::ServerKey;
-use opencode_ui::focus::FocusExt;
-use opencode_ui::palette::Pal;
-use opencode_ui::popup::{self, Item, Menu};
+use dak_i18n::{plural, t};
+use dak_kit::model::SharedStr;
+use dak_kit::servers::ServerKey;
+use dak_ui::focus::FocusExt;
+use dak_ui::palette::Pal;
+use dak_ui::popup::{self, Item, Menu};
 use rune::{El, Tx, el, icon, row, spacer, text};
 use rune_theme_opencode::icons as ic;
 
@@ -88,9 +88,9 @@ pub(super) fn render_section_header(s: &App, p: &Pal, sec: &Section) -> El {
             (pr.id.as_str(), pr.name.as_str(), pr.directory.as_str(), pr.icon.source(&pr.id), pr.icon.color.as_str())
         });
         (
-            (p.theme, p.generation, p.dark, p.forced, p.readable, opencode_ui::readability::stamp()),
-            opencode_i18n::locale().id(),
-            opencode_ui::scroller::device_scale().to_bits(),
+            (p.theme, p.generation, p.dark, p.forced, p.readable, dak_ui::readability::stamp()),
+            dak_i18n::locale().id(),
+            dak_ui::scroller::device_scale().to_bits(),
             icons_ver,
             (sec.id.as_str(), sec.collapsible, sec.collapsed, sec.running, sec.hidden_mark.map(|m| m as u8), hidden_draft),
             (sec.hidden_sessions.len(), sec.rows.len()),

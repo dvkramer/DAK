@@ -2,7 +2,7 @@
 
 use std::collections::HashMap;
 
-use opencode_kit::servers::ServerKey;
+use dak_kit::servers::ServerKey;
 use rune::Tx;
 
 use super::cards::{add_line_comment, remove_line_comment, update_line_comment};
@@ -117,7 +117,7 @@ pub fn line_comment(host: &mut dyn LineCommentsHost, spot: &Spot, event: machine
             machine::Effect::Delete { id } => remove_line_comment(host, &resolved.server, &resolved.session, &id),
             machine::Effect::Discarded { comment, selection, edit } => {
                 let discarded = Discarded { spot: resolved.clone(), selection, comment, edit };
-                host.offer_discarded_comment(opencode_i18n::t!("rune.undo.commentDiscarded"), discarded);
+                host.offer_discarded_comment(dak_i18n::t!("rune.undo.commentDiscarded"), discarded);
             }
         }
     }

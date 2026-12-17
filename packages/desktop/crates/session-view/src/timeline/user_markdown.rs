@@ -13,7 +13,7 @@ use std::hash::{DefaultHasher, Hash, Hasher};
 use std::ops::Range;
 use std::rc::Rc;
 
-use opencode_kit::mention;
+use dak_kit::mention;
 use rune::{Color, El};
 use rune_kit::markdown::Dialect;
 use rune_kit::{Highlight, Markdown};
@@ -50,7 +50,7 @@ pub fn has_markdown(src: &str) -> bool {
 /// Whether `User message Markdown` (`⌘⇧K` › Timeline) is enabled on this UI thread.
 #[inline]
 pub fn enabled() -> bool {
-    opencode_ui::readability::user_markdown()
+    dak_ui::readability::user_markdown()
 }
 
 /// Whether `src` should render through [`view`] on this frame.
@@ -59,9 +59,9 @@ pub fn active_on(src: &str) -> bool {
     enabled() && has_markdown(src)
 }
 
-/// Like [`active_on`], avoiding `ColdStr` decompression on cached settled [`opencode_kit::model::ProseText`].
+/// Like [`active_on`], avoiding `ColdStr` decompression on cached settled [`dak_kit::model::ProseText`].
 #[inline]
-pub(crate) fn active_on_prose(text: &opencode_kit::model::ProseText) -> bool {
+pub(crate) fn active_on_prose(text: &dak_kit::model::ProseText) -> bool {
     enabled() && scan_prose(text).has_markdown()
 }
 
@@ -213,7 +213,7 @@ pub(crate) fn memo_aux_prose<S: TimelineHost>(
     s: &S,
     session: &str,
     row_key: &str,
-    text: &opencode_kit::model::ProseText,
+    text: &dak_kit::model::ProseText,
     scan: UserMarkdownScan,
 ) -> u64 {
     memo_aux_with(s, session, row_key, scan, || {

@@ -1,5 +1,5 @@
 //! Incremental cooldown packing driver and transparent near-top unpack hooks for tiered cold
-//! transcript chunks (`opencode_kit::model::cold_chunks`).
+//! transcript chunks (`dak_kit::model::cold_chunks`).
 //!
 //! **Instant tab switching invariant:** Every open tab keeps its hot window (`Transcript::messages`,
 //! default `BG_KEEP_TAIL = 24` messages, tightening to `BG_HEAVY_KEEP_TAIL = 16` when the packable
@@ -60,8 +60,8 @@ use self::near_top::due_row_cold_chunk;
 
 use std::time::Duration;
 
-use opencode_kit::model::{SessionInfo, Transcript};
-use opencode_kit::servers::ServerKey;
+use dak_kit::model::{SessionInfo, Transcript};
+use dak_kit::servers::ServerKey;
 use rune::time::Instant;
 use rune::{Tracked, WakeKey};
 
@@ -147,7 +147,7 @@ fn step_native_pack_gate(state: &mut NativePackGate, now: Instant, interactive: 
 pub(crate) struct NativePackGateSlot(std::cell::Cell<NativePackGate>);
 
 #[cfg(not(target_arch = "wasm32"))]
-pub(crate) static NATIVE_PACK_GATE: opencode_kernel::Slot<NativePackGateSlot> = opencode_kernel::Slot::new();
+pub(crate) static NATIVE_PACK_GATE: dak_kernel::Slot<NativePackGateSlot> = dak_kernel::Slot::new();
 
 /// Domain-separation salt mixed with `ServerKey` so active and parked servers keep independent
 /// cold-pack wake timers (one server entering `Settled` / `Rest` never cancels another's cooldown).

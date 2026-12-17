@@ -3,7 +3,7 @@
 
 use std::sync::Arc;
 
-use opencode_kit::servers::ServerKey;
+use dak_kit::servers::ServerKey;
 use rune::Tx;
 use rustc_hash::FxHashSet;
 use serde_json::{Map, Value, json};
@@ -274,7 +274,7 @@ fn dispatch_resource_read(
     }
 }
 
-fn rpc_target(app: &App, key: &ViewKey) -> Option<(opencode_kit::client::Server, String, Option<String>)> {
+fn rpc_target(app: &App, key: &ViewKey) -> Option<(dak_kit::client::Server, String, Option<String>)> {
     let client = crate::servers::runtime::live_server_for_key(app, &key.server)?;
     let mcp_server = app
         .kernel

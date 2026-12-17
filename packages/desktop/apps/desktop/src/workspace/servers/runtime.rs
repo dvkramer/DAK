@@ -1,7 +1,7 @@
 //! Every server the app knows, live at once, as OpenCode Desktop keeps them
 //! (`packages/app/src/runtime/server/machine.ts`, `runtime.tsx:62-138`): the app's own server
 //! (`"sidecar"`), the servers added by address (`servers.json`) and plugins' ready servers, each
-//! listed with a controller ([`opencode_kit::servers::controllers`]) and its one shared copy of
+//! listed with a controller ([`dak_kit::servers::controllers`]) and its one shared copy of
 //! the session data and event stream ([`ServerPeer`]), shared while listed and torn down when
 //! its last member window leaves.
 //!
@@ -22,10 +22,10 @@ use std::cell::{Cell, RefCell};
 use std::collections::HashMap;
 use std::rc::Rc;
 
-use opencode_kit::client::Server;
-use opencode_kit::servers::ServerKey;
-use opencode_servers::health::Health;
-use opencode_servers::{ServerConn, controllers};
+use dak_kit::client::Server;
+use dak_kit::servers::ServerKey;
+use dak_servers::health::Health;
+use dak_servers::{ServerConn, controllers};
 use rune::machine::Attempt;
 use rune::{Tracked, Tx};
 
@@ -129,7 +129,7 @@ pub fn current() -> ServerKey { CURRENT.with_borrow(Clone::clone) }
 
 fn set_current(key: &ServerKey) {
     CURRENT.with_borrow_mut(|c| { if c != key { *c = key.clone(); } });
-    opencode_kit::project::set_project_scope(key.as_str());
+    dak_kit::project::set_project_scope(key.as_str());
 }
 
 /// The app's own server, as the first window's launch found it.
@@ -295,7 +295,7 @@ pub fn label(key: &ServerKey) -> String {
         if let Some(own) = own_server().filter(|s| !s.is_local()) {
             return strip_scheme(&own.base);
         }
-        return super::health::hostname(key).unwrap_or_else(|| opencode_i18n::t!("server.thisComputer").to_owned());
+        return super::health::hostname(key).unwrap_or_else(|| dak_i18n::t!("server.thisComputer").to_owned());
     }
     strip_scheme(key.as_str())
 }
@@ -378,7 +378,7 @@ fn apply(r: &mut Runtime, fx: rune::machine::Effects<controllers::Effect>, own: 
 
 /// A health probe answered (`health.reported`): a server that rejects its credentials stops its
 /// connection, and starts it again once a probe with the same credentials answers.
-pub fn reported(probe: &opencode_servers::health::Probe) {
+pub fn reported(probe: &dak_servers::health::Probe) {
     RUNTIME.with_borrow_mut(|r| {
         if !r.live { return; }
         let own = r.sidecar.clone();
@@ -396,7 +396,7 @@ pub fn reported(probe: &opencode_servers::health::Probe) {
 fn server_for(conn: &ServerConn, own: Option<&Server>) -> Server {
     let key = conn.key();
     let Some(http) = conn.http().filter(|_| !conn.builtin()) else {
-        return own.cloned().unwrap_or_else(|| Server::new(opencode_kit::client::DEFAULT_SERVER)).with_scope(key.as_str());
+        return own.cloned().unwrap_or_else(|| Server::new(dak_kit::client::DEFAULT_SERVER)).with_scope(key.as_str());
     };
     // Added and plugin servers have the same passive page readers as the initial server.
     let server = http.apply_auth(Server::anonymous(&http.url)).with_scope(key.as_str());
@@ -465,7 +465,7 @@ pub(crate) fn live_server_for_key(s: &App, key: &ServerKey) -> Option<Server> {
 pub(crate) fn with_parked_session_data<R>(
     s: &App,
     key: &ServerKey,
-    f: impl FnOnce(&[opencode_kit::model::SessionInfo], &std::collections::HashSet<String>) -> R,
+    f: impl FnOnce(&[dak_kit::model::SessionInfo], &std::collections::HashSet<String>) -> R,
 ) -> Option<R> {
     parked_half(s, key).and_then(|half| Tracked::untracked(&half.store).with_server_data(f))
 }
@@ -479,8 +479,8 @@ pub(crate) fn with_parked_browser_rpc_data<R>(
     f: impl FnOnce(
         bool,
         &std::collections::HashSet<String>,
-        &std::collections::HashMap<String, opencode_kit::model::Inbox>,
-        &[opencode_kit::model::Pending],
+        &std::collections::HashMap<String, dak_kit::model::Inbox>,
+        &[dak_kit::model::Pending],
         &std::collections::HashSet<(String, String)>,
     ) -> R,
 ) -> Option<R> {
@@ -648,7 +648,7 @@ fn new_half(s: &mut App, key: &ServerKey, adopt: bool) -> (Meta, Half) {
     let allow_send = matches!(*Tracked::untracked(&s.source), Source::Live { allow_send: true, .. });
     let (meta, server) = match &listed {
         Some(l) => (Meta { listing: Listing::Listed(l.attempt), base: l.server.base.clone(), auth: l.server.auth_header().map(str::to_owned) }, l.server.clone().with_scope(key.as_str())),
-        None if key.is_sidecar() => (Meta::default(), own_server().unwrap_or_else(|| Server::new(opencode_kit::client::DEFAULT_SERVER)).with_scope(key.as_str())),
+        None if key.is_sidecar() => (Meta::default(), own_server().unwrap_or_else(|| Server::new(dak_kit::client::DEFAULT_SERVER)).with_scope(key.as_str())),
         None => (Meta::default(), Server::new(&format!("http://{}.invalid", key.as_str().replace([':', '/'], "-"))).with_remote_files().with_scope(key.as_str())),
     };
     let phase = if listed.is_some() { crate::launch::Phase::Waiting { beta_tabs: false, fallback_fixture: false } } else { crate::launch::Phase::Unlisted };
@@ -682,7 +682,7 @@ fn start_waiting(s: &mut App, tx: &mut Tx) {
     crate::launch::start(s, tx);
 }
 
-static BG_SERVER_CURSOR: opencode_kernel::Slot<Cell<usize>> = opencode_kernel::Slot::new();
+static BG_SERVER_CURSOR: dak_kernel::Slot<Cell<usize>> = dak_kernel::Slot::new();
 
 /// `poll`: the listing's changes reach the window's halves and a waiting active server starts.
 pub fn poll(s: &mut App, tx: &mut Tx) -> bool {

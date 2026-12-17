@@ -115,10 +115,54 @@ references, not branding.
   catalog data listing every provider's env var names, including the
   Zen entry's `OPENCODE_API_KEY`. Regenerated from upstream data.
 - `CHANGELOG.md`: release history; not rewritten.
+- Desktop OS identity tied to upstream signing and legacy installs:
+  the bundle IDs `ai.opencode.desktop*` and `anomaly.opencode-rune*`,
+  the `opencode` URL scheme defaults, the macOS update-requirement
+  signing anchor (upstream team certificate), the legacy Electron /
+  legacy Rune migration and hand-back code in `crates/win-install`
+  and `crates/browser-pane` cookie sources (they name the upstream
+  installs they migrate *from*), and the web app's `opencode-rune.*`
+  localStorage keys. DAK has no signing identity of its own yet;
+  renaming these now would orphan existing data and break the
+  migration paths. They change when DAK ships its own signed builds.
+- `rune-theme-opencode`: an external crate from the upstream
+  `anomalyco/rune` git dependency, not a DAK workspace crate.
+- The generated plugin records
+  (`apps/desktop/assets/web-plugin-records-*.json`): compiled plugin
+  catalog data, regenerated from the plugin sources; its
+  `rpc.opencode.*` event names are plugin protocol identifiers.
+
+- Desktop workspace (`packages/desktop`): every workspace crate is
+  renamed `opencode-*` → `dak-*` — the 12 shared crates under
+  `crates/dak-*` (code-view, i18n, kernel, kit, platform,
+  plugin-runtime, plugin-spec, runtime, search, servers, storage, ui),
+  all 28 feature crates (`dak-feature-*`), and the apps
+  (`dak-desktop` with library `dak_desktop` and binary `dak-desktop`,
+  `dak-desktop-library`, `dak-desktop-thin`, `dak-web`, `dak-setup`
+  for the Windows installer, `dak-browser-engine` and
+  `dak-office-engine` sidecars), including their directories, Rust
+  module paths, build scripts, guardrail scripts, and the plugin type
+  definitions (`plugins/dak.d.ts`). The Windows product identity now
+  ships as `dak-desktop.exe` / `dak-desktop.dll` from publisher DAK,
+  and the default window titles are "DAK" / "DAK Beta" / "DAK Dev";
+  the `--version` banner reads `dak <version> (<channel>)`.
+  `ENGINE_REVISION` bumped 66 → 67 and `OFFICE_ENGINE_REVISION`
+  11 → 12 for the renamed sidecar inputs. Verified 2026-12-17:
+  `cargo metadata` resolves 45 `dak-*` packages, `cargo check`
+  passes for the whole renamed workspace except the packages that
+  depend on the `terminal` crate (`dak-desktop`, `dak-web`,
+  `dak-desktop-library`, `dak-desktop-thin`,
+  `dak-feature-terminal-surface`), and `scripts/guardrails.sh`
+  passes 14/14. The `dak-desktop` check itself is blocked in the
+  current sandbox by the unchanged `terminal` crate's build script:
+  its zig toolchain cannot fetch ghostty dependencies from
+  deps.files.ghostty.org (zig's HTTP client ignores the egress
+  proxy; curl reaches the same URLs fine). That failure is
+  environmental and pre-dates the rename; the full desktop build
+  and launch verification remains for the GUI build stage.
 
 ## Deliberately still upstream naming (later passes)
 
-- The desktop workspace under `packages/desktop` (crate and app names)
 - Logo artwork in `packages/identity` and `.github/assets`
 - `opencode.ai` links throughout the docs and the translated READMEs
 - Install channels (Homebrew tap, the opencode.ai installer) — the README

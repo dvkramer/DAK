@@ -97,7 +97,7 @@ pub struct UpdaterConfig {
 
 /// Host window hooks the updater drives on the UI thread.
 #[cfg(not(target_arch = "wasm32"))]
-pub trait UpdaterHost: opencode_kernel::AppEnv + opencode_kernel::AppFeedback {
+pub trait UpdaterHost: dak_kernel::AppEnv + dak_kernel::AppFeedback {
     fn updater(&self) -> &Updater;
     fn updater_mut(&mut self) -> &mut Updater;
     fn app_focused(&self) -> bool {

@@ -1,7 +1,7 @@
 //! Effort & speed tuning bar and speed submenu for the preset menu
 //! (`packages/app/src/providers/models/preset-menu.tsx`, `opencode#69456`).
 
-use opencode_kit::model::effort_label;
+use dak_kit::model::effort_label;
 use rune::{
     Align, Color, El, Side, Spring, TextStyle, Transition, Tx, col, icon, row, spacer, text,
 };
@@ -69,7 +69,7 @@ fn tune_bar_frame(p: &Pal, buttons: Vec<El>, speed: Option<El>) -> El {
     let mut level_track = row()
         .key("model-presets-levels")
         .role("group")
-        .label_static(opencode_i18n::t!("model.presets.effort"))
+        .label_static(dak_i18n::t!("model.presets.effort"))
         .grow(1.0)
         .shrink()
         .min_w(0.0)
@@ -151,7 +151,7 @@ fn speed_button<S: PickerHost>(
             tx.instant();
             flip_speed(s, true);
         });
-    let title = opencode_i18n::t!("model.presets.speeds");
+    let title = dak_i18n::t!("model.presets.speeds");
     let options = button()
         .key("model-presets-speed")
         .expanded(open)
@@ -199,7 +199,7 @@ fn speed_placement(menu_w: f32, win_w: f32, preferred: f32) -> (&'static str, Si
         // the preferred side just as Rune mirrors Side::Right in RTL.
         let min_x = x.max(left);
         let max_x = (x + w).min(win_w - right);
-        let rtl = opencode_i18n::direction() == opencode_i18n::Direction::Rtl;
+        let rtl = dak_i18n::direction() == dak_i18n::Direction::Rtl;
         let width = rune::memo::window_layout_with("model-presets", move |[px, _, pw, _]| {
             let right = max_x - px - pw - MARGIN - SPEED_GAP;
             let left = px - min_x - MARGIN - SPEED_GAP;
@@ -261,7 +261,7 @@ fn speed_submenu_surface_face(p: &Pal, width: f32) -> El {
     col()
         .key("model-presets-speeds")
         .role("menu")
-        .label_static(opencode_i18n::t!("model.presets.speeds"))
+        .label_static(dak_i18n::t!("model.presets.speeds"))
         .w(width)
         .padding(4.0)
         .radius(8.0)
@@ -365,7 +365,7 @@ fn finish_speed_submenu(
     options: Vec<El>,
     layout: &SpeedMenuLayout,
 ) -> El {
-    let title = opencode_i18n::t!("model.presets.speeds.title", model = model_name);
+    let title = dak_i18n::t!("model.presets.speeds.title", model = model_name);
     let mut list = col().w_full().child(
         row()
             .key("speed-menu-heading")
@@ -390,7 +390,7 @@ fn finish_speed_submenu(
         .child(rune::hairline(p.border_muted).w_full().mt(4.0))
         .child(
             row().w_full().px(layout.pad).pt(6.0).pb(4.0).child(
-                text(opencode_i18n::t!("model.presets.speeds.footnote"))
+                text(dak_i18n::t!("model.presets.speeds.footnote"))
                     .font(if layout.compact {
                         TextStyle::new(10.0, 440.0).lh(14.0)
                     } else {

@@ -3,16 +3,16 @@
 //! Element construction stays non-generic (`&dyn DictationHost`); only [`toolbar`] and [`status`]
 //! are generic over `H: DictationHost + 'static` to bind 1-line `rune::El` press callbacks.
 
-use opencode_ui::focus::FocusExt;
+use dak_ui::focus::FocusExt;
 use hex_client::Fix;
 use rune::{El, Icon, MotionIntent, Spring, Transition, Tx, el, icon, row, spacer, text};
-use opencode_ui::palette::Pal;
-use opencode_ui::style::{UI_SMALL, activity_ring_sized, bubble_font};
+use dak_ui::palette::Pal;
+use dak_ui::style::{UI_SMALL, activity_ring_sized, bubble_font};
 
 use crate::machine::{Phase, Words};
 use crate::{DictationHost, apply_fix, dismiss_error, resolve_backend, toggle};
 
-pub(crate) use opencode_ui::style::DICTATION_HEARD as HEARD_KEY;
+pub(crate) use dak_ui::style::DICTATION_HEARD as HEARD_KEY;
 
 const MIC: Icon = Icon {
     name: "outline-mic",
@@ -57,18 +57,18 @@ fn toolbar_button(host: &dyn DictationHost, p: &Pal) -> Option<(El, bool)> {
         // The finished take waits behind a cover, with no spinner to keep the window awake.
         Phase::Ready { .. } => return None,
         Phase::Idle | Phase::Failed { .. } => b
-            .label_static(opencode_i18n::t!("rune.command.prompt.dictate"))
-            .help(opencode_i18n::t!("rune.command.prompt.dictate"))
+            .label_static(dak_i18n::t!("rune.command.prompt.dictate"))
+            .help(dak_i18n::t!("rune.command.prompt.dictate"))
             .help_keys(host.dictate_keycaps())
             .child(icon(&MIC, 16.0).color(p.icon_muted).motion(still)),
         Phase::Finishing { .. } => b
-            .label_static(opencode_i18n::t!("rune.dictation.finishing"))
+            .label_static(dak_i18n::t!("rune.dictation.finishing"))
             .fill(p.layer2)
             .child(activity_ring_sized(p, 14.0)),
         // iOS's stop.fill in a tertiary fill; the same square as the run's Stop.
         Phase::Starting { .. } | Phase::Listening { .. } => b
-            .label_static(opencode_i18n::t!("rune.dictation.stop"))
-            .help(opencode_i18n::t!("rune.dictation.stop"))
+            .label_static(dak_i18n::t!("rune.dictation.stop"))
+            .help(dak_i18n::t!("rune.dictation.stop"))
             .help_keys(host.dictate_keycaps())
             .fill(p.layer2)
             .child(el().key("stop-glyph").size(10.0, 10.0).radius(2.0).fill(p.text).motion(still)),
@@ -110,7 +110,7 @@ fn status_view(host: &dyn DictationHost, p: &Pal) -> Option<StatusView> {
         Phase::Starting { slow: true, .. } => Some(StatusView {
             line: line
                 .child(activity_ring_sized(p, 12.0))
-                .child(text(opencode_i18n::t!("rune.dictation.preparing")).font(UI_SMALL).color(p.muted)),
+                .child(text(dak_i18n::t!("rune.dictation.preparing")).font(UI_SMALL).color(p.muted)),
             fix: None,
             dismiss: None,
         }),
@@ -170,13 +170,13 @@ fn heard_line(line: El, p: &Pal, w: &Words, preview: &rune::Live<[f32; 4]>) -> E
     // The launch aligns line origins. Use the destination's type here too so
     // the first word keeps its size and baseline when the transcript arrives.
     let font = bubble_font(p.dark);
-    let surface = opencode_ui::style::composer_fill(p);
+    let surface = dak_ui::style::composer_fill(p);
     let words = row()
         .key(HEARD_KEY)
         // A partial promotes words between the two labels in one paint.
         .instant_changes()
         // Take the composer's surface with the words until the bubble clears its edge.
-        .launch_fill(if surface.a >= 1.0 { surface } else { opencode_ui::palette::flat(surface, p.bg_base) })
+        .launch_fill(if surface.a >= 1.0 { surface } else { dak_ui::palette::flat(surface, p.bg_base) })
         .drawn_rect_into(preview)
         .shrink()
         .child(text(w.stable.clone()).font(font).color(p.muted).truncate_head())
@@ -204,8 +204,8 @@ fn fix_button_el(p: &Pal, fix: Fix) -> El {
 fn dismiss_button_el(p: &Pal) -> El {
     el().key("dictation-dismiss")
         .role("button")
-        .label_static(opencode_i18n::t!("common.dismiss"))
-        .help(opencode_i18n::t!("common.dismiss"))
+        .label_static(dak_i18n::t!("common.dismiss"))
+        .help(dak_i18n::t!("common.dismiss"))
         .size(20.0, 20.0)
         .radius(4.0)
         .center()
@@ -214,5 +214,5 @@ fn dismiss_button_el(p: &Pal) -> El {
         .preserve_focus_on_press(true)
         .tab_index(-1)
         .focus_inset(p)
-        .child(icon(&opencode_ui::widgets::DIALOG_CLOSE, 14.0).color(p.icon_muted))
+        .child(icon(&dak_ui::widgets::DIALOG_CLOSE, 14.0).color(p.icon_muted))
 }

@@ -3,8 +3,8 @@
 
 use std::cell::Cell;
 
-use opencode_kit::browser_rpc::AttachEffect;
-use opencode_kit::servers::ServerKey;
+use dak_kit::browser_rpc::AttachEffect;
+use dak_kit::servers::ServerKey;
 use rune::Tx;
 
 use super::start_gate::drain_start_waiters;

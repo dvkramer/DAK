@@ -7,8 +7,8 @@ use crate::App;
 
 #[inline]
 fn slot_is<T: 'static>(
-    slots: &opencode_kernel::StateSlots,
-    slot: &'static opencode_kernel::Slot<T>,
+    slots: &dak_kernel::StateSlots,
+    slot: &'static dak_kernel::Slot<T>,
     pred: impl FnOnce(&T) -> bool,
 ) -> bool {
     slots.try_untracked(slot).is_some_and(pred)
@@ -64,8 +64,8 @@ pub(crate) struct QuietStamp {
 
 #[inline]
 fn slot_ver<T: 'static>(
-    slots: &opencode_kernel::StateSlots,
-    slot: &'static opencode_kernel::Slot<T>,
+    slots: &dak_kernel::StateSlots,
+    slot: &'static dak_kernel::Slot<T>,
 ) -> u64 {
     slots.try_tracked(slot).map_or(0, Tracked::version)
 }

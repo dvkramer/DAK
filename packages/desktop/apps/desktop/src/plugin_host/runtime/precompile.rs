@@ -93,7 +93,7 @@ mod imp {
             Origin::Dir { files, .. } => {
                 let mut total = 0usize;
                 for (path, body) in files.iter() {
-                    let mult = if opencode_plugin_runtime::sources::is_script(path) {
+                    let mult = if dak_plugin_runtime::sources::is_script(path) {
                         3
                     } else if let Some(rel) = path.strip_prefix("locales/").and_then(|s| s.strip_suffix(".json")) {
                         let base = rel.strip_prefix("fill/").unwrap_or(rel);
@@ -235,7 +235,7 @@ mod imp {
         let origin_key = OriginKey::from_origin(&origin);
         let entry = p.manifest.entry.clone();
         let folder = lifecycle::plugin_folder(&origin, id);
-        let locale = opencode_i18n::locale().id().to_owned();
+        let locale = dak_i18n::locale().id().to_owned();
         let id_owned = id.to_owned();
         let deliver = app.deliverer();
         let finish = move |compiled: Option<CompiledReady>| {
@@ -299,7 +299,7 @@ mod imp {
 mod imp {
     use std::time::Duration;
 
-    use opencode_plugin_runtime::dormant::Wait;
+    use dak_plugin_runtime::dormant::Wait;
     use rune::time::Instant;
 
     use super::Prepared;
@@ -481,10 +481,10 @@ pub(crate) fn evict_unused_ready(app: &App, full_rest: bool) -> usize {
             .dormant
             .asleep
             .get(id)
-            .is_some_and(|a| a.wait == opencode_plugin_runtime::dormant::Wait::Next);
+            .is_some_and(|a| a.wait == dak_plugin_runtime::dormant::Wait::Next);
         let asked_next = asked.as_ref().is_some_and(|q| {
             q.iter()
-                .any(|(aid, wait)| aid == id && *wait == opencode_plugin_runtime::dormant::Wait::Next)
+                .any(|(aid, wait)| aid == id && *wait == dak_plugin_runtime::dormant::Wait::Next)
         });
         wait_next || asked_next
     })

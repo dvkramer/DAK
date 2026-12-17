@@ -4,7 +4,7 @@
 use std::cell::{Cell, RefCell};
 use std::collections::{HashMap, HashSet, VecDeque};
 
-use opencode_kit::model::Transcript;
+use dak_kit::model::Transcript;
 use rustc_hash::FxHashMap;
 use rune::time::Instant;
 use serde_json::Value;
@@ -191,7 +191,7 @@ impl TranscriptEdits {
     pub(super) fn edit_delta_with_gap<R>(
         &mut self,
         map: &mut rune::Tracked<HashMap<String, Transcript>>,
-        delta: &opencode_kit::client::StreamDelta,
+        delta: &dak_kit::client::StreamDelta,
         is_running: bool,
         f: impl FnOnce(&mut Transcript, Option<&mut HashSet<String>>) -> (Option<usize>, R),
     ) -> Option<(R, bool)> {
@@ -215,7 +215,7 @@ impl TranscriptEdits {
     pub(super) fn edit_part_lifecycle<R>(
         &mut self,
         map: &mut rune::Tracked<HashMap<String, Transcript>>,
-        lc: &opencode_kit::client::StreamPartLifecycle,
+        lc: &dak_kit::client::StreamPartLifecycle,
         is_running: bool,
         f: impl FnOnce(&mut Transcript) -> (Option<usize>, R),
     ) -> Option<(R, bool)> {
@@ -509,8 +509,8 @@ impl TranscriptEdits {
             if let Some(last) = t
                 .messages
                 .last()
-                .map(opencode_kit::model::Message::id)
-                .or_else(|| t.cold_chunks().last().map(opencode_kit::model::ColdChunk::last_id))
+                .map(dak_kit::model::Message::id)
+                .or_else(|| t.cold_chunks().last().map(dak_kit::model::ColdChunk::last_id))
             {
                 self.gap_anchors.entry(sid.clone()).or_insert_with(|| last.to_owned());
             }
@@ -530,7 +530,7 @@ impl TranscriptEdits {
     pub(crate) fn has_step_gap(&self, id: &str) -> bool {
         self.stream_gaps
             .get(id)
-            .is_some_and(|g| g.iter().any(|s| s != opencode_kit::model::UNSEEN))
+            .is_some_and(|g| g.iter().any(|s| s != dak_kit::model::UNSEEN))
     }
 
     /// True when `id` has any unhealed stream gap (`UNSEEN`, open step, or pre-gap anchor).

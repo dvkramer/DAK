@@ -6,11 +6,11 @@
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
-use opencode_kit::model::project_git;
-use opencode_kit::path;
+use dak_kit::model::project_git;
+use dak_kit::path;
 
 use super::*;
-use opencode_i18n::t;
+use dak_i18n::t;
 
 /// The worktree onboarding's flag (Desktop's `workspace-onboarding`): once a worktree is
 /// picked, the dot after `Local` goes for good.
@@ -197,8 +197,8 @@ fn folder(p: &Pal, dir: &str) -> El {
 fn path_fit(dir: &str) -> Rc<PathFit> {
     let scale = session_view::scroller::device_scale();
     let key = PathFitKey {
-        locale: opencode_i18n::locale().id(),
-        readability: opencode_ui::readability::stamp(),
+        locale: dak_i18n::locale().id(),
+        readability: dak_ui::readability::stamp(),
         font_epoch: rune::text::font_epoch(),
         system_fonts: rune::text::system_fonts_enabled(),
         scale_bits: if scale.is_finite() && scale > 0.0 { scale.to_bits() } else { 0 },

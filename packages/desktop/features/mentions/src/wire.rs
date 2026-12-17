@@ -4,12 +4,12 @@
 use std::collections::HashMap;
 use std::ops::Range;
 
-use opencode_kit::client::{AgentInput, FileInput, Mention, SkillInput};
-use opencode_kit::json::lenient::{
+use dak_kit::client::{AgentInput, FileInput, Mention, SkillInput};
+use dak_kit::json::lenient::{
     DataList, KeyStr, SeqItem, StrictIgnored, StrictLenientBool, StrictLenientString, strict_map,
 };
-use opencode_kit::mention::{MentionKind, UserMention};
-pub use opencode_kit::path::{absolute, encode_path};
+use dak_kit::mention::{MentionKind, UserMention};
+pub use dak_kit::path::{absolute, encode_path};
 
 /// `parseSessionMention`: an id the server turns back into a session.
 pub fn session_id_ok(id: &str) -> bool {
@@ -18,7 +18,7 @@ pub fn session_id_ok(id: &str) -> bool {
 
 /// `getFilename`: the last segment, ignoring trailing separators.
 pub fn filename(path: &str) -> &str {
-    opencode_kit::path::basename(path)
+    dak_kit::path::basename(path)
 }
 
 /// A file's lines sent as context without a mention (`request.ts:187-196`):
@@ -168,7 +168,7 @@ fn wire_resolved_inner(
             // as plain text in `text` (`packages/app/src/composer/request.ts:126-154`); log any
             // unrecognized pill kind here so a malformed/unprefixed pill never vanishes silently.
             other => {
-                opencode_kernel::diag_eprintln!("opencode-mentions: unrecognized mention pill kind {other:?} (id={id:?}, text={shown:?}); sent as plain text");
+                dak_kernel::diag_eprintln!("opencode-mentions: unrecognized mention pill kind {other:?} (id={id:?}, text={shown:?}); sent as plain text");
             }
         }
         at = range.end;
@@ -246,7 +246,7 @@ strict_map!('de, WireSubagent, WireSubagent(None), |map| {
 /// Streams `GET /api/agent` JSON bytes directly into `(id_or_name, description)` subagents,
 /// draining unread agent `"prompt"` and `"permission"` payloads via [`StrictIgnored`].
 pub fn parse_subagents_bytes(bytes: &[u8]) -> Result<Vec<(String, String)>, String> {
-    opencode_kit::json::from_slice::<DataList<WireSubagent>>(bytes)
+    dak_kit::json::from_slice::<DataList<WireSubagent>>(bytes)
         .map(|r| r.0)
         .map_err(|e| e.to_string())
 }
@@ -286,7 +286,7 @@ strict_map!('de, WireSkill, WireSkill(None), |map| {
 /// Streams `GET /api/skill` JSON bytes directly into [`crate::Skill`] entries, draining multi-20 KiB
 /// `SKILL.md` `"content"` strings via [`StrictIgnored`].
 pub fn parse_skills_bytes(bytes: &[u8]) -> Result<Vec<crate::Skill>, String> {
-    opencode_kit::json::from_slice::<DataList<WireSkill>>(bytes)
+    dak_kit::json::from_slice::<DataList<WireSkill>>(bytes)
         .map(|r| r.0)
         .map_err(|e| e.to_string())
 }
@@ -359,7 +359,7 @@ strict_map!('de, WireReference, WireReference(None), |map| {
 /// Streams `GET /api/reference` JSON bytes directly into [`crate::Reference`] entries while draining
 /// unread fields via [`StrictIgnored`].
 pub fn parse_references_bytes(bytes: &[u8]) -> Result<Vec<crate::Reference>, String> {
-    opencode_kit::json::from_slice::<DataList<WireReference>>(bytes)
+    dak_kit::json::from_slice::<DataList<WireReference>>(bytes)
         .map(|r| r.0)
         .map_err(|e| e.to_string())
 }

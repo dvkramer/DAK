@@ -1,7 +1,7 @@
 //! Timeline-specific Markdown, reasoning disclosure, and stopped-turn helpers.
 //!
 //! Shared pure UI tokens, typography, layout metrics, Markdown styling, Find marks, and spinners
-//! live in [`opencode_ui::style`] and are re-exported here for compatibility.
+//! live in [`dak_ui::style`] and are re-exported here for compatibility.
 
 use std::collections::HashMap;
 use std::hash::{Hash, Hasher};
@@ -30,7 +30,7 @@ pub use self::wrap::CodeWrap;
 pub(crate) use self::wrap::{
     may_have_mermaid_diagram, strip_fence_container as wrap_strip_fence_container,
 };
-pub use opencode_ui::style::*;
+pub use dak_ui::style::*;
 
 /// Parse dialect for assistant replies, reasoning thoughts, GenUI Markdown, and tinted Markdown
 /// views: enables clickable HTTP(S) URLs inside inline code spans.
@@ -178,8 +178,8 @@ fn apply_markdown_core(
                 pal.forced,
                 pal.readable,
             ),
-            opencode_ui::readability::stamp(),
-            opencode_i18n::locale().id(),
+            dak_ui::readability::stamp(),
+            dak_i18n::locale().id(),
             copied,
             wrap_default,
             wrap_scope,
@@ -295,13 +295,13 @@ fn configure_markdown_offset<S: TimelineHost, H: rune_kit::markdown::HighlightIt
                 pal.dark,
                 pal.forced,
                 pal.readable,
-                opencode_ui::readability::stamp(),
-                opencode_i18n::locale().id(),
+                dak_ui::readability::stamp(),
+                dak_i18n::locale().id(),
                 crate::diagram::shown_id(),
             ));
     }
     if let Some(ver) = S::reply_link_help_version() {
-        md = md.link_help_key((code_key, &*tips, ver, opencode_i18n::locale().id()));
+        md = md.link_help_key((code_key, &*tips, ver, dak_i18n::locale().id()));
     }
     // A verified inline-code path shows its resolved target when workspace suffix search
     // redirected a bare/partial name (or when shadowed by an external path), and `None` when
@@ -690,7 +690,7 @@ pub fn interrupted_label(p: &Pal) -> El {
         .center_y()
         .transition(rune::Transition::none())
         .child(
-            text(opencode_i18n::t!("ui.message.interrupted"))
+            text(dak_i18n::t!("ui.message.interrupted"))
                 .font(TextStyle::new(12.0, 440.0).lh(18.0).tracking(0.05))
                 .color(p.faint),
         )

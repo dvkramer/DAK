@@ -4,7 +4,7 @@
 
 use std::collections::HashSet;
 
-use opencode_ui::focus::FocusExt as _;
+use dak_ui::focus::FocusExt as _;
 use rune::{Align, El, EscapeBand, Key, KeyEvent, Side, Transition, Tx, col, el, icon, row, text};
 use rune_theme_opencode::icons as ic;
 use rustc_hash::FxHashMap;
@@ -172,8 +172,8 @@ pub(super) fn lead_header_height(item: &Item) -> f32 {
 
 #[inline(never)]
 fn account_trigger_face(p: &Pal, active_label: &str, has_go: bool, accounts_open: bool) -> El {
-    let provider_name = opencode_i18n::t!("provider.connect.opencode.name");
-    let aria = opencode_i18n::t!(
+    let provider_name = dak_i18n::t!("provider.connect.opencode.name");
+    let aria = dak_i18n::t!(
         "dialog.model.account.title",
         provider = provider_name,
         account = active_label
@@ -238,7 +238,7 @@ fn static_account_face(p: &Pal, info: &WorkspaceHeaderInfo) -> El {
 
 #[inline(never)]
 fn lead_header_frame(p: &Pal, account_el: El, go_el: Option<El>, item: &Item) -> El {
-    let provider_name = opencode_i18n::t!("provider.connect.opencode.name");
+    let provider_name = dak_i18n::t!("provider.connect.opencode.name");
     let top_line = row()
         .key("model-dialog-header-line")
         .w_full()
@@ -309,7 +309,7 @@ pub(super) fn lead_header<S: PickerHost>(
                 });
             }
             if let HeaderMenu::Accounts { active: lit } = s.pickers().header_menu {
-                let scrim = opencode_ui::popover::scrim::<S>(
+                let scrim = dak_ui::popover::scrim::<S>(
                     s.knobs(),
                     "model-account-scrim",
                     |s: &mut S, tx: &mut Tx| {
@@ -346,7 +346,7 @@ pub(super) fn lead_header<S: PickerHost>(
     let go_el = info.go_usage.as_ref().map(|go| {
         let mut trigger = go_meter::trigger::<S>(p, go, now_ms, go_open, first_row_key);
         if let HeaderMenu::GoUsage { active: lit } = s.pickers().header_menu {
-            let scrim = opencode_ui::popover::scrim::<S>(
+            let scrim = dak_ui::popover::scrim::<S>(
                 s.knobs(),
                 "go-meter-scrim",
                 |s: &mut S, tx: &mut Tx| {
@@ -389,7 +389,7 @@ fn plan_badge(p: &Pal) -> El {
     row()
         .key("plan-go-wrap")
         .px(2.0)
-        .child(pop::badge(p, opencode_i18n::t!("dialog.model.plan.go")))
+        .child(pop::badge(p, dak_i18n::t!("dialog.model.plan.go")))
 }
 
 #[inline(never)]
@@ -406,7 +406,7 @@ fn account_menu_body_head(p: &Pal) -> El {
                 .px(12.0)
                 .center_y()
                 .child(
-                    text(opencode_i18n::t!("settings.providers.account.group").to_owned())
+                    text(dak_i18n::t!("settings.providers.account.group").to_owned())
                         .font(pop::HEADER)
                         .color(p.faint),
                 ),
@@ -426,7 +426,7 @@ fn account_item_opt(
         .checked(is_active)
         .active(lit);
     if has_go && is_active {
-        opt = opt.after(pop::badge(p, opencode_i18n::t!("dialog.model.plan.go")));
+        opt = opt.after(pop::badge(p, dak_i18n::t!("dialog.model.plan.go")));
     }
     opt
 }
@@ -478,7 +478,7 @@ fn account_menu_surface<S: PickerHost>(
         MENU,
         pop::Opt::new(
             "account-add",
-            opencode_i18n::t!("settings.providers.account.add"),
+            dak_i18n::t!("settings.providers.account.add"),
         )
         .active(active == Some(count)),
         move |s: &mut S| s.pickers_mut().header_menu.hover(count),
@@ -493,7 +493,7 @@ fn account_menu_surface<S: PickerHost>(
         MENU,
         pop::Opt::new(
             "account-manage",
-            opencode_i18n::t!("dialog.model.account.manage"),
+            dak_i18n::t!("dialog.model.account.manage"),
         )
         .active(active == Some(count + 1)),
         move |s: &mut S| s.pickers_mut().header_menu.hover(count + 1),
@@ -507,7 +507,7 @@ fn account_menu_surface<S: PickerHost>(
         p,
         MENU,
         "model-account-menu",
-        opencode_i18n::t!("settings.providers.account.group"),
+        dak_i18n::t!("settings.providers.account.group"),
     );
     finish_account_menu(p, surface, body, add_row, manage_row)
 }

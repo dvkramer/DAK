@@ -1,6 +1,6 @@
-// Generated from crates/opencode-plugin-spec/contract.json by `cargo run -p opencode-plugin-spec -- --write`. Do not edit.
+// Generated from crates/dak-plugin-spec/contract.json by `cargo run -p dak-plugin-spec -- --write`. Do not edit.
 // The host provides `@dak/ui`; this file gives TypeScript and VS Code its types.
-// Contract types are ambient globals (see ../opencode.d.ts).
+// Contract types are ambient globals (see ../dak.d.ts).
 
 declare namespace ui {
     type Token = SemanticToken;

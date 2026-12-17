@@ -2,7 +2,7 @@
 
 use std::cell::RefCell;
 
-use opencode_kit::model::ToolStatus;
+use dak_kit::model::ToolStatus;
 
 use crate::TimelineHost;
 use crate::tools::details::assistant_parts;
@@ -153,9 +153,9 @@ thread_local! {
     static TRANSIENT: RefCell<(usize, Option<TransientViewable>)> = const { RefCell::new((0, None)) };
 }
 
-fn is_viewable_execute(part: &opencode_kit::model::Part) -> Option<&str> {
+fn is_viewable_execute(part: &dak_kit::model::Part) -> Option<&str> {
     match part {
-        opencode_kit::model::Part::Tool(t)
+        dak_kit::model::Part::Tool(t)
             if t.name == "execute" && t.status != ToolStatus::Pending && t.payload.summary().input.has_code =>
         {
             Some(&t.id)

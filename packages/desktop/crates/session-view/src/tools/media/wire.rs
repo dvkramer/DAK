@@ -5,11 +5,11 @@ use std::collections::VecDeque;
 use std::fmt;
 use std::rc::Rc;
 
-use opencode_kit::json::lenient::{
+use dak_kit::json::lenient::{
     KeyStr, StrictIgnored, StrictLenientF64, StrictLenientStr, StrictLenientU64, lenient_arms,
     strict_drain_map, strict_drain_seq,
 };
-use opencode_kit::model::{ToolPayload, ToolStatus};
+use dak_kit::model::{ToolPayload, ToolStatus};
 use serde::de::{self, Deserialize, DeserializeSeed, Deserializer, MapAccess, SeqAccess, Visitor};
 
 use crate::media::parse::{MediaTag, inline_media_tag};

@@ -29,8 +29,8 @@ impl crate::App {
 mod native {
     use std::cell::Cell;
 
-    use opencode_kit::model::{Pending, SessionInfo};
-    use opencode_kit::servers::ServerKey;
+    use dak_kit::model::{Pending, SessionInfo};
+    use dak_kit::servers::ServerKey;
     use rune::{TaskbarProgress, Tracked, WindowHandle};
     use rustc_hash::FxHashSet;
 
@@ -72,7 +72,7 @@ mod native {
         fn shown(self) -> rune::Taskbar {
             let n = self.count();
             // Official's `notification.taskbar.badge` (`desktop-app.tsx:301`), in the app's language.
-            let description = opencode_i18n::plural!("notification.taskbar.badge", n);
+            let description = dak_i18n::plural!("notification.taskbar.badge", n);
             rune::Taskbar::new().progress(self.progress()).badge(n, description)
         }
     }
@@ -159,7 +159,7 @@ mod native {
         plugin_badge: u32,
     }
 
-    static TASKBAR_STAMP: opencode_kernel::Slot<Cell<Option<TaskbarStamp>>> = opencode_kernel::Slot::new();
+    static TASKBAR_STAMP: dak_kernel::Slot<Cell<Option<TaskbarStamp>>> = dak_kernel::Slot::new();
 
     impl App {
         /// Every session tab in the window, on any server, as their avatars mark them: Desktop's

@@ -1,11 +1,11 @@
 //! Settings › Experimental (`settings/experimental/experimental.tsx`): Rune's own Readability, Styled menus (macOS) and Snooze tabs; then the host's Developer section (Rewind).
 
-use opencode_i18n::{key, t};
-use opencode_ui::palette::Pal;
-use opencode_ui::popup::PopupHost;
+use dak_i18n::{key, t};
+use dak_ui::palette::Pal;
+use dak_ui::popup::PopupHost;
 use rune::{El, col};
 
-use opencode_kit::servers::ServerKey;
+use dak_kit::servers::ServerKey;
 
 use super::{header, page};
 use crate::host::SettingsHost;
@@ -88,8 +88,8 @@ fn model_presets_list_visible(st: &Settings, _: &dyn SettingsHost) -> bool {
 const fn exp_switch(
     target: &'static str,
     control: &'static str,
-    title: opencode_i18n::Key,
-    description: opencode_i18n::Key,
+    title: dak_i18n::Key,
+    description: dak_i18n::Key,
     get: fn(&Settings) -> bool,
     write: fn(&mut Settings, bool),
     keywords: &'static str,

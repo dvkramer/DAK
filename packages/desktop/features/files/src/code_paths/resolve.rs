@@ -1,7 +1,7 @@
 //! What a path in inline code names on the server: a workspace file or directory, an absolute file
 //! or directory, or a machine's file.
 
-use opencode_kit::client::Server;
+use dak_kit::client::Server;
 
 use super::syntax::{file_link, is_absolute_link, path_line_suffix, strip_parent_prefix};
 use super::{Link, ReplyMatch, classify};
@@ -43,21 +43,21 @@ fn absolute_path_kind(srv: &Server, dir: &str, path: &str) -> Option<PathKind> {
         });
     }
     // Lists the folder instead of reading the file, so a check moves no content.
-    let trimmed = opencode_kit::path::trim(path);
-    let parent = opencode_kit::path::parent(trimmed);
-    let name = opencode_kit::path::basename(trimmed);
+    let trimmed = dak_kit::path::trim(path);
+    let parent = dak_kit::path::parent(trimmed);
+    let name = dak_kit::path::basename(trimmed);
     let loc = if dir.is_empty() {
         if parent.is_empty() { trimmed } else { parent }
     } else {
         dir
     };
     // Roots have no parent; `dir` itself and its ancestors report `.` / `..` relative to `dir`.
-    if parent.is_empty() || name.is_empty() || (!dir.is_empty() && opencode_kit::path::contains(trimmed, dir)) {
+    if parent.is_empty() || name.is_empty() || (!dir.is_empty() && dak_kit::path::contains(trimmed, dir)) {
         return crate::data::fetch_live_dir(srv, loc, trimmed).is_some().then_some(PathKind::Directory);
     }
-    let fold = opencode_kit::path::windows(trimmed);
+    let fold = dak_kit::path::windows(trimmed);
     crate::data::fetch_live_dir(srv, loc, parent)?.into_iter().find_map(|(p, is_dir)| {
-        let base = opencode_kit::path::basename(&p);
+        let base = dak_kit::path::basename(&p);
         (base == name || (fold && base.eq_ignore_ascii_case(name)))
             .then_some(if is_dir { PathKind::Directory } else { PathKind::File })
     })
@@ -117,8 +117,8 @@ fn exact_workspace_entry(srv: &Server, dir: &str, target: &str) -> Option<(Strin
     if crate::data::is_machine_file(target) {
         return machine_file_exists(srv, target).then(|| (target.to_owned(), PathKind::File));
     }
-    let parent = opencode_kit::path::parent(target);
-    let fold = opencode_kit::path::windows(dir);
+    let parent = dak_kit::path::parent(target);
+    let fold = dak_kit::path::windows(dir);
     crate::data::fetch_live_dir(srv, dir, parent)?.into_iter().find_map(|(p, is_dir)| {
         (p == target || (fold && p.eq_ignore_ascii_case(target)))
             .then_some((p, if is_dir { PathKind::Directory } else { PathKind::File }))
@@ -141,8 +141,8 @@ fn check_code_path(srv: &Server, dir: &str, target: &str, allow_dirs: bool) -> b
     if crate::data::is_machine_file(target) {
         return machine_file_exists(srv, target);
     }
-    let parent = opencode_kit::path::parent(target);
-    let fold = opencode_kit::path::windows(dir);
+    let parent = dak_kit::path::parent(target);
+    let fold = dak_kit::path::windows(dir);
     crate::data::fetch_live_dir(srv, dir, parent).is_some_and(|entries| {
         entries
             .iter()
@@ -154,7 +154,7 @@ fn check_code_path(srv: &Server, dir: &str, target: &str, allow_dirs: bool) -> b
 /// content, as for a local one). Uses `split_file` / `matches_entry` so POSIX literal backslashes
 /// stay intact and Windows filenames match case-insensitively (`opencode#68381`).
 fn machine_file_exists(srv: &Server, path: &str) -> bool {
-    let Some(target) = opencode_kit::machine_path::split_file(path) else { return false };
+    let Some(target) = dak_kit::machine_path::split_file(path) else { return false };
     srv.machine_files(&target.directory)
         .is_ok_and(|entries| entries.iter().any(|(e, is_dir)| !is_dir && target.matches_entry(e)))
 }
@@ -188,7 +188,7 @@ pub(super) fn resolve_reply_path(srv: &Server, dir: &str, home: &str, code: &str
     }
     if !is_absolute_link(&path) {
         // Reject unrooted Windows drive-relative paths (`C:foo.json`) from workspace search.
-        if opencode_kit::path::is_absolute(&path) {
+        if dak_kit::path::is_absolute(&path) {
             return None;
         }
         return match execute_resolve_code_link(srv, dir, &path)? {
@@ -196,7 +196,7 @@ pub(super) fn resolve_reply_path(srv: &Server, dir: &str, home: &str, code: &str
                 Some(ReplyMatch::Exact { outside: true })
             }
             ResolvedCodeLink::File(entry) | ResolvedCodeLink::Directory(entry)
-                if entry == path || (opencode_kit::path::windows(dir) && entry.eq_ignore_ascii_case(&path)) =>
+                if entry == path || (dak_kit::path::windows(dir) && entry.eq_ignore_ascii_case(&path)) =>
             {
                 Some(ReplyMatch::Exact { outside: false })
             }
@@ -210,7 +210,7 @@ pub(super) fn resolve_reply_path(srv: &Server, dir: &str, home: &str, code: &str
     }
     let dir_norm = dir.replace('\\', "/");
     let is_root = !dir_norm.is_empty()
-        && opencode_kit::path::same(opencode_kit::path::trim(&path), opencode_kit::path::trim(&dir_norm));
+        && dak_kit::path::same(dak_kit::path::trim(&path), dak_kit::path::trim(&dir_norm));
     let outside = dir_norm.is_empty() || (!is_root && crate::data::relative_path(&path, &dir_norm).is_none());
     Some(ReplyMatch::Exact { outside })
 }

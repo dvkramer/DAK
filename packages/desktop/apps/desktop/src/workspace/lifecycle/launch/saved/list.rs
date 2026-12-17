@@ -24,11 +24,11 @@ use std::borrow::Cow;
 #[cfg(not(target_arch = "wasm32"))]
 use std::sync::{Mutex, PoisonError};
 
-use opencode_kit::json::lenient::{
+use dak_kit::json::lenient::{
     KeyStr, StrictIgnored, StrictLenientStr, StrictLenientU64, lenient_arms, strict_drain_map,
     strict_drain_seq,
 };
-use opencode_kit::model::{BrowserGrant, OptSharedStr, Project, ProjectIcon, SessionInfo};
+use dak_kit::model::{BrowserGrant, OptSharedStr, Project, ProjectIcon, SessionInfo};
 use rustc_hash::FxHashSet;
 use serde::de::{self, Deserialize, Deserializer, MapAccess, SeqAccess, Visitor};
 use serde_json::{Map, Value, json, value::RawValue};
@@ -61,7 +61,7 @@ impl SavedList {
 }
 
 /// Pure-`Send` decoded project entry from `rune.launch.list` held without mutating shared
-/// `opencode-kit` VCS/git/meta/sandbox stores until `restore` eligibility checks succeed.
+/// `dak-kit` VCS/git/meta/sandbox stores until `restore` eligibility checks succeed.
 struct DecodedProject {
     id: String,
     dir: String,
@@ -135,7 +135,7 @@ fn decode_saved_list(server_base: &str) -> Option<(Vec<DecodedProject>, Vec<Sess
     Some((projects, sessions))
 }
 
-/// Applies decoded project entries into `opencode-kit`'s scoped VCS/git/meta/sandbox stores and
+/// Applies decoded project entries into `dak-kit`'s scoped VCS/git/meta/sandbox stores and
 /// builds [`Project`] values. Called only after [`restore`] passes every eligibility guard.
 fn materialize_projects(decoded: Vec<DecodedProject>) -> Vec<Project> {
     let mut out = Vec::with_capacity(decoded.len());
@@ -143,8 +143,8 @@ fn materialize_projects(decoded: Vec<DecodedProject>) -> Vec<Project> {
         let DecodedProject { id, dir, vcs, name, start, sandboxes, active, icon } = item;
         let project = if id.is_empty() {
             let has_vcs = vcs.as_deref().is_some_and(|v| !v.is_empty());
-            opencode_kit::project::record_directory_vcs(&dir, has_vcs);
-            let fallback = Some(opencode_kit::path::basename(&dir))
+            dak_kit::project::record_directory_vcs(&dir, has_vcs);
+            let fallback = Some(dak_kit::path::basename(&dir))
                 .filter(|n| !n.is_empty())
                 .unwrap_or(&dir);
             let name = name
@@ -155,7 +155,7 @@ fn materialize_projects(decoded: Vec<DecodedProject>) -> Vec<Project> {
                 .to_owned();
             Project { id, name, directory: dir, active, icon }
         } else {
-            // Sync `opencode-kit`'s private per-project VCS/git/meta stores through
+            // Sync `dak-kit`'s private per-project VCS/git/meta stores through
             // `parse_project` using only the minimal identity fields (skipping `icon`,
             // `time`, and `sandboxes` DOM trees).
             let mut minimal = Map::with_capacity(5);
@@ -172,7 +172,7 @@ fn materialize_projects(decoded: Vec<DecodedProject>) -> Vec<Project> {
                 commands.insert("start".into(), Value::String(start));
                 minimal.insert("commands".into(), Value::Object(commands));
             }
-            let Some(mut project) = opencode_kit::model::parse_project(&Value::Object(minimal)) else {
+            let Some(mut project) = dak_kit::model::parse_project(&Value::Object(minimal)) else {
                 continue;
             };
             project.active = active;
@@ -180,20 +180,20 @@ fn materialize_projects(decoded: Vec<DecodedProject>) -> Vec<Project> {
             project
         };
         if !sandboxes.is_empty() {
-            let dir_trimmed = opencode_kit::path::trim(&project.directory);
+            let dir_trimmed = dak_kit::path::trim(&project.directory);
             let mut deduped: Vec<String> = Vec::with_capacity(sandboxes.len());
             for s in sandboxes {
-                let st = opencode_kit::path::trim(&s);
-                if !opencode_kit::path::same(st, dir_trimmed)
+                let st = dak_kit::path::trim(&s);
+                if !dak_kit::path::same(st, dir_trimmed)
                     && !deduped
                         .iter()
-                        .any(|x| opencode_kit::path::same(opencode_kit::path::trim(x), st))
+                        .any(|x| dak_kit::path::same(dak_kit::path::trim(x), st))
                 {
                     deduped.push(s);
                 }
             }
             if !deduped.is_empty() {
-                opencode_kit::model::set_project_sandboxes(&project.id, deduped);
+                dak_kit::model::set_project_sandboxes(&project.id, deduped);
             }
         }
         out.push(project);
@@ -582,7 +582,7 @@ pub(crate) fn evict(server_base: &str) {
     });
 }
 
-/// A session as the server lists it (`opencode_kit::model::parse_session` reads it back).
+/// A session as the server lists it (`dak_kit::model::parse_session` reads it back).
 fn session_json(x: &SessionInfo) -> Value {
     let mut time = json!({ "created": x.created, "updated": x.updated });
     for (key, at) in [("idle", x.idle), ("viewed", x.viewed), ("busy", x.busy), ("archived", x.archived())] {
@@ -619,26 +619,26 @@ fn session_json(x: &SessionInfo) -> Value {
     v
 }
 
-/// A project as the server lists it (`opencode_kit::project::parse_project` reads it back, with
+/// A project as the server lists it (`dak_kit::project::parse_project` reads it back, with
 /// what it keeps beside the list: its version control, sandboxes, name and start command).
 fn project_json(p: &Project) -> Value {
-    let meta = opencode_kit::model::project_meta(&p.id);
+    let meta = dak_kit::model::project_meta(&p.id);
     let small = |url: &str| if url.len() <= ICON_MAX { url } else { "" }.to_owned();
     let mut v = json!({
         "id": p.id,
         "worktree": p.directory,
         "time": { "active": p.active },
         "icon": { "url": small(&p.icon.url), "override": small(&p.icon.override_url), "color": p.icon.color },
-        "sandboxes": opencode_kit::model::project_sandboxes(&p.id),
+        "sandboxes": dak_kit::model::project_sandboxes(&p.id),
         "commands": { "start": meta.start },
     });
     if !meta.name.is_empty() {
         v["name"] = meta.name.into();
     }
     // `git`, or any other the server named: the list says only whether there is one.
-    if opencode_kit::model::project_git(&p.id) {
+    if dak_kit::model::project_git(&p.id) {
         v["vcs"] = "git".into();
-    } else if opencode_kit::project::directory_vcs(&p.directory) == Some(true) {
+    } else if dak_kit::project::directory_vcs(&p.directory) == Some(true) {
         v["vcs"] = "other".into();
     }
     v

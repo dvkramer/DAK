@@ -1,4 +1,4 @@
-//! `rune_update::store::UpdateStore` backed by `opencode_platform::storage` (`plugin.updater`)
+//! `rune_update::store::UpdateStore` backed by `dak_platform::storage` (`plugin.updater`)
 //! for legacy `v1`-compatible keys and an fsynced atomic `failed-apply.json` file inside
 //! `updates_dir()` so `failed_apply` crash-quarantine and 2-strike counters are synchronously
 //! durable before on-disk failure receipts are cleared.
@@ -224,13 +224,13 @@ fn rune_to_serde_value(val: &rune_json::Value) -> Option<Value> {
 static STORE_LOCK: Mutex<()> = Mutex::new(());
 static TEMP_SEQ: AtomicU64 = AtomicU64::new(1);
 
-/// Persistent store delegating legacy keys to OpenCode's `opencode_platform::storage` port and
+/// Persistent store delegating legacy keys to OpenCode's `dak_platform::storage` port and
 /// persisting `failed_apply` synchronously with `sync_all()` + atomic rename (+ Unix dir sync).
 #[derive(Clone, Copy, Debug, Default)]
 pub(crate) struct OpenCodeUpdateStore;
 
 fn read_non_null(key: &str) -> Option<Value> {
-    opencode_platform::storage::read_json(NAMESPACE, key).filter(|v| !v.is_null())
+    dak_platform::storage::read_json(NAMESPACE, key).filter(|v| !v.is_null())
 }
 
 fn parse_installed_release(val: Value) -> Option<InstalledRelease> {
@@ -258,8 +258,8 @@ fn sync_key(key: &str, desired: Option<Value>) {
         return;
     }
     match desired {
-        Some(v) => opencode_platform::storage::write_json(NAMESPACE, key, &v),
-        None => opencode_platform::storage::delete(NAMESPACE, key),
+        Some(v) => dak_platform::storage::write_json(NAMESPACE, key, &v),
+        None => dak_platform::storage::delete(NAMESPACE, key),
     }
 }
 
@@ -337,7 +337,7 @@ fn read_failed_apply_durable() -> Result<Option<FailedApply>, UpdateError> {
             Ok(bytes) => match decode_failed_apply_slice(&bytes) {
                 Ok(parsed) => return Ok(Some(parsed)),
                 Err(e) => {
-                    opencode_kernel::diag_eprintln!("updater: quarantining corrupt {}: {e}", path.display());
+                    dak_kernel::diag_eprintln!("updater: quarantining corrupt {}: {e}", path.display());
                     let corrupt = dir.join(FAILED_APPLY_CORRUPT_FILE);
                     if std::fs::rename(&path, &corrupt).is_ok() {
                         sync_parent_dir(&dir).ok();

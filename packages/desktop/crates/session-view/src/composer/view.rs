@@ -59,9 +59,9 @@ fn submit_button_face(p: &Pal, stop: bool, shell: bool, live: bool) -> El {
         (false, false) => icon(&ic::ARROW_UP, 16.0).key("send-glyph"),
     };
     let label = if stop {
-        opencode_i18n::t!("ui.promptInput.stop")
+        dak_i18n::t!("ui.promptInput.stop")
     } else {
-        opencode_i18n::t!("ui.promptInput.send")
+        dak_i18n::t!("ui.promptInput.send")
     };
     let b = submit_button(p, live).label_static(label).child(
         glyph
@@ -123,7 +123,7 @@ fn composer_box_shell(p: &Pal, spec: ComposerBoxSpec<'_>) -> El {
             .matched(f.to_owned())
             .matched_crop()
             .matched_in_place()
-            .matched_motion(opencode_ui::roll::SLIDE),
+            .matched_motion(dak_ui::roll::SLIDE),
         None => box_el,
     };
     match spec.held {
@@ -170,7 +170,7 @@ fn prompt_field_face(p: &Pal, spec: PromptFieldSpec<'_>) -> El {
         prompt_dir(crate::style::field(spec.edit, spec.prompt_font), spec.shell).key("prompt");
     if spec.assistive {
         prompt = prompt
-            .label_static(opencode_i18n::t!("ui.promptInput.label"))
+            .label_static(dak_i18n::t!("ui.promptInput.label"))
             .active_descendant(spec.active_option.unwrap_or_default());
     }
     prompt
@@ -191,7 +191,7 @@ fn prompt_field_face(p: &Pal, spec: PromptFieldSpec<'_>) -> El {
         .caret(p.text, p.selection)
         .selection_style(p.field_selection)
         .spellcheck(spec.spellcheck)
-        .enter_key_hint(if opencode_ui::style::touch_controls() {
+        .enter_key_hint(if dak_ui::style::touch_controls() {
             rune::EnterKeyHint::Enter
         } else {
             rune::EnterKeyHint::Send
@@ -273,7 +273,7 @@ fn editor_frame(
             .matched(format!("{f}/editor"))
             .matched_crop()
             .matched_in_place()
-            .matched_motion(opencode_ui::roll::SLIDE),
+            .matched_motion(dak_ui::roll::SLIDE),
         None => editor,
     }
 }
@@ -292,7 +292,7 @@ fn toolbar_frame(
             Some(f) => s
                 .matched(format!("{f}/submit"))
                 .matched_in_place()
-                .matched_motion(opencode_ui::roll::SLIDE),
+                .matched_motion(dak_ui::roll::SLIDE),
             None => s,
         }
     });
@@ -309,7 +309,7 @@ fn toolbar_frame(
                 .matched(format!("{f}/trailing"))
                 .matched_crop()
                 .matched_in_place()
-                .matched_motion(opencode_ui::roll::SLIDE),
+                .matched_motion(dak_ui::roll::SLIDE),
             None => cluster,
         }
     });
@@ -331,7 +331,7 @@ fn toolbar_frame(
             .matched(format!("{f}/toolbar"))
             .matched_crop()
             .matched_in_place()
-            .matched_motion(opencode_ui::roll::SLIDE),
+            .matched_motion(dak_ui::roll::SLIDE),
         None => bar,
     }
 }
@@ -525,7 +525,7 @@ fn composer_build<S: ComposerHost>(
         }
     });
     let face = s.composer_face(p);
-    let flight = (scope.is_empty() && opencode_i18n::direction() != opencode_i18n::Direction::Rtl)
+    let flight = (scope.is_empty() && dak_i18n::direction() != dak_i18n::Direction::Rtl)
         .then(|| s.composer_flight_key())
         .flatten();
     let flight_dest = s.composer_flight_destination();

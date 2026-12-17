@@ -20,7 +20,7 @@ pub use wire::{JobListReply, StopTarget, SubagentJob, SubagentReply, SubagentReq
 use std::cell::{Cell, RefCell};
 use std::collections::{BTreeMap, HashSet};
 
-use opencode_kit::model::{Assistant, JobKind, JobTracker, Message, Part, ToolStatus};
+use dak_kit::model::{Assistant, JobKind, JobTracker, Message, Part, ToolStatus};
 use rune::Tx;
 use serde_json::Value;
 
@@ -310,7 +310,7 @@ pub fn event(host: &mut dyn SubagentsHost, ty: &str, data: &Value) -> bool {
             let info = &data["info"];
             let session = info["metadata"]["sessionID"].as_str().unwrap_or("");
             // `event_line()` copies top-level `location` into `data["eventLocation"]`
-            // (`crates/opencode-kit/src/client.rs`); fixtures may provide `data["location"]`.
+            // (`crates/dak-kit/src/client.rs`); fixtures may provide `data["location"]`.
             let directory = data["eventLocation"]["directory"]
                 .as_str()
                 .filter(|d| !d.is_empty())
@@ -384,7 +384,7 @@ pub fn apply_reply(host: &mut dyn SubagentsHost, reply: SubagentReply) {
                 capsule::stop_settled(host);
             }
             if same_server && !ok {
-                host.toast_fail(opencode_i18n::t!("common.requestFailed").to_owned(), String::new());
+                host.toast_fail(dak_i18n::t!("common.requestFailed").to_owned(), String::new());
             }
             if matches_stop {
                 dispatch(host, Event::StopSettled { scope, attempt, stopped: ok, now });

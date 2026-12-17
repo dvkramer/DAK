@@ -1,11 +1,11 @@
 //! Native transient `"mcp-app"` side-panel provider (parity with
 //! `packages/gui-plugins/src/mcp-app/renderer.tsx` and `packages/session-ui/src/tools/mcp-app-panel.ts`).
 
-use opencode_feature_panels::{
+use dak_feature_panels::{
     CloseButtonMode, PanelRegistration, PanelSessionCtx, PanelTabDesc, PanelViewCtx, SessionPane,
 };
-use opencode_i18n::t;
-use opencode_ui::palette::Pal;
+use dak_i18n::t;
+use dak_ui::palette::Pal;
 use rune::{El, Tx, col};
 use rune_theme_opencode::icons as ic;
 
@@ -18,7 +18,7 @@ use crate::App;
 pub const PLUGIN: &str = "mcp-app";
 
 pub fn panel_key(tab_id: &str) -> String {
-    opencode_feature_panels::panel_key(PLUGIN, tab_id)
+    dak_feature_panels::panel_key(PLUGIN, tab_id)
 }
 
 pub fn panel_registration() -> PanelRegistration {
@@ -98,7 +98,7 @@ pub fn panel_render(app: &App, p: &Pal, ctx: &PanelViewCtx<'_>) -> El {
 /// Moves an MCP App view from the timeline into the side panel and selects its tab, remembering
 /// whether this action opened the side region.
 pub fn move_to_panel(app: &mut App, key: &ViewKey, tx: &mut Tx) {
-    let was_open = opencode_feature_panels::side_open(app);
+    let was_open = dak_feature_panels::side_open(app);
     let updated = {
         let state = app.kernel.slots.get_mut(&MCP_APPS);
         let Some(entry) = state.entries.get_mut(key) else {
@@ -116,7 +116,7 @@ pub fn move_to_panel(app: &mut App, key: &ViewKey, tx: &mut Tx) {
         changed
     };
     let pkey = panel_key(&key.tab_id);
-    opencode_feature_panels::show_side_tab(app, &key.session, &pkey, Some(SessionPane::Side));
+    dak_feature_panels::show_side_tab(app, &key.session, &pkey, Some(SessionPane::Side));
     if updated || !was_open {
         bump_session_rev(app, &key.server, &key.session);
         bump_panel_rev(app);
@@ -136,7 +136,7 @@ pub fn show_in_panel(app: &mut App, key: &ViewKey, tx: &mut Tx) {
     if !exists {
         return;
     }
-    if !opencode_feature_panels::side_open(app) {
+    if !dak_feature_panels::side_open(app) {
         app.kernel
             .slots
             .get_mut(&MCP_APPS)
@@ -144,7 +144,7 @@ pub fn show_in_panel(app: &mut App, key: &ViewKey, tx: &mut Tx) {
             .insert((key.server.clone(), key.session.clone()));
     }
     let pkey = panel_key(&key.tab_id);
-    opencode_feature_panels::show_side_tab(app, &key.session, &pkey, Some(SessionPane::Side));
+    dak_feature_panels::show_side_tab(app, &key.session, &pkey, Some(SessionPane::Side));
     bump_panel_rev(app);
     app.sync_visible_browser_tabs();
     tx.instant();
@@ -158,9 +158,9 @@ pub fn return_to_timeline(app: &mut App, key: &ViewKey, tx: &mut Tx) {
         return;
     }
     let pkey = panel_key(&key.tab_id);
-    opencode_feature_panels::close_side_tab_for_session(app, &key.session, &pkey, true, tx);
-    if should_collapse && opencode_feature_panels::side_open(app) {
-        opencode_feature_panels::toggle_side_region(app, tx);
+    dak_feature_panels::close_side_tab_for_session(app, &key.session, &pkey, true, tx);
+    if should_collapse && dak_feature_panels::side_open(app) {
+        dak_feature_panels::toggle_side_region(app, tx);
     }
     app.sync_visible_browser_tabs();
     tx.instant();

@@ -1,9 +1,9 @@
 use std::cell::Cell;
 
 use browser_pane::PickedElement;
-use opencode_feature_annotations::quote::QuoteHost as _;
-use opencode_feature_annotations::quote::comment::{self, Config, Field, FieldEffect, FieldEvent, Mention};
-use opencode_feature_annotations::quote::editor::{
+use dak_feature_annotations::quote::QuoteHost as _;
+use dak_feature_annotations::quote::comment::{self, Config, Field, FieldEffect, FieldEvent, Mention};
+use dak_feature_annotations::quote::editor::{
     dispatch_path_search, insert_mention, key_of, mod_only, prepare_path_search,
 };
 use rune::{KeyEvent, Mods, TextEdit, Tx};

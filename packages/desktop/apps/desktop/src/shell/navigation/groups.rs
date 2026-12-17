@@ -6,10 +6,10 @@ use std::collections::{BTreeSet, HashMap};
 use std::time::Duration;
 
 use super::rename::{Rename, RenameEffect, RenameEvent};
-use opencode_i18n::t;
-use opencode_kit::servers::ServerKey;
-use opencode_ui::palette::Pal;
-use opencode_ui::popup::{Item, Menu};
+use dak_i18n::t;
+use dak_kit::servers::ServerKey;
+use dak_ui::palette::Pal;
+use dak_ui::popup::{Item, Menu};
 use rune::{Color, El, Key, TextEdit, TextStyle, Tx, row};
 use rustc_hash::FxHashSet;
 use serde_json::{Value, json};
@@ -320,7 +320,7 @@ fn surface_active(s: &App) -> bool {
         && (*s.sidebar_open || s.peek_state().open())
         && !s.settings_open()
         && !s.window.is_settings()
-        && !s.kernel.overlays.has_kind(opencode_kernel::OverlayKind::Dialog)
+        && !s.kernel.overlays.has_kind(dak_kernel::OverlayKind::Dialog)
         && matches!(s.nav_surface(), NavSurface::Sessions | NavSurface::Tabs)
 }
 
@@ -424,7 +424,7 @@ pub(crate) fn poll_rename(s: &mut App, tx: &mut Tx) -> bool {
 /// Inline text input rendered inside a manual group header while renaming.
 pub fn rename_field(p: &Pal, field: &TextEdit, style: TextStyle) -> El {
     let style = style.lh(style.line_px().max(20.0));
-    let input = opencode_ui::style::field(field, style)
+    let input = dak_ui::style::field(field, style)
         .key(RENAME_FIELD)
         .label(t!("navigation.tabGroup.name"))
         .placeholder(t!("navigation.tabGroup.name"), p.faint)
@@ -468,7 +468,7 @@ pub fn rename_field(p: &Pal, field: &TextEdit, style: TextStyle) -> El {
 pub fn new_group_for(s: &mut App, key: String) -> Option<String> {
     let mut created = None;
     update(s, |doc| {
-        let id = opencode_kit::client::session_id();
+        let id = dak_kit::client::session_id();
         let group = NavGroup {
             id: id.clone(),
             name: doc.next_name(),
@@ -538,7 +538,7 @@ fn reveal_grouped(s: &mut App, key: &str, group_id: &str, tx: &mut Tx) {
         }
         crate::tabs::actions::NavSurface::Tabs
             if s.settings.new_navigation.tab_position
-                == opencode_feature_settings::new_navigation::TabPosition::Side =>
+                == dak_feature_settings::new_navigation::TabPosition::Side =>
         {
             let mut buf = String::new();
             let uid = s

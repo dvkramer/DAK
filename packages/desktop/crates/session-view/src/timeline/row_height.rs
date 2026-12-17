@@ -6,7 +6,7 @@ mod text_scan;
 mod text_scan_bytes;
 
 use std::hash::{DefaultHasher, Hash, Hasher};
-use opencode_kit::model::{Message, Part, Transcript};
+use dak_kit::model::{Message, Part, Transcript};
 use crate::{TimelineHost, palette::Pal};
 use super::{RowContent, RowSpec};
 
@@ -41,7 +41,7 @@ fn col_bucket(r: [f32; 4]) -> u32 {
     if !r[2].is_finite() || !max_w.is_finite() || !sides.is_finite() || max_w <= 0.0 { return 0; }
     let raw = r[2] - sides;
     if raw <= 0.0 { return 0; }
-    if opencode_ui::readability::table_width() != opencode_ui::readability::TableWidth::Column {
+    if dak_ui::readability::table_width() != dak_ui::readability::TableWidth::Column {
         return if raw >= max_w && (raw / 4.0).floor() * 4.0 <= max_w { u32::MAX } else { (raw / 4.0).floor() as u32 };
     }
     let w = raw.min(max_w);
@@ -79,7 +79,7 @@ pub(super) fn layout<S: TimelineHost>(s: &S, p: &Pal, scroll_key: &str) -> Layou
     let mut h = DefaultHasher::new();
     (
         s.transcript_source_id(), crate::scroller::device_scale().to_bits(),
-        p.generation, p.readable, opencode_ui::readability::stamp(), opencode_i18n::locale().id(),
+        p.generation, p.readable, dak_ui::readability::stamp(), dak_i18n::locale().id(),
         s.timeline_detail(), [s.wrap_code_blocks(), s.timeline_tiles()],
     ).hash(&mut h);
     let widthless = h.finish();
@@ -154,7 +154,7 @@ pub(super) fn heights_version<S: TimelineHost>(
     (
         (s.transcript_source_id(), session, specs.heights_generation),
         (layout, marks.resting_stamp(), [crate::style::narrow(), s.fold_user_messages(), s.assistive()]),
-        (opencode_kit::model::prompt_extras_generation(), crate::diagram::shown_id(), rune_kit::mermaid::web_ready_generation()),
+        (dak_kit::model::prompt_extras_generation(), crate::diagram::shown_id(), rune_kit::mermaid::web_ready_generation()),
         (media.markdown.version(), media.videos.version(), math_version(), rune::text::font_epoch(), s.session_directory(session)),
         (s.expanded().session_stamp(session), s.working_state().settling_activity(session).is_some(), s.line_hold().session_stamp(session), s.code_wrap_overrides().filter(|m| !m.is_empty()).map_or(0u64, |m| m.iter().fold(m.len() as u64, |a, p| { let mut x = DefaultHasher::new(); p.hash(&mut x); a.wrapping_add(x.finish()) }))),
         s.transcript_media().then(|| s.reply_media_version(session)),
@@ -209,8 +209,8 @@ fn shape_inner<S: TimelineHost>(s: &S, t: &Transcript, r: &RowSpec, layout: Layo
     if let RowContent::User { message, above, below, top } = &r.content {
         let Message::User { id, text, .. } = t.messages.get(*message)? else { return None };
         if s.user_glow_at(id).is_some()
-            || !opencode_kit::model::user_comments(id).is_empty()
-            || !opencode_kit::mention::user_mentions(id).is_empty()
+            || !dak_kit::model::user_comments(id).is_empty()
+            || !dak_kit::mention::user_mentions(id).is_empty()
             || text.may_have_session_id()
         {
             return None;
@@ -260,7 +260,7 @@ fn shape_inner<S: TimelineHost>(s: &S, t: &Transcript, r: &RowSpec, layout: Layo
         let slice = t.messages.get(*start..(*start + hi_entry as usize + 1).min(t.messages.len()))?;
         let steps = super::group_hash::steps_from_locs(group, slice, script_diffs)?;
         let expanded = s.expanded();
-        if steps.iter().any(|st| st.tool_ref().is_some_and(|tp| *tp.status != opencode_kit::model::ToolStatus::Completed))
+        if steps.iter().any(|st| st.tool_ref().is_some_and(|tp| *tp.status != dak_kit::model::ToolStatus::Completed))
             || crate::tools::script::has_open_fallback(s, &t.session, &steps)
             || super::group_hash::steps_has_shutting_disclosure(expanded, &t.session, &steps)
         { return None; }
@@ -269,7 +269,7 @@ fn shape_inner<S: TimelineHost>(s: &S, t: &Transcript, r: &RowSpec, layout: Layo
         if let Some(sl) = eff_script {
             let st = sl.step(slice, script_diffs)?;
             let tp = st.tool_ref()?;
-            if *tp.status != opencode_kit::model::ToolStatus::Completed || expanded.any_shutting_parts("tool:", tp.id, "") { return None; }
+            if *tp.status != dak_kit::model::ToolStatus::Completed || expanded.any_shutting_parts("tool:", tp.id, "") { return None; }
             (tp.id, tp.summary().metadata_hash, tp.summary().input.input_hash, expanded.stamp_parts("tool:", tp.id, "")).hash(&mut h);
             script_step = Some(st);
         }
@@ -446,8 +446,8 @@ fn plain_visible_tenths(line: &str) -> usize {
 fn estimate_user(id: &str, text: &str, col_w: f32, fold_user: bool) -> Option<f32> {
     let slice = cap_utf8(text, ESTIMATE_MAX_BYTES).trim_end();
     // Narrow comment-card bubbles use a fixed 342 pt width (`parts.rs`, > `col_w * 0.82` when `col_w < 417.1`).
-    if slice.is_empty() || slice.contains("ses_") || !opencode_kit::mention::user_mentions(id).is_empty()
-        || (col_w * 0.82 < 342.0 && !opencode_kit::model::user_comments(id).is_empty()) { return None; }
+    if slice.is_empty() || slice.contains("ses_") || !dak_kit::mention::user_mentions(id).is_empty()
+        || (col_w * 0.82 < 342.0 && !dak_kit::model::user_comments(id).is_empty()) { return None; }
     let bubble_w = (col_w * 0.82).min(crate::style::bubble_max()) - 24.0;
     if !bubble_w.is_finite() || bubble_w <= 0.0 { return None; }
     let bubble_w_tenths = (bubble_w * 10.0).ceil() as usize;

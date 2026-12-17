@@ -19,8 +19,8 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::mpsc::{Receiver, TryRecvError, channel};
 use std::time::Duration;
 
-use opencode_kit::client::Server;
-use opencode_kit::persistent_pty::{PersistentPtySnapshot, attachment_id};
+use dak_kit::client::Server;
+use dak_kit::persistent_pty::{PersistentPtySnapshot, attachment_id};
 use rune_core::Waker;
 use rune_core::time::Instant;
 use wasm_bindgen::JsCast;

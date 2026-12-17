@@ -1,8 +1,8 @@
 //! Drive mention searches and apply the replies from the active server.
 
-use opencode_kit::client::Server;
-use opencode_kit::servers::ServerKey;
-use opencode_search::query::percent_encode;
+use dak_kit::client::Server;
+use dak_kit::servers::ServerKey;
+use dak_search::query::percent_encode;
 use rune::Tx;
 
 use crate::list::upsert_sessions;
@@ -205,7 +205,7 @@ fn run_search(host: &mut dyn MentionsHost, effects: impl IntoIterator<Item = sea
                     }
                     search::FileRoot::Workspace => {
                         host.mentions_mut().files_fetch.request(query, move |query| {
-                            let found = opencode_kit::servers::fs::find_paths(&server, &directory, &query, false, None).ok();
+                            let found = dak_kit::servers::fs::find_paths(&server, &directory, &query, false, None).ok();
                             (server_key, directory, attempt, found)
                         });
                     }
@@ -461,7 +461,7 @@ pub fn poll(host: &mut dyn MentionsHost, tx: &mut Tx) -> bool {
 /// POSIX filenames containing `\` are never split or collapsed as path separators.
 fn resolve_listed_path(base: &str, raw: &str, windows: bool) -> String {
     if windows {
-        return opencode_kit::servers::fs::absolute_path(raw, base);
+        return dak_kit::servers::fs::absolute_path(raw, base);
     }
     let mut stack: Vec<&str> = Vec::new();
     if !raw.starts_with('/') {
@@ -506,8 +506,8 @@ fn direct_reference_child<'a>(
 ) -> Option<(&'a str, &'a str)> {
     let (direct, rel) = if windows {
         (
-            opencode_kit::path::strip_dir(absolute, current_dir)?,
-            opencode_kit::path::strip_dir(absolute, reference_path)?,
+            dak_kit::path::strip_dir(absolute, current_dir)?,
+            dak_kit::path::strip_dir(absolute, reference_path)?,
         )
     } else {
         (strip_posix_dir(absolute, current_dir)?, strip_posix_dir(absolute, reference_path)?)
@@ -537,8 +537,8 @@ fn list_reference_entries(
     sub: &str,
 ) -> Option<Vec<String>> {
     let (raw_subdir, leaf) = sub.rsplit_once('/').unwrap_or(("", sub));
-    let windows = opencode_kit::path::windows(reference_path);
-    let is_abs = if windows { opencode_kit::path::is_absolute(raw_subdir) } else { raw_subdir.starts_with('/') };
+    let windows = dak_kit::path::windows(reference_path);
+    let is_abs = if windows { dak_kit::path::is_absolute(raw_subdir) } else { raw_subdir.starts_with('/') };
     let escaped = if windows {
         raw_subdir.split(['/', '\\']).any(|seg| seg == "..")
     } else {
@@ -554,7 +554,7 @@ fn list_reference_entries(
     };
 
     let mut current_dir = reference_path.to_owned();
-    let mut entries = opencode_kit::servers::fs::list_entries(server, directory, &current_dir).ok()??;
+    let mut entries = dak_kit::servers::fs::list_entries(server, directory, &current_dir).ok()??;
 
     for segment in &segments {
         let next = entries.iter().find_map(|(raw, is_dir)| {
@@ -569,7 +569,7 @@ fn list_reference_entries(
             return Some(Vec::new());
         };
         current_dir = next_dir;
-        entries = match opencode_kit::servers::fs::list_entries(server, directory, &current_dir) {
+        entries = match dak_kit::servers::fs::list_entries(server, directory, &current_dir) {
             Ok(Some(listed)) => listed,
             _ => return Some(Vec::new()),
         };

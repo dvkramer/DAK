@@ -1,9 +1,9 @@
 //! New navigation Tabs mode (side and top tabs with pins and manual groups from
 //! `navigation.groups`, `packages/app/src/shell/navigation/tabs.tsx`, `opencode#67793`).
 
-use opencode_i18n::t;
-use opencode_ui::focus::FocusExt;
-use opencode_ui::palette::Pal;
+use dak_i18n::t;
+use dak_ui::focus::FocusExt;
+use dak_ui::palette::Pal;
 use rune::{El, TextStyle, Tx, col, el, icon, row, spacer, text};
 use rune_theme_opencode::icons as ic;
 use rustc_hash::FxHashSet;
@@ -103,7 +103,7 @@ pub fn vertical(s: &App, p: &Pal) -> El {
     if let Some(pinned) = pinned_area::vertical(s, p, true) {
         body = body.child(pinned);
     }
-    let row_h = opencode_ui::palette::kit(p).text_size(28.0);
+    let row_h = dak_ui::palette::kit(p).text_size(28.0);
     let pitch = row_h + VERTICAL_GAP;
     let mut shown = Vec::new();
     let mut tab_ys = Vec::new();
@@ -151,9 +151,9 @@ pub fn vertical(s: &App, p: &Pal) -> El {
                 use std::hash::{DefaultHasher, Hash, Hasher};
                 let mut h = DefaultHasher::new();
                 (
-                    (p.theme, p.generation, p.dark, p.forced, p.readable, opencode_ui::readability::stamp()),
-                    opencode_i18n::locale().id(),
-                    opencode_ui::scroller::device_scale().to_bits(),
+                    (p.theme, p.generation, p.dark, p.forced, p.readable, dak_ui::readability::stamp()),
+                    dak_i18n::locale().id(),
+                    dak_ui::scroller::device_scale().to_bits(),
                     (g.id.as_str(), g.name.as_str(), g.color, collapsed, hidden_draft, first),
                 )
                     .hash(&mut h);
@@ -247,7 +247,7 @@ pub fn vertical(s: &App, p: &Pal) -> El {
             tx.live_only();
             s.strip_laid_out(r);
         });
-    opencode_ui::scroller::scroller("nav-tabs-scroll").hidden(viewport, body)
+    dak_ui::scroller::scroller("nav-tabs-scroll").hidden(viewport, body)
 }
 
 /// Wraps a vertical `grouped_strip` in a height matching its measured `{key}-list` content.

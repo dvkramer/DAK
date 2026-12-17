@@ -5,7 +5,7 @@
 use std::sync::atomic::Ordering;
 
 use browser_pane::PermissionDecision;
-use opencode_kit::servers::ServerKey;
+use dak_kit::servers::ServerKey;
 use rune::Tx;
 use rune::time::Instant;
 use rustc_hash::FxHashSet;
@@ -200,7 +200,7 @@ fn drain_loads(
                 },
                 Ok(None) => ViewEvent::Failed {
                     attempt: reply.attempt,
-                    message: opencode_i18n::t!("rune.mcpApp.unsupported").to_owned(),
+                    message: dak_i18n::t!("rune.mcpApp.unsupported").to_owned(),
                 },
                 Err(message) => ViewEvent::Failed {
                     attempt: reply.attempt,

@@ -11,10 +11,10 @@ Most UI features belong in `plugins/*` (Psychoscript JS).
 
 ```sh
 # Debug build (or use scripts/dev-fast.{sh,ps1}, which pass --live --plugin-hot)
-opencode-desktop --live --plugin-hot
+dak-desktop --live --plugin-hot
 
 # Prebuilt release binary watching a local plugins/ folder
-opencode-desktop --live --plugin-dir ./plugins --plugin-hot
+dak-desktop --live --plugin-dir ./plugins --plugin-hot
 ```
 
 **Across multiple machines:** build once (or pull a dev build), sync only `plugins/` across machines, and launch with `--live --plugin-dir <path> --plugin-hot`. Zero Rust compiles on remote machines.
@@ -39,7 +39,7 @@ pwsh scripts/dev-fast.ps1 --server http://127.0.0.1:4096
 pwsh scripts/dev-fast.ps1 -Office                  # opt back into Word/Excel/PPT previews
 ```
 
-Workspace `dev` builds default to `debug = "line-tables-only"` (preserving `file:line` backtraces without full local-variable/type debuginfo; pass `--config profile.dev.debug=2` when stepping through locals in a debugger). In Cargo, `[profile.dev.package."*"]` takes precedence over `build-override` for external crates, so `[profile.dev.build-override]` (`opt-level = 2`, `debug = false`) specifically optimizes **workspace build scripts** (`opencode-i18n`, `apps/desktop/build.rs`, `crates/terminal/build.rs`) while matching `[profile.dev.package."*"]` (`opt-level = 2`, `debug = false`; `opt-level = 1` is avoided until the toolchain moves past `rustc 1.99.1`, which miscompiles a safe `#[derive(PartialEq)]` comparison on AArch64 at `-O1`). Full `opt-level = 3` in `dev` stays only on the frame-hot crates (`project-icon`, `rune`, `rune-paint`, `rune-text`, `rune-image`, `parley_engine`, `image`, `flate2`, `crc32fast`, `opencode-search`, `memchr`).
+Workspace `dev` builds default to `debug = "line-tables-only"` (preserving `file:line` backtraces without full local-variable/type debuginfo; pass `--config profile.dev.debug=2` when stepping through locals in a debugger). In Cargo, `[profile.dev.package."*"]` takes precedence over `build-override` for external crates, so `[profile.dev.build-override]` (`opt-level = 2`, `debug = false`) specifically optimizes **workspace build scripts** (`dak-i18n`, `apps/desktop/build.rs`, `crates/terminal/build.rs`) while matching `[profile.dev.package."*"]` (`opt-level = 2`, `debug = false`; `opt-level = 1` is avoided until the toolchain moves past `rustc 1.99.1`, which miscompiles a safe `#[derive(PartialEq)]` comparison on AArch64 at `-O1`). Full `opt-level = 3` in `dev` stays only on the frame-hot crates (`project-icon`, `rune`, `rune-paint`, `rune-text`, `rune-image`, `parley_engine`, `image`, `flate2`, `crc32fast`, `dak-search`, `memchr`).
 
 ## 3. Profile matrix
 

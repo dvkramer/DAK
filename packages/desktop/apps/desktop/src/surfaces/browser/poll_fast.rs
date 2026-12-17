@@ -24,7 +24,7 @@ pub(super) fn cell<T>(t: &Tracked<T>) -> (u64, u64) {
 }
 
 #[inline]
-fn slot<T: 'static>(app: &App, s: &'static opencode_kernel::Slot<T>) -> (u64, u64) {
+fn slot<T: 'static>(app: &App, s: &'static dak_kernel::Slot<T>) -> (u64, u64) {
     (app.kernel.slots.cell_id(s), app.kernel.slots.version(s))
 }
 
@@ -268,7 +268,7 @@ pub(crate) fn vis_stamp(app: &App) -> BrowserVisStamp {
         store_gen: crate::plugin_host::services::store::generation(),
         console_ver: crate::plugin_host::console::version(),
         updater_rev: crate::updater::revision_untracked(app),
-        locale: opencode_i18n::I18N.locale_untracked(),
+        locale: dak_i18n::I18N.locale_untracked(),
         flags,
     }
 }

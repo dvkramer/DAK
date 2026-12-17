@@ -180,7 +180,7 @@ pub(super) fn build_tree_lines<S: TimelineHost>(p: &Pal, lines: &Rc<[TreeLine]>,
         .virtual_rows_key_with(
             lines.len(),
             LINE_H,
-            |_: &S, idx, emit| opencode_ui::virtual_key::emit_index_key("l-", idx, emit),
+            |_: &S, idx, emit| dak_ui::virtual_key::emit_index_key("l-", idx, emit),
             move |_: &S, idx| tree_row(&pal, &lines[idx], layout),
         )
         .virtual_rows_version(version)

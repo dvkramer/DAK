@@ -6,7 +6,7 @@
 
 use std::rc::Rc;
 
-use opencode_plugin_runtime::js::JsFn;
+use dak_plugin_runtime::js::JsFn;
 use rune::{AppHandle, Tx};
 
 use crate::App;
@@ -54,8 +54,8 @@ pub struct AuxWindowManager {
 #[derive(Default)]
 pub struct AuxHostSlot;
 
-pub static AUX_MANAGER: opencode_kernel::Slot<AuxWindowManager> = opencode_kernel::Slot::new();
-pub static AUX_HOST: opencode_kernel::Slot<AuxHostSlot> = opencode_kernel::Slot::new();
+pub static AUX_MANAGER: dak_kernel::Slot<AuxWindowManager> = dak_kernel::Slot::new();
+pub static AUX_HOST: dak_kernel::Slot<AuxHostSlot> = dak_kernel::Slot::new();
 
 #[inline]
 pub fn aux_render_context() -> Option<(AppHandle<App>, Option<rune::Waker>)> {

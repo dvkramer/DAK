@@ -1,14 +1,14 @@
-//! Desktop host adapter for `opencode-feature-workspace-tools::rune_mcp`
+//! Desktop host adapter for `dak-feature-workspace-tools::rune_mcp`
 //! (`features/workspace-tools`).
 
-pub use opencode_feature_workspace_tools::rune_mcp::*;
+pub use dak_feature_workspace_tools::rune_mcp::*;
 
 use std::sync::{Arc, Mutex};
 
-use opencode_kit::client::Server;
-use opencode_kit::client_mcp::{McpCall, McpTool};
-use opencode_kit::model::{Pending, SessionInfo};
-use opencode_kit::servers::ServerKey;
+use dak_kit::client::Server;
+use dak_kit::client_mcp::{McpCall, McpTool};
+use dak_kit::model::{Pending, SessionInfo};
+use dak_kit::servers::ServerKey;
 use rune::{Tx, Waker};
 use rustc_hash::FxHashSet;
 
@@ -55,7 +55,7 @@ pub fn init() {
     tools::configure(tools::ToolsProvider { catalog, generation: crate::plugin_host::mcp_tools_generation });
 }
 
-pub(crate) static RUNE_MCP: opencode_kernel::Slot<WindowMcp> = opencode_kernel::Slot::new();
+pub(crate) static RUNE_MCP: dak_kernel::Slot<WindowMcp> = dak_kernel::Slot::new();
 
 #[derive(Clone, Copy, PartialEq, Eq)]
 struct SyncInputs {
@@ -147,7 +147,7 @@ pub(crate) struct PollStamp {
     sync_defer: std::cell::Cell<SyncDefer>,
 }
 
-pub(crate) static RUNE_MCP_STAMP: opencode_kernel::Slot<PollStamp> = opencode_kernel::Slot::new();
+pub(crate) static RUNE_MCP_STAMP: dak_kernel::Slot<PollStamp> = dak_kernel::Slot::new();
 
 fn background_busy_ready(s: &App) -> bool {
     !crate::reconnect::down(s) && rune::Tracked::untracked(&s.stops).active_sync.synced()
@@ -342,7 +342,7 @@ impl RuneMcpHost for App {
         if is_host_control_tool(&call.name)
             && let Some(reason) = self.host_control_mcp_refusal()
         {
-            call.respond(opencode_kit::client_mcp::McpResult::error(reason));
+            call.respond(dak_kit::client_mcp::McpResult::error(reason));
             return None;
         }
         // The host's own tools answer before any plugin's, woken or not.
@@ -360,7 +360,7 @@ fn is_deferring_route_sync(s: &App) -> bool {
 }
 
 fn run_sync_window(s: &App) {
-    opencode_feature_workspace_tools::rune_mcp::sync_window(s);
+    dak_feature_workspace_tools::rune_mcp::sync_window(s);
     // Capture post-sync inputs strictly before executing any incoming MCP tool call so
     // `sync_window`'s own normalizations are cached while any state mutation triggered by an
     // executed MCP tool call (`dormant::wake_owners`, `NewDraft`, `OpenDraft`, `RunCommand`)
@@ -407,7 +407,7 @@ pub(crate) fn sync_mcp_wake(
 /// Lock-free O(1) check for whether `rune_mcp` has a buffered or queued incoming MCP call.
 #[inline]
 pub(crate) fn has_pending_mail(s: &App) -> bool {
-    opencode_feature_workspace_tools::rune_mcp::has_pending_mail(s)
+    dak_feature_workspace_tools::rune_mcp::has_pending_mail(s)
         || s.kernel
             .slots
             .try_untracked(&RUNE_MCP_STAMP)
@@ -443,8 +443,8 @@ pub(crate) fn is_quiet_settled(s: &App, now: f64, full_mode: bool, input_waiting
     } else {
         return false;
     }
-    if opencode_feature_workspace_tools::rune_mcp::has_pending_mail(s)
-        && let Some(call) = opencode_feature_workspace_tools::rune_mcp::try_recv_call(s)
+    if dak_feature_workspace_tools::rune_mcp::has_pending_mail(s)
+        && let Some(call) = dak_feature_workspace_tools::rune_mcp::try_recv_call(s)
     {
         *slot.held_call.borrow_mut() = Some(call);
         return false;
@@ -485,7 +485,7 @@ pub fn poll(s: &mut App, tx: &mut Tx) -> bool {
         .slots
         .try_untracked(&RUNE_MCP_STAMP)
         .and_then(|c| c.held_call.borrow_mut().take());
-    let first = held.or_else(|| opencode_feature_workspace_tools::rune_mcp::try_recv_call(s));
+    let first = held.or_else(|| dak_feature_workspace_tools::rune_mcp::try_recv_call(s));
     if !is_deferring_route_sync(s) || first.is_some() {
         let inputs = sync_inputs(s);
         let prev = s.kernel.slots.try_untracked(&RUNE_MCP_STAMP).and_then(|c| c.sync.get());
@@ -517,13 +517,13 @@ pub fn poll(s: &mut App, tx: &mut Tx) -> bool {
     } else if let Some(slot) = s.kernel.slots.try_untracked(&RUNE_MCP_STAMP) {
         apply_sync_defer(slot, SyncDeferEvent::Synced, tx);
     }
-    opencode_feature_workspace_tools::rune_mcp::finish_poll_calls(s, first, tx)
+    dak_feature_workspace_tools::rune_mcp::finish_poll_calls(s, first, tx)
 }
 
 impl App {
     pub fn setup_rune_mcp(&mut self, waker: Waker) {
         init();
-        opencode_feature_workspace_tools::rune_mcp::setup_rune_mcp(self, waker);
+        dak_feature_workspace_tools::rune_mcp::setup_rune_mcp(self, waker);
         if let Some(cell) = self.kernel.slots.try_untracked(&RUNE_MCP_STAMP) {
             cell.sync.set(None);
             cell.sync_defer.set(SyncDefer::Idle);
@@ -531,7 +531,7 @@ impl App {
     }
 
     pub fn close_rune_mcp(&mut self) {
-        opencode_feature_workspace_tools::rune_mcp::close_rune_mcp(self);
+        dak_feature_workspace_tools::rune_mcp::close_rune_mcp(self);
         if let Some(cell) = self.kernel.slots.try_untracked(&RUNE_MCP_STAMP) {
             cell.sync.set(None);
             cell.mcp_wake.set(McpWake::Idle);

@@ -1,6 +1,6 @@
 //! Title resolution, sorting, filtering, and draft targeting for the Automations screen.
 
-use opencode_kit::{model::AutomationAction, servers::ServerKey};
+use dak_kit::{model::AutomationAction, servers::ServerKey};
 use std::collections::HashSet;
 
 use super::super::format::{compare_automations, trigger_label};
@@ -54,7 +54,7 @@ pub fn entries(s: &App) -> Vec<Entry> {
                 .and_then(|id| session_title(s, srv_key, id));
             let recipient = match &row.action {
                 AutomationAction::Prompt {
-                    to: opencode_kit::model::AutomationTarget::Session(id),
+                    to: dak_kit::model::AutomationTarget::Session(id),
                     ..
                 } => session_title(s, srv_key, id),
                 _ => None,
@@ -105,13 +105,13 @@ pub fn filtered_entries<'a>(s: &App, all: &'a [Entry]) -> Vec<&'a Entry> {
                 push(id);
             }
             if let AutomationAction::Prompt {
-                to: opencode_kit::model::AutomationTarget::Session(id),
+                to: dak_kit::model::AutomationTarget::Session(id),
                 ..
             } = &e.row.action
             {
                 push(id);
             }
-            if let opencode_kit::model::AutomationTrigger::Event { server, .. } = &e.row.trigger {
+            if let dak_kit::model::AutomationTrigger::Event { server, .. } = &e.row.trigger {
                 push(server);
             }
             match &e.row.action {

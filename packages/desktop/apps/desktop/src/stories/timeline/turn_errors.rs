@@ -168,7 +168,7 @@ fn background(s: &mut App, tx: &mut Tx) {
         "input": { "command": HEREDOC, "description": "Check which overnight tasks landed", "background": true },
         "metadata": { "shellID": "sh_named" },
     } });
-    let step = opencode_kit::model::parse_messages(&json!({ "data": [
+    let step = dak_kit::model::parse_messages(&json!({ "data": [
         { "id": "msg_story_named", "type": "assistant", "time": { "completed": 2 }, "content": [call] },
     ] }));
     let id = sid(s);
@@ -182,7 +182,7 @@ fn background(s: &mut App, tx: &mut Tx) {
 
 /// The open group uses its first call's key, as if expanded while running.
 fn foreground_script(s: &mut App, variant: usize) {
-    use opencode_kit::model::{Assistant, Message, Part, ToolPayload, ToolStatus};
+    use dak_kit::model::{Assistant, Message, Part, ToolPayload, ToolStatus};
     let id = sid(s);
     s.running.remove(&id);
     let dir = s.session(&id).map(|i| i.directory.clone());
@@ -204,7 +204,7 @@ fn foreground_script(s: &mut App, variant: usize) {
     }
     let (status, code, meta) = if variant == 12 {
         (ToolStatus::Error, "return product.price", json!({
-            "opencode-kit.error": "ReferenceError: product is not defined\n    at script.js:1:8",
+            "dak-kit.error": "ReferenceError: product is not defined\n    at script.js:1:8",
             "output": "Checking product prices",
         }))
     } else {
@@ -232,7 +232,7 @@ fn foreground_script(s: &mut App, variant: usize) {
 
 /// An error below a long script would be outside the console's initial viewport.
 fn failed_script(s: &mut App, variant: usize) {
-    use opencode_kit::model::{Assistant, Message, Notice, NoticeKind, Outcome, Part, ToolPayload, ToolStatus};
+    use dak_kit::model::{Assistant, Message, Notice, NoticeKind, Outcome, Part, ToolPayload, ToolStatus};
     let id = sid(s);
     s.running.remove(&id);
     s.settings.timeline_detail = session_view::detail::PRESETS[0].2;
@@ -284,7 +284,7 @@ fn failed_script(s: &mut App, variant: usize) {
 /// Three consecutive silent watch wakes (`Notice` + settled `Thought` + `Idle`) after a normal
 /// tool call and reply: folds into one `3 Notices` group rather than 6 alternating rows.
 fn silent_wakes(s: &mut App, open: bool) {
-    use opencode_kit::model::{Assistant, Message, Notice, NoticeKind, Part, ToolPayload, ToolStatus};
+    use dak_kit::model::{Assistant, Message, Notice, NoticeKind, Part, ToolPayload, ToolStatus};
     let id = sid(s);
     s.running.remove(&id);
     if open {

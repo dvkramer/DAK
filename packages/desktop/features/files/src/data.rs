@@ -2,13 +2,13 @@
 
 use std::collections::{BTreeSet, HashMap};
 
-use opencode_kit::client::Server;
-use opencode_search::query::{encode_fs_path, percent_encode};
+use dak_kit::client::Server;
+use dak_search::query::{encode_fs_path, percent_encode};
 use rune_kit::{FileNode, FileTree, TreeModel};
 use serde_json::Value;
 
 #[allow(unused_imports)]
-pub use opencode_search::file_rank::{
+pub use dak_search::file_rank::{
     OPEN_TAB_ID, OPEN_TAB_KEY, document_path, file_tab_id, file_tab_key, file_tab_path, normalize_path,
     parse_path_and_line,
 };
@@ -353,8 +353,8 @@ impl crate::FilesPane {
 
 /// `path` inside `directory`, relative to it; `None` for a path outside it.
 pub fn relative_path(path: &str, directory: &str) -> Option<String> {
-    let rel = if opencode_kit::path::is_absolute(path) {
-        opencode_kit::path::strip_dir(path, directory)?
+    let rel = if dak_kit::path::is_absolute(path) {
+        dak_kit::path::strip_dir(path, directory)?
     } else {
         path.trim_start_matches("./")
     };
@@ -380,7 +380,7 @@ pub enum FilePayload {
     /// The read failed for another reason (the server away, a sign-in page answering): the raw
     /// error, which the panel says in words and which a reopen reads again. Desktop's
     /// `FileEntryState` tells these apart too (`content-machine.ts`).
-    Failed(opencode_kit::wire_error::WireError),
+    Failed(dak_kit::wire_error::WireError),
 }
 
 /// A skill's file that is no file on a disk (`isVirtualSkill`, official
@@ -395,10 +395,10 @@ fn skill_file(path: &str) -> Option<&str> {
     path.get(..8).filter(|scheme| scheme.eq_ignore_ascii_case("skill://")).map(|_| &path[8..])
 }
 
-/// A file on one of the server's machines (`lnx:/home/kit/out.mp4`, `opencode_kit::machine_path`),
+/// A file on one of the server's machines (`lnx:/home/kit/out.mp4`, `dak_kit::machine_path`),
 /// read through the server's machine routes.
 pub fn is_machine_file(path: &str) -> bool {
-    opencode_kit::machine_path::is_machine_path(path)
+    dak_kit::machine_path::is_machine_path(path)
 }
 
 /// A file in no folder this client can show or open: a skill's virtual file, or a machine's.
@@ -409,7 +409,7 @@ pub fn is_virtual(path: &str) -> bool {
 /// Whether `path` is no file of the session's folder: one outside it by its absolute path, a
 /// skill's virtual file or a machine's. Such a file is in no tree and opens in no external app.
 pub fn is_outside(path: &str) -> bool {
-    is_virtual(path) || opencode_kit::path::is_absolute(path)
+    is_virtual(path) || dak_kit::path::is_absolute(path)
 }
 
 /// The `directory` argument for reading `path` in `sid` on the active server: an outside absolute
@@ -420,7 +420,7 @@ pub fn read_directory(host: &dyn crate::FilesHost, sid: &str, path: &str) -> Opt
     if !dir.is_empty() {
         return Some(dir.to_owned());
     }
-    (!is_virtual(path) && opencode_kit::path::is_absolute(path)).then(String::new)
+    (!is_virtual(path) && dak_kit::path::is_absolute(path)).then(String::new)
 }
 
 /// A skill's virtual file (`readBuiltin`, `model.tsx:257-269`, anomalyco/opencode#66201):
@@ -443,7 +443,7 @@ fn fetch_skill_file(server: &Server, directory: &str, path: &str) -> FilePayload
         Err(e) if e.status() == Some(404) => return FilePayload::Missing,
         Err(e) => return FilePayload::Failed(e),
     };
-    let body = opencode_kit::servers::fs::find_skill_content_bytes(&bytes, path);
+    let body = dak_kit::servers::fs::find_skill_content_bytes(&bytes, path);
     body.map_or(FilePayload::Missing, |content| payload(path, content.into_bytes()))
 }
 
@@ -473,12 +473,12 @@ fn file_read_limit(path: &str) -> Option<u64> {
 
 /// A read's payload: the file's bytes, `Missing` for a 404, `PdfTooLarge` when a remote PDF
 /// exceeds `MAX_PDF_BYTES`, else the failure.
-fn read_payload(path: &str, read: Result<Vec<u8>, opencode_kit::wire_error::WireError>) -> FilePayload {
+fn read_payload(path: &str, read: Result<Vec<u8>, dak_kit::wire_error::WireError>) -> FilePayload {
     match read {
         Ok(bytes) => payload(path, bytes),
         Err(e) if e.status() == Some(404) => FilePayload::Missing,
-        Err(opencode_kit::wire_error::WireError {
-            kind: opencode_kit::wire_error::WireKind::TooLarge { limit, length },
+        Err(dak_kit::wire_error::WireError {
+            kind: dak_kit::wire_error::WireKind::TooLarge { limit, length },
             ..
         }) if super::pdf::is_pdf(path) => {
             FilePayload::PdfTooLarge(usize::try_from(length.unwrap_or(limit)).unwrap_or(usize::MAX))
@@ -501,9 +501,9 @@ pub fn fetch_live_file_payload(server: &Server, directory: &str, path: &str) -> 
     }
     // A file outside the session's folder is read with its own folder as the Location and its
     // name as the path, as Desktop reads it (`/api/fs/read/todo.md?location[directory]=<folder>`).
-    let (read_dir, read_path) = if opencode_kit::path::is_absolute(path) {
-        let folder = opencode_kit::path::parent(path);
-        (if folder.is_empty() { "/" } else { folder }, opencode_kit::path::basename(path))
+    let (read_dir, read_path) = if dak_kit::path::is_absolute(path) {
+        let folder = dak_kit::path::parent(path);
+        (if folder.is_empty() { "/" } else { folder }, dak_kit::path::basename(path))
     } else {
         (directory, path)
     };
@@ -520,15 +520,15 @@ pub fn fetch_live_file_payload(server: &Server, directory: &str, path: &str) -> 
 
 /// Reports whether `path` is a directory after `/api/fs/read/` returned 404.
 fn is_live_directory(server: &Server, directory: &str, path: &str) -> bool {
-    if opencode_kit::path::is_absolute(path) {
+    if dak_kit::path::is_absolute(path) {
         return crate::code_paths::absolute_path_is_dir(server, directory, path);
     }
     let target = normalize_path(path);
     if target.is_empty() || directory.is_empty() {
         return false;
     }
-    let parent = opencode_kit::path::parent(&target);
-    let fold = opencode_kit::path::windows(directory);
+    let parent = dak_kit::path::parent(&target);
+    let fold = dak_kit::path::windows(directory);
     fetch_live_dir(server, directory, parent).is_some_and(|entries| {
         entries.iter().any(|(p, is_dir)| *is_dir && (p == &target || (fold && p.eq_ignore_ascii_case(&target))))
     })
@@ -566,7 +566,7 @@ fn payload(path: &str, bytes: Vec<u8>) -> FilePayload {
 /// Returns `None` when the server/network request fails or returns an invalid payload,
 /// distinguishing a failed ask from a legitimately empty directory (`Some(vec![])`).
 pub fn fetch_live_dir(server: &Server, directory: &str, rel_dir: &str) -> Option<Vec<(String, bool)>> {
-    let entries = opencode_kit::servers::fs::list_entries(server, directory, rel_dir).ok()??;
+    let entries = dak_kit::servers::fs::list_entries(server, directory, rel_dir).ok()??;
     Some(
         entries
             .into_iter()
@@ -580,7 +580,7 @@ pub fn fetch_live_dir(server: &Server, directory: &str, rel_dir: &str) -> Option
 
 /// Searches workspace files via `/api/fs/find`, at most `limit` of them.
 pub fn fetch_live_find(server: &Server, directory: &str, query: &str, limit: usize) -> Vec<String> {
-    let Ok(raw) = opencode_kit::servers::fs::find_paths(server, directory, query, true, Some(limit)) else {
+    let Ok(raw) = dak_kit::servers::fs::find_paths(server, directory, query, true, Some(limit)) else {
         return Vec::new();
     };
     let mut seen = BTreeSet::new();
@@ -601,7 +601,7 @@ pub fn build_workspace_tree(
     for d in dirs {
         let prefix = format!("{d}/");
         let has_child = files.has_prefix(&prefix)
-            || opencode_search::path_index::btree_has_prefix(dirs, &prefix);
+            || dak_search::path_index::btree_has_prefix(dirs, &prefix);
         if !has_child {
             entries.push((format!("{d}/__placeholder__"), true));
         }
@@ -617,7 +617,7 @@ pub fn build_workspace_tree(
 
 /// Case-insensitive fuzzy/substring scorer for `⌘P` and sidebar file search.
 pub fn rank_file_query(paths: &[String], query: &str) -> Vec<String> {
-    opencode_search::file_rank::rank_file_query_with(paths, query, rune::text::compare_names)
+    dak_search::file_rank::rank_file_query_with(paths, query, rune::text::compare_names)
 }
 
 pub fn load_fixture_workspace(fixture: &Value) -> (BTreeSet<String>, HashMap<String, String>) {

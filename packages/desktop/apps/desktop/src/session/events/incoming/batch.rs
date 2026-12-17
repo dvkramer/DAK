@@ -10,7 +10,7 @@ use std::collections::{HashMap, VecDeque};
 use std::rc::Rc;
 use std::time::Duration;
 
-use opencode_kit::servers::ServerKey;
+use dak_kit::servers::ServerKey;
 use rune::Tx;
 
 use super::{react_heard, reply};
@@ -194,7 +194,7 @@ pub(super) struct StreamBacklog {
     pub(super) catch_up: RefCell<super::resync::StreamCatchUp>,
 }
 
-pub(super) static STREAM_BACKLOG: opencode_kernel::Slot<StreamBacklog> = opencode_kernel::Slot::new();
+pub(super) static STREAM_BACKLOG: dak_kernel::Slot<StreamBacklog> = dak_kernel::Slot::new();
 
 pub(super) fn take_phase(s: &App, key: &ServerKey) -> DrainPhase {
     s.kernel

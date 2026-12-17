@@ -8,7 +8,7 @@ use std::time::Duration;
 use browser_pane::PreviewSpec;
 use browser_pane::policy::local_file_path;
 use browser_pane::policy::preview::relative_to_root;
-use opencode_kit::browser_rpc::{Command, Outcome, Tab, failure_code};
+use dak_kit::browser_rpc::{Command, Outcome, Tab, failure_code};
 use rune::Tx;
 use rune::time::Instant;
 use serde_json::Value;
@@ -353,7 +353,7 @@ fn start_tabs_open(
 /// while the strip is on the page for another session of its family (the person reads the parent,
 /// or a sibling subagent): Desktop shows for the routed session only (`presentation.onScreen`,
 /// `packages/gui-plugins/src/browser/model.ts`), and the strip is the whole family's here.
-pub(super) fn shows_on_request(app: &App, server: &opencode_kit::servers::ServerKey, sid: &str) -> bool {
+pub(super) fn shows_on_request(app: &App, server: &dak_kit::servers::ServerKey, sid: &str) -> bool {
     *server == *crate::servers::runtime::active(app) && (matches!(&*app.route, crate::Route::Session { server: r, id } if r == server && id == sid) || !app.browser_panel_shows(server, sid))
 }
 
@@ -361,7 +361,7 @@ pub(super) fn shows_on_request(app: &App, server: &opencode_kit::servers::Server
 /// `packages/gui-plugins/src/browser/policy.ts:146-150` at `b9a60d9d`): it joins the session's
 /// strip (its family's: `App::panel_root`), while the pane's open state, the tab it shows and the
 /// focused page stay as they were.
-fn open_in_background(app: &mut App, server: &opencode_kit::servers::ServerKey, sid: &str, open: impl FnOnce(&mut App) -> Option<u64>) -> Option<u64> {
+fn open_in_background(app: &mut App, server: &dak_kit::servers::ServerKey, sid: &str, open: impl FnOnce(&mut App) -> Option<u64>) -> Option<u64> {
     let (focused, on_active) = (app.workspace_panes.browser.host.focused_tab_id(), *server == *crate::servers::runtime::active(app));
     let strip = if on_active { app.panel_root(sid).to_owned() } else { crate::session_state::tab_root_of(app, server, sid).into_owned() };
     let (before, shared_open, pane_focus) = {
@@ -774,7 +774,7 @@ fn resolve_workspace_preview(
         rel_in_roots(&local)?
     } else {
         let clean = trimmed.split(['?', '#']).next().unwrap_or(trimmed);
-        if opencode_kit::path::is_absolute(clean) {
+        if dak_kit::path::is_absolute(clean) {
             rel_in_roots(&clean.replace('\\', "/"))?
         } else {
             clean.to_owned()

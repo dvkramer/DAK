@@ -151,7 +151,7 @@ fn fold_bracket_cached(
         hash,
         len,
         geom,
-        opencode_ui::readability::stamp(),
+        dak_ui::readability::stamp(),
         rune::text::font_epoch(),
         wrap_code,
     );
@@ -198,12 +198,12 @@ fn viewport_for_bracket<S: TimelineHost>(
     if folded == Some(true) { lo } else { def }
 }
 
-/// Like [`viewport_for`] for settled [`opencode_kit::model::ProseText`], avoiding `ColdStr`
+/// Like [`viewport_for`] for settled [`dak_kit::model::ProseText`], avoiding `ColdStr`
 /// decompression whenever `FOLD_THRESHOLDS` hits.
 pub(crate) fn viewport_for_prose<S: TimelineHost>(
     s: &S,
     session: &str,
-    text: &opencode_kit::model::ProseText,
+    text: &dak_kit::model::ProseText,
     scan: crate::user_markdown::UserMarkdownScan,
 ) -> f32 {
     let def = default_viewport();
@@ -432,7 +432,7 @@ pub(crate) fn one_line_bubble(text: &str, width: f32) -> Option<f32> {
         (w <= width && h <= crate::style::bubble_font(dark).line_px() + 0.5).then_some(w)
     };
     let w = measure(true)?;
-    let widest = if opencode_ui::readability::active() { w.max(measure(false)?) } else { w };
+    let widest = if dak_ui::readability::active() { w.max(measure(false)?) } else { w };
     Some(widest + 24.0)
 }
 
@@ -692,8 +692,8 @@ fn veil(surface: Color, height: f32, above: f32) -> El {
 fn toggle<S: TimelineHost>(p: &Pal, session: &str, id: &str, open: bool) -> El {
     let session = session.to_owned();
     let id = id.to_owned();
-    let more = opencode_i18n::t!("ui.message.readMore");
-    let less = opencode_i18n::t!("ui.message.showLess");
+    let more = dak_i18n::t!("ui.message.readMore");
+    let less = dak_i18n::t!("ui.message.showLess");
     let label = if open { less } else { more };
     // Keep the instant flip from packages/session-ui/src/components/message-part.css,
     // but reserve both translations' advances so the chevron rotates in place.

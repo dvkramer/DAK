@@ -29,7 +29,7 @@ pub mod secret;
 use std::borrow::Cow;
 use std::hash::{Hash, Hasher};
 
-use opencode_kit::model::{ToolPayload, ToolStatus, ToolSummary};
+use dak_kit::model::{ToolPayload, ToolStatus, ToolSummary};
 use rune::{El, col, row, text};
 
 use crate::TimelineHost;

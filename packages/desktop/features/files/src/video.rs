@@ -20,18 +20,18 @@ mod locate;
 mod scrub;
 
 use rune::{Drag, Key, KeyEvent, Phase, Player, PlayerState, Tx};
-pub use opencode_ui::video_overlay::{Effect, Event, Overlay, step};
+pub use dak_ui::video_overlay::{Effect, Event, Overlay, step};
 pub use controls::{fullscreen_overlay, stage};
 pub use locate::{is_open_web_video, remote_read_request, source};
 pub use scrub::{PreviewSeek, Scrub};
 #[cfg(not(target_arch = "wasm32"))]
 pub(crate) use auth::AuthVideoDownloads;
 
-use opencode_ui::video_overlay::speed;
+use dak_ui::video_overlay::speed;
 use self::scrub::{ScrubEvent, step_scrub};
 use crate::{FilesHost, FilesPane};
 
-pub use opencode_kit::path::is_video;
+pub use dak_kit::path::is_video;
 
 /// How often a playing clip's time and timeline move: Chromium's `timeupdate`.
 const TICK: f64 = 0.25;
@@ -111,7 +111,7 @@ pub struct FileVideo {
     ticket_expires_at: Option<rune::time::Instant>,
     /// Keeps an authenticated remote download alive on disk until this player drops.
     #[cfg(not(target_arch = "wasm32"))]
-    _temp_file: Option<opencode_kit::client::TempMediaFile>,
+    _temp_file: Option<dak_kit::client::TempMediaFile>,
 }
 
 impl FileVideo {
@@ -148,7 +148,7 @@ impl FileVideo {
     }
 
     #[cfg(not(target_arch = "wasm32"))]
-    pub fn with_temp(temp: opencode_kit::client::TempMediaFile, waker: Option<rune::Waker>) -> Option<FileVideo> {
+    pub fn with_temp(temp: dak_kit::client::TempMediaFile, waker: Option<rune::Waker>) -> Option<FileVideo> {
         let path = temp.path_str()?.to_owned();
         let mut clip = Self::new(&path, waker);
         clip._temp_file = Some(temp);
@@ -518,8 +518,8 @@ pub fn fullscreen_key(host: &mut dyn FilesHost, ev: &KeyEvent, tx: &mut Tx) -> b
         return false;
     };
     if matches!(ev.key, Key::Modifier { .. })
-        || opencode_ui::keymap::Bind::WindowFullScreen.matches_tx(ev, tx)
-        || opencode_ui::keymap::Bind::WindowClose.matches_tx(ev, tx)
+        || dak_ui::keymap::Bind::WindowFullScreen.matches_tx(ev, tx)
+        || dak_ui::keymap::Bind::WindowClose.matches_tx(ev, tx)
     {
         return false;
     }

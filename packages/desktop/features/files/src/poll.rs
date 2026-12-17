@@ -3,7 +3,7 @@
 use std::cell::{Cell, RefCell};
 use std::rc::{Rc, Weak};
 
-use opencode_ui::keymap::Bind;
+use dak_ui::keymap::Bind;
 use rune::time::Instant;
 use rune::{Key, KeyEvent, TextEdit, Tx};
 
@@ -35,7 +35,7 @@ pub fn poll_reply_links(host: &dyn FilesHost, tx: &mut Tx) -> bool {
 /// Lands the folder listings, file loads and finds the panel asked for.
 pub fn poll_files(host: &mut dyn FilesHost, tx: &mut Tx) -> bool {
     let mut changed = false;
-    if opencode_code_view::any_pending_docs() {
+    if dak_code_view::any_pending_docs() {
         changed |= poll_syntax_highlights(host, tx);
     }
     if markdown::has_pending_fence_syntax() {
@@ -335,9 +335,9 @@ pub fn poll_files(host: &mut dyn FilesHost, tx: &mut Tx) -> bool {
             Some(Some(result)) => {
                 let (at, count) = (result.2, result.3);
                 let words = if count == 0 {
-                    opencode_i18n::t!("session.search.noResults").to_owned()
+                    dak_i18n::t!("session.search.noResults").to_owned()
                 } else {
-                    opencode_i18n::t!("rune.a11y.find.match", at = at + 1, count = count)
+                    dak_i18n::t!("rune.a11y.find.match", at = at + 1, count = count)
                 };
                 tx.announce(words, rune::LiveRegion::Polite);
                 host.files_mut().spoken_match = Some(result);
@@ -492,7 +492,7 @@ fn poll_syntax_highlights(host: &mut dyn FilesHost, tx: &mut Tx) -> bool {
         .files()
         .sessions
         .values()
-        .any(|ws| ws.docs.values().any(opencode_code_view::CodeDocState::has_pending_highlights));
+        .any(|ws| ws.docs.values().any(dak_code_view::CodeDocState::has_pending_highlights));
     if !any_pending {
         return false;
     }
@@ -509,7 +509,7 @@ fn poll_syntax_highlights(host: &mut dyn FilesHost, tx: &mut Tx) -> bool {
         return false;
     }
     #[cfg(target_arch = "wasm32")]
-    if opencode_code_view::step_wasm_slice() {
+    if dak_code_view::step_wasm_slice() {
         tx.wake_after(std::time::Duration::from_millis(4));
     }
     let mut updated = false;

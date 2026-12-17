@@ -9,8 +9,8 @@ use std::collections::{HashMap, HashSet};
 use std::hash::{Hash, Hasher};
 use std::time::Duration;
 use rune::time::Instant;
-use opencode_kit::client::Request;
-use opencode_kit::model::{OptTimestamp, SessionInfo, SharedStr};
+use dak_kit::client::Request;
+use dak_kit::model::{OptTimestamp, SessionInfo, SharedStr};
 use serde_json::Value;
 use crate::{App, Source};
 
@@ -70,7 +70,7 @@ impl App {
     pub(crate) fn sessions_listed(&mut self, mut list: Vec<SessionInfo>) {
         let prev_listed: HashSet<SharedStr> = self.recent_page.entries.keys().cloned().collect();
         let incoming_len = list.len();
-        let complete = incoming_len < opencode_kit::client::SESSION_INDEX_LIMIT;
+        let complete = incoming_len < dak_kit::client::SESSION_INDEX_LIMIT;
         let viewed: HashMap<SharedStr, OptTimestamp> = self.sessions.iter().map(|s| (s.id.clone(), s.viewed)).collect();
         for info in &mut list {
             if let Some((existing_id, &old)) = viewed.get_key_value(info.id.as_str()) {
@@ -141,7 +141,7 @@ impl App {
     /// `memory_reclaim` (`Maintenance` / `FullRest`) and tab close without bumping tracked cells
     /// when nothing is evicted. Caps 0-tab parked servers at `250` root sessions while preserving
     /// 100% of open tabs, their subagent trees, pins, running sessions, and archived-peek rows.
-    fn clean_reclaim_stamp(&self, here: &opencode_kit::servers::ServerKey, win_id: &str, mode: ReclaimMode) -> CleanReclaimStamp {
+    fn clean_reclaim_stamp(&self, here: &dak_kit::servers::ServerKey, win_id: &str, mode: ReclaimMode) -> CleanReclaimStamp {
         let mut h = rustc_hash::FxHasher::default();
         let cv = |id: u64, ver: u64| (id, ver);
         (
@@ -213,7 +213,7 @@ impl App {
     /// `on_tab_closed` so every reclaim path agrees.
     pub(crate) fn is_parked_zero_tab_server(
         &self,
-        here: &opencode_kit::servers::ServerKey,
+        here: &dak_kit::servers::ServerKey,
         is_foreground: bool,
     ) -> bool {
         if !self.live() || is_foreground {
@@ -227,7 +227,7 @@ impl App {
         if crate::windows::any_other_window_unreported(win_id) {
             return false;
         }
-        let same_srv = |srv: &opencode_kit::servers::ServerKey| {
+        let same_srv = |srv: &dak_kit::servers::ServerKey| {
             crate::servers::runtime::same_peer_key(srv, here)
         };
         let any_tab_here = rune::Tracked::untracked(&self.tabs).iter().any(|t| same_srv(&t.server));
@@ -434,11 +434,11 @@ impl App {
         let nav = self.kernel.slots.try_untracked(&crate::shell::navigation::NEW_NAV);
         let shells = self.kernel.slots.try_untracked(&crate::subagents::SHELLS);
         let mark_one = |id: &str, prot: &mut [bool]| { if let Some(&idx) = id_to_idx.get(id) { prot[idx] = true; } };
-        let same_srv = |srv: &opencode_kit::servers::ServerKey| crate::servers::runtime::same_peer_key(srv, here);
+        let same_srv = |srv: &dak_kit::servers::ServerKey| crate::servers::runtime::same_peer_key(srv, here);
         let same_srv_str = |srv: &str| {
             if srv == here.as_str() { return true; }
             #[cfg(target_arch = "wasm32")]
-            { same_srv(&opencode_kit::servers::ServerKey::new(srv)) }
+            { same_srv(&dak_kit::servers::ServerKey::new(srv)) }
             #[cfg(not(target_arch = "wasm32"))]
             { false }
         };

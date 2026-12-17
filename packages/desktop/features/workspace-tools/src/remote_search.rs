@@ -6,10 +6,10 @@
 
 use std::collections::HashSet;
 
-use opencode_kit::client::Server;
-use opencode_kit::model::SessionInfo;
-use opencode_kit::servers::ServerKey;
-use opencode_search::query::percent_encode;
+use dak_kit::client::Server;
+use dak_kit::model::SessionInfo;
+use dak_kit::servers::ServerKey;
+use dak_search::query::percent_encode;
 use rune::machine::{Attempt, Seq};
 use rune::{Latest, Waker};
 

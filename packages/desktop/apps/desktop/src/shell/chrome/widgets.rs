@@ -1,3 +1,3 @@
-//! Desktop re-export of `opencode_ui::widgets` (`crates/opencode-ui`).
+//! Desktop re-export of `dak_ui::widgets` (`crates/dak-ui`).
 
-pub use opencode_ui::widgets::*;
+pub use dak_ui::widgets::*;

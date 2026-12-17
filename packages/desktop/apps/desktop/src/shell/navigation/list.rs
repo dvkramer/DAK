@@ -7,10 +7,10 @@ mod section;
 use std::rc::Rc;
 use std::time::Duration;
 
-use opencode_feature_settings::new_navigation::RowAction;
-use opencode_i18n::t;
-use opencode_ui::focus::FocusExt;
-use opencode_ui::palette::Pal;
+use dak_feature_settings::new_navigation::RowAction;
+use dak_i18n::t;
+use dak_ui::focus::FocusExt;
+use dak_ui::palette::Pal;
 use rune::{Color, El, GrowthSpec, Key, KeyEvent, Mods, TextStyle, Tx, col, el, icon, row, text};
 use rune_theme_opencode::icons as ic;
 
@@ -285,7 +285,7 @@ pub fn view(s: &App, p: &Pal) -> El {
     // 2 pt right padding centres the 24 pt options button 14 pt from the edge, on the rows' status
     // column (a 16 pt slot inside ROW_END_PAD's 6 pt).
     let bar = row().key("nav-sessions-bar").w_full().h(28.0).mt(10.0).mb(4.0).pl(8.0).pr(2.0).center_y().justify_between();
-    let bar = bar.child(text(t!("navigation.section.recent")).font(SECTION_HEAD).color(p.faint)).children(opencode_feature_settings::new_navigation::options_available().then(|| customize::button(s, p)));
+    let bar = bar.child(text(t!("navigation.section.recent")).font(SECTION_HEAD).color(p.faint)).children(dak_feature_settings::new_navigation::options_available().then(|| customize::button(s, p)));
 
     let shelf_idx = settings.running_at_bottom.then_some(list_view.shelf_idx).flatten();
     let (lines, version) = if settings.running_at_bottom {
@@ -393,7 +393,7 @@ pub fn view(s: &App, p: &Pal) -> El {
                         rune::Tracked::version(&s.projects),
                         crate::view::sidebar::list_stamp::stamp(s),
                         s.checkout.parked_nav_stamp(s),
-                        opencode_kit::model::project_sandboxes_version(),
+                        dak_kit::model::project_sandboxes_version(),
                     )
                 }),
             );
@@ -417,7 +417,7 @@ pub fn view(s: &App, p: &Pal) -> El {
         |a| a.nav_sessions,
         |a| &mut a.nav_sessions,
     );
-    let scroller = opencode_ui::scroller::scroller(SCROLL_KEY).hidden(viewport, body);
+    let scroller = dak_ui::scroller::scroller(SCROLL_KEY).hidden(viewport, body);
 
     let shelf = shelf_idx.map(|idx| {
         let sec = &list_view.sections[idx];
@@ -432,7 +432,7 @@ pub fn view(s: &App, p: &Pal) -> El {
             .child(render_section_header(s, p, sec));
         if !sec.rows.is_empty() {
             let rows = render_section_rows(s, p, sec, layout.as_ref(), &input.servers, &settings.row_actions);
-            tray = tray.child(opencode_ui::scroller::scroller(SHELF_SCROLL_KEY).hidden(
+            tray = tray.child(dak_ui::scroller::scroller(SHELF_SCROLL_KEY).hidden(
                 col().w_full().shrink().min_h(0.0),
                 rows,
             ));

@@ -6,7 +6,7 @@ use std::time::Duration;
 
 mod evict;
 
-use opencode_kit::client::{Request, Server};
+use dak_kit::client::{Request, Server};
 use rune::Tx;
 use rune::time::Instant;
 use serde_json::Value;
@@ -30,7 +30,7 @@ pub fn write_profile() {
     }
 }
 
-/// `opencode-desktop --warm-gpu`: what the setup runs once after an install, in a process nobody
+/// `dak-desktop --warm-gpu`: what the setup runs once after an install, in a process nobody
 /// waits for (`apps/installer` `first_start`). It makes the GPU device and Rune's pipelines
 /// with no window (`rune::warm_gpu_cache`) and exits. Direct3D keeps what that leaves (its
 /// shader-cache databases, made with 184 flushed commits inside `D3D12CreateDevice`, and the
@@ -43,19 +43,19 @@ pub fn warm_gpu_if_asked() {
     if std::env::args().nth(1).as_deref() != Some("--warm-gpu") { return; }
     let code = match rune::warm_gpu_cache() {
         Ok(()) => 0,
-        Err(why) => { eprintln!("opencode-rune: the GPU's cache was not made: {why}"); 1 }
+        Err(why) => { eprintln!("dak: the GPU's cache was not made: {why}"); 1 }
     };
     std::process::exit(code);
 }
 
-/// `opencode-desktop --version`: the version and the release channel it was built for.
+/// `dak-desktop --version`: the version and the release channel it was built for.
 /// On Linux, when `RUNE_STAGE_WARM=1` or `DAK_STAGE_WARM=1` is also set by background
 /// update staging, `rune::handoff::stage_warm_linux_on_version_if_asked` prints and flushes the
 /// banner and warms fontconfig and headless GPU caches under a hard 3 s `_exit(0)` watchdog.
 #[cfg(not(target_arch = "wasm32"))]
 pub fn print_version_if_asked() {
     if std::env::args().nth(1).as_deref() == Some("--version") {
-        let banner = format!("opencode-rune {} ({})", crate::updater::build_version(), crate::updater::build_channel());
+        let banner = format!("dak {} ({})", crate::updater::build_version(), crate::updater::build_channel());
         #[cfg(target_os = "linux")]
         rune::handoff::stage_warm_linux_on_version_if_asked(&banner);
         // A reader that went away (a GUI-subsystem exe captured by a shell that stopped waiting) is
@@ -67,7 +67,7 @@ pub fn print_version_if_asked() {
     }
 }
 
-/// `opencode-desktop --unwind-check`: panics 17 frames deep, each frame holding a destructor,
+/// `dak-desktop --unwind-check`: panics 17 frames deep, each frame holding a destructor,
 /// once under `catch_unwind` and once on a thread, and says whether both ended as panics do and
 /// every destructor ran; exit 0 when they did. The packaged macOS build changes how its
 /// functions' unwind entries are stored (`scripts/rustc-compact-unwind.sh`), and the app relies
@@ -102,12 +102,12 @@ pub fn unwind_check_if_asked() {
     std::process::exit(if caught && alone && dropped == 34 { 0 } else { 1 });
 }
 
-/// Window title (`"OpenCode"` on stable, `"OpenCode Dev"` on dev/local, or `DAK_RUNE_WINDOW_TITLE`).
+/// Window title (`"DAK"` on stable, `"DAK Dev"` on dev/local, or `DAK_RUNE_WINDOW_TITLE`).
 pub fn window_title() -> &'static str {
     #[cfg(not(target_arch = "wasm32"))]
     let fallback = win_install::default_name(option_env!("DAK_RUNE_BUILD_CHANNEL"));
     #[cfg(target_arch = "wasm32")]
-    let fallback = match option_env!("DAK_RUNE_BUILD_CHANNEL") { Some("stable") => "OpenCode", Some("beta") => "OpenCode (Rune) Beta", _ => "OpenCode Dev" };
+    let fallback = match option_env!("DAK_RUNE_BUILD_CHANNEL") { Some("stable") => "DAK", Some("beta") => "DAK Beta", _ => "DAK Dev" };
     option_env!("DAK_RUNE_WINDOW_TITLE").unwrap_or(fallback)
 }
 
@@ -188,9 +188,9 @@ pub fn initial_server() -> Server {
     // This connection is also cloned by restore, prefetch and reconnect. Negotiating media
     // references can initialize a server location and count it as a project visit. A shared
     // reader must therefore take ordinary message payloads, including for the initial page.
-    let server = Server::new(&explicit.unwrap_or_else(opencode_kit::client::default_server));
+    let server = Server::new(&explicit.unwrap_or_else(dak_kit::client::default_server));
     if !crate::servers::has_explicit_server() && !crate::servers::local_server_disabled() && !deferred() {
-        opencode_kit::local_service::discover_local_server(&server)
+        dak_kit::local_service::discover_local_server(&server)
     } else {
         server
     }
@@ -203,7 +203,7 @@ pub fn deferred() -> bool { DEFERRED.load(Ordering::Relaxed) }
 
 /// Tier-0 reads for Home and routed sessions: pure SQLite/memory endpoints with zero
 /// `LocationMiddleware` fan-out. The projects' answer says whether the server is OpenCode's.
-const TIER0_READS: [&str; 3] = ["/api/project", opencode_kit::client::SESSION_INDEX_PATH, "/api/session/active"];
+const TIER0_READS: [&str; 3] = ["/api/project", dak_kit::client::SESSION_INDEX_PATH, "/api/session/active"];
 
 /// Telemetry path labels for Tier-1 boot catalogs (matched 1:1 with `PickerList::ALL`).
 #[cfg(not(target_arch = "wasm32"))]
@@ -240,12 +240,12 @@ pub fn start_first_reads() {
 /// staged catalogs (synchronous for headless snapshots; non-blocking after connect otherwise).
 pub struct First {
     projects: Value,
-    sessions: Option<Vec<opencode_kit::model::SessionInfo>>,
+    sessions: Option<Vec<dak_kit::model::SessionInfo>>,
     active: Option<Value>,
     tier1: Option<[Option<Value>; 4]>,
 }
 
-fn optional_index<T>(r: Result<T, opencode_kit::wire_error::WireError>) -> Result<Option<T>, String> {
+fn optional_index<T>(r: Result<T, dak_kit::wire_error::WireError>) -> Result<Option<T>, String> {
     match r { Ok(v) => Ok(Some(v)), Err(e) if e.transient() => Err(e.to_string()), Err(_) => Ok(None) }
 }
 
@@ -376,8 +376,8 @@ pub fn head_start() {
     let (read, first) = std::sync::mpsc::channel();
     let work = move || {
         procwatch::alloc::tag_thread("desktop.server_sse");
-        let default = Server::new(&opencode_kit::client::default_server());
-        let candidate = opencode_kit::local_service::registered(&default)
+        let default = Server::new(&dak_kit::client::default_server());
+        let candidate = dak_kit::local_service::registered(&default)
             .filter(|c| !crate::servers::sidecar::managed() || crate::servers::sidecar::head_start_matches(c))
             .filter(Server::reachable);
         reached.send(candidate.clone()).ok();
@@ -422,7 +422,7 @@ fn probe(server: &Server, discover: bool, grace: Duration, mut registered_up: Op
     loop {
         let tried = Instant::now();
         // Finding the server tried its address: it isn't tried again here.
-        let (actual, up) = if discover { opencode_kit::local_service::discover_local_reach(server, registered_up.take()) } else { (server.clone(), None) };
+        let (actual, up) = if discover { dak_kit::local_service::discover_local_reach(server, registered_up.take()) } else { (server.clone(), None) };
         if up.unwrap_or_else(|| actual.reachable()) { return (actual, true); }
         let left = grace.saturating_sub(start.elapsed());
         if left.is_zero() { return (actual, false); }
@@ -450,7 +450,7 @@ pub(super) fn supersede_stale_sidecar(s: &mut App, ready: &Ready, grace: Duratio
     }
     s.launch.early_page = None;
     if let Source::Live { server, .. } = &mut *s.source {
-        *server = published.clone().with_scope(opencode_kit::servers::ServerKey::SIDECAR);
+        *server = published.clone().with_scope(dak_kit::servers::ServerKey::SIDECAR);
     }
     crate::servers::runtime::moved(s, &published);
     s.open_outbox();
@@ -514,7 +514,7 @@ pub(super) fn spawn_probe_waking(s: &App, beta_tabs: bool, fallback_fixture: boo
                 registered_up = Some(reach.is_some());
             }
             let candidate = reach.and_then(|head_srv| {
-                opencode_kit::local_service::registered(&server)
+                dak_kit::local_service::registered(&server)
                     .filter(|c| c.base == head_srv.base && c.auth_header() == head_srv.auth_header())
                     .filter(|c| !managed || crate::servers::sidecar::head_start_matches(c))
             });
@@ -554,7 +554,7 @@ pub(super) fn spawn_probe_waking(s: &App, beta_tabs: bool, fallback_fixture: boo
                 // fails (which could adopt a dying pre-update daemon). Only probe plain `:4096`
                 // without reading `service.json` when no bundled CLI version is required.
                 if crate::servers::sidecar::bundled_probe_version().is_none() {
-                    let mut plain = Server::anonymous(opencode_kit::client::DEFAULT_SERVER);
+                    let mut plain = Server::anonymous(dak_kit::client::DEFAULT_SERVER);
                     if let Some(pw) = std::env::var_os("DAK_SERVER_PASSWORD")
                         .and_then(|v| v.into_string().ok())
                         .filter(|p| !p.is_empty())
@@ -610,7 +610,7 @@ impl App {
     /// Home shows server `key` (a server picked in Settings' switcher, a plugin's `Servers:Connect`):
     /// every server stays connected, and the window's tabs stay, as Desktop never switches a
     /// window to a server (`notes/multi-server.md` §5.1).
-    pub(crate) fn focus_server(&mut self, key: &opencode_kit::servers::ServerKey, tx: &mut Tx) {
+    pub(crate) fn focus_server(&mut self, key: &dak_kit::servers::ServerKey, tx: &mut Tx) {
         if !self.live() { return; }
         tx.instant();
         crate::projects::home::focus(self, key);
@@ -636,13 +636,13 @@ impl App {
                     return files.get_bytes(&browser_policy::preview::artifact_view_path(&item)).map_err(|e| e.kind.to_string());
                 }
                 // A machine's file is on no disk here, local server or not.
-                if opencode_kit::machine_path::is_machine_path(path) {
+                if dak_kit::machine_path::is_machine_path(path) {
                     return files.machine_file(path).map_err(|e| e.kind.to_string());
                 }
                 #[cfg(not(target_arch = "wasm32"))]
                 if files.is_local() {
-                    let root = opencode_feature_open_in::pinned_local_root(directory, home.as_deref()).unwrap_or_else(|| directory.to_owned());
-                    let abs = opencode_kit::path::absolute(&root, path);
+                    let root = dak_feature_open_in::pinned_local_root(directory, home.as_deref()).unwrap_or_else(|| directory.to_owned());
+                    let abs = dak_kit::path::absolute(&root, path);
                     if !browser_policy::verify_local_path(&abs).is_ok_and(|v| v.is_file) {
                         return Err("refused non-local or unsafe image path".to_owned());
                     }
@@ -658,7 +658,7 @@ impl App {
         // A window that started in its opener's copy (a torn-out tab's) reads only what it
         // lacks: the copy is live, and newer than these reads.
         let joined = crate::windows::peer::joined(self);
-        if !joined || self.projects.is_empty() { *self.projects = opencode_kit::model::parse_projects(&f.projects); }
+        if !joined || self.projects.is_empty() { *self.projects = dak_kit::model::parse_projects(&f.projects); }
         if let Some(a) = f.active.as_ref().filter(|_| !joined) {
             let map = a.get("data").unwrap_or(a);
             *self.running = map.as_object().into_iter().flatten().map(|(k, _)| k.clone()).filter(|id| !self.stops.pending(id)).collect();

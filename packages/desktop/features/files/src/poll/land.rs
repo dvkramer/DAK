@@ -18,7 +18,7 @@ pub(super) fn land_read(host: &mut dyn FilesHost, landed: content::Landed, tx: &
             content::ReadEffect::Show => None,
             content::ReadEffect::ShowThenStart { attempt } => Some(attempt),
             _ => {
-                opencode_code_view::drop_off_ui(landed);
+                dak_code_view::drop_off_ui(landed);
                 return false;
             }
         };
@@ -39,7 +39,7 @@ pub(super) fn land_read(host: &mut dyn FilesHost, landed: content::Landed, tx: &
         }
     }
     if !same_server {
-        opencode_code_view::drop_off_ui(landed.body);
+        dak_code_view::drop_off_ui(landed.body);
         let clear_link = host
             .files_untracked()
             .sessions
@@ -123,7 +123,7 @@ pub(super) fn land_read(host: &mut dyn FilesHost, landed: content::Landed, tx: &
     let swap = rune::time::Instant::now();
     let failed_msg = match &body {
         content::Body::Failed(wire) => {
-            let what = opencode_i18n::t!("rune.file.readFailed", path = opencode_kit::path::basename(&path)).to_owned();
+            let what = dak_i18n::t!("rune.file.readFailed", path = dak_kit::path::basename(&path)).to_owned();
             let words = host.format_wire_error(&what, wire);
             Some((what, words))
         }

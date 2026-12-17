@@ -23,7 +23,7 @@ if [ "${DAK_DEV_OFFICE:-0}" = "1" ]; then
   FEATURES="knobs,office"
 fi
 
-CARGO_ARGS=(run --profile dev-fast -p opencode-desktop --no-default-features --features "$FEATURES")
+CARGO_ARGS=(run --profile dev-fast -p dak-desktop --no-default-features --features "$FEATURES")
 
 if [ "${DAK_DEV_SCCACHE:-0}" = "1" ]; then
   CARGO_HOME_DIR="${CARGO_HOME:-$HOME/.cargo}"

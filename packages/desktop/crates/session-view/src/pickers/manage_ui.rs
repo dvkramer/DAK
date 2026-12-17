@@ -4,7 +4,7 @@ use std::any::TypeId;
 use std::collections::HashSet;
 use std::hash::{Hash, Hasher};
 
-use opencode_ui::model_paint::Event as PaintEvent;
+use dak_ui::model_paint::Event as PaintEvent;
 use rune::{
     Align, Color, Drag, El, EscapeBand, Key, KeyEvent, Phase, PointerButton, Side, TextEdit,
     TextStyle, Transition, Tx, col, el, icon, row, text,
@@ -231,7 +231,7 @@ pub(super) fn search_field_face(p: &Pal, search: &TextEdit) -> El {
         .shrink()
         .min_w(0.0)
         .color(p.text)
-        .placeholder(opencode_i18n::t!("common.search.placeholder"), p.faint)
+        .placeholder(dak_i18n::t!("common.search.placeholder"), p.faint)
         .caret(p.text, p.selection)
         .selection_style(p.field_selection)
 }
@@ -299,7 +299,7 @@ pub(super) fn empty_state(p: &Pal, searching: bool, query: &str) -> El {
         .gap(4.0)
         .center()
         .child(
-            text(opencode_i18n::t!("dialog.model.empty"))
+            text(dak_i18n::t!("dialog.model.empty"))
                 .font(UI)
                 .color(p.muted),
         );
@@ -345,7 +345,7 @@ pub(super) fn dialog_shell(p: &Pal, search_el: El, body: El, connect_btn: Option
         .elevate(p.overlay)
         .key("manage-models")
         .role("dialog")
-        .label_static(opencode_i18n::t!("dialog.model.manage"))
+        .label_static(dak_i18n::t!("dialog.model.manage"))
         // `<Dialog size="large">` (`providers/models/manage.tsx`), clamped to the window by the
         // modal layer's padding (32 across, 96 down).
         .w_full()
@@ -380,12 +380,12 @@ pub(super) fn dialog_shell(p: &Pal, search_el: El, body: El, connect_btn: Option
                                 .shrink()
                                 .gap(2.0)
                                 .child(
-                                    text(opencode_i18n::t!("dialog.model.manage"))
+                                    text(dak_i18n::t!("dialog.model.manage"))
                                         .font(TITLE)
                                         .color(p.text),
                                 )
                                 .child(
-                                    text(opencode_i18n::t!("dialog.model.manage.description"))
+                                    text(dak_i18n::t!("dialog.model.manage.description"))
                                         .font(DESCRIPTION)
                                         .color(p.muted),
                                 ),
@@ -435,7 +435,7 @@ pub(super) fn modal_layers(p: &Pal, dialog: El) -> Vec<El> {
 #[inline(never)]
 pub(super) fn header_trigger_face(p: &Pal, sec: &ManageSection<'_>, open: bool) -> El {
     let name: &str = if sec.free {
-        opencode_i18n::t!("provider.connect.opencode.freeName")
+        dak_i18n::t!("provider.connect.opencode.freeName")
     } else {
         sec.models
             .first()
@@ -490,7 +490,7 @@ pub(super) fn header_trigger_face(p: &Pal, sec: &ManageSection<'_>, open: bool) 
 pub(super) fn more_button_face(p: &Pal, category: &str, menu_open: bool) -> El {
     el().key(more_key(category))
         .role("button")
-        .label_static(opencode_i18n::t!("common.moreOptions"))
+        .label_static(dak_i18n::t!("common.moreOptions"))
         .expanded(menu_open)
         // `<IconButton size="small">` (`provider-group.tsx:269`, `icon-button.css:29-33`): 20 × 20, radius 4.
         .size(20.0, 20.0)
@@ -586,8 +586,8 @@ pub(super) fn row_hash(host_type: TypeId, p: &Pal, key: &str, name: &str, shown:
     )
         .hash(&mut h);
     (
-        opencode_i18n::locale().id(),
-        opencode_i18n::direction() as u8,
+        dak_i18n::locale().id(),
+        dak_i18n::direction() as u8,
         key,
         name,
         shown,

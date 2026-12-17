@@ -10,7 +10,7 @@
 use std::f32::consts::FRAC_PI_2;
 use std::sync::OnceLock;
 
-use opencode_kit::model::{Compaction, CompactionStatus, Tokens};
+use dak_kit::model::{Compaction, CompactionStatus, Tokens};
 use rune::{AnimExt, Color, Curve, Cursor, Cycle, Easing, Effect, El, LoopSpec, Spring, SpringPair, Transition, Tx, col, el, row, text};
 use unicode_segmentation::UnicodeSegmentation;
 
@@ -79,7 +79,7 @@ fn end_divider_el(p: &Pal, c: &Compaction, run: Run) -> El {
 pub fn view<S: TimelineHost>(s: &S, p: &Pal, c: &Compaction, piece: Piece, run: Run) -> El {
     match piece {
         Piece::Quiet => quiet_view(s, p, c, run),
-        Piece::Start => divider_inner(p, opencode_i18n::t!("ui.messagePart.compaction.started"), run),
+        Piece::Start => divider_inner(p, dak_i18n::t!("ui.messagePart.compaction.started"), run),
         Piece::End => end_divider_el(p, c, run),
         Piece::Error => error_card(p, error(c).unwrap_or_default()),
     }
@@ -150,7 +150,7 @@ pub(crate) fn memo_stamp<S: TimelineHost>(s: &S, c: &Compaction, piece: Piece, r
 
 /// A compaction the server admitted but hasn't started.
 pub fn queued<S: TimelineHost>(_s: &S, p: &Pal, run: Run) -> El {
-    divider_inner(p, opencode_i18n::t!("ui.messagePart.compaction.queued"), run)
+    divider_inner(p, dak_i18n::t!("ui.messagePart.compaction.queued"), run)
 }
 
 /// Line to line, in points, for dividers stacked back to back.
@@ -272,11 +272,11 @@ fn error(c: &Compaction) -> Option<&str> {
 
 pub fn outcome(c: &Compaction) -> &'static str {
     match (c.status, c.error.as_ref().map(|e| e.0.as_str())) {
-        (CompactionStatus::Failed, Some("aborted")) => opencode_i18n::t!("ui.messagePart.compaction.cancelled"),
-        (CompactionStatus::Failed, Some("compaction.interrupted")) => opencode_i18n::t!("ui.messagePart.compaction.interrupted"),
-        (CompactionStatus::Failed, _) => opencode_i18n::t!("ui.messagePart.compaction.failed"),
-        (CompactionStatus::Completed, _) if c.native => opencode_i18n::t!("ui.messagePart.providerCompaction"),
-        _ => opencode_i18n::t!("ui.messagePart.compaction"),
+        (CompactionStatus::Failed, Some("aborted")) => dak_i18n::t!("ui.messagePart.compaction.cancelled"),
+        (CompactionStatus::Failed, Some("compaction.interrupted")) => dak_i18n::t!("ui.messagePart.compaction.interrupted"),
+        (CompactionStatus::Failed, _) => dak_i18n::t!("ui.messagePart.compaction.failed"),
+        (CompactionStatus::Completed, _) if c.native => dak_i18n::t!("ui.messagePart.providerCompaction"),
+        _ => dak_i18n::t!("ui.messagePart.compaction"),
     }
 }
 
@@ -286,7 +286,7 @@ pub fn usage(c: &Compaction) -> Option<String> {
     let t: &Tokens = c.tokens.as_ref().filter(|_| c.status != CompactionStatus::Running)?;
     let input = t.input + t.cache_read + t.cache_write;
     let output = t.output + t.reasoning;
-    (input + output > 0).then(|| opencode_i18n::t!("ui.messagePart.compaction.usage", input = compact(input), output = compact(output)))
+    (input + output > 0).then(|| dak_i18n::t!("ui.messagePart.compaction.usage", input = compact(input), output = compact(output)))
 }
 
 /// `Intl.NumberFormat` with compact notation and at most one fraction digit: 999, 1K, 12.3K, 1.5M.
@@ -335,7 +335,7 @@ fn quiet_divider_face(p: &Pal, spec: QuietDividerSpec) -> El {
     let divider = divider_bar(left, words, right, space_pt(spec.run))
         // A server status is not an entrance. Only ongoing work inside this divider cycles.
         .key("divider")
-        .label(if spec.running { opencode_i18n::t!("ui.messagePart.compaction.running") } else { opencode_i18n::t!("ui.messagePart.compaction.done") })
+        .label(if spec.running { dak_i18n::t!("ui.messagePart.compaction.running") } else { dak_i18n::t!("ui.messagePart.compaction.done") })
         .transition(Transition::none());
     if spec.expandable {
         divider.role("button").expanded(spec.open).radius(4.0).focus_default(p).hover_group_focus().cursor(Cursor::Pointer)
@@ -492,7 +492,7 @@ fn quiet_label(p: &Pal, running: bool, open: bool, start: f64, [calm, software, 
     // between whole characters as read (`splitEnding`, opencode#65644), so a vowel sign stays with
     // its consonant (Bengali); a space where they part goes with the endings, so it is drawn
     // whatever the text does with a run's trailing space (Hindi).
-    let (running_w, done_w) = (opencode_i18n::t!("ui.messagePart.compaction.running"), opencode_i18n::t!("ui.messagePart.compaction.done"));
+    let (running_w, done_w) = (dak_i18n::t!("ui.messagePart.compaction.running"), dak_i18n::t!("ui.messagePart.compaction.done"));
     let shared = running_w.grapheme_indices(true).zip(done_w.graphemes(true)).take_while(|((_, a), b)| a == b).last().map_or(0, |((at, g), _)| at + g.len());
     let shared = running_w[..shared].trim_end().len();
     let (stem, ing, ed) = (&running_w[..shared], &running_w[shared..], &done_w[shared..]);

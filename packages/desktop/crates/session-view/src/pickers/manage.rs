@@ -7,7 +7,7 @@ use std::any::TypeId;
 use std::collections::HashSet;
 use std::rc::Rc;
 
-use opencode_ui::model_paint::{Event as PaintEvent, PaintTracker};
+use dak_ui::model_paint::{Event as PaintEvent, PaintTracker};
 use rune::{Cursor, DragHandler, El, EscapeBand, Key, TextEdit, Tx, col, row, text};
 use rune_theme_opencode::icons as ic;
 use rustc_hash::FxHashSet;
@@ -96,7 +96,7 @@ impl Pickers {
                 _ => groups.push((m.provider().to_owned(), vec![m])),
             }
         }
-        let split = opencode_kit::model::split_free_models(groups);
+        let split = dak_kit::model::split_free_models(groups);
         let managed = self.console_provider_ids();
         let first_managed = split
             .groups
@@ -332,7 +332,7 @@ fn provider_menu<S: PickerHost>(
         p,
         MENU,
         ui::menu_surface_key(provider),
-        opencode_i18n::t!("common.moreOptions"),
+        dak_i18n::t!("common.moreOptions"),
     )
     .on_key(move |s: &mut S, ev, tx| {
         ui::menu_key(s.pickers_mut(), &key_provider, &key_models, ev, tx)
@@ -340,13 +340,13 @@ fn provider_menu<S: PickerHost>(
     let opt0 = option(
         0,
         ui::MENU_KEYS[0],
-        opencode_i18n::t!("settings.models.enableAll"),
+        dak_i18n::t!("settings.models.enableAll"),
         true,
     );
     let opt1 = option(
         1,
         ui::MENU_KEYS[1],
-        opencode_i18n::t!("settings.models.disableAll"),
+        dak_i18n::t!("settings.models.disableAll"),
         false,
     );
     ui::finish_provider_menu(s.knobs(), provider, surface, opt0, opt1)

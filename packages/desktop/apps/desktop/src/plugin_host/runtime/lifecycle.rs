@@ -16,7 +16,7 @@ pub(super) use self::start::compile_sources;
 use self::start::start;
 pub(super) use self::start::{plugin_folder, start_app_half};
 
-use opencode_plugin_runtime::machines::LiveVm;
+use dak_plugin_runtime::machines::LiveVm;
 use rune::Tx;
 use rune_psychoscript::LogLevel;
 
@@ -126,18 +126,18 @@ pub enum WindowDisposePhase { #[default] Running, Disposed }
 
 /// Registered in `PluginHostFeature::register`.
 #[cfg(not(target_arch = "wasm32"))]
-pub static WINDOW_DISPOSE: opencode_kernel::Slot<WindowDisposePhase> = opencode_kernel::Slot::new();
+pub static WINDOW_DISPOSE: dak_kernel::Slot<WindowDisposePhase> = dak_kernel::Slot::new();
 
 /// Fires `ctx.Disposing(reason)` on every running window-half plugin as the host window closes or
 /// the application quits, then reaps non-detached resources and flushes detached child spawns.
 #[cfg(not(target_arch = "wasm32"))]
-pub fn dispose_window(app: &mut App, reason: opencode_plugin_spec::DisposeReason) {
+pub fn dispose_window(app: &mut App, reason: dak_plugin_spec::DisposeReason) {
     let slot = app.kernel.slots.get_mut(&WINDOW_DISPOSE);
     if *slot == WindowDisposePhase::Disposed { return; }
     *slot = WindowDisposePhase::Disposed;
     sync::unregister(&app.window.id);
     #[cfg(target_os = "macos")]
-    if reason == opencode_plugin_spec::DisposeReason::WindowClose && !app.any_other_live_window() { super::app_half::ensure_menubar_halves(app); }
+    if reason == dak_plugin_spec::DisposeReason::WindowClose && !app.any_other_live_window() { super::app_half::ensure_menubar_halves(app); }
     if let Some(eng) = engine::ready(app) {
         for i in 0..app.plugins.list.len() {
             (eng.dispose_window_vm)(app, i, reason);
@@ -145,11 +145,11 @@ pub fn dispose_window(app: &mut App, reason: opencode_plugin_spec::DisposeReason
     }
     services::composer_state::refresh_composer_text_observers(app);
     #[cfg(not(target_arch = "wasm32"))]
-    opencode_plugin_runtime::process::flush_detached(std::time::Duration::from_millis(300));
+    dak_plugin_runtime::process::flush_detached(std::time::Duration::from_millis(300));
 }
 
 #[cfg(not(target_arch = "wasm32"))]
-pub(super) fn dispose_window_vm_impl(app: &mut App, i: usize, reason: opencode_plugin_spec::DisposeReason) {
+pub(super) fn dispose_window_vm_impl(app: &mut App, i: usize, reason: dak_plugin_spec::DisposeReason) {
     let half = app.plugins.list[i].half.clone();
     let vm = app.plugins.list[i].script().and_then(LiveVm::vm_id).or_else(|| half.adopted_vm.get());
     if let Some(script) = app.plugins.list[i].script().and_then(engine::as_script) {
@@ -171,7 +171,7 @@ pub(super) fn stop_impl(app: &mut App, i: usize, script: Box<dyn LiveVm>, sleepi
     let half = app.plugins.list[i].half.clone();
     let vm = script.vm_id().or_else(|| half.adopted_vm.get());
     if let Some(raw) = engine::as_script(&*script) {
-        fire_disposing(app, &half, raw, opencode_plugin_spec::DisposeReason::Disable);
+        fire_disposing(app, &half, raw, dak_plugin_spec::DisposeReason::Disable);
         raw.close_completions();
     }
     half.clear_stopped_vm();
@@ -192,10 +192,10 @@ pub(super) fn stop_impl(app: &mut App, i: usize, script: Box<dyn LiveVm>, sleepi
     crate::plugin_host::ui::titlebar_pill::clear_plugin(app, &half.id);
     reap::clear_transient_ui(app, &half.id, false, None);
     services::ui::clear_plugin_scroll(app, &half.id);
-    opencode_ui::themes::unregister_plugin(&half.id);
+    dak_ui::themes::unregister_plugin(&half.id);
     crate::plugin_host::contrib::invalidate_themes();
     if app.settings.theme.starts_with(&format!("{}:", half.id)) {
-        opencode_ui::themes::set_active(opencode_ui::themes::DEFAULT);
+        dak_ui::themes::set_active(dak_ui::themes::DEFAULT);
     }
     reap::close_plugin_dialog_if(app, |plugin, _| plugin == &*half.id);
 }
@@ -343,7 +343,7 @@ pub(crate) struct BadgeScopeStamp {
     running_vms: std::cell::Cell<(u64, u64, u64, u32)>,
 }
 
-pub(crate) static BADGE_SCOPE_STAMP: opencode_kernel::Slot<BadgeScopeStamp> = opencode_kernel::Slot::new();
+pub(crate) static BADGE_SCOPE_STAMP: dak_kernel::Slot<BadgeScopeStamp> = dak_kernel::Slot::new();
 
 /// O(1) cached count of running window-half plugin VMs for this window.
 #[inline]

@@ -13,8 +13,8 @@ use std::cell::Cell;
 use std::collections::HashMap;
 use std::time::Duration;
 
-use opencode_kit::integration::location_query;
-use opencode_kit::path::{same as same_path, trim as trim_path};
+use dak_kit::integration::location_query;
+use dak_kit::path::{same as same_path, trim as trim_path};
 use rune::machine::{Attempt, Effects, Seq};
 use rune::time::Instant;
 

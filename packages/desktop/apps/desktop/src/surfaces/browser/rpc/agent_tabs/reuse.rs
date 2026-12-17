@@ -6,7 +6,7 @@
 
 use browser_pane::policy::extension_origin;
 use browser_pane::{ContextKind, PreviewSpec, TabDriver};
-use opencode_kit::servers::ServerKey;
+use dak_kit::servers::ServerKey;
 use rune::Tracked;
 use url::Url;
 

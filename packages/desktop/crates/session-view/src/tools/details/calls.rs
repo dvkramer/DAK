@@ -136,5 +136,5 @@ fn viewport_face(max_h: f32) -> El {
     col()
         .w_full().max_h(max_h).shrink().min_h(0.0)
         .focusable(true).tab_index(-1).no_focus_ring().role("region")
-        .label_static(opencode_i18n::t!("rune.execute.calls"))
+        .label_static(dak_i18n::t!("rune.execute.calls"))
 }

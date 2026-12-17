@@ -36,8 +36,8 @@ mod native {
     use std::sync::atomic::{AtomicUsize, Ordering};
     use std::sync::{Arc, mpsc};
 
-    use opencode_kernel::{Feature, KernelBuilder, Slot};
-    use opencode_kit::servers::ServerKey;
+    use dak_kernel::{Feature, KernelBuilder, Slot};
+    use dak_kit::servers::ServerKey;
     use rune::time::Instant;
     use rune::{El, Tx, Waker};
     use rustc_hash::{FxHashMap, FxHashSet};
@@ -394,7 +394,7 @@ mod native {
                     Placement::SidePanel => {
                         let pkey = panel::panel_key(&key.tab_id);
                         app.panel_session_id() == Some(app.panel_root(&key.session))
-                            && opencode_feature_panels::side_tab_visible(app, &pkey)
+                            && dak_feature_panels::side_tab_visible(app, &pkey)
                     }
                 };
             if (shown || keep_loading) && !out.contains(&tid) {

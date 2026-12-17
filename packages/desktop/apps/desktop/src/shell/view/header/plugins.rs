@@ -12,9 +12,9 @@ mod context;
 use std::borrow::Cow;
 use std::hash::{Hash, Hasher};
 
-use opencode_kit::model::{SessionInfo, Transcript};
-use opencode_plugin_runtime::icons as plugin_icons;
-use opencode_plugin_spec::SlotName;
+use dak_kit::model::{SessionInfo, Transcript};
+use dak_plugin_runtime::icons as plugin_icons;
+use dak_plugin_spec::SlotName;
 use rune::{El, Tx, icon, row};
 
 use crate::App;
@@ -75,7 +75,7 @@ fn with_header_plugins<R>(s: &App, f: impl FnOnce(&HeaderPluginsEntry) -> R) -> 
     let plugins_ver = rune::Tracked::version(&s.plugins);
     let contrib_epoch = crate::plugin_host::contrib::epoch();
     let keymap_ver = crate::keymap::overrides::version();
-    let locale_id = opencode_i18n::locale().id();
+    let locale_id = dak_i18n::locale().id();
     CACHE.with_borrow_mut(|entries| {
         if let Some(pos) = entries.iter().position(|e| {
             e.plugins_id == plugins_id
@@ -255,7 +255,7 @@ fn details_button(s: &App, p: &Pal, info: &SessionInfo, scope: &str) -> Option<E
     crate::plugin_host::services::session::session_project_id(s, info)?;
 
     let open = rune::Tracked::untracked(&s.plugins).overlay.popover_open("details", "main");
-    let lang = opencode_i18n::locale().id();
+    let lang = dak_i18n::locale().id();
     let title = plugin_message(s, "details", lang, "title", "Session details");
     let tooltip = plugin_message(s, "details", lang, "tooltip", "Session details");
     let keys = details_keycaps(s);

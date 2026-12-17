@@ -65,7 +65,7 @@ pub(super) enum Decision {
 }
 
 /// Normalizes a local service URL to `<scheme>://<host>[:<port>]`, matching
-/// `opencode_kit::local_service::parse_service_json` (`0.0.0.0` / `localhost` -> `127.0.0.1`,
+/// `dak_kit::local_service::parse_service_json` (`0.0.0.0` / `localhost` -> `127.0.0.1`,
 /// `[::]` -> `[::1]`).
 pub(super) fn normalize_origin(raw: &str) -> Option<String> {
     let mut parsed = url::Url::parse(raw.trim()).ok()?;

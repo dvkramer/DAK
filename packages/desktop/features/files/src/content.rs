@@ -9,9 +9,9 @@ use std::collections::hash_map::Entry;
 use std::sync::Arc;
 use std::sync::mpsc::{Receiver, Sender, channel};
 
-use opencode_code_view::prepared::{Prepared, Prior};
-use opencode_kit::client::Server;
-use opencode_kit::wire_error::{WireError, WireKind};
+use dak_code_view::prepared::{Prepared, Prior};
+use dak_kit::client::Server;
+use dak_kit::wire_error::{WireError, WireKind};
 use rune::Waker;
 use rune::time::Instant;
 use rustc_hash::FxHashMap;
@@ -109,7 +109,7 @@ pub(crate) enum Body {
     /// The requested path resolved to a directory rather than a file.
     Directory,
     Missing,
-    Failed(opencode_kit::wire_error::WireError),
+    Failed(dak_kit::wire_error::WireError),
 }
 
 impl Body {
@@ -335,7 +335,7 @@ impl Reads {
             guard.finish(body, [started, fetched, Instant::now()]);
         });
         if let Err(e) = spawned {
-            opencode_kernel::diag_eprintln!("file read didn't start: {e}");
+            dak_kernel::diag_eprintln!("file read didn't start: {e}");
             self.states.remove(&key);
         }
     }

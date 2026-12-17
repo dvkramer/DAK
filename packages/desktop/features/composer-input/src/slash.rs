@@ -9,9 +9,9 @@ use std::cell::{Cell, RefCell};
 use std::collections::HashMap;
 use std::rc::Rc;
 
-use opencode_kit::client::Server;
-use opencode_kit::integration::location_query;
-use opencode_kit::servers::ServerKey;
+use dak_kit::client::Server;
+use dak_kit::integration::location_query;
+use dak_kit::servers::ServerKey;
 use rune::machine::{Attempt, Seq};
 use rune::{Chord, Cx, El, Latest, Mark, MarkRange, TextEdit, Tx, Waker};
 use session_view::palette::Pal;
@@ -51,7 +51,7 @@ pub struct BuiltinSlashCommand {
     /// `/name ` instead of running immediately.
     pub args: bool,
     /// What its argument completes as in the composer (Desktop's `slashComplete`).
-    pub complete: Option<opencode_kernel::SlashComplete>,
+    pub complete: Option<dak_kernel::SlashComplete>,
 }
 
 /// One row of the popover: a server command, or an app command (`builtin`, its id).
@@ -216,7 +216,7 @@ pub struct Slash {
     popover: PopoverState,
     fetch: Latest<(ServerKey, String, Attempt, Option<Vec<Command>>)>,
     fetch_gate: Cell<FetchGate>,
-    projection: RefCell<Option<(u64, Rc<[Item]>, opencode_search::SearchArena)>>,
+    projection: RefCell<Option<(u64, Rc<[Item]>, dak_search::SearchArena)>>,
 }
 
 /// The server command list for a consumer sharing the composer's prefetch.
@@ -462,7 +462,7 @@ fn ensure_projection(host: &dyn SlashHost) {
     // Each key on its own row (`2 * i` the name, `2 * i + 1` the title), so a fuzzy match never
     // runs from one into the other (`co` isn't in "mcp" then "Toggle MCPs"), and a command
     // ranks by its better key, as fuzzysort's `keys` do.
-    let mut arena = opencode_search::SearchArena::default();
+    let mut arena = dak_search::SearchArena::default();
     for row in &list {
         arena.push(&row.name);
         arena.push(&row.title);
@@ -470,7 +470,7 @@ fn ensure_projection(host: &dyn SlashHost) {
     *cache = Some((stamp, Rc::from(list), arena));
 }
 
-fn matched_indices(query: &str, list: &[Item], arena: &opencode_search::SearchArena) -> Vec<usize> {
+fn matched_indices(query: &str, list: &[Item], arena: &dak_search::SearchArena) -> Vec<usize> {
     let mut seen = vec![false; list.len()];
     arena
         .query(query, list.len() * 2)
@@ -716,7 +716,7 @@ fn prepare_commands_view(host: &dyn SlashHost, width: f32, boundary: Option<f32>
         label: format!("/{}", c.name),
         lead: None,
         description: c.description.clone(),
-        keycaps: opencode_ui::keymap::sequence::caps(&c.keys),
+        keycaps: dak_ui::keymap::sequence::caps(&c.keys),
     };
     let rows = {
         let cache = host.slash().projection.borrow();
@@ -727,12 +727,12 @@ fn prepare_commands_view(host: &dyn SlashHost, width: f32, boundary: Option<f32>
             matched_indices(query, list, arena).into_iter().map(|i| to_row(&list[i])).collect()
         }
     };
-    let label = opencode_i18n::t!("ui.promptInput.commands");
+    let label = dak_i18n::t!("ui.promptInput.commands");
     let has_search = matches!(host.slash_suggest().state, Popover::CommandMenu(_));
     let spec = PopoverSpec {
         key: "commands",
         label,
-        empty: opencode_i18n::t!("ui.promptInput.noMatchingItems"),
+        empty: dak_i18n::t!("ui.promptInput.noMatchingItems"),
         width,
         boundary,
         search: None,

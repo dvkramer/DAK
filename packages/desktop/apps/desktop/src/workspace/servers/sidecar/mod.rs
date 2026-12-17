@@ -2,7 +2,7 @@
 //! (packages/desktop/src/main/service/background-service.ts,
 //! background-service-machine.ts, sidecar-probe.ts).
 //!
-//! Driven by the explicit opencode_servers::sidecar state machine:
+//! Driven by the explicit dak_servers::sidecar state machine:
 //! - On launch, probes service.json for an already-running compatible service; if found, adopts
 //!   it immediately and verifies/upgrades it in the background.
 //! - If none is running (or the registered service is dead/incompatible), spawns
@@ -29,9 +29,9 @@ use std::path::PathBuf;
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::{Arc, Mutex, Once, OnceLock, mpsc};
 
-use opencode_kit::client::Server;
-use opencode_kit::servers::HttpBase;
-use opencode_servers::sidecar::{self as machine, ConnectMode, Effect, Event, ReplyId};
+use dak_kit::client::Server;
+use dak_kit::servers::HttpBase;
+use dak_servers::sidecar::{self as machine, ConnectMode, Effect, Event, ReplyId};
 use rune::machine::Attempt;
 
 pub(crate) use version_notice::VERSION_NOTICE;
@@ -700,7 +700,7 @@ fn registration_file(reuse: bool, isolated: bool, env: Option<&BTreeMap<String, 
         return service::state_dir_with(var).map(|d| d.join("opencode").join("service.json"));
     }
     let state = if isolated { crate::dirs::data()? } else { service::state_dir_with(var)? };
-    let name = opencode_kit::local_service::registration_filename(var);
+    let name = dak_kit::local_service::registration_filename(var);
     Some(state.join("opencode").join(name))
 }
 

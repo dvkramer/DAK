@@ -8,23 +8,23 @@
 
 use std::collections::VecDeque;
 use std::sync::OnceLock;
-use opencode_feature_connect::{
+use dak_feature_connect::{
     Connect, ConnectHost, ConnectReply, ConnectRequest, Modal, OVERLAY_ID,
     activate_account as run_activate_account, apply_reply_on as connect_apply_reply_on,
     catalogs_changed_on, close as connect_close, close_detached as connect_close_detached_impl,
     execute_request as connect_execute_request, key as connect_key, open as connect_open,
     open_accounts as connect_open_accounts, unpaid, usage_limit, view as connect_view, welcome,
 };
-use opencode_feature_mcp::{
+use dak_feature_mcp::{
     McpHost, McpReply, McpRequest, OVERLAY_ID as MCP_OVERLAY_ID,
     apply_reply_on as mcp_apply_reply_on, close_dialog as mcp_close_dialog,
     close_for_server as mcp_close_for_server_impl, execute_request as mcp_execute_request,
     key as mcp_key, open_dialog as mcp_open_dialog, sign_in as mcp_sign_in,
     toggle_dialog as mcp_toggle_dialog, view as mcp_view,
 };
-use opencode_kernel::{AppEnv, AppOverlays, Slot};
-use opencode_kit::client::Server;
-use opencode_kit::servers::ServerKey;
+use dak_kernel::{AppEnv, AppOverlays, Slot};
+use dak_kit::client::Server;
+use dak_kit::servers::ServerKey;
 use rune::lazy::{LazyError, LazyState, LazyView};
 use rune::split::{SplitError, SplitSlot, slot};
 use rune::{Cx, El, Key, KeyEvent, Tx, Waker, el};

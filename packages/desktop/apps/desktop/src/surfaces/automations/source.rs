@@ -5,9 +5,9 @@ use std::collections::HashMap;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex};
 
-use opencode_kit::client::{AutomationEndpoint, Server};
-use opencode_kit::model::{AutomationInfo, AutomationStatus};
-use opencode_kit::servers::ServerKey;
+use dak_kit::client::{AutomationEndpoint, Server};
+use dak_kit::model::{AutomationInfo, AutomationStatus};
+use dak_kit::servers::ServerKey;
 use rune::Tx;
 
 use crate::slash::{CommandRead, SlashHost};
@@ -237,7 +237,7 @@ pub fn forget_server(s: &mut App, server: &ServerKey, permanent: bool) {
     }
     if has_modal {
         st.delete_modal = super::DeleteModal::Closed;
-        opencode_kernel::AppOverlays::on_overlay_closed(s, super::DELETE_OVERLAY_ID);
+        dak_kernel::AppOverlays::on_overlay_closed(s, super::DELETE_OVERLAY_ID);
     }
 }
 
@@ -419,7 +419,7 @@ pub fn poll(s: &mut App, now: f64, tx: &mut Tx) -> bool {
                     }
                     Err(err) => crate::status_toast::fail(
                         s,
-                        opencode_i18n::t!("common.requestFailed"),
+                        dak_i18n::t!("common.requestFailed"),
                         &err,
                     ),
                 }
@@ -448,7 +448,7 @@ pub fn poll(s: &mut App, now: f64, tx: &mut Tx) -> bool {
         checkout: s.checkout.version(),
         default_dir: rune::Tracked::version(&s.default_dir),
         commands: s.kernel.slots.version(&crate::add_menu::ADD_MENU),
-        locale: opencode_i18n::I18N.locale(),
+        locale: dak_i18n::I18N.locale(),
         slot: s.kernel.slots.version(&AUTOMATIONS),
     };
     let stamp = stamp_now(s);
@@ -701,7 +701,7 @@ pub fn poll(s: &mut App, now: f64, tx: &mut Tx) -> bool {
         }
     }
     if close_delete_overlay {
-        opencode_kernel::AppOverlays::on_overlay_closed(s, super::DELETE_OVERLAY_ID);
+        dak_kernel::AppOverlays::on_overlay_closed(s, super::DELETE_OVERLAY_ID);
     }
 
     let mut spawn_failed = false;

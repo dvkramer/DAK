@@ -6,16 +6,16 @@
 
 use std::collections::HashMap;
 
-use opencode_i18n::t;
-use opencode_kit::json::__serde::de::{self, Deserialize, Deserializer, MapAccess, SeqAccess, Visitor};
-use opencode_kit::json::lenient::{
+use dak_i18n::t;
+use dak_kit::json::__serde::de::{self, Deserialize, Deserializer, MapAccess, SeqAccess, Visitor};
+use dak_kit::json::lenient::{
     KeyStr, StrictIgnored, StrictLenientBool, StrictLenientStr, StrictLenientString, lenient_arms,
     strict_drain_map, strict_drain_seq, strict_map,
 };
-use opencode_kit::servers::ServerKey;
-use opencode_ui::focus::FocusExt;
-use opencode_ui::palette::Pal;
-use opencode_ui::popup::{self, Item, Menu, MenuButton as _, PopupHost};
+use dak_kit::servers::ServerKey;
+use dak_ui::focus::FocusExt;
+use dak_ui::palette::Pal;
+use dak_ui::popup::{self, Item, Menu, MenuButton as _, PopupHost};
 use rune::{Align, Color, El, TextStyle, Tx, col, icon, row, text};
 use rune_theme_opencode::icons as ic;
 
@@ -313,7 +313,7 @@ impl<'de> Deserialize<'de> for WireGlobalAgentModels {
 /// Streams `GET /api/config` JSON bytes directly into a global agent models [`Snapshot`] without
 /// building a `serde_json::Value` DOM (returning `None` for non-array roots).
 pub fn parse_global_agent_models_bytes(bytes: &[u8]) -> Result<Option<Snapshot>, String> {
-    opencode_kit::json::from_slice::<WireGlobalAgentModels>(bytes)
+    dak_kit::json::from_slice::<WireGlobalAgentModels>(bytes)
         .map(|r| r.0)
         .map_err(|e| e.to_string())
 }

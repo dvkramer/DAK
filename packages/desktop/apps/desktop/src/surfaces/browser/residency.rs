@@ -3,7 +3,7 @@
 use std::time::Duration;
 
 use browser_pane::{ContextKind, DownloadState, PermissionKind, SiteSetting, TabResidency};
-use opencode_kit::servers::ServerKey;
+use dak_kit::servers::ServerKey;
 use rune::time::Instant;
 
 use crate::App;

@@ -3,9 +3,9 @@
 use std::collections::{BTreeSet, VecDeque};
 use std::hash::{DefaultHasher, Hash, Hasher};
 
-use opencode_kit::model::Project;
-use opencode_kit::servers::ServerKey;
-use opencode_servers::home::{self as machine, Selection};
+use dak_kit::model::Project;
+use dak_kit::servers::ServerKey;
+use dak_servers::home::{self as machine, Selection};
 use rune::Tx;
 use rune::machine::Effects;
 
@@ -35,7 +35,7 @@ pub fn selected(host: &dyn ProjectsHost) -> Option<&Project> {
         return None;
     }
     let raw_dir = sel.directory.as_deref()?;
-    let trimmed = opencode_kit::path::trim(raw_dir.trim());
+    let trimmed = dak_kit::path::trim(raw_dir.trim());
     let dir = machine::same_directory_key(raw_dir);
     let used = used_projects(host);
     if let Some(p) = used.iter().copied().find(|p| machine::same_directory_key(&p.directory) == dir) {
@@ -151,7 +151,7 @@ pub(super) fn sync_stamp(host: &dyn ProjectsHost, topo: u64) -> u64 {
         Adding::Idle => None,
         Adding::Waiting { attempt, .. } | Adding::Landed { attempt, .. } => Some(attempt.0),
     };
-    (host.home_sync_stamp(), topo, adding, opencode_kit::project::project_sandboxes_version()).hash(&mut h);
+    (host.home_sync_stamp(), topo, adding, dak_kit::project::project_sandboxes_version()).hash(&mut h);
     h.finish()
 }
 
@@ -161,7 +161,7 @@ fn machine_project(
     worktree: Option<String>,
     inventory: machine::Inventory,
 ) -> machine::Project {
-    let mut directories = opencode_kit::project::project_sandboxes(&p.id);
+    let mut directories = dak_kit::project::project_sandboxes(&p.id);
     if let Some((project_id, dir)) = landed
         && project_id == p.id
         && !dir.is_empty()
@@ -197,7 +197,7 @@ pub(super) fn sync(host: &mut dyn ProjectsHost) {
     for e in entries {
         let key = e.key();
         let health = host.server_health(&key);
-        let server_failed = opencode_servers::health::is_failed(health.as_ref());
+        let server_failed = dak_servers::health::is_failed(health.as_ref());
         let landed_for = landed.as_ref().filter(|(s, _, _)| *s == key).map(|(_, id, dir)| (id.as_str(), dir.as_str()));
         let failed_for: BTreeSet<String> = if has_failed && !server_failed {
             host.home_state()
@@ -216,7 +216,7 @@ pub(super) fn sync(host: &mut dyn ProjectsHost) {
             let inventory = |p: &Project| {
                 if !is_live
                     || p.id == "global"
-                    || !opencode_kit::project::project_git(&p.id)
+                    || !dak_kit::project::project_git(&p.id)
                     || hr.has_listed_worktrees(&p.id)
                 {
                     machine::Inventory::Loaded
@@ -383,7 +383,7 @@ pub(crate) fn note_project_opened(
     let Adding::Waiting { attempt, server, directory } = &hr.home_state().adding else { return };
     if *server != hr.active_server()
         || requested.is_empty()
-        || !opencode_kit::path::same(opencode_kit::path::trim(requested), opencode_kit::path::trim(directory))
+        || !dak_kit::path::same(dak_kit::path::trim(requested), dak_kit::path::trim(directory))
     {
         return;
     }
@@ -391,7 +391,7 @@ pub(crate) fn note_project_opened(
     let target = [opened_dir, directory.as_str(), resolved_root]
         .into_iter()
         .filter_map(|d| {
-            let trimmed = opencode_kit::path::trim(d.trim());
+            let trimmed = dak_kit::path::trim(d.trim());
             (!trimmed.is_empty()).then_some(trimmed)
         })
         .find_map(|trimmed| {
@@ -404,7 +404,7 @@ pub(crate) fn note_project_opened(
             }
             used.iter()
                 .copied()
-                .filter(|p| p.id != "global" && opencode_kit::path::contains(&p.directory, trimmed))
+                .filter(|p| p.id != "global" && dak_kit::path::contains(&p.directory, trimmed))
                 .max_by_key(|p| p.directory.len())
                 .map(|p| (p.id.clone(), p.directory.clone()))
         });
@@ -427,7 +427,7 @@ pub fn note_project_open_failed(host: &mut dyn ProjectsHost, directory: &str, tx
     let Adding::Waiting { attempt, server, directory: waiting } = host.home_state().adding.clone() else { return };
     if server != host.active_server()
         || directory.is_empty()
-        || !opencode_kit::path::same(opencode_kit::path::trim(&waiting), opencode_kit::path::trim(directory))
+        || !dak_kit::path::same(dak_kit::path::trim(&waiting), dak_kit::path::trim(directory))
     {
         return;
     }
@@ -451,7 +451,7 @@ fn added(host: &mut dyn ProjectsHost) {
             }
         }
         Adding::Landed { attempt, server, project_id, directory } => {
-            let target_trimmed = opencode_kit::path::trim(&directory);
+            let target_trimmed = dak_kit::path::trim(&directory);
             let project = host
                 .home_state()
                 .servers
@@ -460,13 +460,13 @@ fn added(host: &mut dyn ProjectsHost) {
                 .and_then(|v| {
                     v.projects
                         .iter()
-                        .find(|p| opencode_kit::path::same(opencode_kit::path::trim(&p.directory), target_trimmed))
+                        .find(|p| dak_kit::path::same(dak_kit::path::trim(&p.directory), target_trimmed))
                         .or_else(|| v.projects.iter().find(|p| p.id == project_id && p.id != "global"))
                 })
                 .cloned();
             let landed = (project_id.as_str(), directory.as_str());
             let project = project.map(|p| {
-                opencode_kit::project::with_project_scope(server.as_str(), || {
+                dak_kit::project::with_project_scope(server.as_str(), || {
                     machine_project(&p, Some(landed), Some(directory.clone()), machine::Inventory::Loaded)
                 })
             });

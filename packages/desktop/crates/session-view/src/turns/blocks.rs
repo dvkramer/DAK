@@ -4,7 +4,7 @@
 
 use std::fmt::Write as _;
 
-use opencode_kit::model::{Message, Part, Transcript};
+use dak_kit::model::{Message, Part, Transcript};
 use rune::{El, col};
 
 use super::view::{ROW_MIN_H, TRIGGER_INSET, group};
@@ -629,8 +629,8 @@ type ScriptChangeItem<'a> = (
     &'a str,
     &'a str,
     usize,
-    &'a opencode_kit::model::ToolFileSummary,
-    &'a opencode_kit::model::ToolPayload,
+    &'a dak_kit::model::ToolFileSummary,
+    &'a dak_kit::model::ToolPayload,
 );
 
 #[inline(never)]

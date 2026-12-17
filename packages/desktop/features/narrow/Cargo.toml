@@ -1,5 +1,5 @@
 [package]
-name = "opencode-feature-narrow"
+name = "dak-feature-narrow"
 version = "0.0.1"
 description = "Narrow-window (<768px) layout mode, view switcher, tabs drawer, More drawer, and draggable sheets for OpenCode (Rune)"
 edition = "2024"
@@ -8,10 +8,10 @@ publish = false
 
 [dependencies]
 harness-log = { path = "../../crates/harness-log" }
-opencode-i18n = { path = "../../crates/opencode-i18n" }
-opencode-kernel = { path = "../../crates/opencode-kernel" }
-opencode-runtime = { path = "../../crates/opencode-runtime" }
-opencode-ui = { path = "../../crates/opencode-ui" }
+dak-i18n = { path = "../../crates/dak-i18n" }
+dak-kernel = { path = "../../crates/dak-kernel" }
+dak-runtime = { path = "../../crates/dak-runtime" }
+dak-ui = { path = "../../crates/dak-ui" }
 rune.workspace = true
 rune-kit.workspace = true
 rune-theme-opencode.workspace = true

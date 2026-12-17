@@ -2,9 +2,9 @@
 
 use std::borrow::Cow;
 
-use opencode_kernel::Slot;
-use opencode_kit::model::SessionInfo;
-use opencode_kit::servers::ServerKey;
+use dak_kernel::Slot;
+use dak_kit::model::SessionInfo;
+use dak_kit::servers::ServerKey;
 use rune::Tx;
 
 use super::{SessionMenuHost, send_delete, send_deletes, undelete};
@@ -638,9 +638,9 @@ impl App {
         }
         let n = gone.len();
         let label = if n == 1 {
-            opencode_i18n::t!("rune.undo.sessionDeleted").to_owned()
+            dak_i18n::t!("rune.undo.sessionDeleted").to_owned()
         } else {
-            opencode_i18n::t!("rune.undo.sessionsDeleted", count = n)
+            dak_i18n::t!("rune.undo.sessionsDeleted", count = n)
         };
         crate::undo::offer(self, &label, crate::undo::Undoable::DeletedMany(gone));
     }

@@ -169,7 +169,7 @@ cat > "$root/usr/$apparmor_src" <<EOF
 abi <abi/4.0>,
 include <tunables/global>
 
-profile opencode-rune-browser-engine "@{HOME}/.local/state/co.anomaly.opencode/browser-engine/[0-9]*/OpenCode Browser Engine/opencode-browser-engine{,-helper}" flags=(unconfined) {
+profile opencode-rune-browser-engine "@{HOME}/.local/state/co.anomaly.opencode/browser-engine/[0-9]*/OpenCode Browser Engine/dak-browser-engine{,-helper}" flags=(unconfined) {
   userns,
 
   # Site-specific additions and overrides. See local/README for details.
@@ -192,10 +192,10 @@ Terminal=false
 MimeType=x-scheme-handler/$scheme;
 EOF
 chmod 0644 "$root/usr/$desktop"
-# Electron's stable launcher was `opencode-desktop.desktop`: pins that name it keep working. Hidden,
+# Electron's stable launcher was `dak-desktop.desktop`: pins that name it keep working. Hidden,
 # without the scheme, and without StartupWMClass so the menu shows one OpenCode, only the visible
 # file claims links, and desktops (notably GNOME <= 42) bind windows to `$desktop`.
-compat_desktop=share/applications/opencode-desktop.desktop
+compat_desktop=share/applications/dak-desktop.desktop
 compat_rpm_install=""
 compat_rpm_files=""
 if [[ $DAK_RUNE_BUILD_CHANNEL == stable ]]; then

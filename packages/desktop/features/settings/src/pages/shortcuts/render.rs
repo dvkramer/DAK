@@ -1,8 +1,8 @@
-use opencode_i18n::t;
-use opencode_ui::focus::FocusExt;
-use opencode_ui::keycap::{self, Size as KeycapSize, Tone as KeycapTone};
-use opencode_ui::keymap::{Section, sequence};
-use opencode_ui::palette::Pal;
+use dak_i18n::t;
+use dak_ui::focus::FocusExt;
+use dak_ui::keycap::{self, Size as KeycapSize, Tone as KeycapTone};
+use dak_ui::keymap::{Section, sequence};
+use dak_ui::palette::Pal;
 use rune::{Chord, El, KeyPlatform, TextEdit, TextStyle, Tx, col, icon, row, text};
 use rune_theme_opencode::icons as ic;
 
@@ -177,9 +177,9 @@ fn filter_section_rows<'a>(slice: &'a [Entry], filter: SearchFilter<'_>) -> Sect
             slice
                 .iter()
                 .filter(|e| {
-                    opencode_search::model_search::score(query, &[&e.title]).is_some()
+                    dak_search::model_search::score(query, &[&e.title]).is_some()
                         || e.bindings.sequences().iter().any(|seq| {
-                            opencode_search::model_search::score(query, &[&label(seq.chords())])
+                            dak_search::model_search::score(query, &[&label(seq.chords())])
                                 .is_some()
                         })
                 })
@@ -554,13 +554,13 @@ fn prepare_leader_section(
     let matched = match filter {
         SearchFilter::None => true,
         SearchFilter::Text(query) => {
-            opencode_search::model_search::score(query, &[title]).is_some()
-                || opencode_search::model_search::score(query, &[description]).is_some()
-                || opencode_search::model_search::score(query, &["leader terminal prefix"]).is_some()
+            dak_search::model_search::score(query, &[title]).is_some()
+                || dak_search::model_search::score(query, &[description]).is_some()
+                || dak_search::model_search::score(query, &["leader terminal prefix"]).is_some()
                 || (!keys.is_empty()
-                    && opencode_search::model_search::score(query, &[&keys]).is_some())
+                    && dak_search::model_search::score(query, &[&keys]).is_some())
                 || (keys.is_empty()
-                    && opencode_search::model_search::score(query, &[unassigned]).is_some())
+                    && dak_search::model_search::score(query, &[unassigned]).is_some())
         }
         SearchFilter::Chords(strokes) => chord.is_some_and(|c| {
             strokes.len() == 1 && chord_matches(strokes[0], c, KeyPlatform::current())

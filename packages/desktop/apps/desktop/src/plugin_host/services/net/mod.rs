@@ -8,8 +8,8 @@ mod response;
 use std::rc::Rc;
 use std::time::Duration;
 
-use opencode_plugin_runtime::bindings::{TypedCompleter, services::{http as http_binding, server as server_binding}};
-use opencode_plugin_spec as spec;
+use dak_plugin_runtime::bindings::{TypedCompleter, services::{http as http_binding, server as server_binding}};
+use dak_plugin_spec as spec;
 
 use super::{Completer, Data, DirectArgs, HostCtx, JsError, JsResult, Val, arg_str, arg_val, async_method, spec_half};
 use crate::App;
@@ -43,7 +43,7 @@ pub(super) fn relative_path(path: String, directory: String) -> JsResult<Option<
     let verified = super::with_app("Workspace.Relative", |app| {
         #[cfg(not(target_arch = "wasm32"))]
         if app.can_reveal_outside() && app.live() {
-            let abs = opencode_kit::path::absolute(&directory, &rel);
+            let abs = dak_kit::path::absolute(&directory, &rel);
             return Ok(browser_policy::verify_within_root(&abs, &directory, false).is_some());
         }
         let _ = app;
@@ -95,7 +95,7 @@ fn decode_server_opts(
         None
     } else {
         Some(
-            opencode_plugin_runtime::js::decode_data(&Data::from_val(ctx, options))
+            dak_plugin_runtime::js::decode_data(&Data::from_val(ctx, options))
                 .map_err(|e| JsError::runtime(format!("ServerRequestOptions: {e}")))?,
         )
     };
@@ -106,7 +106,7 @@ fn dispatch_server(
     app_half: bool,
     explicit_server: Option<String>,
     path: String,
-    work: impl FnOnce(&opencode_kit::client::Server, String) + Send + 'static,
+    work: impl FnOnce(&dak_kit::client::Server, String) + Send + 'static,
     on_unavailable: impl FnOnce(String),
 ) -> JsResult<()> {
     let path = if explicit_server.is_none() && app_half && !path.starts_with("local:") {
@@ -302,7 +302,7 @@ pub(super) fn save_download_spec(
 ) {
     let persists = cx::with_app(App::persists).unwrap_or(false);
     let saved = if persists {
-        opencode_kit::client::save_download(&name, &content)
+        dak_kit::client::save_download(&name, &content)
     } else {
         Err("This window doesn't save files".to_owned())
     };

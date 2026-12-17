@@ -32,7 +32,7 @@ pub use labels::{Label, label};
 pub use view::{group, group_disclosure_key, group_step_path};
 pub(crate) use view::planned_group;
 
-use opencode_kit::model::{Assistant, Attachment, Notice, Part, ProseText, ReasoningText, ToolFileSummary, ToolPayload, ToolStatus, ToolSummary};
+use dak_kit::model::{Assistant, Attachment, Notice, Part, ProseText, ReasoningText, ToolFileSummary, ToolPayload, ToolStatus, ToolSummary};
 
 use crate::activity::{events, rules};
 use crate::detail::{Category, Detail, Placement};
@@ -125,8 +125,8 @@ pub struct Loc {
 }
 
 impl Loc {
-    pub fn step<'a>(self, messages: &'a [opencode_kit::model::Message], script_diffs: bool) -> Option<Step<'a>> {
-        use opencode_kit::model::Message;
+    pub fn step<'a>(self, messages: &'a [dak_kit::model::Message], script_diffs: bool) -> Option<Step<'a>> {
+        use dak_kit::model::Message;
         let m = messages.get(self.entry as usize)?;
         if self.kind == LocKind::Notice {
             return match m {
@@ -274,7 +274,7 @@ impl<'a, 'd> GroupAccum<'a, 'd> {
         let failed = rules::failed_summary(t.name, t.status, sum);
         // Claimed results replace standalone notices, even when the Tools group is hidden.
         let placement = if t.name == "wait" {
-            let claimed = *t.status == ToolStatus::Completed && sum.wait_output() != opencode_kit::model::WaitOutput::StatusOnly;
+            let claimed = *t.status == ToolStatus::Completed && sum.wait_output() != dak_kit::model::WaitOutput::StatusOnly;
             if !claimed && !failed { return; }
             Placement::Separate
         } else {
@@ -354,7 +354,7 @@ pub(crate) fn step_halted(a: &Assistant) -> bool {
 /// Whether the active run at the end of `messages` ends in thoughts (`projection.ts`'s `quietTail`
 /// and `trailingThoughts`): its last part since the last `Idle` marker is a thought, with only empty
 /// words or hidden notices/calls after it.
-pub fn ends_in_thought(messages: &[opencode_kit::model::Message], detail: &Detail, executing: bool) -> bool {
+pub fn ends_in_thought(messages: &[dak_kit::model::Message], detail: &Detail, executing: bool) -> bool {
     crate::working::walk_trailing_thoughts(messages, detail, executing, |_, _, _, _| false)
 }
 
@@ -689,7 +689,7 @@ fn commentary(entries: &[Entry], settled: bool) -> Vec<(usize, usize)> {
 /// commentary keeps its last as the answer, so an interrupted or tool-ending run still leaves
 /// something to read.
 fn run_commentary(entries: &[Entry], run: std::ops::Range<usize>, settled: bool, out: &mut Vec<(usize, usize)>) {
-    use opencode_kit::model::TextPhase;
+    use dak_kit::model::TextPhase;
     let parts = || entries[run.clone()].iter().zip(run.clone()).flat_map(|(e, mi)| {
         let step = match e {
             Entry::Step(a) => Some(*a),
@@ -728,7 +728,7 @@ fn run_commentary(entries: &[Entry], run: std::ops::Range<usize>, settled: bool,
 
 /// A tool's name in a group's label (`toolTitle`).
 pub fn tool_title(name: &str) -> &str {
-    use opencode_i18n::t;
+    use dak_i18n::t;
     match name {
         "read" => t!("ui.tool.read"),
         "list" => t!("ui.tool.list"),
@@ -753,7 +753,7 @@ pub fn tool_title(name: &str) -> &str {
 /// How long something took, as Desktop counts it (`ui.message.duration.*`): "3s",
 /// "1m 5s", "1h 2m".
 pub fn elapsed(ms: i64) -> String {
-    use opencode_i18n::{integer, t};
+    use dak_i18n::{integer, t};
     let total = (ms / 1000).max(0);
     if total < 60 {
         return t!("ui.message.duration.seconds", count = integer(total));

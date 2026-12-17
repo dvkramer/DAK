@@ -29,8 +29,8 @@ use std::cell::RefCell;
 use std::collections::BTreeMap;
 use std::time::Duration;
 
-pub use opencode_plugin_runtime::dormant::{Asleep, Record, Wait, Why};
-use opencode_plugin_runtime::dormant::{Records, RecordsEffect, RecordsEvent, contribs_of, parse_records, record_kinds};
+pub use dak_plugin_runtime::dormant::{Asleep, Record, Wait, Why};
+use dak_plugin_runtime::dormant::{Records, RecordsEffect, RecordsEvent, contribs_of, parse_records, record_kinds};
 use rune::Tx;
 
 pub(crate) use super::dormant_sweep::poll_active_sleep;
@@ -81,14 +81,14 @@ impl Dormant {
 
     /// [`Dormant::record`] of records already read ([`Dormant::ensure_read`]).
     pub fn kept(&self, id: &str, hash: &str) -> Option<&Record> {
-        let locale = opencode_i18n::locale().id();
+        let locale = dak_i18n::locale().id();
         self.records.get(id).filter(|r| r.hash == hash && r.locale == locale)
     }
 
     /// The record of built-in `id` for `hash`, in the current language.
     pub fn record(&mut self, id: &str, hash: &str) -> Option<Record> {
         self.ensure_read();
-        let locale = opencode_i18n::locale().id();
+        let locale = dak_i18n::locale().id();
         self.records.get(id).filter(|r| r.hash == hash && r.locale == locale).cloned()
     }
 
@@ -101,7 +101,7 @@ impl Dormant {
 pub(super) const RECORDS: (&str, &str) = (crate::storage::DEV, "plugins.contributions");
 
 /// `record`'s `session.panel` rows.
-fn panel_rows(record: &Record) -> impl Iterator<Item = &opencode_plugin_runtime::dormant::Entry> {
+fn panel_rows(record: &Record) -> impl Iterator<Item = &dak_plugin_runtime::dormant::Entry> {
     record.window.get("menu_items").into_iter().flatten().filter(|e| e.spec.get("menu").and_then(|v| v.as_str()) == Some("session.panel"))
 }
 
@@ -110,12 +110,12 @@ fn panel_rows(record: &Record) -> impl Iterator<Item = &opencode_plugin_runtime:
 /// plugin with no entry there needn't, nor one whose entries are all in its record: of fifteen
 /// built-ins a side panel restored on New tab started before its first frame, four have such an
 /// entry (strobe `rec_7ecdd3`, `rec_5a45c9`, `rec_2fd572`: 18.5 ms of plugin starts).
-fn is_new_tab_slot(e: &opencode_plugin_runtime::dormant::Entry) -> bool {
+fn is_new_tab_slot(e: &dak_plugin_runtime::dormant::Entry) -> bool {
     matches!(e.spec.get("at").and_then(|v| v.as_str()), Some("session.panel.new" | "session.panel.new.list"))
 }
 
 pub(super) fn launcher_needs(record: &Record) -> bool {
-    let asks = |e: &opencode_plugin_runtime::dormant::Entry, name: &str| e.fns.iter().any(|f| f == name);
+    let asks = |e: &dak_plugin_runtime::dormant::Entry, name: &str| e.fns.iter().any(|f| f == name);
     let panel = record.window.get("panels").is_some_and(|es| es.iter().any(|e| !asks(e, "list") && asks(e, "enabled") && e.spec.get("launcher").and_then(|v| v.as_bool()) != Some(false)));
     let new_tab_slot = record.window.get("slots").is_some_and(|es| es.iter().any(is_new_tab_slot));
     panel || new_tab_slot || panel_rows(record).any(|e| asks(e, "when"))
@@ -163,7 +163,7 @@ pub fn note_started(app: &mut App, i: usize) {
     let Some(hash) = super::sources::files_hash(&p.manifest.id, &p.origin, p.tier) else { return };
     let id = p.manifest.id.clone();
     let app_half = super::app_half::each(|a| (*a.half.id == *id).then(|| record_kinds(&a.half.contribs.borrow(), &["menubar_items", "mcp_tools"]))).into_iter().next().unwrap_or_default();
-    let vm = p.script().and_then(opencode_plugin_runtime::machines::LiveVm::vm_id);
+    let vm = p.script().and_then(dak_plugin_runtime::machines::LiveVm::vm_id);
     let mut signals: Vec<String> = vm
         .and_then(|v| {
             p.half.signals.borrow().get(&v).map(|m| {
@@ -175,7 +175,7 @@ pub fn note_started(app: &mut App, i: usize) {
     signals.dedup();
     let record = Record {
         hash,
-        locale: opencode_i18n::locale().id().to_owned(),
+        locale: dak_i18n::locale().id().to_owned(),
         window: record_kinds(&p.half.contribs.borrow(), &[]),
         app: app_half,
         events: p.half.events.borrow().iter().map(|(_, prefix, _, _)| prefix.clone()).collect(),

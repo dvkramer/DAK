@@ -1,7 +1,7 @@
 //! Plugin surface reaping, transient UI cleanup, card-reload adoption, and dynamic `Tier::Package`
 //! plugin removal.
 
-use opencode_plugin_runtime::machines::LiveVm;
+use dak_plugin_runtime::machines::LiveVm;
 use rune::Tx;
 
 #[cfg(not(target_arch = "wasm32"))]
@@ -45,7 +45,7 @@ pub(super) fn clear_transient_ui(
 pub(super) fn close_plugin_dialog_if(app: &mut App, pred: impl FnOnce(&str, &str) -> bool) {
     if app.plugins.dialog.as_ref().is_some_and(|d| pred(&d.plugin, &d.id)) {
         app.plugins.dialog = None;
-        opencode_kernel::AppOverlays::on_overlay_closed(app, "plugin.dialog");
+        dak_kernel::AppOverlays::on_overlay_closed(app, "plugin.dialog");
     }
 }
 

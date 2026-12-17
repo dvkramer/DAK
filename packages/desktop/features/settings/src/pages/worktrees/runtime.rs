@@ -1,7 +1,7 @@
 //! Runs the worktree deletes' machine: its effects, timers and the inventory sync.
 
-use opencode_i18n::t;
-use opencode_kit::path;
+use dak_i18n::t;
+use dak_kit::path;
 use rune::Tx;
 
 use super::COLLAPSE;

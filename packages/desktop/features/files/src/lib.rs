@@ -1,6 +1,6 @@
 //! Files panel (`packages/gui-extensions/src/file/`): workspace tree, file loading,
 //! live watching, Markdown / HTML / table / Mermaid / image / video previews, inline-code path
-//! resolution, and [`CodeViewer`](opencode_code_view::CodeViewer) integration.
+//! resolution, and [`CodeViewer`](dak_code_view::CodeViewer) integration.
 
 #![forbid(unsafe_code)]
 
@@ -34,7 +34,7 @@ pub mod watch;
 
 use std::collections::{BTreeSet, HashMap, HashSet, VecDeque};
 
-use opencode_code_view::CodeDocState;
+use dak_code_view::CodeDocState;
 use rune::{TextEdit, Waker};
 use rune_kit::{FileNode, TreeModel};
 
@@ -282,11 +282,11 @@ impl SessionFiles {
     pub(crate) fn clear_derived_previews(&mut self, path: &str) {
         if let Some(previous) = self.tables.remove(path) {
             self.table_find.forget(&previous);
-            opencode_code_view::drop_off_ui(previous);
+            dak_code_view::drop_off_ui(previous);
         }
         if let Some(previous) = self.html.remove(path) {
             self.html_find.forget(&previous);
-            opencode_code_view::drop_off_ui(previous);
+            dak_code_view::drop_off_ui(previous);
         }
     }
 
@@ -428,7 +428,7 @@ impl SessionFiles {
         let q = query.trim();
         let dir_ver = self.dir_binding.version();
         let s_stamp = search_stamp(&self.search);
-        let locale_id = opencode_i18n::locale().id();
+        let locale_id = dak_i18n::locale().id();
         if let Some(hit) = self.filtered_cache.borrow().as_ref().filter(|c| {
             c.dir_ver == dir_ver && c.search_stamp == s_stamp && c.locale_id == locale_id && c.query == q
         }) {
@@ -774,7 +774,7 @@ impl FilesPane {
     }
 
     pub fn set_waker(&mut self, waker: Waker) {
-        opencode_code_view::register_syntax_waker(waker.clone());
+        dak_code_view::register_syntax_waker(waker.clone());
         self.reads.set_waker(waker.clone());
         self.find_fetches.values().for_each(|entry| entry.fetch.set_waker(waker.clone()));
         self.waker = Some(waker);

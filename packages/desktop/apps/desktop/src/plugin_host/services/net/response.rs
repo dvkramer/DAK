@@ -1,9 +1,9 @@
 //! `Server.RequestAsync` dispatch: routes a request to the target server and settles the
 //! promise with the normalized response.
 
-use opencode_kit::model::ModelRef;
-use opencode_plugin_runtime::bindings::EncodeData as _;
-use opencode_plugin_spec as spec;
+use dak_kit::model::ModelRef;
+use dak_plugin_runtime::bindings::EncodeData as _;
+use dak_plugin_spec as spec;
 
 use std::sync::Arc;
 
@@ -213,7 +213,7 @@ fn prepare_goal_resume(app: &mut App, sid: &str, srv_id: &str) -> DispatchPlan {
 }
 
 fn apply_goal_resume_choice(
-    srv: &opencode_kit::client::Server,
+    srv: &dak_kit::client::Server,
     choice: &GoalResumeChoice,
 ) -> Result<(), String> {
     if let Some(agent) = &choice.agent {
@@ -266,7 +266,7 @@ fn goal_response_is_empty(json: Option<&serde_json::Value>) -> Option<bool> {
 
 #[allow(clippy::too_many_arguments)]
 fn finish_server_request(
-    srv: &opencode_kit::client::Server,
+    srv: &dak_kit::client::Server,
     method: &str,
     path: &str,
     body: Option<serde_json::Value>,
@@ -281,7 +281,7 @@ fn finish_server_request(
     if m == "GET" && !custom {
         let answer = srv
             .get_text_ready(path)
-            .map(|text| (opencode_kit::json::from_str::<serde_json::Value>(&text).ok(), text))
+            .map(|text| (dak_kit::json::from_str::<serde_json::Value>(&text).ok(), text))
             .map_err(|e| e.to_string());
         done.complete(match answer {
             Ok((json, text)) => map([

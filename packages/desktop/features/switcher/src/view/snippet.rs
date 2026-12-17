@@ -1,9 +1,9 @@
 //! A palette row's line of context: which full text row a session shows, and how the line draws.
 
-use opencode_i18n::t;
-use opencode_search::fulltext::{Kind as FullTextKind, Snippet};
-use opencode_ui::palette::Pal;
-use opencode_ui::style::UI_SMALL;
+use dak_i18n::t;
+use dak_search::fulltext::{Kind as FullTextKind, Snippet};
+use dak_ui::palette::Pal;
+use dak_ui::style::UI_SMALL;
 use rune::{Direction, El, Span, row, text};
 
 use super::META;
@@ -19,7 +19,7 @@ pub(super) const LINE_H: f32 = 16.0;
 /// Precomputed query folding for [`snippet`], constructed once per dialog or section pass
 /// (`None` when full-text is empty or the query is blank).
 pub(super) struct SnippetQuery {
-    fold: opencode_search::SearchFold,
+    fold: dak_search::SearchFold,
     folded: String,
 }
 
@@ -29,7 +29,7 @@ impl SnippetQuery {
         if fulltext.is_empty() || trimmed.is_empty() {
             return None;
         }
-        let fold = opencode_search::SearchFold::for_query(trimmed);
+        let fold = dak_search::SearchFold::for_query(trimmed);
         let folded = fold.fold(trimmed);
         Some(Self { fold, folded })
     }

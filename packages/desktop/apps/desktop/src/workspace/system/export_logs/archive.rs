@@ -23,7 +23,7 @@ const MAX_FILE: u64 = 10 * 1024 * 1024;
 const MAX_PERF_TRACE_BYTES: u64 = 4 * 1024 * 1024;
 /// Hard total compressed ZIP cap (`50 MiB`).
 const MAX_ARCHIVE_BYTES: u64 = 50 * 1024 * 1024;
-/// Maximum number of recent `opencode-perf-*.json` traces bundled from Downloads.
+/// Maximum number of recent `dak-perf-*.json` traces bundled from Downloads.
 const MAX_DOWNLOAD_PERF_TRACES: usize = 10;
 
 pub(super) struct ExportInputs {
@@ -261,7 +261,7 @@ fn write_zip(dest_file: File, inputs: ExportInputs) -> std::io::Result<()> {
         }
     }
 
-    // Bundle recent `opencode-perf-*.json` (`rune.perf.v1`) traces saved via the Perf Panel's
+    // Bundle recent `dak-perf-*.json` (`rune.perf.v1`) traces saved via the Perf Panel's
     // download button, validating schema/allowlist and scrubbing every string through `Redactor`.
     for (idx, trace) in perf_traces.iter().take(MAX_DOWNLOAD_PERF_TRACES).enumerate() {
         let entry_name = sanitize_perf_trace_entry(&trace.file_name, idx, &mut used_names);
@@ -468,7 +468,7 @@ pub(super) fn read_tail_capped(path: &Path, max_bytes: u64) -> std::io::Result<O
     Ok(Some((data, offset > 0)))
 }
 
-/// Opens an `opencode-perf-*.json` trace once with nofollow, reads strictly at most
+/// Opens an `dak-perf-*.json` trace once with nofollow, reads strictly at most
 /// `MAX_PERF_TRACE_BYTES`, validates `schema == "rune.perf.v1"`, filters to an explicit field
 /// allowlist, and scrubs it.
 fn read_verified_perf_trace(path: &Path, redactor: &Redactor) -> std::io::Result<Option<Vec<u8>>> {
@@ -606,7 +606,7 @@ fn collect_memory_logs(
     }
 }
 
-/// Collects recent `opencode-perf-*.json` traces from Downloads (non-recursive, newest first).
+/// Collects recent `dak-perf-*.json` traces from Downloads (non-recursive, newest first).
 fn collect_perf_traces(
     downloads: &Path,
     cutoff: i64,
@@ -633,7 +633,7 @@ fn collect_perf_traces(
             continue;
         }
         let file_name = e.file_name().to_string_lossy().into_owned();
-        if !(file_name.starts_with("opencode-perf-") && file_name.ends_with(".json")) {
+        if !(file_name.starts_with("dak-perf-") && file_name.ends_with(".json")) {
             continue;
         }
         let Ok(meta) = e.metadata() else { continue };
@@ -643,7 +643,7 @@ fn collect_perf_traces(
         }
         if meta.len() > MAX_PERF_TRACE_BYTES {
             let safe = sanitize_zip_segment(&file_name, redactor)
-                .unwrap_or_else(|| "opencode-perf-oversized.json".to_owned());
+                .unwrap_or_else(|| "dak-perf-oversized.json".to_owned());
             skipped.push(json!({
                 "file": format!("perf/traces/{safe}"),
                 "reason": "invalid_or_oversized_perf_trace",
@@ -676,15 +676,15 @@ fn sanitize_zip_entry(
     unique_zip_entry(parts.join("/"), used)
 }
 
-/// Sanitizes a `Downloads/opencode-perf-*.json` entry name: allows only clean
-/// `opencode-perf-<digits-and-dashes>.json`, replacing any other filename with a synthetic name.
+/// Sanitizes a `Downloads/dak-perf-*.json` entry name: allows only clean
+/// `dak-perf-<digits-and-dashes>.json`, replacing any other filename with a synthetic name.
 fn sanitize_perf_trace_entry(
     file_name: &str,
     idx: usize,
     used: &mut HashSet<String>,
 ) -> String {
     let safe_base = file_name
-        .strip_prefix("opencode-perf-")
+        .strip_prefix("dak-perf-")
         .and_then(|s| s.strip_suffix(".json"))
         .filter(|mid| {
             !mid.is_empty()
@@ -692,7 +692,7 @@ fn sanitize_perf_trace_entry(
                 && mid.bytes().all(|b| b.is_ascii_digit() || b == b'-')
         })
         .map_or_else(
-            || format!("opencode-perf-trace-{}.json", idx + 1),
+            || format!("dak-perf-trace-{}.json", idx + 1),
             |_| file_name.to_owned(),
         );
     unique_zip_entry(["perf/traces/", &safe_base].concat(), used)

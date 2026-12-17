@@ -6,13 +6,13 @@
 //! `retry-after` on purpose, so it is no reset time: the panel names none, persists nothing and
 //! never locks the composer.
 
-use opencode_ui::focus::FocusExt;
+use dak_ui::focus::FocusExt;
 
-use opencode_i18n::t;
-use opencode_kernel::{Feature, KernelBuilder, Slot};
-use opencode_kit::servers::ServerKey;
-use opencode_ui::palette::{Elevate as _, Pal};
-use opencode_ui::style::{UI, UI_MED, dock_w};
+use dak_i18n::t;
+use dak_kernel::{Feature, KernelBuilder, Slot};
+use dak_kit::servers::ServerKey;
+use dak_ui::palette::{Elevate as _, Pal};
+use dak_ui::style::{UI, UI_MED, dock_w};
 use rune::{El, Tx, col, row, text};
 use serde_json::Value;
 use session_view::composer::{RADIUS, composer_fill, submit_surface};

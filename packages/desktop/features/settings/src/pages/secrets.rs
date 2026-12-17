@@ -3,13 +3,13 @@
 //! supports adding, rotating, and deleting secrets via `/api/experimental/secret`, and hides
 //! itself whenever the server's `env_secrets` flag is off.
 
-use opencode_i18n::t;
-use opencode_kit::model::{EnvSecretScope, EnvSecretSummary};
-use opencode_kit::servers::ServerKey;
-use opencode_ui::palette::{Pal, kit};
-use opencode_ui::popup::PopupHost;
-use opencode_ui::secret_bar::{self, BarState, ProjectOption, ValidatedSecret};
-use opencode_ui::widgets;
+use dak_i18n::t;
+use dak_kit::model::{EnvSecretScope, EnvSecretSummary};
+use dak_kit::servers::ServerKey;
+use dak_ui::palette::{Pal, kit};
+use dak_ui::popup::PopupHost;
+use dak_ui::secret_bar::{self, BarState, ProjectOption, ValidatedSecret};
+use dak_ui::widgets;
 use rune::{El, TextStyle, Tx, col, icon, row, text};
 use rune_kit::ButtonVariant;
 use rune_theme_opencode::icons as ic;

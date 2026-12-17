@@ -11,8 +11,8 @@ use std::cell::RefCell;
 use std::collections::{HashMap, VecDeque, hash_map::DefaultHasher};
 use std::hash::{Hash, Hasher};
 
-use opencode_kit::model::{Message, Transcript};
-use opencode_kit::servers::ServerKey;
+use dak_kit::model::{Message, Transcript};
+use dak_kit::servers::ServerKey;
 use rune::machine::{Attempt, Seq};
 use rustc_hash::FxHashMap;
 
@@ -506,8 +506,8 @@ impl Starts {
     /// The pending session's status line (`viewNewSessionStart`).
     pub fn status(&self, session: &str) -> Option<&'static str> {
         match &self.starts.get(session)?.1 {
-            Start::Worktree { .. } => Some(opencode_i18n::t!("session.new.worktree.creating")),
-            Start::Mcp { .. } | Start::Creating { .. } => Some(opencode_i18n::t!("session.new.starting")),
+            Start::Worktree { .. } => Some(dak_i18n::t!("session.new.worktree.creating")),
+            Start::Mcp { .. } | Start::Creating { .. } => Some(dak_i18n::t!("session.new.starting")),
         }
     }
 
@@ -549,7 +549,7 @@ impl Starts {
                 Ok(directory) => self.prepare(session, server, attempt, draft, held, directory, true, Vec::new(), now),
                 // No worktree: the draft comes back in the folder its session showed in.
                 Err(message) => {
-                    let why = Why::Failed { title: opencode_i18n::t!("prompt.toast.worktreeCreateFailed.title"), message };
+                    let why = Why::Failed { title: dak_i18n::t!("prompt.toast.worktreeCreateFailed.title"), message };
                     vec![Effect::Rollback { directory: String::new(), draft, held: Some(held), worktree: false, why }]
                 }
             },
@@ -625,8 +625,8 @@ impl Starts {
             // A phase's time only ends that phase; a later phase has its own.
             (Some((server, start)), Event::Tick { now }) if now + 1e-9 >= start.due() => {
                 let title = match &start {
-                    Start::Worktree { .. } => opencode_i18n::t!("prompt.toast.worktreeCreateFailed.title"),
-                    Start::Mcp { .. } => opencode_i18n::t!("session.summary.mcp.prepareFailed"),
+                    Start::Worktree { .. } => dak_i18n::t!("prompt.toast.worktreeCreateFailed.title"),
+                    Start::Mcp { .. } => dak_i18n::t!("session.summary.mcp.prepareFailed"),
                     Start::Creating { .. } => { self.note_awaiting_ack(session, server, AwaitingAck::Cancelled); FAILED }
                 };
                 vec![start.into_rollback(Why::TimedOut { title })]

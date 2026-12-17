@@ -7,9 +7,9 @@
 //! goes and the next queued request (or the composer with its draft) takes its place
 //! (`permission-machine.ts`).
 
-use opencode_i18n::t;
-use opencode_kit::model::Pending;
-use opencode_ui::focus::split_half;
+use dak_i18n::t;
+use dak_kit::model::Pending;
+use dak_ui::focus::split_half;
 use rune::{Direction, El, TextStyle, Tx, col, el, icon, row, text};
 use rune_theme_opencode::icons as ic;
 
@@ -95,22 +95,22 @@ pub fn step(state: &mut QueueState, event: QueueEvent<'_>) -> bool {
 /// Desktop has none for `shell` (its key is still `bash`), so a command shows the tool's name.
 pub fn description(action: &str) -> Option<&'static str> {
     Some(match action {
-        "read" => opencode_i18n::t!("settings.permissions.tool.read.description"),
-        "edit" => opencode_i18n::t!("settings.permissions.tool.edit.description"),
-        "glob" => opencode_i18n::t!("settings.permissions.tool.glob.description"),
-        "grep" => opencode_i18n::t!("settings.permissions.tool.grep.description"),
-        "list" => opencode_i18n::t!("settings.permissions.tool.list.description"),
-        "bash" => opencode_i18n::t!("settings.permissions.tool.bash.description"),
-        "task" => opencode_i18n::t!("settings.permissions.tool.task.description"),
-        "skill" => opencode_i18n::t!("settings.permissions.tool.skill.description"),
-        "lsp" => opencode_i18n::t!("settings.permissions.tool.lsp.description"),
-        "todowrite" => opencode_i18n::t!("settings.permissions.tool.todowrite.description"),
-        "webfetch" => opencode_i18n::t!("settings.permissions.tool.webfetch.description"),
-        "websearch" => opencode_i18n::t!("settings.permissions.tool.websearch.description"),
+        "read" => dak_i18n::t!("settings.permissions.tool.read.description"),
+        "edit" => dak_i18n::t!("settings.permissions.tool.edit.description"),
+        "glob" => dak_i18n::t!("settings.permissions.tool.glob.description"),
+        "grep" => dak_i18n::t!("settings.permissions.tool.grep.description"),
+        "list" => dak_i18n::t!("settings.permissions.tool.list.description"),
+        "bash" => dak_i18n::t!("settings.permissions.tool.bash.description"),
+        "task" => dak_i18n::t!("settings.permissions.tool.task.description"),
+        "skill" => dak_i18n::t!("settings.permissions.tool.skill.description"),
+        "lsp" => dak_i18n::t!("settings.permissions.tool.lsp.description"),
+        "todowrite" => dak_i18n::t!("settings.permissions.tool.todowrite.description"),
+        "webfetch" => dak_i18n::t!("settings.permissions.tool.webfetch.description"),
+        "websearch" => dak_i18n::t!("settings.permissions.tool.websearch.description"),
         "external_directory" => {
-            opencode_i18n::t!("settings.permissions.tool.external_directory.description")
+            dak_i18n::t!("settings.permissions.tool.external_directory.description")
         }
-        "doom_loop" => opencode_i18n::t!("settings.permissions.tool.doom_loop.description"),
+        "doom_loop" => dak_i18n::t!("settings.permissions.tool.doom_loop.description"),
         _ => return None,
     })
 }
@@ -349,7 +349,7 @@ pub fn origin<S: DockHost>(s: &S, request_session: &str) -> Option<String> {
     Some(
         s.dock_session_label(request_session)
             .filter(|label| !label.trim().is_empty())
-            .unwrap_or_else(|| opencode_i18n::t!("rune.session.chip.subagent").to_owned()),
+            .unwrap_or_else(|| dak_i18n::t!("rune.session.chip.subagent").to_owned()),
     )
 }
 
@@ -395,7 +395,7 @@ fn permission_card_frame(
     fade: rune::Transition,
 ) -> El {
     let queue_counter = (total > 1)
-        .then(|| opencode_i18n::t!("rune.permission.queue", current = 1, total = total));
+        .then(|| dak_i18n::t!("rune.permission.queue", current = 1, total = total));
     let mut prompt = row()
         .key("permission-prompt")
         .grow(1.0)

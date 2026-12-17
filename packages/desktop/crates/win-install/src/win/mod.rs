@@ -337,7 +337,7 @@ fn write_opencode_fallback() -> Option<(PathBuf, bool)> {
                 .is_ok();
         return Some((exe, ok));
     }
-    let official = opencode_desktop()?;
+    let official = dak_desktop()?;
     let key = CURRENT_USER.create(&path).ok()?;
     let ok = key.set_string("", format!("URL:{DAK_SCHEME}")).is_ok()
         && key.set_string("URL Protocol", "").is_ok()
@@ -417,7 +417,7 @@ fn hand_back_opencode() -> Option<String> {
     })
 }
 
-fn opencode_desktop() -> Option<PathBuf> {
+fn dak_desktop() -> Option<PathBuf> {
     let uninstall = CURRENT_USER.open(ru::UNINSTALL_KEY).ok()?;
     let rank = |exe: &Path| {
         let name = exe.file_name()?.to_str()?;

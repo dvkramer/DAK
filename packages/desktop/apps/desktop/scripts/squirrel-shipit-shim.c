@@ -4,12 +4,12 @@
 //    Minimal dynamic library stub for `Contents/Frameworks/Squirrel.framework/Versions/A/Squirrel`.
 //
 // 2. `-DLEGACY_MACOS_EXE_TRAMPOLINE -DDAK_LEGACY_TRAMPOLINE_TARGET="\"OpenCode Dev\""`:
-//    Signed regular-file Mach-O exec trampoline at `Contents/MacOS/opencode-desktop` for dev-channel
-//    installs migrating off Rune builds that shipped `CFBundleExecutable = opencode-desktop` (e.g.
+//    Signed regular-file Mach-O exec trampoline at `Contents/MacOS/dak-desktop` for dev-channel
+//    installs migrating off Rune builds that shipped `CFBundleExecutable = dak-desktop` (e.g.
 //    0.0.0-dev-1450). Pinned `rune-update` inspects `staged_app.join(&self.exe_rel)` as a regular
-//    non-symlink file and spawns it with `--apply-update ... --exe-rel Contents/MacOS/opencode-desktop`.
+//    non-symlink file and spawns it with `--apply-update ... --exe-rel Contents/MacOS/dak-desktop`.
 //    This trampoline resolves its own canonical enclosing `.app` bundle, rewrites only the legacy
-//    `--exe-rel Contents/MacOS/opencode-desktop` flag before `--` when `argv[1] == "--apply-update"`,
+//    `--exe-rel Contents/MacOS/dak-desktop` flag before `--` when `argv[1] == "--apply-update"`,
 //    and `execv`s the sibling `Contents/MacOS/<target>` binary preserving PID, env, and fds.
 //
 // 3. Default (no macro): `Squirrel.framework/Versions/A/Resources/ShipIt` relaunch shim for macOS 11+.
@@ -50,9 +50,9 @@ static int is_apply_value_flag(const char *flag) {
 }
 
 int main(int argc, char **argv) {
-    static const char kSelfSuffix[] = "/Contents/MacOS/opencode-desktop";
+    static const char kSelfSuffix[] = "/Contents/MacOS/dak-desktop";
     static const char kMacOsDir[] = "/Contents/MacOS/";
-    static const char kLegacyExeRel[] = "Contents/MacOS/opencode-desktop";
+    static const char kLegacyExeRel[] = "Contents/MacOS/dak-desktop";
     static const char kAppExt[] = ".app";
     static const char kTargetName[] = DAK_LEGACY_TRAMPOLINE_TARGET;
     static char kNewExeRel[] = "Contents/MacOS/" DAK_LEGACY_TRAMPOLINE_TARGET;

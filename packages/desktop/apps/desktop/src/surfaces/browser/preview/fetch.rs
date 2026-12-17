@@ -10,8 +10,8 @@ use browser_pane::policy::preview::{
     preview_path_valid, root_is_windows, sanitize_response_mime,
 };
 use browser_pane::{PreviewFetchRequest, PreviewKindTag, PreviewResponder, PreviewSpec};
-use opencode_kit::client::PreviewAbort;
-use opencode_servers::ServerKey;
+use dak_kit::client::PreviewAbort;
+use dak_servers::ServerKey;
 
 use super::PreviewTabBinding;
 use crate::App;
@@ -19,7 +19,7 @@ use crate::surfaces::browser::preview_pool::PreviewFetchPool;
 
 struct BoundFetch {
     server_id: String,
-    server: opencode_kit::client::Server,
+    server: dak_kit::client::Server,
     generation: u64,
     alive: Arc<AtomicBool>,
     abort: PreviewAbort,
@@ -71,7 +71,7 @@ impl App {
         }
     }
 
-    fn insert_preview_binding(&mut self, tab_id: u64, server_key: ServerKey, server: opencode_kit::client::Server) {
+    fn insert_preview_binding(&mut self, tab_id: u64, server_key: ServerKey, server: dak_kit::client::Server) {
         self.workspace_panes.browser.next_preview_gen =
             self.workspace_panes.browser.next_preview_gen.wrapping_add(1).max(1);
         let generation = self.workspace_panes.browser.next_preview_gen;
@@ -236,7 +236,7 @@ fn dispatch_preview_fetch(
                     return reject_head(&responder, req.req_id, 403);
                 }
                 let encoded = encode_rel_path(&decoded_rel);
-                let query = opencode_kit::integration::location_query(Some(&root));
+                let query = dak_kit::integration::location_query(Some(&root));
                 (
                     ["/api/fs/read/", encoded.as_str(), query.as_str()].concat(),
                     MAX_PREVIEW_FILE_BYTES.max(HOST_MAX_PREVIEW_FILE_BYTES),

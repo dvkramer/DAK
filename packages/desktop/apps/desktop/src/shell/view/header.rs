@@ -7,7 +7,7 @@ use super::header_fit::{HeaderFit, Measured};
 use super::narrow::text_w;
 use super::*;
 use crate::session_menu::{Spot, Target};
-use opencode_i18n::t;
+use dak_i18n::t;
 
 /// A crumb's `/` (`Slash`): the neighbouring 13 pt text's size. Its `font-weight:
 /// var(--font-weight-normal)` names a variable Desktop never sets, so it inherits the page's 440.
@@ -100,7 +100,7 @@ impl FitLru {
     }
 }
 
-pub(crate) static HEADER_FIT: opencode_kernel::Slot<Cell<FitLru>> = opencode_kernel::Slot::new();
+pub(crate) static HEADER_FIT: dak_kernel::Slot<Cell<FitLru>> = dak_kernel::Slot::new();
 
 fn ancestors<'a>(s: &'a App, info: &'a SessionInfo) -> Vec<&'a SessionInfo> {
     let mut trail = Vec::new();
@@ -174,7 +174,7 @@ fn header_info_hash(s: &App, i: &SessionInfo) -> u64 {
                 s.kernel.slots.cell_id(&crate::new_worktree::NEW_WORKTREE),
                 s.kernel.slots.version(&crate::new_worktree::NEW_WORKTREE),
             ),
-            opencode_kit::model::project_sandboxes_version(),
+            dak_kit::model::project_sandboxes_version(),
         )
             .hash(&mut dh);
         (FitLru::key_of(server.as_str(), &i.id), dh.finish().max(1))
@@ -249,11 +249,11 @@ pub(super) fn header_with_context(
     let launch = info.is_some_and(|i| launching(s, i));
     let inputs = (
         (p.theme, p.generation, p.dark),
-        opencode_i18n::locale().id(),
+        dak_i18n::locale().id(),
         rune::text::font_epoch(),
         (c.sidebar_header(), c.lights_end.to_bits(), s.narrow()),
         (session_view::style::touch_controls(), session_view::style::settled_software(), launch),
-        opencode_kit::model::project_sandboxes_version(),
+        dak_kit::model::project_sandboxes_version(),
         s.kernel.slots.version(&crate::new_worktree::NEW_WORKTREE),
         crate::servers::runtime::active_server_semantic_stamp(s),
         info.map(|i| header_info_hash(s, i)),
@@ -307,7 +307,7 @@ fn header_in_with_toggle(
     let find_el = crate::find::bar(s, p);
     let dir = info.map(|i| s.queue.starts.directory(&i.id).unwrap_or(&i.directory));
     let project = info.and_then(|i| s.project_for_session_in(i, dir.unwrap_or(&i.directory)));
-    let proj = dir.filter(|d| !opencode_kit::path::is_scratch(d)).map(|d| super::project_or_dir(project, d));
+    let proj = dir.filter(|d| !dak_kit::path::is_scratch(d)).map(|d| super::project_or_dir(project, d));
     let trail = info.map(|i| ancestors(s, i)).unwrap_or_default();
     let worktree = info.filter(|i| i.parent.is_none()).and(dir).and_then(|d| super::location::worktree_name(s, project, d));
     let actions_ctx = header_actions_ctx(s, reserve_side, inset_end, status_el.is_some(), find_el.is_some());
@@ -480,7 +480,7 @@ fn header_actions_ctx(s: &App, reserve_side: bool, inset_end: f32, has_status: b
     let c = super::chrome::chrome();
     let mut h = rustc_hash::FxHasher::default();
     (
-        opencode_i18n::locale().id(),
+        dak_i18n::locale().id(),
         session_view::scroller::device_scale().to_bits(),
         rune::text::font_epoch(),
         c.sidebar_header(),
@@ -540,7 +540,7 @@ fn fit(
             subagent_running,
             proj,
             worktree,
-            opencode_ui::readability::stamp(),
+            dak_ui::readability::stamp(),
             rune::text::font_epoch(),
         )
             .hash(&mut h);
@@ -630,7 +630,7 @@ fn fit(
 /// and its 4 padding each side, the ⋯ button, a subagent's working ring, and the section's gaps
 /// (the header gap after them counts as one).
 fn title_width(info: &SessionInfo, subagent_running: bool) -> f32 {
-    let title_cow = opencode_ui::style::single_line_title(&info.title, t!("rune.session.untitled"));
+    let title_cow = dak_ui::style::single_line_title(&info.title, t!("rune.session.untitled"));
     let title = text_w(title_cow.as_ref(), CRUMB) + 8.0;
     let root = info.parent.is_none();
     // A root session's `•••` button, 28 wide.

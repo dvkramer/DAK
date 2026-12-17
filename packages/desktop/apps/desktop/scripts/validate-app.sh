@@ -28,7 +28,7 @@ case "$channel" in
     ;;
   beta)
     default_name="OpenCode (Rune) Beta"
-    default_exe=opencode-desktop
+    default_exe=dak-desktop
     default_id=anomaly.opencode-rune.beta
     default_scheme=opencode-rune-beta
     default_squirrel=0
@@ -36,7 +36,7 @@ case "$channel" in
     ;;
   *)
     default_name="OpenCode Dev"
-    default_exe=opencode-desktop
+    default_exe=dak-desktop
     default_id=ai.opencode.desktop.local
     default_scheme=opencode-local
     default_squirrel=0
@@ -118,15 +118,15 @@ if [ -d "$squirrel_fw" ]; then
   rm -rf "$shipit_probe_dir"
   [ "$probe_rc" -eq 1 ] || fail "Squirrel.framework ShipIt untrusted-path probe exited $probe_rc (expected 1)"
 fi
-legacy_exe="$bundle/Contents/MacOS/opencode-desktop"
-if [ "$expect_legacy_trampoline" = 1 ] && [ "$expected_exe" != opencode-desktop ]; then
-  [ -f "$legacy_exe" ] && [ ! -L "$legacy_exe" ] && [ -x "$legacy_exe" ] || fail "legacy opencode-desktop trampoline is missing or a symlink"
-  [ "$(lipo -archs "$legacy_exe")" = "$(uname -m)" ] || fail "legacy opencode-desktop trampoline does not match the native verify runner"
+legacy_exe="$bundle/Contents/MacOS/dak-desktop"
+if [ "$expect_legacy_trampoline" = 1 ] && [ "$expected_exe" != dak-desktop ]; then
+  [ -f "$legacy_exe" ] && [ ! -L "$legacy_exe" ] && [ -x "$legacy_exe" ] || fail "legacy dak-desktop trampoline is missing or a symlink"
+  [ "$(lipo -archs "$legacy_exe")" = "$(uname -m)" ] || fail "legacy dak-desktop trampoline does not match the native verify runner"
   legacy_sig=$(codesign -d --verbose=4 "$legacy_exe" 2>&1)
-  printf '%s\n' "$legacy_sig" | grep -Fq "TeamIdentifier=$team_id" || fail "legacy opencode-desktop trampoline is not signed by the app's team"
-  printf '%s\n' "$legacy_sig" | grep -Fq 'Authority=Developer ID Application:' || fail "legacy opencode-desktop trampoline is not signed for Developer ID distribution"
-  printf '%s\n' "$legacy_sig" | grep -Eq 'flags=.*runtime' || fail "legacy opencode-desktop trampoline is not signed with the hardened runtime"
-  [ "$("$legacy_exe" --version)" = "opencode-rune $version ($channel)" ] || fail "legacy opencode-desktop trampoline --version did not forward to $expected_exe"
+  printf '%s\n' "$legacy_sig" | grep -Fq "TeamIdentifier=$team_id" || fail "legacy dak-desktop trampoline is not signed by the app's team"
+  printf '%s\n' "$legacy_sig" | grep -Fq 'Authority=Developer ID Application:' || fail "legacy dak-desktop trampoline is not signed for Developer ID distribution"
+  printf '%s\n' "$legacy_sig" | grep -Eq 'flags=.*runtime' || fail "legacy dak-desktop trampoline is not signed with the hardened runtime"
+  [ "$("$legacy_exe" --version)" = "opencode-rune $version ($channel)" ] || fail "legacy dak-desktop trampoline --version did not forward to $expected_exe"
 fi
 # Bundled opencode-cli, when this build ships one: arch matches and signed by the app's team.
 cli="$bundle/Contents/Resources/opencode-cli"

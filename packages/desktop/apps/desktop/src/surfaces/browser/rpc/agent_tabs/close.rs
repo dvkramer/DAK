@@ -6,7 +6,7 @@ use browser_pane::{
     BrowserHost, BrowserTab, ContextKind, DownloadState, PermissionKind, SiteSetting, TabDriver,
     destination_origin,
 };
-use opencode_kit::servers::ServerKey;
+use dak_kit::servers::ServerKey;
 use rune::{Tracked, Tx};
 
 use super::super::BROWSER_RPC;

@@ -11,7 +11,7 @@
 use std::cell::Cell;
 use std::collections::HashSet;
 
-use opencode_kit::servers::ServerKey;
+use dak_kit::servers::ServerKey;
 use rune::{Tracked, WakeKey};
 
 use super::keep::{
@@ -517,9 +517,9 @@ fn execute_slice(
                 );
             }
             if !ran_user_retain {
-                opencode_kit::model::prune_interners();
+                dak_kit::model::prune_interners();
             }
-            opencode_kit::model::release_tls_zstd_contexts();
+            dak_kit::model::release_tls_zstd_contexts();
             let due = now + SLICE_GAP_SECS;
             (MaintenanceSlice::QuietTailCleanups { pace: next_pace(now) }, Some(due))
         }

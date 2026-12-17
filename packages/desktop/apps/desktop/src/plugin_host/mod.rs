@@ -1,5 +1,5 @@
 //! `PluginHost`: plugins as PsychoScript (CommonJS JavaScript) source and a `plugin.toml` against
-//! the engine-agnostic contract (`opencode-plugin-spec`), run on `rune-psychoscript`, one VM per plugin half.
+//! the engine-agnostic contract (`dak-plugin-spec`), run on `rune-psychoscript`, one VM per plugin half.
 //!
 //! - **Two hosts.** A window's [`PluginHost`] (`WindowPluginHost`) runs every plugin's window
 //!   half, `init.js`; the process's `AppPluginHost` ([`app_half`]) runs each `app.js` once,
@@ -15,7 +15,7 @@
 //!   version, its props, the theme and a stamp of what it read last time ([`cx::Dep`]); an
 //!   unchanged frame enters no VM.
 //! - **Host-kept state** ([`bridge::shared`]): each plugin's stores, what the app knows that
-//!   plugins ask about, and their images; processes (`opencode_plugin_runtime::process`) and background work ([`tasks`])
+//!   plugins ask about, and their images; processes (`dak_plugin_runtime::process`) and background work ([`tasks`])
 //!   off the app's thread; icons and strings interned for Rune's `&'static` data ([`icons`]).
 
 pub mod aux_windows;
@@ -27,7 +27,7 @@ mod scopes;
 pub mod services;
 pub(crate) mod ui;
 
-pub use opencode_plugin_runtime::{catalogs, flyout, icons, images, machines, tasks};
+pub use dak_plugin_runtime::{catalogs, flyout, icons, images, machines, tasks};
 
 pub use bridge::{commands, console, cx, project_request, requests, server_sources, servers, stores};
 pub(crate) use bridge::contrib;
@@ -255,7 +255,7 @@ pub struct PluginHost {
     /// Last idle/bucketed `app.side_width(laid_w)` across active horizontal divider drags for `Dep::SideWidth`.
     pub(crate) drag_side_width: Cell<Option<f32>>,
     /// In-flight MCP tool calls owned by this window's plugin VMs, with their deadlines.
-    pub(crate) mcp_calls: RefCell<HashMap<u64, (opencode_kit::client_mcp::McpCall, rune::time::Instant)>>,
+    pub(crate) mcp_calls: RefCell<HashMap<u64, (dak_kit::client_mcp::McpCall, rune::time::Instant)>>,
     /// Next MCP tool call id for this window.
     pub(crate) next_mcp_call: Cell<u64>,
     /// Server events plugins listen for, waiting for the next poll: `(server_id, ty, data)`.
@@ -483,16 +483,16 @@ fn has_running_listener(app: &App, ty: &str) -> bool {
 pub(crate) fn drop_arc_value_off_ui(val: std::sync::Arc<serde_json::Value>) {
     const LARGE_VALUE_DROP_BYTES: usize = 16 * 1024;
     if let Some(inner) = std::sync::Arc::into_inner(val)
-        && opencode_kit::json::value_heap_bytes_capped(&inner, LARGE_VALUE_DROP_BYTES)
+        && dak_kit::json::value_heap_bytes_capped(&inner, LARGE_VALUE_DROP_BYTES)
             >= LARGE_VALUE_DROP_BYTES
     {
-        opencode_ui::drop_off_ui(inner);
+        dak_ui::drop_off_ui(inner);
     }
 }
 
 #[inline]
-fn server_id_str(key: &opencode_kit::servers::ServerKey) -> &str {
-    if key.is_sidecar() { opencode_kit::servers::ServerScope::LOCAL } else { key.as_str() }
+fn server_id_str(key: &dak_kit::servers::ServerKey) -> &str {
+    if key.is_sidecar() { dak_kit::servers::ServerScope::LOCAL } else { key.as_str() }
 }
 
 /// Whether a currently running plugin registered a matching listener for `ty` on the checked-out

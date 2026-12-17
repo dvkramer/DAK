@@ -6,7 +6,7 @@ use rune_kit::shell::TabOrientation;
 
 use super::*;
 use crate::layout_state::SidebarPeekState;
-use opencode_i18n::t;
+use dak_i18n::t;
 
 mod dock;
 pub(crate) mod list_stamp;
@@ -88,7 +88,7 @@ pub(super) fn action_row(p: &Pal, key: &str, glyph: &'static Icon, label: &str, 
                     .a11y_hidden()
                     .group_opacity(0.0, 1.0)
                     .child(row().grow(1.0).min_w(0.0).h(28.0).center_y().child(name()))
-                    .child(row().key("hint").h(28.0).center_y().child(opencode_ui::keycap::chord(p, &keys, opencode_ui::keycap::Size::Md, opencode_ui::keycap::Tone::Selected))),
+                    .child(row().key("hint").h(28.0).center_y().child(dak_ui::keycap::chord(p, &keys, dak_ui::keycap::Size::Md, dak_ui::keycap::Tone::Selected))),
             ),
     )
 }
@@ -117,7 +117,7 @@ pub(crate) fn sidebar(s: &App, p: &Pal) -> El {
     // Past the window's start: closed, or a peek sliding away. Under Reduce Motion a peek fades
     // where it is instead.
     let away = !open && !peek.open();
-    let rtl = opencode_i18n::direction() == opencode_i18n::Direction::Rtl;
+    let rtl = dak_i18n::direction() == dak_i18n::Direction::Rtl;
     let surface = w + if peek_shown { GAP_ROOM } else { 0.0 };
     // Keep the dock's trailing edge on the split, including mid-reversal. A peek instead
     // pins to the window's start and stays there as the dock opens underneath it.
@@ -244,7 +244,7 @@ impl Default for SidebarLive {
 }
 
 /// Kernel slot owning this window's live sidebar resize handles (keeps `App` field count flat).
-pub(crate) static SIDEBAR_LIVE: opencode_kernel::Slot<SidebarLive> = opencode_kernel::Slot::new();
+pub(crate) static SIDEBAR_LIVE: dak_kernel::Slot<SidebarLive> = dak_kernel::Slot::new();
 
 /// Effective sidebar width: active interior-mutable drag width while dragging, else `*s.sidebar_w`.
 pub(crate) fn effective_w(s: &App) -> f32 {
@@ -285,7 +285,7 @@ pub(super) fn region_inputs(s: &App, p: &Pal) -> impl std::hash::Hash {
     (
         (p.theme, p.generation, p.dark),
         chrome(),
-        opencode_i18n::locale().id(),
+        dak_i18n::locale().id(),
         crate::plugin_host::sidebar_surfaces_version(s, chrome().layout != crate::layout_state::TabLayout::Horizontal),
         crate::plugin_host::ui::tooltip::slot_version_any(s, &["slot:sidebar.header:", "slot:sidebar.section:", "slot:sidebar.footer:", "titlebar:"]),
         crate::keymap::overrides::version(),
@@ -299,7 +299,7 @@ pub(super) fn region_inputs(s: &App, p: &Pal) -> impl std::hash::Hash {
             crate::servers::runtime::sidecar_stamp(),
             crate::plugin_host::server_sources::version(),
             crate::projects::home::store_version(),
-            opencode_kit::model::project_sandboxes_version(),
+            dak_kit::model::project_sandboxes_version(),
         ),
         // Action-row active states read untracked so `sidebar-contents` avoids a direct `&*s.route`
         // subscription across Session A -> Session B switches while still updating on Automations.
@@ -310,7 +310,7 @@ pub(super) fn region_inputs(s: &App, p: &Pal) -> impl std::hash::Hash {
         // Native gutters are measured after layout, outside Tracked state. A list must
         // rebuild once when its scrollbar appears/disappears, even if its rows are unchanged.
         [crate::shell::navigation::list::SCROLL_KEY, "plugin-sidebar-footer-scroll"]
-            .map(|key| opencode_ui::scroller::gutter(key) > 0.0),
+            .map(|key| dak_ui::scroller::gutter(key) > 0.0),
     )
 }
 
@@ -332,8 +332,8 @@ fn contents(s: &App, p: &Pal, top: f32, peek_shown: bool, inputs: impl std::hash
         let automations_open = *route == Route::Automations && !settings_open;
         let home = *route == Route::Home && *rune::Tracked::untracked(&s.gestures.home_open) && !settings_open;
         let actions_inputs = (
-            (p.theme, p.generation, p.dark, p.forced, p.readable, opencode_ui::readability::stamp()),
-            opencode_i18n::locale().id(),
+            (p.theme, p.generation, p.dark, p.forced, p.readable, dak_ui::readability::stamp()),
+            dak_i18n::locale().id(),
             session_view::scroller::device_scale().to_bits(),
             crate::keymap::overrides::version(),
             (home, automations_open, settings_open),
@@ -413,8 +413,8 @@ fn native_header(s: &App, p: &Pal, lights_end: f32, header_slots: Vec<El>) -> El
         return build_row(Some(header_slots)).key("sidebar-header");
     }
     let inputs = (
-        (p.theme, p.generation, p.dark, p.forced, p.readable, opencode_ui::readability::stamp()),
-        opencode_i18n::locale().id(), lights_end.to_bits(), session_view::scroller::device_scale().to_bits(),
+        (p.theme, p.generation, p.dark, p.forced, p.readable, dak_ui::readability::stamp()),
+        dak_i18n::locale().id(), lights_end.to_bits(), session_view::scroller::device_scale().to_bits(),
     );
     rune::region_with("sidebar-header", inputs, || build_row(None))
 }
@@ -472,7 +472,7 @@ impl Resize {
 }
 
 pub(super) fn sidebar_direction() -> DragDirection {
-    DragDirection::from_reversed(opencode_i18n::direction() == opencode_i18n::Direction::Rtl)
+    DragDirection::from_reversed(dak_i18n::direction() == dak_i18n::Direction::Rtl)
 }
 
 fn snap_sidebar_live(s: &App, width: f32, drag_from: Option<f32>) {

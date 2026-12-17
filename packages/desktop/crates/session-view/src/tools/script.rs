@@ -8,7 +8,7 @@
 use std::fmt::Write as _;
 use std::hash::{Hash, Hasher};
 
-use opencode_kit::model::{ToolFileSummary, ToolPayload, ToolStatus};
+use dak_kit::model::{ToolFileSummary, ToolPayload, ToolStatus};
 use rune::{El, col};
 
 use super::{Call, Ctx, relative, sub_key, write_file_disclosure_key, write_script_file_disclosure_key};
@@ -208,7 +208,7 @@ fn estimate_files_row_lower_bound_in(
                     continue;
                 };
                 if !file.is_card() {
-                    if file.status == Some(opencode_kit::model::FileChangeStatus::Deleted) {
+                    if file.status == Some(dak_kit::model::FileChangeStatus::Deleted) {
                         if !items.iter().any(|it| it.1 == &*file.file)
                             && !deleted_plain.contains(&&*file.file)
                         {
@@ -398,7 +398,7 @@ fn estimate_changes_height_in<'f>(
             let (m, sc, idx, file, _) = list[i];
             let expandable = file.is_card()
                 || match file.status {
-                    Some(opencode_kit::model::FileChangeStatus::Deleted) => {
+                    Some(dak_kit::model::FileChangeStatus::Deleted) => {
                         matches!(fallback(m, &file.file), crate::ScriptFileFallback::Diff(_))
                     }
                     _ => true,
@@ -506,7 +506,7 @@ pub(crate) fn is_expandable<S: TimelineHost>(
         return true;
     }
     match file.status {
-        Some(opencode_kit::model::FileChangeStatus::Deleted) => {
+        Some(dak_kit::model::FileChangeStatus::Deleted) => {
             matches!(
                 s.script_file_fallback(session, msg, &file.file, false),
                 crate::ScriptFileFallback::Diff(_)
@@ -528,7 +528,7 @@ fn has_open_fallback_in(
         if let crate::turns::Step::Change { file, .. } = st
             && !file.is_card()
         {
-            if file.status == Some(opencode_kit::model::FileChangeStatus::Deleted) {
+            if file.status == Some(dak_kit::model::FileChangeStatus::Deleted) {
                 return true;
             }
             any_patchless = true;
@@ -700,7 +700,7 @@ pub fn changes<S: TimelineHost, Id: AsRef<str>>(
     // across the script, including changes after an Output row, for the file menu.
     let mut deleted = std::collections::BTreeSet::new();
     for (_, _, _, file, _) in list {
-        if file.status == Some(opencode_kit::model::FileChangeStatus::Deleted) {
+        if file.status == Some(dak_kit::model::FileChangeStatus::Deleted) {
             deleted.insert(file.file.as_ref());
         } else {
             deleted.remove(file.file.as_ref());

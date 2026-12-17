@@ -1,9 +1,9 @@
-//! Desktop host adapter for `opencode-feature-composer-input::slash`
+//! Desktop host adapter for `dak-feature-composer-input::slash`
 //! (`features/composer-input`).
 
-pub use opencode_feature_composer_input::slash::*;
+pub use dak_feature_composer_input::slash::*;
 
-use opencode_kit::client::Server;
+use dak_kit::client::Server;
 use rune::{Cx, El, TextEdit, Tx};
 use session_view::palette::Pal;
 
@@ -26,7 +26,7 @@ fn data_truthy(d: &rune_psychoscript::Data) -> bool {
 /// Returns `false` if a running plugin script is currently re-entered so the caller bypasses caching.
 fn hash_plugin_slash_flags(app: &App, h: &mut std::hash::DefaultHasher) -> bool {
     use std::hash::Hash;
-    let mut dynamic: Vec<(usize, &'static str, opencode_plugin_runtime::js::JsFn)> = Vec::new();
+    let mut dynamic: Vec<(usize, &'static str, dak_plugin_runtime::js::JsFn)> = Vec::new();
     for (i, p) in app.plugins.listed() {
         let dormant_bundled = p.tier == crate::plugin_host::Tier::Bundled
             && matches!(p.life, crate::plugin_host::Life::Dormant);
@@ -87,7 +87,7 @@ impl SlashHost for App {
         &mut self.composer
     }
 
-    fn slash_server_key(&self) -> opencode_kit::servers::ServerKey {
+    fn slash_server_key(&self) -> dak_kit::servers::ServerKey {
         crate::servers::runtime::active(self).clone()
     }
 
@@ -135,7 +135,7 @@ impl SlashHost for App {
         (
             crate::keymap::overrides::version(),
             crate::plugin_host::contrib::epoch(),
-            opencode_i18n::locale().id(),
+            dak_i18n::locale().id(),
             session_id,
             active_server,
             active_dir.as_str(),
@@ -227,43 +227,43 @@ impl SlashHost for App {
 
 impl App {
     pub fn slash_query(&self) -> Option<String> {
-        opencode_feature_composer_input::slash::slash_query(self)
+        dak_feature_composer_input::slash::slash_query(self)
     }
 
     pub fn slash_list(&self) -> Vec<Item> {
-        opencode_feature_composer_input::slash::slash_list(self)
+        dak_feature_composer_input::slash::slash_list(self)
     }
 
     pub fn slash_items(&self) -> Vec<Item> {
-        opencode_feature_composer_input::slash::slash_items(self)
+        dak_feature_composer_input::slash::slash_items(self)
     }
 
     pub fn slash_item_ids(&self) -> Vec<String> {
-        opencode_feature_composer_input::slash::slash_item_ids(self)
+        dak_feature_composer_input::slash::slash_item_ids(self)
     }
 
     pub fn slash_active(&self) -> Option<String> {
-        opencode_feature_composer_input::slash::slash_active(self)
+        dak_feature_composer_input::slash::slash_active(self)
     }
 
     pub fn pick_command(&mut self, id: &str, menu: bool, tx: &mut Tx) {
-        opencode_feature_composer_input::slash::pick_command(self, id, menu, tx);
+        dak_feature_composer_input::slash::pick_command(self, id, menu, tx);
     }
 
     pub fn run_slash(&mut self, text: &str, tx: &mut Tx) -> bool {
-        opencode_feature_composer_input::slash::run_slash(self, text, tx)
+        dak_feature_composer_input::slash::run_slash(self, text, tx)
     }
 
     pub fn poll_commands(&mut self, tx: &mut Tx) -> bool {
-        opencode_feature_composer_input::slash::poll_commands(self, tx)
+        dak_feature_composer_input::slash::poll_commands(self, tx)
     }
 
     pub fn slash_command(&self, text: &str) -> Option<(String, String)> {
-        opencode_feature_composer_input::slash::slash_command(self, text)
+        dak_feature_composer_input::slash::slash_command(self, text)
     }
 }
 
 /// The `/` popover over the composer.
 pub fn commands_view(s: &App, p: &Pal, cx: &Cx<App>) -> Option<El> {
-    opencode_feature_composer_input::slash::commands_view::<App>(s, p, cx)
+    dak_feature_composer_input::slash::commands_view::<App>(s, p, cx)
 }

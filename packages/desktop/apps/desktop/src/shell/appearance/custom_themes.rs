@@ -2,18 +2,18 @@
 //! Desktop (`~/.config/opencode/themes/*.json` or `$DAK_CONFIG_DIR/themes/*.json`, plus
 //! `<active_project>/.opencode/themes/*.json`, with project themes overriding user themes by id).
 //!
-//! Because `opencode_ui::themes` holds one process-wide catalog and `warm_launch_theme` runs
+//! Because `dak_ui::themes` holds one process-wide catalog and `warm_launch_theme` runs
 //! before any window exists, discovery lifecycle lives in a single process-wide explicit `State`
 //! machine (`Unloaded` -> `Warming` -> `Warmed` / `Syncing` / `Scanning` -> `Ready`) whose `step`
 //! returns every scan and catalog update as an `Effect`. Each window tracks only its last observed
-//! project directory in [`CUSTOM_THEMES`] (`opencode_kernel::StateSlots`, zero `App` fields) so
+//! project directory in [`CUSTOM_THEMES`] (`dak_kernel::StateSlots`, zero `App` fields) so
 //! steady-state polls only emit `ProjectObserved` on directory changes without ping-ponging across
 //! windows or invalidating reactive view regions. On `wasm32` this module is a compile-clean no-op
 //! with zero filesystem or clock access.
 
 #![forbid(unsafe_code)]
 
-use opencode_kernel::Slot;
+use dak_kernel::Slot;
 use rune::Tx;
 
 use crate::App;
@@ -83,7 +83,7 @@ mod native {
     use std::path::{Path, PathBuf};
     use std::sync::{Mutex, PoisonError, mpsc};
 
-    use opencode_ui::themes::ThemeEntry;
+    use dak_ui::themes::ThemeEntry;
     use rune::Tx;
     use serde_json::{Map, Value};
 
@@ -94,7 +94,7 @@ mod native {
     const MAX_THEME_FILE_BYTES: u64 = 512 * 1024;
 
     /// Process-wide custom-theme discovery state shared between the pre-window `theme-warm`
-    /// thread and live windows (matching `opencode_ui::themes`'s process-wide catalog).
+    /// thread and live windows (matching `dak_ui::themes`'s process-wide catalog).
     static STATE: Mutex<State> = Mutex::new(State::Unloaded);
 
     #[derive(Default, PartialEq, Eq)]
@@ -320,11 +320,11 @@ mod native {
         id: Option<String>,
         #[serde(default)]
         name: Option<String>,
-        light: opencode_plugin_spec::ThemeVariant,
-        dark: opencode_plugin_spec::ThemeVariant,
+        light: dak_plugin_spec::ThemeVariant,
+        dark: dak_plugin_spec::ThemeVariant,
     }
 
-    fn variant_has_data(v: &opencode_plugin_spec::ThemeVariant) -> bool {
+    fn variant_has_data(v: &dak_plugin_spec::ThemeVariant) -> bool {
         v.seeds.is_some()
             || v.palette.is_some()
             || v.overrides.as_ref().is_some_and(|m| !m.is_empty())
@@ -334,7 +334,7 @@ mod native {
     fn valid_custom_id(id: &str) -> bool {
         !id.is_empty()
             && id.len() <= 128
-            && id != opencode_ui::themes::CONTRAST
+            && id != dak_ui::themes::CONTRAST
             && !id.contains(':')
             && !id.chars().any(char::is_control)
     }
@@ -380,8 +380,8 @@ mod native {
             .map(str::trim)
             .filter(|s| !s.is_empty())
             .map_or_else(|| id.clone(), str::to_owned);
-        let light = opencode_plugin_runtime::theme::resolve_theme_variant(&doc.light, false);
-        let dark = opencode_plugin_runtime::theme::resolve_theme_variant(&doc.dark, true);
+        let light = dak_plugin_runtime::theme::resolve_theme_variant(&doc.light, false);
+        let dark = dak_plugin_runtime::theme::resolve_theme_variant(&doc.dark, true);
         Some((id, name, [light, dark]))
     }
 
@@ -487,7 +487,7 @@ mod native {
             Effect::Apply { entries, follow_up } => {
                 // Reconcile the process-wide catalog while holding `STATE` so an earlier
                 // `theme-warm` scan cannot overwrite a newer scan's catalog after unlocking.
-                let changed = opencode_ui::themes::sync_custom_themes(entries);
+                let changed = dak_ui::themes::sync_custom_themes(entries);
                 let next = follow_up.map_or(UnlockedEffect::None, UnlockedEffect::Spawn);
                 (changed, next)
             }

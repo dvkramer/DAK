@@ -7,7 +7,7 @@
 use std::collections::{HashMap, HashSet};
 use std::time::Duration;
 
-use opencode_kit::servers::ServerKey;
+use dak_kit::servers::ServerKey;
 
 const WALL_JUMP_MS: i64 = 5_000;
 const RESYNC_SETTLE_TIMEOUT: Duration = Duration::from_secs(5);

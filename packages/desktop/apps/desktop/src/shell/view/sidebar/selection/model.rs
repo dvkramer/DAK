@@ -3,7 +3,7 @@
 
 use std::collections::hash_map::Entry;
 
-use opencode_kit::servers::ServerKey;
+use dak_kit::servers::ServerKey;
 use rustc_hash::{FxHashMap, FxHashSet};
 
 use crate::App;
@@ -121,7 +121,7 @@ fn push_pinned_area(s: &App, push: &mut impl FnMut(SelectableItem)) {
     }
 }
 
-fn lookup_session<'a>(s: &'a App, here: &ServerKey, server: &ServerKey, id: &str) -> Option<&'a opencode_kit::model::SessionInfo> {
+fn lookup_session<'a>(s: &'a App, here: &ServerKey, server: &ServerKey, id: &str) -> Option<&'a dak_kit::model::SessionInfo> {
     (server == here).then(|| s.session(id).or_else(|| s.inbox_archived().iter().find(|a| a.id == id))).flatten()
 }
 

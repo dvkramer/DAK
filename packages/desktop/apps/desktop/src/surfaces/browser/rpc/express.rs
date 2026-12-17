@@ -6,9 +6,9 @@
 //! the server's replays. A cancel comes this way too, so it never overtakes its command, nor a
 //! command the cleanup of one cancelled before it.
 
-use opencode_kernel::Slot;
-use opencode_kit::browser_rpc::CONTROL_EVENT;
-use opencode_kit::client::{EventReceiver, Incoming};
+use dak_kernel::Slot;
+use dak_kit::browser_rpc::CONTROL_EVENT;
+use dak_kit::client::{EventReceiver, Incoming};
 
 use crate::App;
 use crate::windows::peer;

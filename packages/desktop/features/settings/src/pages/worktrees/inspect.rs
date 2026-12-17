@@ -1,9 +1,9 @@
 //! What stops a worktree delete: the server-side check, its messages, and relative times.
 
-use opencode_i18n::t;
-use opencode_kit::client::Server;
-use opencode_kit::servers::fs::{check_json_ok, has_non_empty_list};
-use opencode_search::query::percent_encode;
+use dak_i18n::t;
+use dak_kit::client::Server;
+use dak_kit::servers::fs::{check_json_ok, has_non_empty_list};
+use dak_search::query::percent_encode;
 
 use super::Inspection;
 use super::list::contains;
@@ -39,7 +39,7 @@ pub(crate) fn inspect_on_server(
     // worktree and status/diff above come back empty instead of failing (`workspaces.tsx:219-227`).
     let checkout = match check_json_ok(srv, &format!("/api/fs/list?{loc}&path={}", percent_encode(project_worktree))) {
         Ok(_) => true,
-        Err(e) if matches!(e.kind, opencode_kit::wire_error::WireKind::Status { status: 404, .. }) => false,
+        Err(e) if matches!(e.kind, dak_kit::wire_error::WireKind::Status { status: 404, .. }) => false,
         Err(_) => return None,
     };
     Some(Inspection {
@@ -63,8 +63,8 @@ pub fn relative_time(now: i64, then: i64) -> String {
         _ if d < 7 => t!("common.time.daysAgo.short", count = d),
         _ => {
             let (at, today) = (rune::LocalTime::at(then), rune::LocalTime::at(now));
-            let style = if at.year == today.year { opencode_i18n::date::Style::MonthDay } else { opencode_i18n::date::Style::MonthDayYear };
-            opencode_i18n::date::format(style, opencode_ui::style::moment(at))
+            let style = if at.year == today.year { dak_i18n::date::Style::MonthDay } else { dak_i18n::date::Style::MonthDayYear };
+            dak_i18n::date::format(style, dak_ui::style::moment(at))
         }
     }
 }

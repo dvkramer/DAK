@@ -3,7 +3,7 @@
 //! draft. Focus leaving it for the draft keeps the preview to edit (`popover.close`); leaving
 //! it for anywhere else puts the draft back (`popover.dismiss`).
 
-use opencode_ui::popover::ViewportWindow;
+use dak_ui::popover::ViewportWindow;
 use rune::{Color, Cx, El, TextStyle, Transition, Tx, col, el, row, text};
 use session_view::composer::composer_fill;
 use session_view::palette::{Elevate as _, Pal};
@@ -94,7 +94,7 @@ fn row_shell(p: &Pal, id: &str, title: String, font: TextStyle, is_active: bool,
 }
 
 fn frame_shell(p: &Pal, width: f32, list_h: f32, search: El, row_els: Vec<El>, windowed: bool) -> El {
-    let mut items = col().key("history-list").role("listbox").label_static(opencode_i18n::t!("ui.promptInput.history")).w_full();
+    let mut items = col().key("history-list").role("listbox").label_static(dak_i18n::t!("ui.promptInput.history")).w_full();
     if row_els.is_empty() {
         items = items.child(
             row()
@@ -102,7 +102,7 @@ fn frame_shell(p: &Pal, width: f32, list_h: f32, search: El, row_els: Vec<El>, w
                 .h(28.0)
                 .px(8.0)
                 .center_y()
-                .child(text(opencode_i18n::t!("ui.promptInput.noMatchingItems")).font(UI).color(p.muted)),
+                .child(text(dak_i18n::t!("ui.promptInput.noMatchingItems")).font(UI).color(p.muted)),
         );
     } else {
         items = items.children(row_els);
@@ -161,7 +161,7 @@ pub fn view<H: SuggestionsHost + 'static>(s: &H, p: &Pal, cx: &Cx<H>) -> Option<
         flush_gap(&mut row_els, &mut skipped);
         let (point, pick) = (id.clone(), id.clone());
         let title = if title.is_empty() {
-            opencode_i18n::t!("ui.promptInput.history.contextOnly").to_owned()
+            dak_i18n::t!("ui.promptInput.history.contextOnly").to_owned()
         } else {
             title.replace('\n', " ")
         };
@@ -176,8 +176,8 @@ pub fn view<H: SuggestionsHost + 'static>(s: &H, p: &Pal, cx: &Cx<H>) -> Option<
     let search = suggest_search::<H>(
         p,
         &s.suggest().search,
-        opencode_i18n::t!("ui.promptInput.history"),
-        opencode_i18n::t!("ui.promptInput.history.search"),
+        dak_i18n::t!("ui.promptInput.history"),
+        dak_i18n::t!("ui.promptInput.history.search"),
         active_key.as_deref(),
     );
     Some(frame_shell(p, width, prepared.list_h, search, row_els, window.is_some()).on_press(|_: &mut H| {}))

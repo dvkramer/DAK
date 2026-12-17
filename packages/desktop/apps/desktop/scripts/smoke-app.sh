@@ -12,7 +12,7 @@ home=$(mktemp -d "${TMPDIR:-/tmp}/opencode-rune-smoke.XXXXXX")
 pid=
 trap '[ -z "$pid" ] || kill -KILL "$pid" 2>/dev/null || true; rm -rf "$home"' EXIT HUP INT TERM
 
-exe_name=$(/usr/libexec/PlistBuddy -c "Print :CFBundleExecutable" "$bundle/Contents/Info.plist" 2>/dev/null || printf 'opencode-desktop')
+exe_name=$(/usr/libexec/PlistBuddy -c "Print :CFBundleExecutable" "$bundle/Contents/Info.plist" 2>/dev/null || printf 'dak-desktop')
 exe="$bundle/Contents/MacOS/$exe_name"
 [ -x "$exe" ] || { echo "Missing executable $exe" >&2; exit 1; }
 

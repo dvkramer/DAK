@@ -3,7 +3,7 @@
 use std::hash::{DefaultHasher, Hash, Hasher};
 use std::rc::Rc;
 
-use opencode_ui::palette::{Elevate as _, Pal};
+use dak_ui::palette::{Elevate as _, Pal};
 use rune::{Anim, Curve, Easing, El, col, el};
 
 use super::super::{SIDE_SPRING, toggle_in_strip, toggle_in_strip_when_open};
@@ -169,7 +169,7 @@ pub(super) fn side_card_base(p: &Pal, col_open: bool) -> El {
     card_frame(p)
         .key("side-panel")
         .role("region")
-        .label_static(opencode_i18n::t!("session.panel.reviewAndFiles"))
+        .label_static(dak_i18n::t!("session.panel.reviewAndFiles"))
         // No ring, as `#review-panel` (`tabIndex={-1}`, `outline-none`, `side-region.tsx:105-109`).
         .focusable(col_open)
         .tab_index(-1)
@@ -365,8 +365,8 @@ pub(super) fn prepare_open_side_body<'a>(
     (
         (p.theme, p.generation, p.dark),
         (
-            opencode_i18n::locale().id(),
-            opencode_ui::keymap::overrides::version(),
+            dak_i18n::locale().id(),
+            dak_ui::keymap::overrides::version(),
             pose_scroll,
             rune_kit::syntax::web_ready_generation(),
             rune_kit::mermaid::web_ready_generation(),
@@ -393,7 +393,7 @@ pub(super) fn prepare_open_side_body<'a>(
         host.plugin_tooltip_version(),
         (
             host.composer_focused_untracked(),
-            opencode_ui::style::a11y_active(),
+            dak_ui::style::a11y_active(),
         ),
     )
         .hash(&mut h);

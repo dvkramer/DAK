@@ -17,10 +17,10 @@ mod view;
 
 use std::time::Duration;
 
-use opencode_i18n::t;
-use opencode_kernel::{Feature, KernelBuilder, Slot};
-use opencode_kit::servers::ServerKey;
-use opencode_kit::wire_error::{WireError, WireKind};
+use dak_i18n::t;
+use dak_kernel::{Feature, KernelBuilder, Slot};
+use dak_kit::servers::ServerKey;
+use dak_kit::wire_error::{WireError, WireKind};
 use rune::Tx;
 use rune::machine::{Attempt, Effects, Seq};
 
@@ -104,7 +104,7 @@ fn folder(s: &App) -> Option<(sync::Kind, &str, &ServerKey, &str)> {
             let tab = s.tabs.iter().find(|t| t.is_draft() && t.id == *id)?;
             if crate::view::server_unavailable::cover(&tab.server).is_some() { return None; }
             let directory = tab.directory.as_str();
-            (!directory.is_empty() && !opencode_kit::path::is_scratch(directory))
+            (!directory.is_empty() && !dak_kit::path::is_scratch(directory))
                 .then_some((sync::Kind::Draft, id.as_str(), &tab.server, directory))
         }
         Route::Home | Route::Automations => None,
@@ -168,7 +168,7 @@ fn active_session(s: &App) -> Option<(ServerKey, String)> {
 
 /// Whether the server's event stream is up (`connection.status() === "connected"`).
 fn connected(s: &App, server: &str) -> bool {
-    use opencode_kit::servers::link::Link;
+    use dak_kit::servers::link::Link;
     s.live() && matches!(crate::reconnect::link_of(s, server), Link::Online | Link::Suspect { .. })
 }
 
@@ -527,7 +527,7 @@ fn dispatch(s: &mut App, server: &ServerKey, session: &str, event: card::Event, 
             card::Effect::Focus(source) => {
                 if mounted && same_peer_key(&subject.server, s.checkout.active_untracked()) {
                     let key = match source {
-                        card::Source::Worktree if subject.project.as_deref().is_some_and(opencode_kit::model::project_git) => WORKTREE,
+                        card::Source::Worktree if subject.project.as_deref().is_some_and(dak_kit::model::project_git) => WORKTREE,
                         card::Source::Root if view::root(s, &subject).is_some() => ROOT,
                         _ => CHOOSE,
                     };
@@ -702,10 +702,10 @@ pub(crate) fn scene(s: &mut App, shown: Shown) {
     let (root, name) = s.project_for_session(&info).map(|p| (p.directory.clone(), p.name.clone())).unwrap_or_default();
     let directory = format!("{}/.worktrees/removed-worktree", root.trim_end_matches('/'));
     if let Some(x) = s.sessions.iter_mut().find(|x| x.id == id) {
-        x.directory = opencode_kit::model::intern_directory(&directory);
+        x.directory = dak_kit::model::intern_directory(&directory);
     }
     // The project is a Git checkout, so Choose worktree shows.
-    let _ = opencode_kit::model::parse_project(&serde_json::json!({ "id": info.project, "canonical": root, "name": name, "vcs": "git" }));
+    let _ = dak_kit::model::parse_project(&serde_json::json!({ "id": info.project, "canonical": root, "name": name, "vcs": "git" }));
     let made: Vec<String> = (1..=3).map(|n| format!("{}/.worktrees/feature-{n:02}", root.trim_end_matches('/'))).collect();
     s.worktrees_listed(info.project.as_str().to_owned(), made.clone(), made);
     let st = s.kernel.slots.get_mut(&LOCATION_MISSING);

@@ -3,7 +3,7 @@
 //! end held as Desktop's pinned timeline keeps it; S scrolls into the open group so its header sticks to the top;
 //! R replays open, scroll, then shut from the stuck header.
 
-use opencode_kit::model::{Assistant, Message, Part, ToolPayload, ToolStatus};
+use dak_kit::model::{Assistant, Message, Part, ToolPayload, ToolStatus};
 use rune::{Play, Tx};
 
 use crate::App;
@@ -510,7 +510,7 @@ rune_register::register!(crate::stories::scenes::SCENE_LIST: crate::stories::sce
 ]);
 
 fn codemode_flattened_scene(s: &mut App) {
-    use opencode_kit::model::{Assistant, Message, Part, ToolPayload, ToolStatus};
+    use dak_kit::model::{Assistant, Message, Part, ToolPayload, ToolStatus};
     use serde_json::json;
     let sid = crate::stories::fixture_ids::TOUR;
     tour(s, None, &[]);
@@ -524,7 +524,7 @@ fn codemode_flattened_scene(s: &mut App) {
             "execute",
             json!({ "code": "await search({ namespace: \"figma\" }); await tools.figma.get_frame({ id: \"1:2\" });" }),
             json!({
-                "opencode-kit.error": "ReferenceError: frame is not defined",
+                "dak-kit.error": "ReferenceError: frame is not defined",
                 "toolCalls": [
                     { "tool": "search", "status": "completed", "input": { "namespace": "figma" } },
                     {
@@ -578,7 +578,7 @@ fn codemode_flattened_scene(s: &mut App) {
 /// aligned keys/pills/nested JSON, separate rounded script diff cards + consecutive 32 pt
 /// bordered counts cards (16 pt gap between every card), and open shell console (10x12 padding).
 fn codemode_script_cards_scene(s: &mut App) {
-    use opencode_kit::model::{Assistant, Message, Part, ToolPayload, ToolStatus};
+    use dak_kit::model::{Assistant, Message, Part, ToolPayload, ToolStatus};
     use serde_json::json;
     let sid = crate::stories::fixture_ids::TOUR;
     tour(s, None, &[]);
@@ -624,7 +624,7 @@ fn codemode_script_cards_scene(s: &mut App) {
                         "input": { "command": "bun test packages/session-ui" }
                     }
                 ],
-                "opencode-kit.output": "{\"updated\":5,\"ok\":true}",
+                "dak-kit.output": "{\"updated\":5,\"ok\":true}",
                 "files": [
                     { "file": "src/config.ts", "status": "modified", "additions": 1, "deletions": 0, "patch": patch_a },
                     { "file": "src/client.ts", "status": "modified", "additions": 1, "deletions": 1, "patch": patch_b },
@@ -644,7 +644,7 @@ fn codemode_script_cards_scene(s: &mut App) {
 }
 
 fn codemode_waiting_shell_scene(s: &mut App) {
-    use opencode_kit::model::{Assistant, Message, Part, ToolPayload, ToolStatus};
+    use dak_kit::model::{Assistant, Message, Part, ToolPayload, ToolStatus};
     use serde_json::json;
     let sid = crate::stories::fixture_ids::TOUR;
     tour(s, None, &[]);
@@ -681,7 +681,7 @@ fn codemode_waiting_shell_scene(s: &mut App) {
 /// `Grep`, MCP `Called`, deduplicated `edit` -> separate file diff card) with hover `</>`
 /// `ExecuteDetails` action buttons and 12 pt group spacing.
 fn codemode_flattened_experiment_scene(s: &mut App) {
-    use opencode_kit::model::{Assistant, Message, Part, ToolPayload, ToolStatus};
+    use dak_kit::model::{Assistant, Message, Part, ToolPayload, ToolStatus};
     use serde_json::json;
     let sid = crate::stories::fixture_ids::TOUR;
     tour(s, None, &[]);

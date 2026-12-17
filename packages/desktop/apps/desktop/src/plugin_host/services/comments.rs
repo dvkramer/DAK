@@ -9,12 +9,12 @@ use std::hash::{Hash, Hasher};
 use std::rc::Rc;
 use std::sync::atomic::{AtomicU64, Ordering};
 
-use opencode_kernel::Slot;
-use opencode_kit::model::CommentOrigin;
-use opencode_kit::servers::ServerKey;
-use opencode_plugin_runtime::bindings::{Encoded, services::comments as binding};
-use opencode_plugin_spec as spec;
-pub use opencode_plugin_spec::DraftCommentSpec;
+use dak_kernel::Slot;
+use dak_kit::model::CommentOrigin;
+use dak_kit::servers::ServerKey;
+use dak_plugin_runtime::bindings::{Encoded, services::comments as binding};
+use dak_plugin_spec as spec;
+pub use dak_plugin_spec::DraftCommentSpec;
 use rune::Tx;
 use rune_kit::diff::Side;
 use rustc_hash::FxHashSet;

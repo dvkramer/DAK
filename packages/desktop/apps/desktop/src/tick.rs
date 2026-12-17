@@ -10,8 +10,8 @@ use std::sync::Arc;
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::time::Duration;
 
-use opencode_kernel::{LifecycleScheduler, Phase, Stage};
-use opencode_kit::model::Delivery;
+use dak_kernel::{LifecycleScheduler, Phase, Stage};
+use dak_kit::model::Delivery;
 use rune::time::Instant;
 use rune::{Tracked, Tx, Waker};
 use crate::shell::perf::spans::{HostSpanHandle, HostSpanId, HostSpanToken};
@@ -177,7 +177,7 @@ struct TickFrame {
     span_plan: Cell<Option<SpanPlan>>,
 }
 
-static TICK_FRAME: opencode_kernel::Slot<TickFrame> = opencode_kernel::Slot::new();
+static TICK_FRAME: dak_kernel::Slot<TickFrame> = dak_kernel::Slot::new();
 
 #[inline]
 pub(crate) fn is_resize_dragging(s: &App) -> bool {
@@ -755,7 +755,7 @@ pub(crate) fn visibility(s: &mut App, shown: bool, tx: &mut Tx) {
             launch::saved_catalog::save(s);
             launch::saved_gutters::save(s);
         }
-        storage::flush(opencode_storage::FlushReason::Hide, false);
+        storage::flush(dak_storage::FlushReason::Hide, false);
     }
     #[cfg(target_arch = "wasm32")]
     if shown {

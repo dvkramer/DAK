@@ -1,4 +1,4 @@
-//! Object-safe host boundary for `opencode-feature-restore`.
+//! Object-safe host boundary for `dak-feature-restore`.
 //!
 //! Every restoration, persistence, draft-swapping, preview, offline-copy, timeline-place, and
 //! draft-undo entrypoint in this crate operates on non-generic `&dyn RestoreHost` /
@@ -7,21 +7,21 @@
 use std::collections::{BTreeMap, HashSet};
 use std::sync::Arc;
 
-use opencode_kit::client::PathAttachment;
-use opencode_kit::model::{Attachment, PromptComment, Transcript};
-use opencode_servers::tabs::ClosedTab;
-use opencode_kit::servers::{ServerKey, TabKey};
-use opencode_storage::{FlushReason, Lookup, Storage};
+use dak_kit::client::PathAttachment;
+use dak_kit::model::{Attachment, PromptComment, Transcript};
+use dak_servers::tabs::ClosedTab;
+use dak_kit::servers::{ServerKey, TabKey};
+use dak_storage::{FlushReason, Lookup, Storage};
 use rune::{TextEdit, Tx};
 use serde_json::{Map, Value};
-use opencode_runtime::composer_mode::Mode;
-use opencode_ui::scroller::Place;
+use dak_runtime::composer_mode::Mode;
+use dak_ui::scroller::Place;
 
 use crate::{ContextFile, OrganizeState, Restore, RestoreRoute, RestoreTab, RestoreVersions, StorageNotice, places};
 
 /// Object-safe host boundary for window restoration, composer draft parking and blob persistence,
 /// timeline places, boot previews, offline transcript copies, and draft undo history.
-pub trait RestoreHost: opencode_kernel::AppEnv {
+pub trait RestoreHost: dak_kernel::AppEnv {
     // ── Feature state ───────────────────────────────────────────────────────────────────────────
 
     /// Per-window restoration state (tracked read).
@@ -35,7 +35,7 @@ pub trait RestoreHost: opencode_kernel::AppEnv {
         None
     }
 
-    /// Timeline places persistence state (stored in `opencode_kernel::StateSlots` in desktop).
+    /// Timeline places persistence state (stored in `dak_kernel::StateSlots` in desktop).
     fn kept_places(&self) -> &places::Kept;
     /// Mutable timeline places persistence state.
     fn kept_places_mut(&mut self) -> &mut places::Kept;
@@ -51,7 +51,7 @@ pub trait RestoreHost: opencode_kernel::AppEnv {
     /// Runs off-thread background work (such as serializing large undo histories).
     fn run_background(&self, job: Box<dyn FnOnce() + Send>) {
         if let Err(e) = rune::task::spawn_background("restore-worker", job) {
-            opencode_kernel::diag_eprintln!("restore worker dropped: {e}");
+            dak_kernel::diag_eprintln!("restore worker dropped: {e}");
         }
     }
 
@@ -181,7 +181,7 @@ pub trait RestoreHost: opencode_kernel::AppEnv {
     fn active_queue_edit_stash(
         &self,
         _session: &str,
-    ) -> Option<(opencode_runtime::SavedDraft, Vec<ContextFile>, Mode)> {
+    ) -> Option<(dak_runtime::SavedDraft, Vec<ContextFile>, Mode)> {
         None
     }
     /// Whether any cross-server queue drafts are currently parked outside `Restore`.

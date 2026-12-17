@@ -1,5 +1,5 @@
 use super::*;
-use opencode_i18n::t;
+use dak_i18n::t;
 use rune_kit::{ButtonVariant, ScrollBar, ScrollBarStyle};
 
 pub(crate) mod fold;
@@ -110,7 +110,7 @@ pub(super) fn shared_stamp(s: &App, p: &Pal) -> u64 {
         super::shell_region_stamp(p),
         (crate::start_location::no_project(s), s.settings.start_in, crate::start_location::server_directory(s)),
         (super::project_servers_stamp(), crate::projects::home::store_version(), s.session_search.version()),
-        crate::plugin_host::ui::slots::slot_surfaces_version(s, opencode_plugin_spec::SlotName::HomeMain),
+        crate::plugin_host::ui::slots::slot_surfaces_version(s, dak_plugin_spec::SlotName::HomeMain),
         ["home-projects-scroll", "home-projects-menu-scroll", "home-search-list", "browse-projects-scroll"]
             .map(|k| session_view::scroller::gutter(k) > 0.0),
     )
@@ -182,7 +182,7 @@ pub(crate) fn home(s: &App, p: &Pal, [panel_w, panel_h]: [f32; 2], window: [f32;
         .focusable(true)
         .tab_index(-1)
         .role("region")
-        .label_static(opencode_i18n::t!("ui.scrollView.ariaLabel"))
+        .label_static(dak_i18n::t!("ui.scrollView.ariaLabel"))
         .no_focus_ring()
         .on_wheel(|s: &mut App, _, tx: &mut Tx| {
             list::on_home_wheel(s, tx);
@@ -309,12 +309,12 @@ fn sessions_column(s: &App, p: &Pal, selected: Option<&model::Project>, tier: Ti
     }
     // The focused server's list phase (`load-machine.ts`): placeholder rows while it connects, a
     // notice while it can't be reached, signs us out or is too old, or its list failed.
-    use opencode_servers::home_load::{Failure, ListView, Unavailable};
+    use dak_servers::home_load::{Failure, ListView, Unavailable};
     let list = match crate::projects::home::list_view(s) {
         ListView::Ready { .. } => list,
         ListView::Loading { skeleton } => {
             // A server that took the launch's connection and hasn't answered says so (`Link::Slow`).
-            let slow = matches!(crate::reconnect::link_of(s, crate::servers::runtime::active(s).as_str()), opencode_kit::servers::link::Link::Slow { .. });
+            let slow = matches!(crate::reconnect::link_of(s, crate::servers::runtime::active(s).as_str()), dak_kit::servers::link::Link::Slow { .. });
             let note = slow.then(|| rune::text(t!("rune.session.slowCopy").to_owned()).key("home-slow").font(crate::view::UI_SMALL).color(p.faint).mb(8.0));
             col().key("groups").w_full().children(note).children(skeleton.then(|| placeholder_rows(p, tier, show_project)))
         }
@@ -380,7 +380,7 @@ fn empty(p: &Pal, can_create: bool, loading: bool) -> El {
         e = e.child(
             new_session_row(p, "home-empty-new", 11.0, p.text, p.text, UI_MED.lh(20.0))
                 .fill(p.q.neutral)
-                .elevate(opencode_ui::toast::neutral_lift(p)),
+                .elevate(dak_ui::toast::neutral_lift(p)),
         );
     }
     e
@@ -493,10 +493,10 @@ fn no_server_home(s: &App, p: &Pal) -> El {
     let addr = match (&s.launch.story_addr, &*s.source) {
         (Some(a), _) => a.as_str(),
         (None, crate::Source::Live { server, .. }) => server.base.as_str(),
-        (None, crate::Source::Fixture) => opencode_kit::client::DEFAULT_SERVER,
+        (None, crate::Source::Fixture) => dak_kit::client::DEFAULT_SERVER,
     };
     // Only the local default is a server to start; any other address is one to reach.
-    let local = addr == opencode_kit::client::DEFAULT_SERVER;
+    let local = addr == dak_kit::client::DEFAULT_SERVER;
     let checking = crate::launch::checking(s);
     let copy_key = "no-server-copy";
     let cmd_row = row()

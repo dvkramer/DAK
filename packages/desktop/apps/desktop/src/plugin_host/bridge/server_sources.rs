@@ -1,14 +1,14 @@
-//! Desktop JS server sources adapter over `opencode_plugin_runtime::server_sources`: persists
+//! Desktop JS server sources adapter over `dak_plugin_runtime::server_sources`: persists
 //! inventories via `crate::storage` and dispatches `connect`/`reconnect`/`remove` callbacks.
 
 use std::cell::RefCell;
 use std::rc::Rc;
 
-use opencode_plugin_runtime::js::{Data, JsError, JsFn, JsResult, Val};
-use opencode_plugin_runtime::server_sources::{Registry, ServerRec};
-use opencode_plugin_spec::ServerEntry;
+use dak_plugin_runtime::js::{Data, JsError, JsFn, JsResult, Val};
+use dak_plugin_runtime::server_sources::{Registry, ServerRec};
+use dak_plugin_spec::ServerEntry;
 use rune::Tx;
-use opencode_plugin_runtime::machines::LiveVm;
+use dak_plugin_runtime::machines::LiveVm;
 
 use crate::App;
 
@@ -173,7 +173,7 @@ pub(in crate::plugin_host) fn run_impl(script: &dyn LiveVm, f: &JsFn, id: &str, 
         let wrapper = match ctx.get_user_data::<SourceRunner>() {
             Some(r) => r.0,
             None => {
-                let w_val = opencode_plugin_runtime::chunk::eval(ctx, "=opencode.server_source", SOURCE_RUN_JS)?;
+                let w_val = dak_plugin_runtime::chunk::eval(ctx, "=opencode.server_source", SOURCE_RUN_JS)?;
                 let w = JsFn::pin(ctx, w_val).ok_or_else(|| JsError::runtime("server_source: runner not callable"))?;
                 ctx.set_user_data(SourceRunner(w.clone()));
                 w

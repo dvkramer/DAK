@@ -5,7 +5,7 @@
 use std::borrow::Cow;
 use std::cell::Cell;
 
-use opencode_kit::client::{StreamPartLifecycle, StreamUsageUpdated};
+use dak_kit::client::{StreamPartLifecycle, StreamUsageUpdated};
 
 use super::tool_progress::{LARGE_RAW_META_DROP_BYTES, null_event_data};
 use super::{Done, Heard, StreamEvent};
@@ -55,12 +55,12 @@ impl App {
             if let Some(body) = text
                 && body.len() >= LARGE_RAW_META_DROP_BYTES
             {
-                opencode_ui::drop_off_ui(body);
+                dak_ui::drop_off_ui(body);
             }
             if let Some(native) = raw_native
                 && native.len() >= LARGE_RAW_META_DROP_BYTES
             {
-                opencode_ui::drop_off_ui(native);
+                dak_ui::drop_off_ui(native);
             }
             (session_id.into_boxed_str(), None)
         };

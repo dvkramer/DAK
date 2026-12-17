@@ -3,8 +3,8 @@
 use std::collections::VecDeque;
 use std::sync::Weak;
 
-use opencode_i18n::t;
-use opencode_kit::servers::ServerKey;
+use dak_i18n::t;
+use dak_kit::servers::ServerKey;
 #[cfg(all(target_arch = "wasm32", rune_wasm_split))]
 use rune::lazy::{LazyError, LazyState};
 #[cfg(all(target_arch = "wasm32", rune_wasm_split))]
@@ -220,7 +220,7 @@ pub(crate) fn try_handle_immediate_link(
         }
         return true;
     }
-    if is_web && !href.starts_with(opencode_ui::style::CODE_LINK) {
+    if is_web && !href.starts_with(dak_ui::style::CODE_LINK) {
         if crate::plugin_host::open_link(s, href, tx) {
             return true;
         }

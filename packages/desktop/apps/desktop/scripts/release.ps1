@@ -50,7 +50,7 @@
 param(
     [string] $Target = '',
     [string] $Cargo = 'cargo',
-    [string] $Package = 'opencode-desktop',
+    [string] $Package = 'dak-desktop',
     [string] $Features = '',
     [ValidateSet('release', 'release-thin', 'release-quick')] [string] $Profile = 'release',
     [switch] $StaleProfileOk,

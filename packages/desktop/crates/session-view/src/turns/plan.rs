@@ -4,7 +4,7 @@
 use std::collections::{HashMap, HashSet};
 use std::rc::Rc;
 
-use opencode_kit::model::{NoticeKind, Outcome};
+use dak_kit::model::{NoticeKind, Outcome};
 
 use super::blocks::has_open_thought;
 use super::view::{item_key, plan, step_foot, step_head};

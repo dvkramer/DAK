@@ -1,15 +1,15 @@
 //! The project/worktree/branch switcher dialog view (`new-session/location/dialog.tsx`):
 //! `<Dialog size="large" fit>` on `bg-base` with `--v2-elevation-overlay` and 12 pt corners.
 
-use opencode_i18n::t;
-use opencode_search::query::{Highlight, Lit};
-use opencode_ui::dialog as dlg;
-use opencode_ui::focus::FocusExt as _;
-use opencode_ui::keycap::{self, Size as KeycapSize, Tone as KeycapTone};
-use opencode_ui::keymap::Bind;
-use opencode_ui::palette::Pal;
-use opencode_ui::style::{UI, hover_reveal};
-use opencode_ui::widgets::DialogSize;
+use dak_i18n::t;
+use dak_search::query::{Highlight, Lit};
+use dak_ui::dialog as dlg;
+use dak_ui::focus::FocusExt as _;
+use dak_ui::keycap::{self, Size as KeycapSize, Tone as KeycapTone};
+use dak_ui::keymap::Bind;
+use dak_ui::palette::Pal;
+use dak_ui::style::{UI, hover_reveal};
+use dak_ui::widgets::DialogSize;
 use rune::{Cx, Direction, El, PointerEvent, Tx, el, icon, row, text};
 use rune_theme_opencode::icons as ic;
 
@@ -228,7 +228,7 @@ fn row_main(s: &dyn ProjectSwitcherHost, p: &Pal, r: &SwitcherRow, q: &str, w: f
         RowKind::NoProject => main
             .child(icon(&DASHED_SQUARE, 16.0).color(p.icon_muted))
             .child(title.shrink().min_w(0.0))
-            .children(s.draft_dir().is_some_and(opencode_kit::path::is_scratch).then(|| icon(&ic::CHECK, 16.0).color(p.icon_muted))),
+            .children(s.draft_dir().is_some_and(dak_kit::path::is_scratch).then(|| icon(&ic::CHECK, 16.0).color(p.icon_muted))),
         RowKind::Add => main.child(icon(&ic::PLUS, 16.0).color(p.icon_muted)).child(title.shrink().min_w(0.0)),
     }
 }

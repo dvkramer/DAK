@@ -343,7 +343,7 @@ impl crate::App {
                     }
                     DeliveredOutcome::Direct(owned) => {
                         if !owned.page.explicit_open && self.pages.sync.live(&owned.page.key.id) {
-                            opencode_ui::drop_off_ui(owned);
+                            dak_ui::drop_off_ui(owned);
                             continue;
                         }
                         changed |= self.judge_sends_by_page(&owned.page.key.id, owned.messages());
@@ -366,7 +366,7 @@ impl crate::App {
                                     owned.messages(),
                                 );
                             }
-                            opencode_ui::drop_off_ui(owned);
+                            dak_ui::drop_off_ui(owned);
                         }
                     }
                     DeliveredOutcome::Err((key, bridge::ReadOf::Newest, _, error)) => {
@@ -421,7 +421,7 @@ impl crate::App {
                             .replace('\n', " ");
                             if let Some(o) = &mut *self.opening {
                                 o.step(match error.kind {
-                                    opencode_kit::wire_error::WireKind::PartialOutput {
+                                    dak_kit::wire_error::WireKind::PartialOutput {
                                         head,
                                         ..
                                     } => OpenEvent::Partial(why, head),

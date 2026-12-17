@@ -159,7 +159,7 @@ impl DictationTarget<'_> {
 }
 
 /// Host state and callbacks required by Hex voice dictation in the composer.
-pub trait DictationHost: opencode_kernel::AppEnv {
+pub trait DictationHost: dak_kernel::AppEnv {
     fn dictation(&self) -> &Dictation;
     fn dictation_mut(&mut self) -> &mut Dictation;
     /// A toolbar click explicitly targets the composer, even from another editor.

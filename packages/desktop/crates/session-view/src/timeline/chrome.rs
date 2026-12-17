@@ -3,7 +3,7 @@
 
 use std::ops::Range;
 
-use opencode_kit::model::{self, Inbox, Message, Part, Transcript};
+use dak_kit::model::{self, Inbox, Message, Part, Transcript};
 use rune::{El, KeyboardDismissMode, ScrollSpec, col, el, row, text};
 
 use super::{
@@ -89,7 +89,7 @@ pub(super) fn timeline_stack_base(fade_floor: f32, native_assistive: bool) -> El
         // and `landmark_entry()` lets F6 / Shift+F6 land here from the labelled `region` shell.
         base.caret_browsing(true)
             .role("document")
-            .label_static(opencode_i18n::t!("ui.scrollView.ariaLabel"))
+            .label_static(dak_i18n::t!("ui.scrollView.ariaLabel"))
             .landmark_entry()
             .tab_index(0)
     } else {
@@ -159,7 +159,7 @@ pub(super) fn partial_output_card(p: &Pal, preview: El, copy_btn: El) -> El {
         .gap(4.0)
         .fill(p.bg_base)
         .child(
-            text(opencode_i18n::t!("plugin.file.view.preview"))
+            text(dak_i18n::t!("plugin.file.view.preview"))
                 .font(crate::style::UI_MED)
                 .color(p.text),
         )
@@ -177,7 +177,7 @@ pub(super) fn loading_retry_face(p: &Pal) -> El {
         .key("loading-retry")
         .role("button")
         .focusable(true)
-        .label_static(opencode_i18n::t!("common.retry"))
+        .label_static(dak_i18n::t!("common.retry"))
         .px(8.0)
         .min_h(28.0)
         .center()
@@ -185,7 +185,7 @@ pub(super) fn loading_retry_face(p: &Pal) -> El {
         .hover(p.hover)
         .fill(p.layer2)
         .child(
-            text(opencode_i18n::t!("common.retry"))
+            text(dak_i18n::t!("common.retry"))
                 .font(UI)
                 .color(p.text),
         )
@@ -243,7 +243,7 @@ pub(super) fn timeline_viewport_shell(
         .focusable(true)
         .tab_index(-1)
         .role("region")
-        .label_static(opencode_i18n::t!("ui.scrollView.ariaLabel"))
+        .label_static(dak_i18n::t!("ui.scrollView.ariaLabel"))
         .no_focus_ring()
         // Either a legacy inline header or the non-sticky `HEADER_H` spacer preserving scroll
         // coordinates while the stationary overlay header sits outside `scroll-{id}` (`rune#6503`).

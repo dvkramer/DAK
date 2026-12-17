@@ -12,7 +12,7 @@ use std::collections::VecDeque;
 use std::hash::{Hash, Hasher};
 use std::rc::Rc;
 
-use opencode_plugin_spec::{ContributionKind, MenuName, SlotName};
+use dak_plugin_spec::{ContributionKind, MenuName, SlotName};
 
 use super::{Overlay, feature, panels, plugin, ui};
 use crate::App;
@@ -314,7 +314,7 @@ fn surface_key_in_scope(key: &str, scope: SurfaceScope) -> bool {
 fn surfaces_version_for(app: &App, scope: SurfaceScope, include_titlebar_hover: bool) -> u64 {
     let plugins = rune::Tracked::untracked(&app.plugins);
     let mut h = std::hash::DefaultHasher::new();
-    (scope_epoch(scope), opencode_i18n::locale().id(), *app.appearance_state.reduced_motion).hash(&mut h);
+    (scope_epoch(scope), dak_i18n::locale().id(), *app.appearance_state.reduced_motion).hash(&mut h);
     if scope == SurfaceScope::Panels {
         (
             crate::files::split::ready_module(app).map_or(0, |m| (m.tree_width_generation)()),
@@ -455,7 +455,7 @@ pub fn composer_surfaces_version(app: &App) -> u64 {
     (
         scope_epoch(SurfaceScope::Composer),
         super::contrib::epoch(),
-        opencode_i18n::locale().id(),
+        dak_i18n::locale().id(),
         *app.appearance_state.reduced_motion,
     )
         .hash(&mut h);

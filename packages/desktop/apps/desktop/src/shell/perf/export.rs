@@ -12,13 +12,13 @@
 //! - Native builds capture the owned [`CaptureExport`] on the UI thread (`< 0.3 ms`) and stream
 //!   JSON on a dedicated `perf-export` OS thread via [`std::io::BufWriter`] using collision-free
 //!   `create_new(true)` filenames.
-//! - `wasm32` builds serialize and trigger `opencode_kit::client::save_download` synchronously
+//! - `wasm32` builds serialize and trigger `dak_kit::client::save_download` synchronously
 //!   inside the click turn so Safari/Firefox preserve user-gesture download activation.
 
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex};
 
-use opencode_plugin_runtime::js::{Completer, Data, map};
+use dak_plugin_runtime::js::{Completer, Data, map};
 use rune::Tx;
 use rune::render::residency::LayerSurfacePools;
 use rune_perf_monitor::{CaptureExport, ExportMeta};
@@ -142,7 +142,7 @@ fn result_map(res: Result<String, String>) -> Data {
     }
 }
 
-/// Pure integer UTC timestamp stem `opencode-perf-YYYYMMDD-HHMMSS` using Howard Hinnant's
+/// Pure integer UTC timestamp stem `dak-perf-YYYYMMDD-HHMMSS` using Howard Hinnant's
 /// civil-from-days algorithm (zero `localtime_r`, zero `SystemTime::now`).
 fn filename_stem(now_ms: i64) -> String {
     let (days, rem) = (now_ms.div_euclid(86_400_000), now_ms.rem_euclid(86_400_000));
@@ -158,7 +158,7 @@ fn filename_stem(now_ms: i64) -> String {
     let hour = rem / 3_600_000;
     let min = (rem / 60_000) % 60;
     let sec = (rem / 1_000) % 60;
-    format!("opencode-perf-{year:04}{month:02}{day:02}-{hour:02}{min:02}{sec:02}")
+    format!("dak-perf-{year:04}{month:02}{day:02}-{hour:02}{min:02}{sec:02}")
 }
 
 fn build_meta(app: &App, slot: &WindowPerf) -> ExportMeta {
@@ -399,7 +399,7 @@ pub(super) fn start_native_export(app: &mut App, tx: &mut Tx) {
         let saved = if json.is_empty() {
             Err("Could not serialize performance trace".to_owned())
         } else {
-            opencode_kit::client::save_download(&filename, &json)
+            dak_kit::client::save_download(&filename, &json)
                 .map(|filename| SavedExport { filename })
         };
         drop(guard);
@@ -483,7 +483,7 @@ pub fn start_export(app: &App, done: Completer) {
         let saved = if json.is_empty() {
             Err("Could not serialize performance trace".to_owned())
         } else {
-            opencode_kit::client::save_download(&filename, &json)
+            dak_kit::client::save_download(&filename, &json)
         };
         drop(guard);
         done.complete(result_map(saved));

@@ -8,10 +8,10 @@ mod decode;
 use std::sync::{Arc, Mutex, OnceLock, PoisonError, Weak};
 use std::time::Duration;
 
-use opencode_kit::client::Server;
-use opencode_kit::integration::Integration;
-use opencode_kit::path::{same as same_path, trim as trim_path};
-use opencode_kit::servers::ServerKey;
+use dak_kit::client::Server;
+use dak_kit::integration::Integration;
+use dak_kit::path::{same as same_path, trim as trim_path};
+use dak_kit::servers::ServerKey;
 use rune::Tx;
 use rustc_hash::{FxHashMap, FxHashSet};
 use serde_json::Value;
@@ -337,7 +337,7 @@ impl Catalogs {
                 .saturating_add(item.name.capacity())
                 .saturating_add(item.source.as_ref().map_or(0, String::capacity))
                 .saturating_add(item.status.as_ref().map_or(0, |st| {
-                    std::mem::size_of::<opencode_kit::integration::ConnectionStatus>()
+                    std::mem::size_of::<dak_kit::integration::ConnectionStatus>()
                         .saturating_add(st.message.capacity())
                         .saturating_add(st.url.as_ref().map_or(0, String::capacity))
                 }));
@@ -346,7 +346,7 @@ impl Catalogs {
                     .saturating_add(std::mem::size_of_val(m))
                     .saturating_add(m.id.as_ref().map_or(0, String::capacity))
                     .saturating_add(m.label.as_ref().map_or(0, String::capacity))
-                    .saturating_add(m.form.capacity().saturating_mul(std::mem::size_of::<opencode_kit::integration::Field>()));
+                    .saturating_add(m.form.capacity().saturating_mul(std::mem::size_of::<dak_kit::integration::Field>()));
             }
             for c in &item.connections {
                 n = n

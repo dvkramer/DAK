@@ -1,7 +1,7 @@
 //! Post-connect launch completion and RAM eviction of consumed `rune.launch.*` boot rows.
 
-use opencode_kit::model::Transcript;
-use opencode_kit::servers::ServerKey;
+use dak_kit::model::Transcript;
+use dak_kit::servers::ServerKey;
 use rune::Tx;
 
 use super::{deferred, newest_page};
@@ -49,10 +49,10 @@ pub(super) fn on_live_connected(
     crate::shell::navigation::subagents::resume(s, active_srv);
     if let Source::Live { requests: Some(r), .. } = &*s.source {
         for id in missing_tabs {
-            r.send(opencode_kit::client::Request::Lookup(id)).ok();
+            r.send(dak_kit::client::Request::Lookup(id)).ok();
         }
         for id in missing {
-            r.send(opencode_kit::client::Request::Info(id)).ok();
+            r.send(dak_kit::client::Request::Info(id)).ok();
         }
     }
 }
@@ -73,7 +73,7 @@ pub(super) fn finish_connect(s: &mut App, active_srv: &ServerKey, tx: &mut Tx) {
         if let Some(id) = found {
             if !already(&id) { s.open(&id, tx); }
         } else if let Some(id) = crate::switcher::parse_session_id(&raw).map(str::to_owned) && !already(&id) {
-            if let Source::Live { requests: Some(r), .. } = &*s.source { r.send(opencode_kit::client::Request::Lookup(id.clone())).ok(); }
+            if let Source::Live { requests: Some(r), .. } = &*s.source { r.send(dak_kit::client::Request::Lookup(id.clone())).ok(); }
             s.open(&id, tx);
         }
     }

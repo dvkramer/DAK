@@ -7,9 +7,9 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use opencode_i18n::t;
-use opencode_kernel::Slot;
-use opencode_kit::servers::ServerKey;
+use dak_i18n::t;
+use dak_kernel::Slot;
+use dak_kit::servers::ServerKey;
 use rune::Tx;
 use serde_json::{Value, json};
 
@@ -636,7 +636,7 @@ fn reveal_pin(s: &App, r: &PinRef, tx: &mut Tx) {
     let scope = match s.nav_surface() {
         NavSurface::Tabs
             if s.settings.new_navigation.tab_position
-                == opencode_feature_settings::new_navigation::TabPosition::Side =>
+                == dak_feature_settings::new_navigation::TabPosition::Side =>
         {
             "nav-tabs-scroll"
         }

@@ -11,10 +11,10 @@ use std::path::Path;
 use browser_pane::{
     BrowserHost, Distrust, ENGINE_REVISION, EngineStatus, Fault, Net, PauseReason, TabResidency,
 };
-use opencode_feature_settings::{CODE_FONTS, Choice, Settings, TERMINAL_FONTS, UI_FONTS};
-use opencode_plugin_spec::ConsoleLevel;
-use opencode_servers::ServerConn;
-use opencode_servers::health::{Health, ProbeResult};
+use dak_feature_settings::{CODE_FONTS, Choice, Settings, TERMINAL_FONTS, UI_FONTS};
+use dak_plugin_spec::ConsoleLevel;
+use dak_servers::ServerConn;
+use dak_servers::health::{Health, ProbeResult};
 use rune::Tracked;
 use serde_json::{Map, Value, json};
 
@@ -265,7 +265,7 @@ fn build_settings_json(st: &Settings) -> Value {
     let language = st
         .language
         .as_deref()
-        .filter(|l| opencode_i18n::locales().iter().any(|loc| loc.id() == *l));
+        .filter(|l| dak_i18n::locales().iter().any(|loc| loc.id() == *l));
 
     let mut s = Map::with_capacity(56);
     s.insert("appearance".into(), st.scheme.name().into());

@@ -22,12 +22,12 @@ Each link redirects via `https://opencode.ai/update/api/<channel>/desktop/openco
 
 | Platform | Slugs |
 | --- | --- |
-| macOS Apple Silicon | `macos-arm64-dmg` · `opencode-desktop-mac-arm64.tar.zst` · `opencode-desktop-mac-arm64.zip` |
-| macOS Intel | `macos-x64-dmg` · `opencode-desktop-mac-x64.tar.zst` · `opencode-desktop-mac-x64.zip` |
-| Windows x64 | `windows-x64-setup` · `opencode-desktop-win-x64.tar.zst` · `opencode-desktop-win-x64.zip` |
-| Windows arm64 | `windows-arm64-setup` · `opencode-desktop-win-arm64.tar.zst` · `opencode-desktop-win-arm64.zip` |
-| Linux x64 | `linux-x64-appimage` · `linux-x64-deb` · `linux-x64-rpm` · `opencode-desktop-linux-x86_64.tar.zst` |
-| Linux arm64 | `linux-arm64-appimage` · `linux-arm64-deb` · `linux-arm64-rpm` · `opencode-desktop-linux-arm64.tar.zst` |
+| macOS Apple Silicon | `macos-arm64-dmg` · `dak-desktop-mac-arm64.tar.zst` · `dak-desktop-mac-arm64.zip` |
+| macOS Intel | `macos-x64-dmg` · `dak-desktop-mac-x64.tar.zst` · `dak-desktop-mac-x64.zip` |
+| Windows x64 | `windows-x64-setup` · `dak-desktop-win-x64.tar.zst` · `dak-desktop-win-x64.zip` |
+| Windows arm64 | `windows-arm64-setup` · `dak-desktop-win-arm64.tar.zst` · `dak-desktop-win-arm64.zip` |
+| Linux x64 | `linux-x64-appimage` · `linux-x64-deb` · `linux-x64-rpm` · `dak-desktop-linux-x86_64.tar.zst` |
+| Linux arm64 | `linux-arm64-appimage` · `linux-arm64-deb` · `linux-arm64-rpm` · `dak-desktop-linux-arm64.tar.zst` |
 
 The updaters prefer the `<os>-<arch>-zst` (`.tar.zst`) targets (applying an advertised `ocpatch-v1` binary delta patch first when one matches the running build) before falling back to the full `.tar.zst` archive and then the legacy bare `<os>-<arch>` ZIP target.
 
@@ -56,8 +56,8 @@ The desktop starts without CEF and downloads the embedded browser engine on firs
 - **CEF runtime (`<os>-<arch>-cef`, ~127–142 MB):** `windows-x64-cef`, `windows-arm64-cef`, `macos-arm64-cef`, `macos-x64-cef`, `linux-x64-cef`, `linux-arm64-cef`. Built, signed, and uploaded only when the pinned `cef-dll-sys` CEF version in `apps/browser-engine/Cargo.lock` changes; subsequent `ENGINE_REVISION` bumps reuse the already-published non-revoked R2 CEF targets atomically via `.github/release/engine-feed.sh` with zero re-upload and zero publish gap. Cached once on disk under `browser-engine/cef/<cef>/`.
 - **Engine wrapper (`<os>-<arch>-wrapper`, ~1.8–3.4 MB):** `windows-x64-wrapper`, `windows-arm64-wrapper`, `macos-arm64-wrapper`, `macos-x64-wrapper`, `linux-x64-wrapper`, `linux-arm64-wrapper`. When `ENGINE_REVISION` bumps without a CEF update, rev-31+ clients download only the lightweight wrapper and pair it with their cached `browser-engine/cef/<cef>/` runtime:
   - **macOS:** APFS `clonefile(2)` (instant CoW, zero extra disk space; recursive copy fallback) places the independently verified `Chromium Embedded Framework.framework` inside `OpenCode Browser Engine.app/Contents/Frameworks/`, preserving native Seatbelt V2 `BUNDLE_PATH` containment.
-  - **Windows:** NTFS hard links pair cached CEF (`libcef.dll`, `dxcompiler.dll`, resources, locales) beside the wrapper's three leaf-cert-coupled PEs (`opencode-browser-engine.exe`, `chrome_elf.dll`, `opencode-browser-engine.dll`) signed together for CEF's `CheckDllCodeSigning`.
-  - **Linux:** POSIX hard links pair cached CEF beside `opencode-browser-engine` and `opencode-browser-engine-helper` (`$ORIGIN` RPATH).
+  - **Windows:** NTFS hard links pair cached CEF (`libcef.dll`, `dxcompiler.dll`, resources, locales) beside the wrapper's three leaf-cert-coupled PEs (`dak-browser-engine.exe`, `chrome_elf.dll`, `dak-browser-engine.dll`) signed together for CEF's `CheckDllCodeSigning`.
+  - **Linux:** POSIX hard links pair cached CEF beside `dak-browser-engine` and `dak-browser-engine-helper` (`$ORIGIN` RPATH).
 - **Legacy combined (`<os>-<arch>`):** `windows-x64`, `windows-arm64`, `macos-arm64`, `macos-x64`, `linux-x64`, `linux-arm64`. Real signed and verified combined bundles published alongside `*-cef` and `*-wrapper` so un-updated rev-30 clients (which look up `targets[TARGET]` before comparing `ENGINE_REVISION`) cleanly show `Fault::Incompatible` ("update OpenCode") instead of `Fault::NotPublished`, and legacy fallback continues to work.
 
 ### Trust defaults (`crates/browser-pane/src/source.rs`)
@@ -84,16 +84,16 @@ CEF comes from Anomaly's prebuilt proprietary-codec releases in `anomalyco/cef-b
 `.github/workflows/release.yml` plans and publishes sidecar engines automatically on `dev` and `latest` releases (gated with CLI and Docker builds/publishes). Local debug builds on macOS/Linux default unset/`local` `DAK_RUNE_BUILD_CHANNEL` to the `dev` feed while release builds strictly fail closed as empty unless `dev`, `stable`, or `latest` is set. To test a locally built or downloaded engine bundle (`index.json`, `.tar.zst`, and `SHA256SUMS`) against a debug desktop build, point the client at the local index:
 
 ```sh
-DAK_BROWSER_ENGINE_SOURCE=file:$PWD/index.json DAK_BROWSER_ENGINE_TRUST=local cargo run -p opencode-desktop
+DAK_BROWSER_ENGINE_SOURCE=file:$PWD/index.json DAK_BROWSER_ENGINE_TRUST=local cargo run -p dak-desktop
 ```
 
 ## Office engine
 
-The desktop starts without BetterOffice or Vello and downloads the standalone `opencode-office-engine` sidecar on first `.docx`, `.xlsx`, or `.pptx` open from `https://opencode.ai/update/api/<channel>/office-engine/opencode` (`channel=dev` for `OpenCode Dev`, `channel=latest` for `OpenCode`; `name=office-engine`, `distribution=opencode`). All six desktop targets ship an office engine: `windows-x64`, `windows-arm64`, `macos-arm64`, `macos-x64`, `linux-x64`, and `linux-arm64`.
+The desktop starts without BetterOffice or Vello and downloads the standalone `dak-office-engine` sidecar on first `.docx`, `.xlsx`, or `.pptx` open from `https://opencode.ai/update/api/<channel>/office-engine/opencode` (`channel=dev` for `OpenCode Dev`, `channel=latest` for `OpenCode`; `name=office-engine`, `distribution=opencode`). All six desktop targets ship an office engine: `windows-x64`, `windows-arm64`, `macos-arm64`, `macos-x64`, `linux-x64`, and `linux-arm64`.
 
 ### Trust defaults (`features/office/src/engine/source.rs`)
 
-- **Windows (`windows-x64`, `windows-arm64`) release builds:** `publisher:Anomaly Innovations, Inc https://anoma.ly/` — verifies the Authenticode signature of `opencode-office-engine.exe` against `features/updater/src/windows.rs` (`EXPECTED_PUBLISHER`). Windows debug builds read `http://127.0.0.1:47982/index.json` (`local`) via `bun apps/office-engine/scripts/serve.ts`.
+- **Windows (`windows-x64`, `windows-arm64`) release builds:** `publisher:Anomaly Innovations, Inc https://anoma.ly/` — verifies the Authenticode signature of `dak-office-engine.exe` against `features/updater/src/windows.rs` (`EXPECTED_PUBLISHER`). Windows debug builds read `http://127.0.0.1:47982/index.json` (`local`) via `bun apps/office-engine/scripts/serve.ts`.
 - **macOS (`macos-arm64`, `macos-x64`):** `publisher:5NZ4Q7NXJ4` — verifies `OpenCode Office Engine.app` with `codesign --verify --deep --strict` against Developer ID team `5NZ4Q7NXJ4`.
 - **Channel fail-closed default (`DAK_RUNE_BUILD_CHANNEL`):** matches `browser-pane` (`stable`/`latest` -> `api/latest`, `dev` -> `api/dev`, unset/empty/`local` -> empty in release builds / `api/dev` in debug builds, unknown values -> compile-time error).
 - **Linux (`linux-x64`, `linux-arm64`):** release builds set `DAK_RUNE_BUILD_CHANNEL` and pass `DAK_OFFICE_ENGINE_TRUST=sha256:<hex>` at build time for each architecture. A Linux build without both a channel/source and trust pin fails closed as `Fault::NotPublished`.

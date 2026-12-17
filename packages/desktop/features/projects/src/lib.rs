@@ -20,10 +20,10 @@ use std::hash::{DefaultHasher, Hash, Hasher};
 use std::ops::{Deref, DerefMut};
 use std::rc::Rc;
 
-use opencode_kit::client::{DEFAULT_SERVER, Write};
-use opencode_kit::model::{LocationInfo, OptParentId, OptTimestamp, Project, ProjectIcon, SessionInfo, SessionOutcome, SharedStr, intern_agent_opt, intern_directory, intern_model_opt, intern_project};
-use opencode_kit::path;
-use opencode_kit::servers::ServerKey;
+use dak_kit::client::{DEFAULT_SERVER, Write};
+use dak_kit::model::{LocationInfo, OptParentId, OptTimestamp, Project, ProjectIcon, SessionInfo, SessionOutcome, SharedStr, intern_agent_opt, intern_directory, intern_model_opt, intern_project};
+use dak_kit::path;
+use dak_kit::servers::ServerKey;
 use rune::{Tracked, Tx};
 use serde_json::{Map, Value, json};
 
@@ -35,7 +35,7 @@ pub use seed::{ProjectSeed, SavedProjects, init_used_projects};
 
 use host::storage_update_host;
 
-/// Overlay stack identifier for the remote directory picker dialog (`opencode_kernel::OverlayStack`).
+/// Overlay stack identifier for the remote directory picker dialog (`dak_kernel::OverlayStack`).
 pub const REMOTE_PICKER_OVERLAY_ID: &str = "dialog.remote_picker";
 
 /// Window-scoped project/sidebar UI state (everything except per-server `used` project IDs).
@@ -191,11 +191,11 @@ pub fn touch_project(host: &mut dyn ProjectsHost, id: &str) {
     {
         host.projects_mut()[idx].active = now;
     }
-    let dir = host.project(id).map(|p| opencode_servers::home::same_directory_key(&p.directory));
+    let dir = host.project(id).map(|p| dak_servers::home::same_directory_key(&p.directory));
     let reopen_ids: HashSet<String> = host
         .projects()
         .iter()
-        .filter(|p| p.id == id || dir.as_deref().is_some_and(|d| opencode_servers::home::same_directory_key(&p.directory) == d))
+        .filter(|p| p.id == id || dir.as_deref().is_some_and(|d| dak_servers::home::same_directory_key(&p.directory) == d))
         .map(|p| p.id.clone())
         .collect();
     let (already_first, was_closed) = {
@@ -254,7 +254,7 @@ pub fn unique_projects(host: &dyn ProjectsHost) -> Vec<&Project> {
     let mut seen_dirs = HashSet::new();
     by_activity
         .into_iter()
-        .filter(|p| seen_dirs.insert(opencode_servers::home::same_directory_key(&p.directory)))
+        .filter(|p| seen_dirs.insert(dak_servers::home::same_directory_key(&p.directory)))
         .collect()
 }
 
@@ -268,11 +268,11 @@ pub fn used_projects(host: &dyn ProjectsHost) -> Vec<&Project> {
         .used
         .iter()
         .filter_map(|id| projects.iter().find(|p| &p.id == id))
-        .map(|p| opencode_servers::home::same_directory_key(&p.directory))
+        .map(|p| dak_servers::home::same_directory_key(&p.directory))
         .collect();
     unique_projects(host)
         .into_iter()
-        .filter(|p| used_dirs.contains(&opencode_servers::home::same_directory_key(&p.directory)))
+        .filter(|p| used_dirs.contains(&dak_servers::home::same_directory_key(&p.directory)))
         .collect()
 }
 
@@ -285,12 +285,12 @@ pub fn last_used_project(host: &dyn ProjectsHost) -> Option<&Project> {
 
 /// Server projects this client hasn't added or has hidden from its used list.
 pub fn other_projects(host: &dyn ProjectsHost) -> Vec<&Project> {
-    let used_dirs: HashSet<String> = used_projects(host).into_iter().map(|p| opencode_servers::home::same_directory_key(&p.directory)).collect();
+    let used_dirs: HashSet<String> = used_projects(host).into_iter().map(|p| dak_servers::home::same_directory_key(&p.directory)).collect();
     let mut seen = HashSet::new();
     host.projects()
         .iter()
         .filter(|p| {
-            let d = opencode_servers::home::same_directory_key(&p.directory);
+            let d = dak_servers::home::same_directory_key(&p.directory);
             !used_dirs.contains(&d) && seen.insert(d)
         })
         .collect()
@@ -304,12 +304,12 @@ fn selected_checkout_for_project(host: &dyn ProjectsHost, server: &ServerKey, pr
         return None;
     }
     let selected_dir = sel.directory?;
-    let sel_key = opencode_servers::home::same_directory_key(&selected_dir);
-    if opencode_servers::home::same_directory_key(&project.directory) == sel_key
+    let sel_key = dak_servers::home::same_directory_key(&selected_dir);
+    if dak_servers::home::same_directory_key(&project.directory) == sel_key
         || host.has_worktree_at(project, path::trim(selected_dir.trim()))
-        || opencode_kit::project::project_sandboxes(&project.id)
+        || dak_kit::project::project_sandboxes(&project.id)
             .iter()
-            .any(|d| opencode_servers::home::same_directory_key(d) == sel_key)
+            .any(|d| dak_servers::home::same_directory_key(d) == sel_key)
     {
         return Some(selected_dir);
     }
@@ -325,14 +325,14 @@ pub fn hide_project(host: &mut dyn ProjectsHost, id: &str, tx: &mut Tx) {
     let (dir, was_selected) = {
         let h: &dyn ProjectsHost = host;
         let project = h.project(id);
-        let dir = project.map(|p| opencode_servers::home::same_directory_key(&p.directory));
+        let dir = project.map(|p| dak_servers::home::same_directory_key(&p.directory));
         let was_selected = project.is_some_and(|p| selected_checkout_for_project(h, &active_server, p).is_some());
         (dir, was_selected)
     };
     let drop_ids: HashSet<String> = host
         .projects()
         .iter()
-        .filter(|p| p.id == id || dir.as_deref().is_some_and(|d| opencode_servers::home::same_directory_key(&p.directory) == d))
+        .filter(|p| p.id == id || dir.as_deref().is_some_and(|d| dak_servers::home::same_directory_key(&p.directory) == d))
         .map(|p| p.id.clone())
         .collect();
     {
@@ -450,7 +450,7 @@ fn open_project_dialog_mode(host: &mut dyn ProjectsHost, stay_in_settings: bool,
     let server = host.active_server();
     let restore_composer = !stay_in_settings && host.before_open_project_dialog();
     host.project_state_mut().home_menu_open = false;
-    let title: String = opencode_i18n::t!("command.project.open").into();
+    let title: String = dak_i18n::t!("command.project.open").into();
     let target = server.clone();
     let on_pick: remote_picker::OnPick = Rc::new(move |h, dir, tx| {
         tx.instant();
@@ -552,7 +552,7 @@ pub fn apply_project_opened(
             .project(&project_id)
             .is_some_and(|p| !path::same(path::trim(&p.directory), path::trim(&checkout_root)))
     {
-        opencode_kit::project::add_project_sandbox(&project_id, checkout_root.clone());
+        dak_kit::project::add_project_sandbox(&project_id, checkout_root.clone());
     }
     // The picker already installed the draft. Only adopt a canonicalized path if the
     // user is still on that folder; a late reply mustn't reset a later choice.

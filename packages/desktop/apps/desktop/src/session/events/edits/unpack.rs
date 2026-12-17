@@ -2,7 +2,7 @@
 
 use std::collections::HashMap;
 
-use opencode_kit::model::Transcript;
+use dak_kit::model::Transcript;
 use rune::time::Instant;
 
 #[cfg(feature = "perf-monitor")]

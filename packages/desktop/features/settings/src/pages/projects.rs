@@ -3,16 +3,16 @@
 //! Add project; a search once there are more than seven or any others; each row with its avatar,
 //! name and ⋯ menu (Add project, Reveal in the file manager).
 
-use opencode_i18n::t;
-use opencode_kit::model::Project;
-use opencode_kit::path;
-use opencode_ui::focus::FocusExt;
-use opencode_ui::popup::PopupHost;
-use opencode_ui::widgets;
+use dak_i18n::t;
+use dak_kit::model::Project;
+use dak_kit::path;
+use dak_ui::focus::FocusExt;
+use dak_ui::popup::PopupHost;
+use dak_ui::widgets;
 use rune::{Align, Color, El, Key, KeyEvent, TextEdit, TextStyle, Tx, col, el, icon, row, text};
 use rune_kit::ButtonVariant;
 use rune_theme_opencode::icons as ic;
-use opencode_ui::palette::{Pal, kit};
+use dak_ui::palette::{Pal, kit};
 
 use super::{filter_field, ghost_button, header_with, page, tab_no_results};
 use crate::host::SettingsHost;
@@ -180,7 +180,7 @@ fn card<H: SettingsHost + PopupHost + 'static>(s: &H, p: &Pal, x: &Project, _oth
         .fill(if menu_open || renaming { p.layer2 } else { Color::TRANSPARENT })
         .hover(p.layer2);
     if renaming {
-        let field = opencode_ui::style::field(&st.rename, NAME)
+        let field = dak_ui::style::field(&st.rename, NAME)
             .key("settings-project-rename")
             .spellcheck(s.settings().spellcheck)
             .single_line()

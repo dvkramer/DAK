@@ -37,34 +37,34 @@ impl Tip {
 
     pub fn title(self) -> &'static str {
         match self {
-            Tip::Browse => opencode_i18n::t!("tips.browse.title"),
-            Tip::Hex => opencode_i18n::t!("tips.hex.title"),
-            Tip::Mobile => opencode_i18n::t!("rune.tips.mobile.title"),
+            Tip::Browse => dak_i18n::t!("tips.browse.title"),
+            Tip::Hex => dak_i18n::t!("tips.hex.title"),
+            Tip::Mobile => dak_i18n::t!("rune.tips.mobile.title"),
         }
     }
 
     pub fn description(self) -> &'static str {
         match self {
-            Tip::Browse => opencode_i18n::t!("tips.browse.description"),
-            Tip::Hex => opencode_i18n::t!("tips.hex.description"),
-            Tip::Mobile => opencode_i18n::t!("rune.tips.mobile.description"),
+            Tip::Browse => dak_i18n::t!("tips.browse.description"),
+            Tip::Hex => dak_i18n::t!("tips.hex.description"),
+            Tip::Mobile => dak_i18n::t!("rune.tips.mobile.description"),
         }
     }
 
     pub fn install(self) -> &'static str {
         match self {
-            Tip::Browse | Tip::Mobile => opencode_i18n::t!("tips.browse.install"),
-            Tip::Hex => opencode_i18n::t!("tips.hex.install"),
+            Tip::Browse | Tip::Mobile => dak_i18n::t!("tips.browse.install"),
+            Tip::Hex => dak_i18n::t!("tips.hex.install"),
         }
     }
 
     /// What its button opens.
     pub fn url(self) -> &'static str {
         match self {
-            Tip::Browse => "https://chromewebstore.google.com/detail/mfnicocicmmlkpjnaffgihfjhdgjkdjg?utm_source=opencode-desktop&utm_campaign=tip-browse",
+            Tip::Browse => "https://chromewebstore.google.com/detail/mfnicocicmmlkpjnaffgihfjhdgjkdjg?utm_source=dak-desktop&utm_campaign=tip-browse",
             // anoma.ly/hex 404s with a query string; the trailing slash is required.
-            Tip::Hex => "https://anoma.ly/hex/?utm_source=opencode-desktop&utm_campaign=tip-hex",
-            Tip::Mobile => "https://opencode.ai/mobile?utm_source=opencode-desktop&utm_campaign=tip-mobile",
+            Tip::Hex => "https://anoma.ly/hex/?utm_source=dak-desktop&utm_campaign=tip-hex",
+            Tip::Mobile => "https://opencode.ai/mobile?utm_source=dak-desktop&utm_campaign=tip-mobile",
         }
     }
 

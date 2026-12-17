@@ -1,7 +1,7 @@
 //! Only the hidden last window owns a tray icon. Releasing the slot removes it.
 
-use opencode_i18n::t;
-use opencode_kernel::Slot;
+use dak_i18n::t;
+use dak_kernel::Slot;
 use rune::{AppHandle, Tray, TrayError, TrayEvent, TrayIcon, TrayItem, TraySpec};
 
 use crate::App;

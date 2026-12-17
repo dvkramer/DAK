@@ -1,12 +1,12 @@
 //! Desktop `Plugins` admin service (`Plugins.ListAsync`, `Plugins.CheckUpdatesAsync`,
-//! `Plugins.UpdateAsync`), wired directly to `opencode_kit::client::Server` plugin endpoints.
+//! `Plugins.UpdateAsync`), wired directly to `dak_kit::client::Server` plugin endpoints.
 
 use std::rc::Rc;
 
-use opencode_kit::client::PluginEndpoint;
-use opencode_kit::model::{PluginInfo, PluginSource, PluginState};
-use opencode_plugin_runtime::bindings::{EncodeData, TypedCompleter, services::plugins as binding};
-use opencode_plugin_spec as spec;
+use dak_kit::client::PluginEndpoint;
+use dak_kit::model::{PluginInfo, PluginSource, PluginState};
+use dak_plugin_runtime::bindings::{EncodeData, TypedCompleter, services::plugins as binding};
+use dak_plugin_spec as spec;
 
 use super::{HostCtx, JsResult, Val, spec_half};
 use crate::App;
@@ -95,7 +95,7 @@ fn run_on_server<R: EncodeData + Send + 'static>(
     app_half: bool,
     fallback: R,
     done: TypedCompleter<R>,
-    work: impl FnOnce(&opencode_kit::client::Server) -> R + Send + 'static,
+    work: impl FnOnce(&dak_kit::client::Server) -> R + Send + 'static,
 ) {
     run_on_server_with_apply(app_half, fallback, done, move |srv| (work(srv), ()), |_, _, _| {});
 }
@@ -104,8 +104,8 @@ fn run_on_server_with_apply<R, A>(
     app_half: bool,
     fallback: R,
     done: TypedCompleter<R>,
-    work: impl FnOnce(&opencode_kit::client::Server) -> (R, A) + Send + 'static,
-    on_ui: impl FnOnce(&mut App, &opencode_kit::servers::ServerKey, A) + Send + 'static,
+    work: impl FnOnce(&dak_kit::client::Server) -> (R, A) + Send + 'static,
+    on_ui: impl FnOnce(&mut App, &dak_kit::servers::ServerKey, A) + Send + 'static,
 ) where
     R: EncodeData + Send + 'static,
     A: Send + 'static,

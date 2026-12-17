@@ -1,9 +1,9 @@
 //! Status groups in the workbench index. Search reveals matching completed rows.
 
-use opencode_i18n::t;
-use opencode_kit::model::{AutomationAction, AutomationOutcome, AutomationStatus, AutomationTrigger};
-use opencode_ui::palette::Pal;
-use opencode_ui::widgets::BODY;
+use dak_i18n::t;
+use dak_kit::model::{AutomationAction, AutomationOutcome, AutomationStatus, AutomationTrigger};
+use dak_ui::palette::Pal;
+use dak_ui::widgets::BODY;
 use rune::{Color, Direction, El, Spring, TextStyle, Tx, col, el, icon, row, text};
 use rune_theme_opencode::icons as ic;
 use session_view::focus::FocusExt as _;
@@ -56,7 +56,7 @@ pub(super) fn pane(s: &App, p: &Pal, viewport: El, filtered: &[&Entry], selected
                     .label(label)
                     .gap(6.0)
                     .child(text(label).font(GROUP_LABEL).color(p.muted))
-                    .child(text(opencode_i18n::integer(items.len() as i64)).font(ROW_SUB).color(p.faint)),
+                    .child(text(dak_i18n::integer(items.len() as i64)).font(ROW_SUB).color(p.faint)),
             );
         }
         if status != AutomationStatus::Active {
@@ -101,7 +101,7 @@ fn done_toggle(p: &Pal, open: bool, count: usize) -> El {
             st.show_done = !st.show_done;
         })
         .child(text(label).font(GROUP_LABEL).color(p.muted).group_color(p.text))
-        .child(text(opencode_i18n::integer(count as i64)).font(ROW_SUB).color(p.faint))
+        .child(text(dak_i18n::integer(count as i64)).font(ROW_SUB).color(p.faint))
         .child(triangle)
 }
 
@@ -109,11 +109,11 @@ pub(super) fn action_icon(action: &AutomationAction) -> &'static rune::Icon {
     match action {
         AutomationAction::Shell { .. } => &ic::TERMINAL,
         AutomationAction::Code { .. } => &ic::CODE_SLASH,
-        AutomationAction::Prompt { .. } => &opencode_ui::style::SESSION,
+        AutomationAction::Prompt { .. } => &dak_ui::style::SESSION,
     }
 }
 
-fn row_dot(info: &opencode_kit::model::AutomationInfo) -> Option<(bool, &'static str)> {
+fn row_dot(info: &dak_kit::model::AutomationInfo) -> Option<(bool, &'static str)> {
     if info.last_outcome == Some(AutomationOutcome::Failed) && info.status != AutomationStatus::Done {
         return Some((true, t!("automations.note.failed")));
     }
@@ -130,7 +130,7 @@ fn list_row(p: &Pal, entry: &Entry, running: bool, selected: bool) -> El {
     let icon_color = if selected { p.icon } else { p.icon_muted };
     let ring = if selected { p.layer3 } else { p.bg_base };
     let mut glyph_box = row().size(16.0, 16.0).center().child(if running {
-        rune_kit::Loader::new().size(14.0).build(&opencode_ui::palette::kit(p))
+        rune_kit::Loader::new().size(14.0).build(&dak_ui::palette::kit(p))
     } else {
         icon(action_icon(&info.action), 16.0).color(icon_color).group_color(p.icon)
     });

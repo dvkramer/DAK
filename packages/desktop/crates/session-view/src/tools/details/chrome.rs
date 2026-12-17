@@ -13,7 +13,7 @@ use crate::focus::FocusExt;
 use crate::palette::{Elevate as _, Pal};
 use crate::scroller::border_width;
 use crate::style::{INSTANT, TOOL_CODE, activity_ring_sized};
-use opencode_kit::model::ToolStatus;
+use dak_kit::model::ToolStatus;
 
 pub(super) struct SheetSize {
     pub(super) w: f32,
@@ -102,9 +102,9 @@ pub(super) fn result_spec<'a>(prep: &'a PreparedDetails, size: &SheetSize, h: &H
         ch: size.metrics.ch,
         id: &prep.details.id,
         part: if is_error { "error" } else { "output" },
-        region_label: if is_error { opencode_i18n::t!("ui.tool.execute.error") } else { opencode_i18n::t!("ui.tool.execute.output") },
+        region_label: if is_error { dak_i18n::t!("ui.tool.execute.error") } else { dak_i18n::t!("ui.tool.execute.output") },
         copy_text: prep.copy_text(),
-        copy_label: if is_error { opencode_i18n::t!("ui.toolErrorCard.copyError") } else { opencode_i18n::t!("ui.tool.execute.copyOutput") },
+        copy_label: if is_error { dak_i18n::t!("ui.toolErrorCard.copyError") } else { dak_i18n::t!("ui.tool.execute.copyOutput") },
         is_error,
     }
 }
@@ -140,9 +140,9 @@ pub(super) fn code_spec<'a>(prep: &'a PreparedDetails, size: &SheetSize, h: &Hei
         ch: size.metrics.ch,
         id: &prep.details.id,
         part: "code",
-        region_label: opencode_i18n::t!("ui.tool.execute.code"),
+        region_label: dak_i18n::t!("ui.tool.execute.code"),
         copy_text: &prep.details.code,
-        copy_label: opencode_i18n::t!("ui.tool.execute.copyCode"),
+        copy_label: dak_i18n::t!("ui.tool.execute.copyCode"),
         is_error: false,
     }
 }
@@ -177,8 +177,8 @@ pub(super) fn close_button_face(p: &Pal) -> El {
     row()
         .key("close")
         .role("button")
-        .label_static(opencode_i18n::t!("ui.common.close"))
-        .help(opencode_i18n::t!("ui.common.close"))
+        .label_static(dak_i18n::t!("ui.common.close"))
+        .help(dak_i18n::t!("ui.common.close"))
         .size(20.0, 20.0)
         .center()
         .radius(4.0)
@@ -204,12 +204,12 @@ fn header_frame(p: &Pal, sp: &SheetPal, d: &Details, close_btn: El) -> El {
     let running = (d.error.is_none() && matches!(d.status, ToolStatus::Running | ToolStatus::Pending)).then(|| {
         row().key("status-running").gap(5.0).center_y()
             .child(activity_ring_sized(p, 13.0))
-            .child(text(opencode_i18n::t!("ui.tool.execute.running")).font(STATUS_FONT).color(p.muted))
+            .child(text(dak_i18n::t!("ui.tool.execute.running")).font(STATUS_FONT).color(p.muted))
     });
 
     row()
         .key("header").w_full().h(HEADER_H).pl(12.0).pr(9.0).gap(10.0).center_y().fill(sp.chrome)
-        .child(text(opencode_i18n::t!("ui.tool.execute")).key("title").font(TITLE_FONT).color(p.text))
+        .child(text(dak_i18n::t!("ui.tool.execute")).key("title").font(TITLE_FONT).color(p.text))
         .children(named)
         .children(running)
         .child(el().grow(1.0))
@@ -236,7 +236,7 @@ pub(super) fn sheet_frame(sp: &SheetPal, win_w: f32, size: &SheetSize, reduced_m
     let sheet = col()
         .key("execute-dialog")
         .role("dialog")
-        .label_static(opencode_i18n::t!("ui.tool.execute"))
+        .label_static(dak_i18n::t!("ui.tool.execute"))
         .absolute(((win_w - size.w) * 0.5).max(0.0), size.top)
         .w(size.w)
         .max_h(size.max_dialog_h)

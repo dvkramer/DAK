@@ -7,7 +7,7 @@ use std::borrow::Borrow;
 use std::collections::HashMap;
 use std::hash::{Hash, Hasher};
 
-use opencode_kit::model::{Assistant, Message, NoticeKind, Part, ToolStatus};
+use dak_kit::model::{Assistant, Message, NoticeKind, Part, ToolStatus};
 
 use super::{AgentRowsHost, KEEP, Run, State, first_line, step_of_summary};
 

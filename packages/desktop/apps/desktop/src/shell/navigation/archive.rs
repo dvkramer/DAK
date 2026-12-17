@@ -3,8 +3,8 @@
 
 use std::rc::Rc;
 
-use opencode_feature_settings::new_navigation::AutoArchive;
-use opencode_kit::servers::ServerKey;
+use dak_feature_settings::new_navigation::AutoArchive;
+use dak_kit::servers::ServerKey;
 use rune::Tx;
 use rustc_hash::{FxHashMap, FxHashSet};
 

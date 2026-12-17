@@ -10,7 +10,7 @@
 //!
 //! One machine for every window's offers: an offer lives exactly as long as its toast.
 
-use opencode_kit::servers::ServerKey;
+use dak_kit::servers::ServerKey;
 use rune::{KeyEvent, Tx};
 
 use crate::App;
@@ -38,12 +38,12 @@ pub(crate) enum Undoable {
     Deleted {
         server: ServerKey,
         session: String,
-        hidden: Vec<opencode_kit::model::SessionInfo>,
+        hidden: Vec<dak_kit::model::SessionInfo>,
         tabs: Vec<crate::session_menu::DeletedTab>,
     },
     /// A queued prompt of `session` on `server`, removed: it goes back into the queue where it
     /// was (into the composer once the session's turn has ended).
-    Unqueued { server: ServerKey, session: String, removed: opencode_feature_inbox::queue::Removed },
+    Unqueued { server: ServerKey, session: String, removed: dak_feature_inbox::queue::Removed },
     /// A comment box closed with words in it (`what` says which): it opens again with them.
     Comment(crate::line_comments::Discarded),
     /// Several sessions deleted at once (sidebar bulk delete), each on
@@ -212,8 +212,8 @@ pub(crate) fn archived(s: &mut App, session: Archived, was: TabWas, by: By) {
 
 fn archived_title(count: usize) -> String {
     match count {
-        1 => opencode_i18n::t!("rune.undo.sessionArchived").to_owned(),
-        _ => opencode_i18n::t!("rune.undo.sessionsArchived", count = count),
+        1 => dak_i18n::t!("rune.undo.sessionArchived").to_owned(),
+        _ => dak_i18n::t!("rune.undo.sessionsArchived", count = count),
     }
 }
 
@@ -272,8 +272,8 @@ pub(crate) fn key(s: &mut App, ev: &KeyEvent, tx: &mut Tx) -> bool {
         let count = batch.sessions.len();
         restore(s, batch, tx);
         let title = match count {
-            1 => opencode_i18n::t!("rune.undo.sessionRestored").to_owned(),
-            _ => opencode_i18n::t!("rune.undo.sessionsRestored", count = count),
+            1 => dak_i18n::t!("rune.undo.sessionRestored").to_owned(),
+            _ => dak_i18n::t!("rune.undo.sessionsRestored", count = count),
         };
         crate::status_toast::say(s, title, "");
     }

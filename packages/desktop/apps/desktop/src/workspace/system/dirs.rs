@@ -119,7 +119,7 @@ pub fn updates() -> Option<PathBuf> {
     let cache = {
         let bundle = match option_env!("DAK_RUNE_BUILD_CHANNEL") {
             Some("beta") => "anomaly.opencode-rune.beta",
-            _ => opencode_feature_updater::mac::TEAM_BUNDLE_ID,
+            _ => dak_feature_updater::mac::TEAM_BUNDLE_ID,
         };
         app.sibling(bundle).cache().join("Updates")
     };
@@ -185,10 +185,10 @@ impl App {
     /// `dir` on `server` with that server's home folder shown as `~`: this machine's (the
     /// fixture's, in a fixture run) for the app's own server, another's as it reported it
     /// (`servers::health::home`), else the folder as it is (`previewPath`, `tab-nav.tsx:146-155`).
-    pub(crate) fn tilde(&self, server: &opencode_kit::servers::ServerKey, dir: &str) -> String {
+    pub(crate) fn tilde(&self, server: &dak_kit::servers::ServerKey, dir: &str) -> String {
         if crate::servers::runtime::is_local_sidecar(server) {
-            return opencode_kit::path::tilde(dir, &self.home);
+            return dak_kit::path::tilde(dir, &self.home);
         }
-        crate::servers::health::home(server).map_or_else(|| dir.to_owned(), |home| opencode_kit::path::tilde(dir, &home))
+        crate::servers::health::home(server).map_or_else(|| dir.to_owned(), |home| dak_kit::path::tilde(dir, &home))
     }
 }

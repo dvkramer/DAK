@@ -1,8 +1,8 @@
 //! Persisted terminal workspace models (`StoredPty`, `StoredWorkspace`) and base64url key codec.
 
-use opencode_kit::json::__serde::de::Deserialize;
-use opencode_kit::json::__serde::ser::{Serialize, SerializeMap, Serializer};
-use opencode_kit::json::lenient::{
+use dak_kit::json::__serde::de::Deserialize;
+use dak_kit::json::__serde::ser::{Serialize, SerializeMap, Serializer};
+use dak_kit::json::lenient::{
     KeyStr, LenientBool, LenientI64, LenientString, LenientU64, StrictIgnored, map_visitor,
     seq_visitor,
 };

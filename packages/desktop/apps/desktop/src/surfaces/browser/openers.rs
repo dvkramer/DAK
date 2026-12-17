@@ -9,7 +9,7 @@
 use std::collections::{HashMap, HashSet};
 
 use browser_pane::{BrowserHost, BrowserTab};
-use opencode_kit::servers::ServerKey;
+use dak_kit::servers::ServerKey;
 use rune::Tx;
 
 use crate::panels::{SessionPane, panel_key, tabs::split_panel_key};

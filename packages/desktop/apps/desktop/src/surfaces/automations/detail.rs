@@ -1,9 +1,9 @@
 //! Selected automation: controls above independently scrolling definition and run details.
 
-use opencode_i18n::t;
-use opencode_kit::model::{AutomationAction, AutomationOutcome, AutomationStatus, AutomationTarget, AutomationTrigger};
-use opencode_ui::palette::{Pal, kit};
-use opencode_ui::widgets::button;
+use dak_i18n::t;
+use dak_kit::model::{AutomationAction, AutomationOutcome, AutomationStatus, AutomationTarget, AutomationTrigger};
+use dak_ui::palette::{Pal, kit};
+use dak_ui::widgets::button;
 use rune::{Direction, El, Tx, col, el, row, text};
 use rune_kit::{ButtonVariant, ControlSize};
 use rune_theme_opencode::icons as ic;

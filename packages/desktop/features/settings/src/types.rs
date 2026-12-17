@@ -4,7 +4,7 @@
 
 use rune::{FontSmoothing, SmoothingSupport};
 
-pub use opencode_runtime::{DockPlacement, NotifyKind, NotifyKinds, ZOOM_LEVELS, ZOOM_MAX, ZOOM_MIN, step_zoom};
+pub use dak_runtime::{DockPlacement, NotifyKind, NotifyKinds, ZOOM_LEVELS, ZOOM_MAX, ZOOM_MIN, step_zoom};
 
 /// Default, minimum, and maximum UI font size in px (`settings.v3` -> `appearance.fontSize`).
 pub const FONT_SIZE_DEFAULT: u16 = 14;
@@ -203,7 +203,7 @@ impl TextRenderer {
     }
 
     pub fn label(self) -> &'static str {
-        use opencode_i18n::t;
+        use dak_i18n::t;
         match self {
             Self::Default if Self::mac_default() => t!("rune.textRendering.default.mac"),
             Self::Default => t!("rune.textRendering.default"),
@@ -250,7 +250,7 @@ impl TextRenderer {
     pub fn support(self) -> SmoothingSupport {
         match self.mode() {
             Some(FontSmoothing::ClearType) if !cfg!(target_os = "windows") => {
-                SmoothingSupport::No(opencode_i18n::t!("rune.textRendering.reason.windowsOnly"))
+                SmoothingSupport::No(dak_i18n::t!("rune.textRendering.reason.windowsOnly"))
             }
             Some(mode) => mode.support(),
             None => SmoothingSupport::No(""),

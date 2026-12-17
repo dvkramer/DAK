@@ -8,7 +8,7 @@ mod sections;
 use std::cmp::Ordering;
 use std::rc::Rc;
 
-use opencode_feature_settings::new_navigation::{GroupBy, NavigationSettings};
+use dak_feature_settings::new_navigation::{GroupBy, NavigationSettings};
 use rustc_hash::{FxHashMap, FxHashSet};
 
 use super::groups::nav_key_in;
@@ -349,7 +349,7 @@ pub fn project(input: &ViewInput, settings: &NavigationSettings) -> ListView {
         GroupBy::Project => {
             struct ProjectBucket {
                 rank: usize,
-                server: Option<opencode_kit::servers::ServerKey>,
+                server: Option<dak_kit::servers::ServerKey>,
                 project_id: Option<String>,
                 name: String,
                 list: Vec<usize>,
@@ -420,7 +420,7 @@ pub fn project(input: &ViewInput, settings: &NavigationSettings) -> ListView {
             }
         }
         GroupBy::Date => {
-            let section_of = date_sectioner(input.now, opencode_i18n::date::week_start());
+            let section_of = date_sectioner(input.now, dak_i18n::date::week_start());
             let mut lists: [Vec<usize>; 6] = Default::default();
             for idx in ungrouped_sessions {
                 lists[section_of(input.sessions[idx].activity) as usize].push(idx);

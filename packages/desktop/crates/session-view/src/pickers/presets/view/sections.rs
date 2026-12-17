@@ -70,7 +70,7 @@ fn list_section_inner(
     let mut body = col()
         .key("model-presets-list")
         .role("listbox")
-        .label_static(opencode_i18n::t!("model.presets.label"))
+        .label_static(dak_i18n::t!("model.presets.label"))
         .w_full()
         .py(4.0)
         .px(7.0);
@@ -83,7 +83,7 @@ fn list_section_inner(
                 .px(10.0)
                 .py(7.0)
                 .child(
-                    text(opencode_i18n::t!("dialog.model.empty"))
+                    text(dak_i18n::t!("dialog.model.empty"))
                         .font(ROW_TEXT)
                         .color(p.faint),
                 ),
@@ -192,12 +192,12 @@ fn list_section_inner(
                 }
                 Entry::Moved => {
                     body = flush_gap(body, &mut skipped);
-                    let note = opencode_i18n::t!("model.presets.speeds.note");
+                    let note = dak_i18n::t!("model.presets.speeds.note");
                     let kbd = tune::kbd_chip(p, &keys_label(&[alt_label(), "F"]));
                     let dismiss = wire_dismiss(
                         el().key("model-presets-dismiss")
                             .role("button")
-                            .label_static(opencode_i18n::t!("common.dismiss"))
+                            .label_static(dak_i18n::t!("common.dismiss"))
                             .tab_index(-1)
                             .preserve_focus_on_press(true)
                             .size(20.0, 20.0)
@@ -258,13 +258,13 @@ fn list_section_inner(
                     };
                     let sp_name = speed_name(Some(speed));
                     let msg = if *count > 0 {
-                        opencode_i18n::plural!(
+                        dak_i18n::plural!(
                             "model.presets.speeds.found",
                             *count,
                             speed = sp_name
                         )
                     } else {
-                        opencode_i18n::t!("model.presets.speeds.none", speed = sp_name)
+                        dak_i18n::t!("model.presets.speeds.none", speed = sp_name)
                     };
                     body = body.child(note_banner(
                         p,
@@ -278,12 +278,12 @@ fn list_section_inner(
                     body = flush_gap(body, &mut skipped);
                     let msg = if *count > 0 {
                         if *free {
-                            opencode_i18n::plural!("model.presets.offers.free", *count)
+                            dak_i18n::plural!("model.presets.offers.free", *count)
                         } else {
-                            opencode_i18n::plural!("model.presets.offers.any", *count)
+                            dak_i18n::plural!("model.presets.offers.any", *count)
                         }
                     } else {
-                        opencode_i18n::t!("model.presets.offers.none").to_owned()
+                        dak_i18n::t!("model.presets.offers.none").to_owned()
                     };
                     body = body.child(note_banner(
                         p,

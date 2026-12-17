@@ -5,7 +5,7 @@ mod keys;
 mod models;
 mod selection;
 
-use opencode_kit::model::{ModelRef, capitalize, effort_label};
+use dak_kit::model::{ModelRef, capitalize, effort_label};
 use rune::{El, KeyEvent, Side, TextEdit, Tx};
 
 use super::hover::ModelHover;
@@ -150,7 +150,7 @@ pub trait PickerHost: ComposerHost {
         let mut pick = self.pickers().resolve_selection(pick);
         // Only the Model favorites composer turns an implicit effort into a concrete choice.
         // The classic picker (including provider-filtered opens) keeps its Default entry.
-        if opencode_kit::model::is_default_effort(&pick.model.variant)
+        if dak_kit::model::is_default_effort(&pick.model.variant)
             && self.picker_uses_presets()
             && let Some(level) = self.pickers().catalog.models.find_key(&pick.model.key()).and_then(|m| m.starting_effort())
         {
@@ -219,7 +219,7 @@ pub trait PickerHost: ComposerHost {
                     return PickerItems::from_vec(levels.map(|v| Item::new(v.to_owned(), effort_label(v))).collect());
                 }
                 PickerItems::from_vec(
-                    std::iter::once(Item::new("default", opencode_i18n::t!("common.default")))
+                    std::iter::once(Item::new("default", dak_i18n::t!("common.default")))
                         .chain(variants.into_iter().flat_map(|m| &m.variants).map(|v| Item::new(v.clone(), effort_label(v))))
                         .collect(),
                 )
@@ -228,7 +228,7 @@ pub trait PickerHost: ComposerHost {
                 super::presets::ordered_speeds(&pk.speeds_for(&selection.model.key()))
                     .into_iter()
                     .map(|sp| match sp {
-                        None => Item::new("standard", opencode_i18n::t!("composer.speed.standard")),
+                        None => Item::new("standard", dak_i18n::t!("composer.speed.standard")),
                         Some(id) => Item::new(id.clone(), id),
                     })
                     .collect(),

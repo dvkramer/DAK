@@ -5,7 +5,7 @@
 use std::collections::HashMap;
 use std::ops::Range;
 
-use opencode_kit::path::basename;
+use dak_kit::path::basename;
 use rune::{Color, El, Image, SurfaceFit, TextStyle, Tx, col, el, row, text};
 
 use super::bento::{Frame, Options as BentoOptions, layout_media_bento, media_bento_fits};
@@ -220,7 +220,7 @@ fn build_fold_key(scope: &str, paths: &[String], mentioned: &[String]) -> String
 fn toggle_button_face(p: &Pal, paths: &[String], folded: bool) -> El {
     let names: Vec<&str> = paths.iter().map(|path| basename(path)).collect();
     let files_joined = names.join(", ");
-    let toggle_label = opencode_i18n::t!("ui.markdownMedia.toggle", files = files_joined);
+    let toggle_label = dak_i18n::t!("ui.markdownMedia.toggle", files = files_joined);
     row()
         .key("toggle")
         .self_start()
@@ -281,7 +281,7 @@ fn video_tile_wrap(i: usize, frame: &Frame, tile: El) -> El {
 
 #[inline(never)]
 fn more_badge_face(p: &Pal, last: &Frame, hidden_count: usize) -> El {
-    let more_label = opencode_i18n::t!("ui.markdownMedia.more", count = hidden_count);
+    let more_label = dak_i18n::t!("ui.markdownMedia.more", count = hidden_count);
     // Leave the last preview clickable, including its center play button for video.
     let width = (44.0 + 10.0 * hidden_count.ilog10() as f32).min(last.width);
     let height = 32.0_f32.min(last.height);

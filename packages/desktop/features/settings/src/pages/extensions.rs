@@ -6,14 +6,14 @@
 
 use std::collections::HashSet;
 
-use opencode_i18n::t;
-use opencode_kit::integration::McpServer;
-use opencode_kit::model::{PluginInfo, SkillInfo};
-use opencode_kit::servers::ServerKey;
-use opencode_ui::focus::FocusExt;
-use opencode_ui::palette::{Pal, kit};
-use opencode_ui::popup::PopupHost;
-use opencode_ui::widgets;
+use dak_i18n::t;
+use dak_kit::integration::McpServer;
+use dak_kit::model::{PluginInfo, SkillInfo};
+use dak_kit::servers::ServerKey;
+use dak_ui::focus::FocusExt;
+use dak_ui::palette::{Pal, kit};
+use dak_ui::popup::PopupHost;
+use dak_ui::widgets;
 use rune::{El, TextStyle, Tx, col, icon, row, rule, text};
 use rune_kit::{ButtonVariant, ControlSize};
 use rune_theme_opencode::icons as ic;

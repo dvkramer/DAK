@@ -4,7 +4,7 @@
 use std::collections::HashMap;
 use std::hash::{DefaultHasher, Hash, Hasher};
 
-use opencode_kit::model::{self, Message, Transcript};
+use dak_kit::model::{self, Message, Transcript};
 
 use super::super::group_hash::plan::Dependencies;
 use super::super::group_hash::{BaseStamp, LookStamp};
@@ -54,8 +54,8 @@ pub(super) fn build_row_ctx(
         p.dark,
         p.forced,
         p.readable,
-        opencode_ui::readability::stamp(),
-        opencode_i18n::locale().id(),
+        dak_ui::readability::stamp(),
+        dak_i18n::locale().id(),
         [
             crate::style::hover_none(),
             inp.settled_software,

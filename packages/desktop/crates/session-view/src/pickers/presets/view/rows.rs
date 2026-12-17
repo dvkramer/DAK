@@ -4,7 +4,7 @@ use std::any::TypeId;
 use std::hash::{Hash, Hasher};
 use std::ops::Range;
 
-use opencode_kit::model::effort_label;
+use dak_kit::model::effort_label;
 use rune::{Color, El, Span, TextStyle, Tx, col, el, icon, rich, row, text};
 use rustc_hash::FxHasher;
 
@@ -46,8 +46,8 @@ fn preset_row_hash(
     let mut h = FxHasher::default();
     (type_id, p.theme, p.generation, p.dark, p.forced, p.readable).hash(&mut h);
     (
-        opencode_i18n::locale().id(),
-        opencode_i18n::direction() as u8,
+        dak_i18n::locale().id(),
+        dak_i18n::direction() as u8,
     )
         .hash(&mut h);
     (
@@ -154,9 +154,9 @@ fn preset_row_inner(
     });
 
     let fav_label = if is_preset {
-        opencode_i18n::t!("model.presets.unfavorite")
+        dak_i18n::t!("model.presets.unfavorite")
     } else {
-        opencode_i18n::t!("model.presets.favorite")
+        dak_i18n::t!("model.presets.favorite")
     };
     let star_glyph = if is_preset { &STAR_FILLED } else { &STAR };
     let star_color = if is_preset {

@@ -10,7 +10,7 @@ pub(super) mod band;
 
 use super::*;
 use crate::layout_state::TabLayout;
-use opencode_i18n::t;
+use dak_i18n::t;
 
 /// The tab strip's key, whose width at the last layout the tabs share.
 const STRIP: &str = "tab-strip";
@@ -41,10 +41,10 @@ fn narrow_tabs_trigger(s: &App, p: &Pal) -> El {
     let count = s.tab_count();
     let mut h = DefaultHasher::new();
     (
-        (p.theme, p.generation, p.dark, p.forced, p.readable, opencode_ui::readability::stamp()),
-        opencode_i18n::locale().id(),
-        opencode_ui::scroller::device_scale().to_bits(),
-        opencode_ui::style::touch_controls(),
+        (p.theme, p.generation, p.dark, p.forced, p.readable, dak_ui::readability::stamp()),
+        dak_i18n::locale().id(),
+        dak_ui::scroller::device_scale().to_bits(),
+        dak_ui::style::touch_controls(),
         (
             rune::Tracked::id(&s.appearance_state.icons),
             rune::Tracked::version(&s.appearance_state.icons),
@@ -122,8 +122,8 @@ pub(super) fn titlebar(s: &App, p: &Pal, cx: &mut Cx<App>) -> Option<El> {
             // the routed session; memoizing it pauses tracked reads so `toggle_button`'s
             // `current_tab()` never poisons `"titlebar"` with `&*s.route` on Side Tabs / Inbox switches.
             let toggle_ver = (
-                (p.theme, p.generation, p.dark, p.forced, p.readable, opencode_ui::readability::stamp()),
-                opencode_i18n::locale().id(),
+                (p.theme, p.generation, p.dark, p.forced, p.readable, dak_ui::readability::stamp()),
+                dak_i18n::locale().id(),
                 crate::keymap::overrides::version(),
             );
             rune::memo("sidebar-toggle", toggle_ver, || toggle_button(s, p, true, false))

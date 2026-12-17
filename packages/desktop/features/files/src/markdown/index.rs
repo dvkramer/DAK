@@ -292,7 +292,7 @@ impl VirtualDoc {
         }
         prefix[20] = b'-';
         if let Ok(p) = std::str::from_utf8(&prefix) {
-            opencode_ui::virtual_key::emit_index_key(p, row_idx, emit);
+            dak_ui::virtual_key::emit_index_key(p, row_idx, emit);
         }
     }
 

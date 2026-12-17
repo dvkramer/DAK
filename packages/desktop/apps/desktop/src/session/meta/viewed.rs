@@ -11,11 +11,11 @@ use std::cell::RefCell;
 use std::collections::VecDeque;
 use std::time::Duration;
 
-use opencode_kernel::Slot;
-use opencode_kit::client::{Ticket, TicketKind, Write};
-use opencode_kit::model::SessionInfo;
-use opencode_kit::servers::ServerKey;
-use opencode_kit::wire_error::{WireError, WireKind};
+use dak_kernel::Slot;
+use dak_kit::client::{Ticket, TicketKind, Write};
+use dak_kit::model::SessionInfo;
+use dak_kit::servers::ServerKey;
+use dak_kit::wire_error::{WireError, WireKind};
 use rune::Tx;
 use rustc_hash::FxHashMap;
 
@@ -281,7 +281,7 @@ pub(crate) fn sessions_version_excluding_viewed(app: &App) -> (u64, u64) {
 
 /// Updates `s.sessions[idx].viewed` in place, keeping cost, lineage, and plugin-visible
 /// `Sessions.Changed` versions stable.
-pub(crate) fn set_viewed_at(s: &mut App, idx: usize, viewed: opencode_kit::model::OptTimestamp) {
+pub(crate) fn set_viewed_at(s: &mut App, idx: usize, viewed: dak_kit::model::OptTimestamp) {
     let id = rune::Tracked::id(&s.sessions);
     let before = rune::Tracked::version(&s.sessions);
     s.write_session_meta_at(idx, |info| info.viewed = viewed);
@@ -298,7 +298,7 @@ pub fn mark(s: &mut App, id: &str) {
     let cell_id = rune::Tracked::id(&s.sessions);
     let before = rune::Tracked::version(&s.sessions);
     for info in s.sessions.iter_mut().filter(|i| i.id == root) {
-        info.viewed = opencode_kit::model::OptTimestamp::some(idle);
+        info.viewed = dak_kit::model::OptTimestamp::some(idle);
     }
     let after = rune::Tracked::version(&s.sessions);
     crate::session_cost::record_non_cost_lineage_bump(s, cell_id, before, after);
@@ -417,7 +417,7 @@ thread_local! {
 /// Non-swapping O(1) tri-state readiness probe for parked servers (`session_viewed::poll_retries`),
 /// surfacing future deadlines via `DueAt` so multi-server `RETRY_WAKE` never strands a server.
 pub(crate) fn parked_readiness(
-    server: &opencode_kit::servers::ServerKey,
+    server: &dak_kit::servers::ServerKey,
     now_ms: i64,
     now_inst: rune::time::Instant,
 ) -> crate::tick::ParkedReadiness {

@@ -117,7 +117,7 @@ pub(in crate::plugin_host::runtime) fn start_app_half_impl(app: &mut App, id: &s
     let Some(i) = app.plugins.find(id) else { return false };
     let p = &app.plugins.list[i];
     if !p.life.listed()
-        || !opencode_plugin_runtime::boot::runs_here(&p.manifest, services::app::channel())
+        || !dak_plugin_runtime::boot::runs_here(&p.manifest, services::app::channel())
     {
         return false;
     }

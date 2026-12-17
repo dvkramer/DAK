@@ -2,7 +2,7 @@
 //! shortcuts, host signals, visible session tabs/launchers, narrow mobile views, and
 //! view-requested `Wait::Next` wakes).
 
-use opencode_plugin_spec::PanelMobileKind;
+use dak_plugin_spec::PanelMobileKind;
 use rune::{KeyEvent, Tx};
 
 use crate::App;
@@ -27,7 +27,7 @@ fn narrow_view_for_session<'a>(app: &'a App, session: &str) -> &'a str {
     let active = app.checkout.active_untracked();
     let same = |srv: &str| {
         srv == active.as_str()
-            || crate::servers::runtime::same_peer_key(&opencode_kit::servers::ServerKey::new(srv), active)
+            || crate::servers::runtime::same_peer_key(&dak_kit::servers::ServerKey::new(srv), active)
     };
     match &app.layout.narrow.view {
         View::Active { server, session: s, view } if same(server) && s.as_str() == session => view.as_str(),
@@ -478,11 +478,11 @@ pub(in crate::plugin_host::runtime) fn merge_fresh_dormant_records(app: &mut App
     let Some(existing) = crate::storage::text_fresh(dormant::RECORDS.0, dormant::RECORDS.1) else {
         return;
     };
-    let parsed = opencode_plugin_runtime::dormant::parse_records(&existing);
+    let parsed = dak_plugin_runtime::dormant::parse_records(&existing);
     if !parsed.is_empty() {
         app.plugins
             .dormant
             .records
-            .step(opencode_plugin_runtime::dormant::RecordsEvent::MergeMissing(parsed));
+            .step(dak_plugin_runtime::dormant::RecordsEvent::MergeMissing(parsed));
     }
 }

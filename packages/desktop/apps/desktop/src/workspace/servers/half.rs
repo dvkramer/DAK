@@ -12,9 +12,9 @@ use std::cell::RefCell;
 use std::ops::{Deref, DerefMut};
 use std::sync::mpsc::Receiver;
 
-use opencode_kit::client::Incoming;
-use opencode_kit::model::{Model, Project};
-use opencode_kit::servers::ServerKey;
+use dak_kit::client::Incoming;
+use dak_kit::model::{Model, Project};
+use dak_kit::servers::ServerKey;
 use rune::Tracked;
 use rune::machine::Attempt;
 use rustc_hash::FxHashMap;
@@ -46,7 +46,7 @@ impl std::fmt::Debug for Meta {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.debug_struct("Meta")
             .field("listing", &self.listing)
-            .field("base", &opencode_kit::servers::redact_url_userinfo(&self.base))
+            .field("base", &dak_kit::servers::redact_url_userinfo(&self.base))
             .field("auth", &self.auth.as_ref().map(|_| "[REDACTED]"))
             .finish()
     }
@@ -214,7 +214,7 @@ impl Half {
             crate::Route::Session { server, id } if server == key => Some(id.as_str()),
             _ => None,
         };
-        let link_down = crate::reconnect::link_of(s, key.as_str()) != opencode_kit::servers::link::Link::Online;
+        let link_down = crate::reconnect::link_of(s, key.as_str()) != dak_kit::servers::link::Link::Online;
         let stall_suppressed = waiting_for_link || link_down;
         let cells = store.parked_vault_cells();
         let parked_fp = cells.map(|c| crate::session_pages::cold_pack::ParkedFingerprint {
@@ -398,16 +398,16 @@ impl Checkout {
         let _ = &*self.state;
         let (_, _, half) = self.slot.parked.iter().find(|(k, ..)| k == server)?;
         let nw = Tracked::untracked(&half.new_worktree);
-        let dir = opencode_kit::path::trim(directory.trim());
+        let dir = dak_kit::path::trim(directory.trim());
         let pid = project_id.unwrap_or("");
         Tracked::untracked(&half.store)
             .with_home_data(|projects, _, _, _, _| {
                 if !dir.is_empty() {
                     let at = |p: &&Project| {
-                        opencode_kit::path::same(opencode_kit::path::trim(&p.directory), dir)
+                        dak_kit::path::same(dak_kit::path::trim(&p.directory), dir)
                             || nw.has_listed_worktree(&p.id, dir)
-                            || opencode_kit::project::with_project_scope(server.as_str(), || {
-                                opencode_kit::project::project_has_sandbox(&p.id, dir)
+                            || dak_kit::project::with_project_scope(server.as_str(), || {
+                                dak_kit::project::project_has_sandbox(&p.id, dir)
                             })
                     };
                     if let Some(p) = (!pid.is_empty()).then(|| projects.iter().find(|p| p.id == pid)).flatten().filter(&at).or_else(|| projects.iter().find(&at)) {
@@ -421,7 +421,7 @@ impl Checkout {
                 }
                 projects
                     .iter()
-                    .filter(|p| p.id != "global" && opencode_kit::path::contains(&p.directory, dir))
+                    .filter(|p| p.id != "global" && dak_kit::path::contains(&p.directory, dir))
                     .max_by_key(|p| p.directory.len())
                     .cloned()
             })

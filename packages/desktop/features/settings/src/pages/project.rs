@@ -8,15 +8,15 @@
 mod avatar;
 mod menu;
 
-use opencode_i18n::t;
-use opencode_kit::model::{Project, project_meta};
-use opencode_kit::servers::ServerKey;
-use opencode_ui::focus::FocusExt;
-use opencode_ui::popup::PopupHost;
+use dak_i18n::t;
+use dak_kit::model::{Project, project_meta};
+use dak_kit::servers::ServerKey;
+use dak_ui::focus::FocusExt;
+use dak_ui::popup::PopupHost;
 use rune::{Color, Cursor, Drag, El, Icon, Phase, Span, TextEdit, TextStyle, Tx, col, el, icon, rich, row, text};
 use rune_theme_opencode::icons as ic;
 use serde_json::{Value, json};
-use opencode_ui::palette::{Elevate as _, Pal, kit};
+use dak_ui::palette::{Elevate as _, Pal, kit};
 
 use super::{Page, header, page, select};
 use crate::host::SettingsHost;
@@ -330,7 +330,7 @@ fn resize_grip<H: SettingsHost + 'static>() -> El {
 
 #[inline(never)]
 fn startup_input_face(p: &Pal, edit: &TextEdit, startup_h: Option<f32>) -> El {
-    let input = opencode_ui::style::field(edit, STARTUP)
+    let input = dak_ui::style::field(edit, STARTUP)
         .key("settings-project-startup-input")
         .w_full()
         .color(p.text)

@@ -12,8 +12,8 @@
 
 use std::cell::RefCell;
 
-use opencode_kernel::Slot;
-use opencode_kit::servers::ServerKey;
+use dak_kernel::Slot;
+use dak_kit::servers::ServerKey;
 use rune::{Drag, Phase, Tx};
 use rustc_hash::FxHashMap;
 

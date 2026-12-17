@@ -3,7 +3,7 @@
 
 use std::cell::RefCell;
 
-use opencode_i18n::date::Moment;
+use dak_i18n::date::Moment;
 use rustc_hash::FxHashMap;
 
 use super::DateSection;

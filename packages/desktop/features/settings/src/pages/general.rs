@@ -5,12 +5,12 @@
 
 use std::borrow::Cow;
 
-use opencode_i18n::{key, t};
-use opencode_ui::focus::FocusExt;
-use opencode_ui::keymap::Bind;
-use opencode_ui::palette::Pal;
-use opencode_ui::popup::PopupHost;
-use opencode_ui::style::UI;
+use dak_i18n::{key, t};
+use dak_ui::focus::FocusExt;
+use dak_ui::keymap::Bind;
+use dak_ui::palette::Pal;
+use dak_ui::popup::PopupHost;
+use dak_ui::style::UI;
 use rune::{Color, El, Tx, col, row, text};
 
 use super::{header_with, page_with};
@@ -24,7 +24,7 @@ fn is_macos(_: &Settings, _: &dyn SettingsHost) -> bool {
 }
 
 fn current_locale(_: &dyn SettingsHost) -> &str {
-    opencode_i18n::locale().id()
+    dak_i18n::locale().id()
 }
 
 /// New sessions start in: Default directory names the folder the server reports (`GET /api/location`).
@@ -45,7 +45,7 @@ fn worktree_description(st: &Settings, _: &dyn SettingsHost) -> Cow<'static, str
 }
 
 fn follow_up_description(_: &Settings, _: &dyn SettingsHost) -> Cow<'static, str> {
-    let alternate = Bind::SubmitAlternate.chord().map_or_else(String::new, opencode_ui::keymap::base::sentence);
+    let alternate = Bind::SubmitAlternate.chord().map_or_else(String::new, dak_ui::keymap::base::sentence);
     Cow::Owned(t!("settings.general.row.followUpBehavior.description", keybind = alternate))
 }
 
@@ -62,8 +62,8 @@ fn toggle_terminal_mark(s: &mut dyn SettingsHost, id: &'static str) {
 const fn gen_switch(
     target: &'static str,
     control: &'static str,
-    title: opencode_i18n::Key,
-    description: opencode_i18n::Key,
+    title: dak_i18n::Key,
+    description: dak_i18n::Key,
     get: fn(&Settings) -> bool,
     write: fn(&mut Settings, bool),
 ) -> PreferenceRow {
@@ -73,8 +73,8 @@ const fn gen_switch(
 const fn gen_switch_host(
     target: &'static str,
     control: &'static str,
-    title: opencode_i18n::Key,
-    description: opencode_i18n::Key,
+    title: dak_i18n::Key,
+    description: dak_i18n::Key,
     get: fn(&Settings) -> bool,
     write: fn(&mut dyn SettingsHost, bool),
 ) -> PreferenceRow {
@@ -84,7 +84,7 @@ const fn gen_switch_host(
 const fn gen_choice<C: crate::Choice>(
     target: &'static str,
     control: &'static str,
-    title: opencode_i18n::Key,
+    title: dak_i18n::Key,
     description: RowDescription,
     get: fn(&Settings) -> &'static str,
     write: fn(&mut Settings, &str),
@@ -95,7 +95,7 @@ const fn gen_choice<C: crate::Choice>(
 const fn gen_select(
     target: &'static str,
     control: &'static str,
-    title: opencode_i18n::Key,
+    title: dak_i18n::Key,
     description: RowDescription,
     options: fn(&dyn SettingsHost) -> Vec<(String, String)>,
     current: ChoiceCurrent,
@@ -111,7 +111,7 @@ pub(crate) const MAIN_PREFERENCES: &[PreferenceRow] = &[
         "settings-language-select",
         key!("settings.general.row.language.title"),
         RowDescription::Static(key!("settings.general.row.language.description")),
-        |_| opencode_i18n::locales().iter().map(|l| (l.id().to_owned(), l.label().to_owned())).collect(),
+        |_| dak_i18n::locales().iter().map(|l| (l.id().to_owned(), l.label().to_owned())).collect(),
         ChoiceCurrent::Borrowed(current_locale),
         ChoiceWrite::Host(|s, id, _| s.set_language(id)),
     )
@@ -245,15 +245,15 @@ pub fn view<H: SettingsHost + PopupHost + 'static>(s: &H, p: &Pal) -> El {
     let shared_inputs = (
         super::pal_key(p),
         (crate::rows_wrap(), crate::compact()),
-        opencode_i18n::locale().id(),
-        opencode_ui::scroller::device_scale().to_bits(),
-        (opencode_ui::style::touch_controls(), opencode_ui::style::hover_none(), opencode_ui::style::settled_software()),
+        dak_i18n::locale().id(),
+        dak_ui::scroller::device_scale().to_bits(),
+        (dak_ui::style::touch_controls(), dak_ui::style::hover_none(), dak_ui::style::settled_software()),
     );
     let general_inputs = (
         shared_inputs,
         s.narrow(),
         s.server_directory(),
-        opencode_ui::keymap::overrides::version(),
+        dak_ui::keymap::overrides::version(),
     );
     // Isolate native Preferences and Timeline sections from contributed plugin sections so
     // background plugin updates (e.g. `plugin:updater`) rebuild only their own small card.

@@ -1,7 +1,7 @@
 //! What survives a relaunch beyond the tabs: the open page, every composer draft, the closed
 //! tabs ⇧⌘T reopens and the inbox's disclosures. The auto-rebuild restarts the app on each
 //! merge, so live mode keeps this current on every change, in the app's database
-//! (`opencode_storage`), one row per thing, written behind: the window's own (its page, panes and
+//! (`dak_storage`), one row per thing, written behind: the window's own (its page, panes and
 //! closed tabs as `lastActiveUrl`, `tabs.recent`, `side`, `tabs.closed` of
 //! `opencode.window.<id>.dat`, each draft its own document), and what every window shares in
 //! Desktop's global keys (`layout`'s sidebar, `sidebar.inbox`, `sidebar.organize`, `sidebar.view`,
@@ -27,14 +27,14 @@ use std::collections::HashMap;
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
 
-use opencode_i18n::t;
-use opencode_kit::servers::key::Route as Page;
-use opencode_servers::tabs::WindowDoc;
-use opencode_kit::servers::{ServerKey, TabKey};
-use opencode_storage::FlushReason;
-use opencode_ui::toast;
+use dak_i18n::t;
+use dak_kit::servers::key::Route as Page;
+use dak_servers::tabs::WindowDoc;
+use dak_kit::servers::{ServerKey, TabKey};
+use dak_storage::FlushReason;
+use dak_ui::toast;
 use serde_json::Value;
-use opencode_runtime::composer_mode::Mode;
+use dak_runtime::composer_mode::Mode;
 
 pub use copies::{Copies, ask_copy, poll_copies};
 pub use doc::{load_window_raw, read_window, save_window_draft, save_window_key, window_drafts};
@@ -104,7 +104,7 @@ pub fn restore_ui(host: &mut dyn RestoreHost, doc: &WindowDoc, server: &str) {
     let home_return = doc.recent.as_ref().and_then(|key| tabs.iter().find(|t| t.key() == *key)).map(|t| t.uid.clone());
     host.set_home_return_tab(home_return);
 
-    let namespace = opencode_storage::window_namespace(host.window_id());
+    let namespace = dak_storage::window_namespace(host.window_id());
     let recent = host.storage_json(&namespace, "tabs.recent");
     // The session that was routed in that tab, said only beside the key it was saved with.
     let routed = recent.as_ref().filter(|r| doc.recent.is_some() && r["key"].as_str().and_then(TabKey::parse) == doc.recent);
@@ -355,7 +355,7 @@ fn take_drafts(host: &mut dyn RestoreHost, drafts: &[(TabKey, Value)], record_wr
         }
     }
     if ran_codec {
-        opencode_kit::model::release_tls_zstd_contexts();
+        dak_kit::model::release_tls_zstd_contexts();
     }
 }
 
@@ -530,7 +530,7 @@ fn trim_drafts_and_edits(host: &mut dyn RestoreHost) {
         shrink_map_2x(&mut written.borrow_mut().drafts);
     }
     if ran_codec {
-        opencode_kit::model::release_tls_zstd_contexts();
+        dak_kit::model::release_tls_zstd_contexts();
     }
 }
 

@@ -163,7 +163,7 @@ fn attach_tab_label(
     let wrap_ver = {
         let mut h = DefaultHasher::new();
         (
-            (p.theme, p.generation, p.dark, p.forced, p.readable, opencode_ui::readability::stamp()),
+            (p.theme, p.generation, p.dark, p.forced, p.readable, dak_ui::readability::stamp()),
             label.as_str(),
             active_pill,
             marked,
@@ -389,7 +389,7 @@ pub(super) fn item<'a>(
     let project_key = show_badge.then_some(face.project).flatten().map(|pr| {
         (pr.id.as_str(), pr.name.as_str(), pr.directory.as_str(), pr.icon.source(&pr.id), pr.icon.color.as_str())
     });
-    let fallback_name = (show_badge && face.project.is_none()).then(|| opencode_kit::path::basename(face.dir));
+    let fallback_name = (show_badge && face.project.is_none()).then(|| dak_kit::path::basename(face.dir));
     let editing_field = crate::session_menu_view::field(s, p, &target, UI_MED);
     let editing = editing_field.is_some();
     let dragging = ctx.dragging_idx == Some(index);
@@ -433,7 +433,7 @@ pub(super) fn item<'a>(
     let av_key_opt = (!draft || (show_hints && shortcut.is_some())).then(|| format!("tab-av-{strip_key}-{uid}"));
     let mut item = TabItem::new(uid, face.title.clone()).status(display_mark).marked(marked);
     if !ctx.vertical && has_draft {
-        item = item.help_detail(opencode_i18n::t!("rune.sidebar.unsentDraft"));
+        item = item.help_detail(dak_i18n::t!("rune.sidebar.unsentDraft"));
     }
     item = if let Some(av_key) = av_key_opt {
         let av_ver = (
@@ -453,7 +453,7 @@ pub(super) fn item<'a>(
                 // unless Mod is held on a `1..=9` tab so its shortcut keycap appears in place.
                 (false, true) if !(show_hints && shortcut.is_some()) => el().size(16.0, 16.0),
                 (false, _) => {
-                    let name = face.project.map_or_else(|| opencode_kit::path::basename(face.dir), |pr| pr.name.as_str());
+                    let name = face.project.map_or_else(|| dak_kit::path::basename(face.dir), |pr| pr.name.as_str());
                     crate::icons::tab_badge(s, p, face.project, name, shortcut, show_hints)
                 }
             };

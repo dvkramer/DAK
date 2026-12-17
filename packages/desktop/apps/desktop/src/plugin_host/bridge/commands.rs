@@ -6,8 +6,8 @@ use std::cell::{Cell, RefCell};
 use std::collections::HashMap;
 use std::rc::Rc;
 
-use opencode_kit::client_mcp::{McpCall, McpResult};
-use opencode_plugin_runtime::js::{
+use dak_kit::client_mcp::{McpCall, McpResult};
+use dak_plugin_runtime::js::{
     Data, HostCtx, JsError, JsFn, JsResult, Val, arg_opt_str, arg_u64, arg_val, json_to_data, map,
 };
 use rune::{KeyEvent, Keybind, Tx};
@@ -141,7 +141,7 @@ pub fn offered(app: &App, c: &Cmd) -> bool {
 pub fn run(app: &mut App, id: &str, input: Option<&str>, tx: &mut Tx) -> bool {
     // The palette's and Settings' Check for Updates run the host's own check with its progress
     // toast, as the app menu's does, without waking `updater`'s VM.
-    if id == "updater.check" && services::app::channel() != opencode_plugin_spec::Channel::Beta && crate::updater::shared_enabled() {
+    if id == "updater.check" && services::app::channel() != dak_plugin_spec::Channel::Beta && crate::updater::shared_enabled() {
         crate::updater::check_with_dialog(app);
         // Its toast shows in this frame, not at the worker's next wake.
         tx.animated();
@@ -300,7 +300,7 @@ pub fn current_tool_scope(ctx: &HostCtx<'_>) -> (Option<Option<String>>, Vec<Str
 }
 
 fn pin_wrapper(ctx: &mut HostCtx<'_>, chunk: &'static str, src: &'static str, args: &[Val]) -> JsResult<JsFn> {
-    let f_val = opencode_plugin_runtime::chunk::eval_call(ctx, chunk, src, args)?;
+    let f_val = dak_plugin_runtime::chunk::eval_call(ctx, chunk, src, args)?;
     JsFn::pin(ctx, f_val)
         .ok_or_else(|| JsError::runtime(format!("{}: wrapper not callable", chunk.trim_start_matches('='))))
 }
@@ -472,7 +472,7 @@ pub fn panel_menu_items(app: &App, i: usize, session: &str) -> Vec<crate::panels
     let p = &rune::Tracked::untracked(&app.plugins).list[i];
     // A dormant plugin's item that answers `when` waits for it to start; the rest show from its record.
     let asleep = |key: &str| dormant::recorded_fn(app, &p.manifest.id, "menu_items", key, "when");
-    let items: Vec<_> = p.half.contribs.borrow().menu_items.iter().filter(|c| c.spec.menu == opencode_plugin_spec::MenuName::SessionPanel && !asleep(c.key)).map(|c| (c.key, c.spec.clone(), c.f("when").cloned(), c.f("opened").cloned(), c.f("detail").cloned())).collect();
+    let items: Vec<_> = p.half.contribs.borrow().menu_items.iter().filter(|c| c.spec.menu == dak_plugin_spec::MenuName::SessionPanel && !asleep(c.key)).map(|c| (c.key, c.spec.clone(), c.f("when").cloned(), c.f("opened").cloned(), c.f("detail").cloned())).collect();
     let session_arg = [Data::String(session.to_owned())];
     items
         .into_iter()
@@ -515,7 +515,7 @@ pub fn message_menu_items(app: &App, session: &str, message_id: &str, role: &str
     let args = [Data::String(message_id.to_owned()), message_ctx_data(session, message_id, role, text)];
     let mut out = Vec::new();
     for (i, p) in app.plugins.listed() {
-        let entries: Vec<_> = p.half.contribs.borrow().menu_items.iter().filter(|c| c.spec.menu == opencode_plugin_spec::MenuName::SessionMessage).map(|c| (c.key, c.spec.clone(), c.f("when").cloned(), c.f("enabled").cloned())).collect();
+        let entries: Vec<_> = p.half.contribs.borrow().menu_items.iter().filter(|c| c.spec.menu == dak_plugin_spec::MenuName::SessionMessage).map(|c| (c.key, c.spec.clone(), c.f("when").cloned(), c.f("enabled").cloned())).collect();
         if entries.is_empty() {
             continue;
         }
@@ -679,10 +679,10 @@ pub struct MenubarRow {
     pub bind: Option<String>,
 }
 
-fn menubar_row(key: &'static str, s: &opencode_plugin_spec::MenubarItemSpec, enabled: bool) -> MenubarRow {
+fn menubar_row(key: &'static str, s: &dak_plugin_spec::MenubarItemSpec, enabled: bool) -> MenubarRow {
     // Check for Updates… names the updater's discrete phase: Downloading Update…, Restart to Update.
     // Beta keeps its check-only item (`run_menubar`), so its words stay Check for Updates….
-    let phased = key == "updater.check" && services::app::channel() != opencode_plugin_spec::Channel::Beta;
+    let phased = key == "updater.check" && services::app::channel() != dak_plugin_spec::Channel::Beta;
     let label = phased.then(|| crate::updater::menu_label(&crate::updater::menu_item())).flatten().unwrap_or_else(|| s.label.clone());
     MenubarRow { key, menu: s.menu.as_str().to_owned(), label, order: s.order.unwrap_or(0), enabled, after: s.after.clone(), bind: s.bind.clone() }
 }
@@ -718,7 +718,7 @@ pub fn menubar_items_in(app: Option<&App>) -> Vec<MenubarRow> {
 }
 
 pub fn run_menubar(app: &mut App, key: &str, tx: &mut Tx) -> bool {
-    if key == "updater.check" && services::app::channel() != opencode_plugin_spec::Channel::Beta {
+    if key == "updater.check" && services::app::channel() != dak_plugin_spec::Channel::Beta {
         crate::updater::run_menu(app);
         // Its toast shows in this frame, not at the worker's next wake.
         tx.animated();

@@ -7,7 +7,7 @@
 use std::collections::HashMap;
 use std::rc::Rc;
 
-use opencode_plugin_runtime::js::{HostCtx, JsError, JsResult, Val, arg_str, method};
+use dak_plugin_runtime::js::{HostCtx, JsError, JsResult, Val, arg_str, method};
 use rune::{Color, El, GrowthSpec, Tx, col, el, icon, row, text};
 use rune_kit::diff::FileStatus;
 use rune_psychoscript::{Data, NodeArgs};
@@ -201,7 +201,7 @@ pub fn view(a: &mut NodeArgs) -> Result<El, String> {
             let mut list = col().key(format!("custom-tree-{cid}")).w_full();
             for path in shown {
                 let is_sel = selected.as_deref() == Some(path.as_str());
-                let name = opencode_kit::path::basename(&path).to_owned();
+                let name = dak_kit::path::basename(&path).to_owned();
                 let mut r = row()
                     .key(format!("ct:{path}"))
                     .w_full()
@@ -335,7 +335,7 @@ fn workspace(app: &App, p: &Pal, sid: &str, narrow: bool, width: f32, kinds: Rc<
         let width_bits = crate::files::view::tree_width_bits("files-tree", sid);
         return rune::memo(
             "files-workspace-tree",
-            (p.theme, p.generation, p.dark, opencode_i18n::locale().id(), session_view::scroller::device_scale().to_bits(), sid, selected.as_deref(), tree_hash, width_bits),
+            (p.theme, p.generation, p.dark, dak_i18n::locale().id(), session_view::scroller::device_scale().to_bits(), sid, selected.as_deref(), tree_hash, width_bits),
             || crate::files::view::workspace_tree_view::<App>(p, sid, ws, selected.as_deref(), Some(kinds)),
         );
     }
@@ -382,7 +382,7 @@ fn change_tree(app: &App, p: &Pal, sid: &str, kinds: Rc<HashMap<String, String>>
         .pb(8.0)
         .growth(GrowthSpec::default())
         .role("tree")
-        .label_static(opencode_i18n::t!("settings.timeline.row.turnDiffs.title"))
+        .label_static(dak_i18n::t!("settings.timeline.row.turnDiffs.title"))
         // One Tab stop; Up and Down move through the rows, Right and Left open, close, step in and out.
         .focus_group()
         .on_key({
@@ -394,7 +394,7 @@ fn change_tree(app: &App, p: &Pal, sid: &str, kinds: Rc<HashMap<String, String>>
             ROW_H,
             move |s: &App, i, emit| {
                 match session_review(s, &sid_keys).and_then(|r| r.tree.row(i)) {
-                    Some((_, tr)) => opencode_ui::virtual_key::emit_prefixed_key("rt:", tr.id, emit),
+                    Some((_, tr)) => dak_ui::virtual_key::emit_prefixed_key("rt:", tr.id, emit),
                     None => emit("rt:empty"),
                 }
             },
@@ -469,7 +469,7 @@ fn filtered(app: &App, p: &Pal, sid: &str, query: &str, _kinds: Rc<HashMap<Strin
         .map(|r| r.filtered_paths_cached(query))
         .filter(|(list, _)| !list.is_empty())
     else {
-        return col().key("review-filter-empty").w_full().grow(1.0).px(10.0).pt(8.0).child(text(opencode_i18n::t!("rune.files.noMatches")).font(UI_SMALL).color(p.muted));
+        return col().key("review-filter-empty").w_full().grow(1.0).px(10.0).pt(8.0).child(text(dak_i18n::t!("rune.files.noMatches")).font(UI_SMALL).color(p.muted));
     };
     let effective_highlight = highlighted
         .or_else(|| session_review(app, sid).and_then(|sr| sr.highlighted_filter_path.clone()))
@@ -477,16 +477,16 @@ fn filtered(app: &App, p: &Pal, sid: &str, query: &str, _kinds: Rc<HashMap<Strin
     let keys = Rc::clone(&found);
     let sid_rows = sid.to_owned();
     let pal = *p;
-    let list = col().key("review-filter-rows").w_full().px(4.0).pb(8.0).growth(GrowthSpec::default()).role("listbox").label_static(opencode_i18n::t!("settings.timeline.row.turnDiffs.title")).virtual_rows_key_with(
+    let list = col().key("review-filter-rows").w_full().px(4.0).pb(8.0).growth(GrowthSpec::default()).role("listbox").label_static(dak_i18n::t!("settings.timeline.row.turnDiffs.title")).virtual_rows_key_with(
         found.len(),
         LIST_ROW_H,
-        move |_s: &App, i, emit| opencode_ui::virtual_key::emit_prefixed_key("rf:", &keys[i], emit),
+        move |_s: &App, i, emit| dak_ui::virtual_key::emit_prefixed_key("rf:", &keys[i], emit),
         move |s: &App, i| {
             let path = &found[i];
             let meta = session_review(s, &sid_rows).and_then(|sr| sr.meta.iter().find(|m| &m.path == path));
             let is_highlighted = effective_highlight.as_deref().map_or(i == 0, |h| h == path);
             let on = selected.as_deref() == Some(path.as_str()) || is_highlighted;
-            let (dir, name) = (Some(opencode_kit::path::parent(path)).filter(|d| !d.is_empty()), opencode_kit::path::basename(path));
+            let (dir, name) = (Some(dak_kit::path::parent(path)).filter(|d| !d.is_empty()), dak_kit::path::basename(path));
             let t = tree_icons::file(name);
             let mut r = row()
                 .w_full()
@@ -501,9 +501,9 @@ fn filtered(app: &App, p: &Pal, sid: &str, query: &str, _kinds: Rc<HashMap<Strin
                 .role("option")
                 .checked(is_highlighted)
                 .child(icon(t.icon(), 16.0).color(if on { t.color(pal.dark) } else { pal.icon_muted }))
-                .child(text(opencode_ui::one_line::one_line(name).into_owned()).font(UI_SMALL).color(pal.text).shrink().min_w(0.0).truncate_fade());
+                .child(text(dak_ui::one_line::one_line(name).into_owned()).font(UI_SMALL).color(pal.text).shrink().min_w(0.0).truncate_fade());
             r = match dir {
-                Some(d) => r.child(text(opencode_ui::one_line::one_line(d).into_owned()).font(UI_SMALL).color(pal.faint).grow(1.0).shrink().min_w(0.0).truncate_fade()),
+                Some(d) => r.child(text(dak_ui::one_line::one_line(d).into_owned()).font(UI_SMALL).color(pal.faint).grow(1.0).shrink().min_w(0.0).truncate_fade()),
                 None => r.child(el().grow(1.0)),
             };
             if let Some(m) = meta {

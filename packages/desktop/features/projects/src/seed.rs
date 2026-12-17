@@ -4,9 +4,9 @@
 use std::cmp::Reverse;
 use std::collections::HashSet;
 
-use opencode_kit::model::{Project, SessionInfo};
-use opencode_kit::path;
-use opencode_servers::home::same_directory_key;
+use dak_kit::model::{Project, SessionInfo};
+use dak_kit::path;
+use dak_servers::home::same_directory_key;
 
 use crate::{ProjectsHost, load_closed_projects, project_at, project_for_session, save_used_projects};
 
@@ -18,7 +18,7 @@ pub struct SavedProjects {
     /// or unmigrated V1 store), `Some(vec![])` when explicitly saved empty.
     pub used_ids: Option<Vec<String>>,
     /// Migrated V1 `server.projects[scope][].worktree` paths (preserved by
-    /// `opencode_storage::native::seed::server::scrub_server_json`).
+    /// `dak_storage::native::seed::server::scrub_server_json`).
     pub legacy_worktrees: Vec<String>,
 }
 
@@ -126,7 +126,7 @@ fn project_for_worktree<'a>(host: &'a dyn ProjectsHost, worktree: &str) -> Optio
         .or_else(|| {
             host.projects().iter().find(|p| {
                 host.has_worktree_at(p, trimmed)
-                    || opencode_kit::project::project_sandboxes(&p.id)
+                    || dak_kit::project::project_sandboxes(&p.id)
                         .iter()
                         .any(|d| same_directory_key(d) == key)
             })

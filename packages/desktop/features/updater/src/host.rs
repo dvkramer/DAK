@@ -148,7 +148,7 @@ pub fn handoff_quit() -> bool {
 /// Arms passive install-on-quit relaunch coordination when a verified update is staged to apply
 /// on exit, so `App/Restart` lets the updater install and relaunch instead of racing it.
 pub fn arm_relaunch_on_quit() -> bool {
-    if rune::session_ending() || opencode_storage::holds_profile() == Some(false) {
+    if rune::session_ending() || dak_storage::holds_profile() == Some(false) {
         RELAUNCH_ON_QUIT.store(false, Ordering::Release);
         return false;
     }
@@ -333,7 +333,7 @@ fn log_suppressed_once(gate: HostGate) {
         HostGate::Policy(_) => return,
     };
     if !LOGGED.swap(true, Ordering::Relaxed) {
-        opencode_kernel::diag_eprintln!("updater: off ({reason})");
+        dak_kernel::diag_eprintln!("updater: off ({reason})");
     }
 }
 
@@ -341,7 +341,7 @@ pub fn poll_owed(s: &mut dyn UpdaterHost) {
     if !matches!(s.updater().state, Lifecycle::WaitingProfile) {
         return;
     }
-    let Some(holds_profile) = opencode_storage::holds_profile() else {
+    let Some(holds_profile) = dak_storage::holds_profile() else {
         return;
     };
     let allowed = host_gate().allowed();
@@ -369,7 +369,7 @@ pub fn start_if_packaged(s: &mut dyn UpdaterHost) {
     if matches!(s.updater().state, Lifecycle::Running { .. }) {
         return;
     }
-    let holds_profile = opencode_storage::holds_profile();
+    let holds_profile = dak_storage::holds_profile();
     if holds_profile == Some(false) && matches!(s.updater().state, Lifecycle::Idle) {
         return;
     }
@@ -513,7 +513,7 @@ pub fn poll(s: &mut dyn UpdaterHost, tx: &mut Tx) -> Polled {
     }
     answer_waiting(&service);
     if let Some(err) = service.borrow_mut().take_apply_error() {
-        s.toast_fail(opencode_i18n::t!("common.requestFailed").into(), err);
+        s.toast_fail(dak_i18n::t!("common.requestFailed").into(), err);
     }
     if quit {
         set_handoff_consent(HandoffConsent::Idle);

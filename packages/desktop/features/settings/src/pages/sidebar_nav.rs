@@ -2,11 +2,11 @@
 //! List options menu doesn't hold (`packages/app/src/shell/navigation/settings-page.tsx`,
 //! `opencode#67793`, `opencode#67795`).
 
-use opencode_i18n::{key, t};
-use opencode_ui::focus::FocusExt;
-use opencode_ui::palette::Pal;
-use opencode_ui::popup::{self, Item, Menu, MenuButton as _, PopupHost};
-use opencode_ui::style::UI_SMALL;
+use dak_i18n::{key, t};
+use dak_ui::focus::FocusExt;
+use dak_ui::palette::Pal;
+use dak_ui::popup::{self, Item, Menu, MenuButton as _, PopupHost};
+use dak_ui::style::UI_SMALL;
 use rune::{Align, El, Tx, icon, row, text};
 use rune_theme_opencode::icons as ic;
 
@@ -16,7 +16,7 @@ use crate::new_navigation::{AutoArchive, NavMode, RowAction, TabPosition, toggle
 use crate::preferences::{self, ChoiceCurrent, ChoiceWrite, PreferenceKey, PreferencePage, PreferenceRow, RowDescription, map_options};
 use crate::{Settings, change_settings, setting, setting_at};
 
-const NAV_SECTION: opencode_i18n::Key = key!("navigation.page.title");
+const NAV_SECTION: dak_i18n::Key = key!("navigation.page.title");
 
 fn nav_tabs(st: &Settings, _: &dyn SettingsHost) -> bool {
     st.new_navigation.mode == NavMode::Tabs

@@ -6,9 +6,9 @@
 use std::cell::RefCell;
 use std::time::Duration;
 
-use opencode_kit::client::Write;
-use opencode_kit::model::{Delivery, InboxItem, Message, Transcript};
-use opencode_ui::prompt_history::Entry;
+use dak_kit::client::Write;
+use dak_kit::model::{Delivery, InboxItem, Message, Transcript};
+use dak_ui::prompt_history::Entry;
 
 mod restore;
 
@@ -77,7 +77,7 @@ pub fn open_outbox(host: &mut dyn SendFailedHost) {
     let Some(base) = host.outbox_server() else { return };
     let (waker, token) = (host.waker(), host.peer_token());
     let has_waker = waker.is_some();
-    let is_sidecar = base == opencode_kit::servers::ServerKey::SIDECAR;
+    let is_sidecar = base == dak_kit::servers::ServerKey::SIDECAR;
     if host.unsent_untracked().store.server() == Some(base.as_str()) {
         if is_sidecar { host.note_outbox_sidecar_url(&live_base); }
         let wake_now = host.unsent_untracked().store.has_ready_read() || store::has_mail();
@@ -86,7 +86,7 @@ pub fn open_outbox(host: &mut dyn SendFailedHost) {
         if wake_now && let Some(w) = waker { w(); }
         return;
     }
-    if let Some(prev) = host.unsent_untracked().store.server() { opencode_storage::release_outbox_lease(prev); }
+    if let Some(prev) = host.unsent_untracked().store.server() { dak_storage::release_outbox_lease(prev); }
     *host.unsent_mut() = Log::default();
     if !host.persists() { return; }
     let window = host.window_id().to_owned();
@@ -167,7 +167,7 @@ fn stored_prompts(host: &mut dyn SendFailedHost, server: &str, rows: Result<Vec<
                 let unsent = host.unsent_mut();
                 let can_fallback = matches!(&unsent.store, Store::Reading { server: s, load } if s.as_str() == server && load.reads.is_empty());
                 if can_fallback {
-                    opencode_kernel::diag_eprintln!("opencode-rune: outbox not readable, kept in memory: {e}");
+                    dak_kernel::diag_eprintln!("opencode-rune: outbox not readable, kept in memory: {e}");
                     unsent.store = Store::Memory;
                 }
                 can_fallback
@@ -233,10 +233,10 @@ pub fn show_outbox(host: &mut dyn SendFailedHost) {
                     Some(at) => inbox.insert_at(at, item),
                     None => inbox.upsert(item),
                 }
-                opencode_kit::model::set_user_files(&s.id, s.files.clone());
-                opencode_kit::mention::set_user_path_attachments(&s.id, s.paths.clone());
+                dak_kit::model::set_user_files(&s.id, s.files.clone());
+                dak_kit::mention::set_user_path_attachments(&s.id, s.paths.clone());
                 if let Some(p) = &s.prompt {
-                    opencode_kit::model::set_user_comments(&s.id, p.comments.clone());
+                    dak_kit::model::set_user_comments(&s.id, p.comments.clone());
                 }
                 continue;
             }
@@ -254,9 +254,9 @@ pub fn show_outbox(host: &mut dyn SendFailedHost) {
             None => t.messages.push(msg),
         }
         t.bump_structural_rev();
-        opencode_kit::model::set_user_files(&s.id, s.files.clone());
+        dak_kit::model::set_user_files(&s.id, s.files.clone());
         if let Some(p) = &s.prompt {
-            opencode_kit::model::set_user_comments(&s.id, p.comments.clone());
+            dak_kit::model::set_user_comments(&s.id, p.comments.clone());
         }
     }
 }
@@ -391,7 +391,7 @@ fn enqueue_prompt_as(host: &mut dyn SendFailedHost, mut sent: Sent, write: Write
     };
     let (id, session) = (sent.id.clone(), sent.session.clone());
     host.unsent_mut().note(sent);
-    opencode_platform::telemetry::send_receipt(&session, &id, "saved", 0);
+    dak_platform::telemetry::send_receipt(&session, &id, "saved", 0);
     pump_outbox(host);
     // Not its turn (offline, or behind another): its row holds it until it is.
     if host.unsent().state(&id) == Some(State::Waiting)
@@ -517,7 +517,7 @@ fn release_lease_if_idle(host: &dyn SendFailedHost) {
         s.journaled && matches!(s.phase, Phase::Waiting { .. } | Phase::Sending { .. } | Phase::Unconfirmed { .. })
     });
     if !active {
-        opencode_storage::release_outbox_lease(server);
+        dak_storage::release_outbox_lease(server);
     }
 }
 
@@ -528,13 +528,13 @@ pub fn pump_outbox(host: &mut dyn SendFailedHost) -> bool {
     crate::queue::restore::retire_restores(host);
     if host.is_reconnect_down() || matches!(host.unsent().store, Store::Reading { .. }) || !host.live_allow_send() {
         if let Some(server) = host.unsent_untracked().store.server() {
-            opencode_storage::release_outbox_lease(server);
+            dak_storage::release_outbox_lease(server);
         }
         return false;
     }
     let Some(writer) = host.live_writer() else {
         if let Some(server) = host.unsent_untracked().store.server() {
-            opencode_storage::release_outbox_lease(server);
+            dak_storage::release_outbox_lease(server);
         }
         return false;
     };
@@ -561,7 +561,7 @@ pub fn pump_outbox(host: &mut dyn SendFailedHost) -> bool {
     };
     if let Some(ref server) = leased_server {
         let wake = host.waker().map(|w| Box::new(move || w()) as Box<dyn FnOnce() + Send>);
-        if opencode_storage::acquire_outbox_lease(server, wake) != opencode_storage::OutboxLease::Held {
+        if dak_storage::acquire_outbox_lease(server, wake) != dak_storage::OutboxLease::Held {
             return false;
         }
     }
@@ -590,7 +590,7 @@ pub fn pump_outbox(host: &mut dyn SendFailedHost) -> bool {
         }
     }
     if let Some(ref server) = leased_server {
-        opencode_storage::release_outbox_lease(server);
+        dak_storage::release_outbox_lease(server);
     }
     changed
 }

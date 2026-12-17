@@ -17,10 +17,10 @@ use std::num::NonZeroU64;
 use std::ops::Range;
 use std::rc::Rc;
 
-use opencode_code_view::CodeDocState;
-use opencode_ui::palette::{Pal, kit};
-use opencode_ui::style::{markdown_mark, markdown_style};
-use opencode_ui::widgets::{diagram_frame, zoomable};
+use dak_code_view::CodeDocState;
+use dak_ui::palette::{Pal, kit};
+use dak_ui::style::{markdown_mark, markdown_style};
+use dak_ui::widgets::{diagram_frame, zoomable};
 use rune::{Direction, El, Icon, Tx, col, el, memo};
 use rune_kit::Markdown;
 use rustc_hash::{FxHashMap, FxHashSet};
@@ -47,7 +47,7 @@ pub const READ_W: f32 = 720.0;
 
 /// Bigger Markdown files open as source by default (`PreviewMode::Auto`), while explicit
 /// `Preview` renders documents of any size with cost-based block virtualization.
-pub use opencode_code_view::data::RENDER_LIMIT;
+pub use dak_code_view::data::RENDER_LIMIT;
 
 /// Storage namespace for persisted per-kind line wrap preferences.
 pub const WRAP_STORAGE_NS: &str = "plugin.file";
@@ -201,7 +201,7 @@ pub fn estimated_bytes(pane: &FilesPane) -> usize {
 }
 
 fn ext(path: &str) -> Option<String> {
-    let name = opencode_kit::path::basename(path);
+    let name = dak_kit::path::basename(path);
     match name.rsplit_once('.') {
         Some((stem, ext)) if !stem.is_empty() => Some(ext.to_ascii_lowercase()),
         _ => None,
@@ -226,7 +226,7 @@ pub fn is_prose(path: &str) -> bool {
         "CONTRIBUTORS",
         "PATENTS",
     ];
-    let name = opencode_kit::path::basename(path);
+    let name = dak_kit::path::basename(path);
     match ext(path) {
         Some(e) => matches!(
             e.as_str(),
@@ -296,7 +296,7 @@ pub fn shows_rendered(ws: &SessionFiles, path: &str) -> bool {
     let Some(d) = ws.docs.get(path) else {
         return false;
     };
-    let opencode_code_view::Content::Text { size } = *d.content() else {
+    let dak_code_view::Content::Text { size } = *d.content() else {
         return false;
     };
     let svg = super::image::is_svg(path);
@@ -425,7 +425,7 @@ pub(super) fn configure_markdown_slice<H: FilesHost + 'static>(
         .link_help_key((
             &**base,
             crate::link_tip::version(),
-            opencode_i18n::locale().id(),
+            dak_i18n::locale().id(),
         ))
         .link_help({
             let base = Rc::clone(base);
@@ -491,7 +491,7 @@ pub(super) fn build_markdown_slice<H: FilesHost + 'static>(
                         return img;
                     };
                     let name = if f.alt.is_empty() {
-                        opencode_i18n::t!("ui.imagePreview.alt").to_owned()
+                        dak_i18n::t!("ui.imagePreview.alt").to_owned()
                     } else {
                         f.alt.to_owned()
                     };
@@ -515,8 +515,8 @@ pub(super) fn build_markdown_slice<H: FilesHost + 'static>(
         pal.dark,
         pal.forced,
         pal.readable,
-        opencode_ui::readability::stamp(),
-        opencode_i18n::locale().id(),
+        dak_ui::readability::stamp(),
+        dak_i18n::locale().id(),
         pane,
         row,
         diagram_shown,
@@ -530,7 +530,7 @@ pub(super) fn build_markdown_slice<H: FilesHost + 'static>(
             let id = mermaid::Scope::Fence { pane, row, index: d.index }.id(d.source);
             mermaid::preview::<H>(
                 &pal,
-                wrap.label_static(opencode_i18n::t!("rune.diagram.openFullSize")),
+                wrap.label_static(dak_i18n::t!("rune.diagram.openFullSize")),
                 id,
                 diagram_shown,
                 Rc::from(d.source),
@@ -602,8 +602,8 @@ pub fn rendered<H: FilesHost + 'static>(
                     doc.keys_rev,
                     doc.rev,
                     pal_ver,
-                    opencode_ui::readability::stamp(),
-                    opencode_i18n::locale().id(),
+                    dak_ui::readability::stamp(),
+                    dak_i18n::locale().id(),
                     crate::link_tip::version(),
                     (rune_kit::syntax::web_ready_generation(), rune_kit::mermaid::web_ready_generation()),
                     find_ver,
@@ -614,7 +614,7 @@ pub fn rendered<H: FilesHost + 'static>(
                 ),
                 || {
                     let split = crate::frontmatter::split(doc.text());
-                    let base: Rc<str> = Rc::from(opencode_kit::path::parent(path));
+                    let base: Rc<str> = Rc::from(dak_kit::path::parent(path));
                     let found: Rc<FxHashSet<String>> = Rc::new(
                         paths
                             .map(|c| c.found().map(str::to_owned).collect())

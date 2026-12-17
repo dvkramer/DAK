@@ -345,7 +345,7 @@ fn worker_loop(foreground: bool) {
                     drop(state);
                     drop(dead);
                     if phase == WorkerPhase::NeedsCollect {
-                        opencode_kit::model::release_tls_zstd_contexts();
+                        dak_kit::model::release_tls_zstd_contexts();
                         crate::collect_thread_heap();
                         phase.step(WorkerEvent::Collected(now()));
                     }

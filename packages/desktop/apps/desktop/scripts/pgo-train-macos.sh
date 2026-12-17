@@ -45,7 +45,7 @@ set -euo pipefail
 APP=$(cd "$1" && pwd)
 SERVER=${2:-}
 ROOT=$(cd "$(dirname "$0")/../../.." && pwd)
-EXE_NAME=$(/usr/libexec/PlistBuddy -c "Print :CFBundleExecutable" "$APP/Contents/Info.plist" 2>/dev/null || printf 'opencode-desktop')
+EXE_NAME=$(/usr/libexec/PlistBuddy -c "Print :CFBundleExecutable" "$APP/Contents/Info.plist" 2>/dev/null || printf 'dak-desktop')
 EXE="$APP/Contents/MacOS/$EXE_NAME"
 # rustc is the repository's (rust-toolchain.toml), whatever folder this is called from.
 cd "$ROOT"
@@ -168,8 +168,8 @@ show_out=$("$profdata" show "$out.profdata")
 total_line=$(printf '%s\n' "$show_out" | grep -E '^Total functions: ' | head -n 1 || true)
 max_line=$(printf '%s\n' "$show_out" | grep -E '^Maximum function count: ' | head -n 1 || true)
 printf '%s\n' "$total_line" | grep -Eq '^Total functions: [1-9]' || { echo "merged profile holds no functions: $total_line" >&2; exit 1; }
-app_shown=$("$profdata" show --function=opencode_desktop "$out.profdata" | sed -n 's/^Functions shown: *//p' | head -n 1 || true)
-[ "${app_shown:-0}" -gt 0 ] || { echo "merged profile contains no opencode_desktop functions" >&2; exit 1; }
+app_shown=$("$profdata" show --function=dak_desktop "$out.profdata" | sed -n 's/^Functions shown: *//p' | head -n 1 || true)
+[ "${app_shown:-0}" -gt 0 ] || { echo "merged profile contains no dak_desktop functions" >&2; exit 1; }
 
 coverage_line=""
 js_bin=""

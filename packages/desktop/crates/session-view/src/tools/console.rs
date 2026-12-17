@@ -23,10 +23,10 @@ pub const MAX_H: f32 = 240.0;
 /// expanding or decompressing the output when the row is folded.
 pub fn job_result<S: TimelineHost>(s: &S, p: &Pal, cx: Ctx, c: &Call) -> El {
     let d = Display::of(s, cx, c, true);
-    let failed = c.summary().wait_output() == opencode_kit::model::WaitOutput::FailedResult;
+    let failed = c.summary().wait_output() == dak_kit::model::WaitOutput::FailedResult;
     let t = Trigger {
-        title: opencode_i18n::t!("rune.session.jobResult").into(),
-        tag: failed.then(|| (opencode_i18n::t!("ui.toolErrorCard.failed").to_owned(), true)),
+        title: dak_i18n::t!("rune.session.jobResult").into(),
+        tag: failed.then(|| (dak_i18n::t!("ui.toolErrorCard.failed").to_owned(), true)),
         ..Default::default()
     };
     let line = trigger(s, p, cx, c, d, t, Press::Toggle(super::key(c.id)), None);
@@ -48,10 +48,10 @@ pub fn shell<S: TimelineHost>(s: &S, p: &Pal, cx: Ctx, c: &Call) -> El {
     let inline = out_len <= log::INLINE;
     let writing = command.is_empty() && d.phase == Phase::Pending;
     let subtitle = (!inline || (writing && !d.open())).then(|| {
-        if writing { opencode_i18n::t!("ui.tool.shell.writingCommand").to_owned() } else { one_line(command) }
+        if writing { dak_i18n::t!("ui.tool.shell.writingCommand").to_owned() } else { one_line(command) }
     });
     let t = Trigger {
-        title: opencode_i18n::t!("ui.tool.shell").into(), compact: true, subtitle, code: !writing,
+        title: dak_i18n::t!("ui.tool.shell").into(), compact: true, subtitle, code: !writing,
         console_command: !command.is_empty() && inline, tag: outcome(c), ..Default::default()
     };
     if out_len > log::INLINE {
@@ -85,7 +85,7 @@ pub fn shell<S: TimelineHost>(s: &S, p: &Pal, cx: Ctx, c: &Call) -> El {
 
 #[inline(never)]
 fn large_output_action_face(p: &Pal, partial: bool) -> El {
-    let save = if partial { format!("{} · {}", opencode_i18n::t!("ui.message.copy"), opencode_i18n::t!("plugin.file.view.preview")) } else { opencode_i18n::t!("rune.scale.save").into() };
+    let save = if partial { format!("{} · {}", dak_i18n::t!("ui.message.copy"), dak_i18n::t!("plugin.file.view.preview")) } else { dak_i18n::t!("rune.scale.save").into() };
     row().key(if partial { "copy-preview" } else { "save-raw" }).role("button").label(save.clone())
         .focusable(true).focus_default(p).px(8.0).min_h(28.0).center().radius(6.0).fill(p.layer2).hover(p.hover)
         .child(text(save).font(crate::style::UI_MED).color(p.text))
@@ -103,8 +103,8 @@ fn large_output_excerpt(p: &Pal, knobs: &rune_knobs::Knobs, out: &str, shutting:
 
 #[inline(never)]
 fn large_output_card(p: &Pal, out_len: usize, partial: bool, action: El, excerpt: Option<El>) -> El {
-    let measure = format!("{}{} B", if partial { "≥ " } else { "" }, opencode_i18n::integer(out_len as i64));
-    let label = opencode_i18n::t!("rune.scale.tooLarge", size = measure);
+    let measure = format!("{}{} B", if partial { "≥ " } else { "" }, dak_i18n::integer(out_len as i64));
+    let label = dak_i18n::t!("rune.scale.tooLarge", size = measure);
     let summary = row().key("size").w_full().gap(8.0).center_y().child(text(label).font(crate::style::UI).color(p.muted).wrap()).child(action);
     col().key("large-output").w_full().padding(12.0).fill(p.bg_base).child(summary).children(excerpt)
 }
@@ -185,13 +185,13 @@ impl CommandFold {
             } else {
                 // The trigger mirrors but the console and its offset are physical.
                 // Give the ink back both end insets so it wraps at the open width.
-                let title_gap = rune::text::measure(opencode_i18n::t!("ui.tool.shell"), &[], crate::style::UI, None).0 + 6.0;
+                let title_gap = rune::text::measure(dak_i18n::t!("ui.tool.shell"), &[], crate::style::UI, None).0 + 6.0;
                 let arrow_gap = 16.0 + 6.0;
                 let inset = PAD_X + crate::scroller::border_width(RING);
                 let trim = (title_gap + arrow_gap - 2.0 * inset).max(0.0);
                 clip = clip.self_stretch().mr(trim);
                 ink = ink.self_stretch().mr(-trim);
-                let start = if opencode_i18n::direction() == opencode_i18n::Direction::Rtl { arrow_gap } else { title_gap };
+                let start = if dak_i18n::direction() == dak_i18n::Direction::Rtl { arrow_gap } else { title_gap };
                 start - inset
             };
             if let Some(m) = measure_node {
@@ -229,18 +229,18 @@ impl CommandFold {
 /// exit code.
 fn outcome(c: &Call) -> Option<(String, bool)> {
     if c.is_stopped() {
-        return Some((opencode_i18n::t!("ui.timeline.shell.stopped").to_owned(), false));
+        return Some((dak_i18n::t!("ui.timeline.shell.stopped").to_owned(), false));
     }
     let sum = c.summary();
     if sum.interrupted || sum.meta_status() == Some("killed") {
-        return Some((opencode_i18n::t!("ui.timeline.shell.stopped").to_owned(), false));
+        return Some((dak_i18n::t!("ui.timeline.shell.stopped").to_owned(), false));
     }
     if sum.timeout || sum.meta_status() == Some("timeout") {
-        return Some((opencode_i18n::t!("ui.timeline.shell.timedOut").to_owned(), true));
+        return Some((dak_i18n::t!("ui.timeline.shell.timedOut").to_owned(), true));
     }
     sum.exit()
         .filter(|e| *e != 0)
-        .map(|e| (opencode_i18n::t!("ui.timeline.shell.exit", code = e), true))
+        .map(|e| (dak_i18n::t!("ui.timeline.shell.exit", code = e), true))
 }
 
 /// The shell a shell call's console reads its output from, and whether it reads it again each
@@ -252,7 +252,7 @@ pub fn follow<'a>(c: &Call<'a>, running: impl Fn(&str) -> bool) -> Option<(&'a s
     let sum = c.summary();
     let (id, st) = (sum.shell_id().filter(|s| !s.is_empty())?, sum.meta_status());
     let saved = st.is_some_and(|s| matches!(s, "completed" | "exited" | "timeout" | "killed"));
-    if saved || *c.status == opencode_kit::model::ToolStatus::Pending {
+    if saved || *c.status == dak_kit::model::ToolStatus::Pending {
         return None;
     }
     Some((id, running(id)))
@@ -334,7 +334,7 @@ fn console_shell(p: &Pal, mut stack: El, fold: ConsoleFold, fade: bool) -> El {
     } else {
         crate::scroller::scroller("scroll").hidden(
             viewport.focusable(true).tab_index(-1).no_focus_ring().role("region")
-                .label_static(opencode_i18n::t!("ui.scrollView.ariaLabel")),
+                .label_static(dak_i18n::t!("ui.scrollView.ariaLabel")),
             stack,
         )
     };
@@ -574,7 +574,7 @@ fn highlighted_code<S: TimelineHost>(p: &Pal, raw: &str, lang: &'static str, lim
         .virtual_rows_key_with(
             row_count,
             20.0 * VIRTUAL_CHUNK_LINES as f32,
-            |_: &S, i, emit| opencode_ui::virtual_key::emit_index_key("", i, emit),
+            |_: &S, i, emit| dak_ui::virtual_key::emit_index_key("", i, emit),
             move |_: &S, i| highlighted_chunk_row(&pal, &text_rc, &ends, &spans, i),
         )
         .virtual_rows_version(())
@@ -597,7 +597,7 @@ pub fn console<S: TimelineHost>(s: &S, p: &Pal, session: &str, id: &str, command
         let section = if f.display.mounted() {
             let (sess, cid) = (session.to_owned(), id.to_owned());
             let copy = move |s: &mut S| with_call(s, &sess, &cid, |c| c.summary().command().unwrap_or("").to_owned());
-            section(s, p, id, Part { name: "command", fill: p.bg_base, label: opencode_i18n::t!("ui.message.copy"), rule: false }, words, copy)
+            section(s, p, id, Part { name: "command", fill: p.bg_base, label: dak_i18n::t!("ui.message.copy"), rule: false }, words, copy)
         } else {
             col().key("command").w_full().child(section_text(p, words, 0.0))
         };
@@ -614,7 +614,7 @@ fn output_console<S: TimelineHost>(s: &S, p: &Pal, session: &str, id: &str, out:
         let (sess, cid) = (session.to_owned(), id.to_owned());
         let copy = move |s: &mut S| with_call(s, &sess, &cid, |c| super::plain::clean(&current_output(s, &c)).into_owned());
         let rule = matches!(fold, ConsoleFold::Command(_));
-        let result = section(s, p, id, Part { name: "result", fill: p.layer1, label: opencode_i18n::t!("ui.message.copyOutput"), rule }, words, copy);
+        let result = section(s, p, id, Part { name: "result", fill: p.layer1, label: dak_i18n::t!("ui.message.copyOutput"), rule }, words, copy);
         stack = stack.child(if matches!(fold, ConsoleFold::Job(_)) { result.fill(Color::TRANSPARENT) } else { result });
     }
     console_shell(p, stack, fold, false)
@@ -638,13 +638,13 @@ pub(crate) fn script_console<S: TimelineHost>(
     let failed = matches!(result, Some((_, true)));
     let code = code.map(|src| {
         let words = highlighted_code::<S>(p, src, "js", src.len());
-        section(s, p, notice_id, Part { name: "code", fill: p.bg_base, label: opencode_i18n::t!("ui.tool.execute.copyCode"), rule: failed }, words, copy_code)
+        section(s, p, notice_id, Part { name: "code", fill: p.bg_base, label: dak_i18n::t!("ui.tool.execute.copyCode"), rule: failed }, words, copy_code)
     });
     let result = result.map(|(raw, is_error)| {
         let (fill, label, words) = if is_error {
-            let tint = opencode_ui::palette::over(p.layer1, p.danger, if p.dark { 0.08 } else { 0.05 });
+            let tint = dak_ui::palette::over(p.layer1, p.danger, if p.dark { 0.08 } else { 0.05 });
             let w = super::execute::report::<S>(p, raw);
-            (tint, opencode_i18n::t!("ui.toolErrorCard.copyError"), w)
+            (tint, dak_i18n::t!("ui.toolErrorCard.copyError"), w)
         } else {
             let (formatted, json_len) = if raw.len() <= MAX_JSON_FORMAT_BYTES {
                 super::details::format_execute_output(raw)
@@ -656,7 +656,7 @@ pub(crate) fn script_console<S: TimelineHost>(
                 Some(n) if shown.len() <= MAX_SYNTAX_BYTES => highlighted_code::<S>(p, shown, "json", n),
                 _ => output_view_opt::<S>(p, session, call_id, shown, true),
             };
-            (p.layer1, opencode_i18n::t!("ui.tool.execute.copyOutput"), w)
+            (p.layer1, dak_i18n::t!("ui.tool.execute.copyOutput"), w)
         };
         let part = Part { name: "result", fill, label, rule: !is_error && code.is_some() };
         section(s, p, notice_id, part, words, copy_result)
@@ -668,7 +668,7 @@ pub(crate) fn script_console<S: TimelineHost>(
 
 /// Resolve by identity on a user action; mounting the card never clones a whole raw output.
 pub fn with_call<S: TimelineHost, R>(s: &S, session: &str, id: &str, f: impl FnOnce(Call<'_>) -> R) -> Option<R> {
-    use opencode_kit::model::{Message, Part};
+    use dak_kit::model::{Message, Part};
     s.with_transcript(session, |t| {
         for m in t.messages.iter().rev() {
             let a = match m { Message::Assistant(a) => a, Message::Note { step, .. } => step, _ => continue };
@@ -703,7 +703,7 @@ pub fn output_view<S: TimelineHost>(p: &Pal, session: &str, id: &str, raw: &str,
 
 #[inline(never)]
 fn save_raw_button_face(p: &Pal) -> El {
-    let save = opencode_i18n::t!("rune.scale.save");
+    let save = dak_i18n::t!("rune.scale.save");
     row().key("save-raw").role("button").focusable(true).focus_default(p).label_static(save)
         .px(8.0).min_h(28.0).center().radius(6.0).fill(p.layer2).hover(p.hover)
         .child(text(save).font(crate::style::UI_MED).color(p.text))
@@ -711,7 +711,7 @@ fn save_raw_button_face(p: &Pal) -> El {
 
 #[inline(never)]
 fn excerpt_card_frame(p: &Pal, bytes: usize, save_btn: Option<El>, body_el: El) -> El {
-    let notice = opencode_i18n::t!("rune.scale.tooLarge", size = format!("{} B", opencode_i18n::integer(bytes as i64)));
+    let notice = dak_i18n::t!("rune.scale.tooLarge", size = format!("{} B", dak_i18n::integer(bytes as i64)));
     let head = row().w_full().gap(8.0).center_y().child(text(notice).font(crate::style::UI).color(p.muted).wrap()).children(save_btn);
     col().w_full().padding(12.0).radius(6.0).fill(p.bg_base).border(0.5, p.ring).gap(4.0).child(head).child(body_el)
 }
@@ -744,7 +744,7 @@ pub fn capped(content: El) -> El {
             .tab_index(-1)
             .no_focus_ring()
             .role("region")
-            .label_static(opencode_i18n::t!("ui.scrollView.ariaLabel")),
+            .label_static(dak_i18n::t!("ui.scrollView.ariaLabel")),
         content,
     )
 }

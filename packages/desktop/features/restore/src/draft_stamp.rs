@@ -5,10 +5,10 @@
 use std::hash::{DefaultHasher, Hash, Hasher};
 use std::ops::Range;
 
-use opencode_kit::client::PathAttachment;
-use opencode_kit::model::{Attachment, PromptComment};
-use opencode_kit::servers::{ServerKey, TabKey};
-use opencode_runtime::composer_mode::Mode;
+use dak_kit::client::PathAttachment;
+use dak_kit::model::{Attachment, PromptComment};
+use dak_kit::servers::{ServerKey, TabKey};
+use dak_runtime::composer_mode::Mode;
 
 use crate::draft_doc::{BlobStub, PartsFiles};
 use crate::state::{DraftText, fnv1a64};

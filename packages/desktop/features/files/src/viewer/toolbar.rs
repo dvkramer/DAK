@@ -1,9 +1,9 @@
 //! File viewer toolbars, picture metadata badges, Open-in split button, and the artifact `...` menu.
 
-use opencode_ui::focus::FocusExt;
-use opencode_ui::palette::{Pal, kit};
-use opencode_ui::popup::{Item, Menu, MenuButton as _, PopupHost};
-use opencode_ui::style::{UI_MED, UI_SMALL};
+use dak_ui::focus::FocusExt;
+use dak_ui::palette::{Pal, kit};
+use dak_ui::popup::{Item, Menu, MenuButton as _, PopupHost};
+use dak_ui::style::{UI_MED, UI_SMALL};
 use rune::{Align, Anim, Color, El, Icon, Shadow, TextStyle, Tx, el, icon, row, text};
 use rune_kit::Loader;
 use rune_theme_opencode::icons as ic;
@@ -126,15 +126,15 @@ pub(super) fn open_in_button<H: FilesHost + PopupHost + 'static>(
         .press(p.pressed)
         .hover_motion(INSTANT, INSTANT)
         .role("button")
-        .label(opencode_i18n::t!("plugin.file.open.ariaLabel", app = cur.label))
-        .help(opencode_i18n::t!("plugin.file.open.ariaLabel", app = cur.label))
+        .label(dak_i18n::t!("plugin.file.open.ariaLabel", app = cur.label))
+        .help(dak_i18n::t!("plugin.file.open.ariaLabel", app = cur.label))
         .layer_opacity(if cur.busy { 0.5 } else { 1.0 })
         .on_press(move |s: &mut H, tx: &mut Tx| {
             tx.instant();
             s.open_in_launch_current(&rel_main, false, false);
         })
         .child(mark);
-    let main = opencode_ui::focus::split_half(main, p, 6.0, false);
+    let main = dak_ui::focus::split_half(main, p, 6.0, false);
     let open = s.popup().open_at(&chevron_key);
     let menu_anchor = chevron_key.clone();
     let chev = el()
@@ -146,14 +146,14 @@ pub(super) fn open_in_button<H: FilesHost + PopupHost + 'static>(
         .press(p.pressed)
         .hover_motion(INSTANT, INSTANT)
         .role("button")
-        .label_static(opencode_i18n::t!("plugin.file.open.menu"))
-        .help(opencode_i18n::t!("plugin.file.open.menu"))
+        .label_static(dak_i18n::t!("plugin.file.open.menu"))
+        .help(dak_i18n::t!("plugin.file.open.menu"))
         .layer_opacity(if cur.busy { 0.5 } else { 1.0 })
         .menu_button(menu_anchor, move |s: &mut H, tx: &mut Tx| {
             open_in_toolbar_menu(s, &rel_menu, &anchor, tx);
         })
         .child(icon(&ic::CHEVRON_DOWN, 14.0).color(p.icon));
-    let chev = opencode_ui::focus::split_half(chev, p, 6.0, true);
+    let chev = dak_ui::focus::split_half(chev, p, 6.0, true);
     // Outer corners are rounded directly on `main` ([6, 0, 0, 6]) and `chev` ([0, 6, 6, 0]) via
     // `split_half` (mirrored automatically by Rune in RTL), avoiding a container `clip_rounded` layer.
     Some(
@@ -179,7 +179,7 @@ fn on_copy_content(host: &mut dyn FilesHost, sid: &str, path: &str, tx: &mut Tx)
         return;
     };
     tx.copy(text);
-    host.toast_succeed(opencode_i18n::t!("common.copied").to_owned(), String::new());
+    host.toast_succeed(dak_i18n::t!("common.copied").to_owned(), String::new());
 }
 
 #[cold]
@@ -190,7 +190,7 @@ fn plain_error(raw: &str) -> String {
         Some(i) if e.ends_with(')') => &e[..i],
         _ => e,
     };
-    opencode_kit::plain_error::plain_error(e)
+    dak_kit::plain_error::plain_error(e)
 }
 
 /// Resolves `path` to the full path on `sid`'s server for copying to the clipboard, without
@@ -200,10 +200,10 @@ fn copy_file_path(host: &dyn FilesHost, sid: &str, path: &str) -> Option<String>
         return (!path.is_empty()).then(|| path.to_owned());
     }
     let full = match host.session_directory(sid).filter(|d| !d.is_empty()) {
-        Some(dir) => opencode_kit::path::join(dir, path),
+        Some(dir) => dak_kit::path::join(dir, path),
         None => host
             .session_live_dir_key(sid)
-            .map_or_else(|| path.to_owned(), |(_, dir)| opencode_kit::path::join(&dir, path)),
+            .map_or_else(|| path.to_owned(), |(_, dir)| dak_kit::path::join(&dir, path)),
     };
     (!full.is_empty()).then_some(full)
 }
@@ -239,20 +239,20 @@ fn open_artifact_menu(
                     else {
                         return;
                     };
-                    if let Err(e) = opencode_kit::client::save_download(&name, &text) {
-                        h.toast_fail(opencode_i18n::t!("common.requestFailed").to_owned(), plain_error(&e));
+                    if let Err(e) = dak_kit::client::save_download(&name, &text) {
+                        h.toast_fail(dak_i18n::t!("common.requestFailed").to_owned(), plain_error(&e));
                     }
                 }
                 Some("mode") => markdown::toggle_rendered(h, &sid, &at, tx),
                 Some("open-browser") => crate::ops::open_html_in_browser(h, &sid, &at, tx),
                 // A file outside the session's folder: shown in the file manager, never opened
                 // in an app (`links::reveal_outside_file`).
-                Some("reveal") if opencode_kit::path::is_absolute(&at) => crate::links::reveal_outside_file(h, &at),
+                Some("reveal") if dak_kit::path::is_absolute(&at) => crate::links::reveal_outside_file(h, &at),
                 Some("reveal") => h.open_in_reveal(&at),
                 Some("copy") => {
                     if let Some(full) = copy_file_path(h, &sid, &at) {
                         tx.copy(full);
-                        h.toast_succeed(opencode_i18n::t!("common.copied").to_owned(), String::new());
+                        h.toast_succeed(dak_i18n::t!("common.copied").to_owned(), String::new());
                     }
                 }
                 Some(id) if id.starts_with("app:") && !crate::data::is_outside(&at) => h.open_in_pick(&at, id, false, tx),
@@ -296,12 +296,12 @@ pub(super) fn artifact_toolbar<H: FilesHost + PopupHost + 'static>(
     meta: Option<Vec<String>>,
 ) -> El {
     const NAME: TextStyle = UI_MED;
-    let name = opencode_kit::path::basename(path).to_owned();
+    let name = dak_kit::path::basename(path).to_owned();
     let dir = artifact_directory(root, path).map(str::to_owned);
     let mode_label = if rendered {
-        opencode_i18n::t!("plugin.file.view.viewSource")
+        dak_i18n::t!("plugin.file.view.viewSource")
     } else {
-        opencode_i18n::t!("plugin.file.view.viewPreview")
+        dak_i18n::t!("plugin.file.view.viewPreview")
     };
     let mut actions = row().key("files-artifact-actions").gap(8.0).center_y();
     if previewable {
@@ -320,7 +320,7 @@ pub(super) fn artifact_toolbar<H: FilesHost + PopupHost + 'static>(
             p,
             "files-copy-content",
             &ic::OUTLINE_COPY,
-            opencode_i18n::t!("plugin.file.view.copyContent"),
+            dak_i18n::t!("plugin.file.view.copyContent"),
             move |s: &mut H, tx: &mut Tx| on_copy_content(s, &sid, &at, tx),
         ));
     }
@@ -330,7 +330,7 @@ pub(super) fn artifact_toolbar<H: FilesHost + PopupHost + 'static>(
             p,
             "files-artifact-menu",
             &ic::OUTLINE_DOTS,
-            opencode_i18n::t!("plugin.file.view.actions"),
+            dak_i18n::t!("plugin.file.view.actions"),
             move |s: &mut H, tx: &mut Tx| {
                 open_artifact_menu(s, &sid, &at, &menu_name, source, previewable, rendered, tx);
             },
@@ -387,43 +387,43 @@ fn open_in_apps_menu(host: &dyn FilesHost) -> Menu {
         .open_in_menu_options(true)
         .into_iter()
         .map(|opt| Item::new(opt.item_id, opt.label).app_icon(opt.icon).checked(opt.checked));
-    Menu::new(opencode_i18n::t!("plugin.file.open.in"))
+    Menu::new(dak_i18n::t!("plugin.file.open.in"))
         .min_width(160.0)
         .items(apps)
 }
 
 /// The `...` menu's rows.
 fn artifact_menu(host: &dyn FilesHost, path: &str, source: bool, previewable: bool, rendered: bool) -> Menu {
-    let mut menu = Menu::new(opencode_i18n::t!("plugin.file.view.actions"))
+    let mut menu = Menu::new(dak_i18n::t!("plugin.file.view.actions"))
         .min_width(160.0)
         .align(Align::End);
     if source {
-        menu = menu.item(Item::new("download", opencode_i18n::t!("plugin.file.view.download")));
+        menu = menu.item(Item::new("download", dak_i18n::t!("plugin.file.view.download")));
     }
     if previewable {
         let label = if rendered {
-            opencode_i18n::t!("plugin.file.view.viewSource")
+            dak_i18n::t!("plugin.file.view.viewSource")
         } else {
-            opencode_i18n::t!("plugin.file.view.viewPreview")
+            dak_i18n::t!("plugin.file.view.viewPreview")
         };
         menu = menu.item(Item::new("mode", label));
     }
     // Workspace previews take relative paths only.
     let outside = crate::data::is_outside(path);
     if !outside && host.opens_as_page(path) {
-        menu = menu.item(Item::new("open-browser", opencode_i18n::t!("plugin.file.view.openInBrowser")));
+        menu = menu.item(Item::new("open-browser", dak_i18n::t!("plugin.file.view.openInBrowser")));
     }
     // A skill's or a machine's file is in no folder to show.
     let reveals = !crate::data::is_virtual(path) && if outside { host.can_reveal_outside() } else { host.can_open_in() };
     if reveals {
         menu = menu.item(Item::new(
             "reveal",
-            opencode_i18n::t!("plugin.file.view.reveal", app = host.open_in_finder_label()),
+            dak_i18n::t!("plugin.file.view.reveal", app = host.open_in_finder_label()),
         ));
     }
-    menu = menu.item(Item::new("copy", opencode_i18n::t!("plugin.file.open.copyPath")));
+    menu = menu.item(Item::new("copy", dak_i18n::t!("plugin.file.open.copyPath")));
     if !outside && host.can_open_in() {
-        menu = menu.submenu("open-in", opencode_i18n::t!("plugin.file.open.in"), open_in_apps_menu(host));
+        menu = menu.submenu("open-in", dak_i18n::t!("plugin.file.open.in"), open_in_apps_menu(host));
     }
     menu
 }

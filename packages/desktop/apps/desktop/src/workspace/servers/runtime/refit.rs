@@ -2,8 +2,8 @@
 
 #![forbid(unsafe_code)]
 
-use opencode_kit::client::Server;
-use opencode_kit::servers::ServerKey;
+use dak_kit::client::Server;
+use dak_kit::servers::ServerKey;
 
 use super::{Listed, Listing, Meta, listed, new_half, own_server, set_sidecar, with_server};
 use crate::App;

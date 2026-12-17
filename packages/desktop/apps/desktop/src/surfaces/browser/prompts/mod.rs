@@ -13,7 +13,7 @@ mod view;
 use std::collections::BTreeMap;
 
 use browser_pane::{DialogKind, PermissionDecision};
-use opencode_kernel::{EscapeLayer, Feature, KernelBuilder, OverlayRegistration, Slot};
+use dak_kernel::{EscapeLayer, Feature, KernelBuilder, OverlayRegistration, Slot};
 use rune::{KeyEvent, TextEdit, Tx};
 
 use crate::App;

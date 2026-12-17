@@ -8,7 +8,7 @@ pub(crate) use chips::{card_ink, card_slot, file_subtitle, path_subtitle};
 
 use std::path::Path;
 
-use opencode_kit::model::{Attachment, Message, Transcript};
+use dak_kit::model::{Attachment, Message, Transcript};
 use rune::{ClipboardContent, Tx};
 
 use super::ComposerHost;
@@ -80,7 +80,7 @@ pub fn from_path(path: &Path) -> Result<Attachment, String> {
     Ok(Attachment { mime: mime.into(), name, bytes: bytes.into(), media: None })
 }
 
-pub use opencode_kit::prompt::{attachment_inputs as inputs, path_lines};
+pub use dak_kit::prompt::{attachment_inputs as inputs, path_lines};
 
 /// Whether the clipboard carries rich text (plain text plus RTF), as Word, Excel and other Office
 /// apps put beside a rendered image. Browsers' "Copy image" can put plain text and HTML beside
@@ -216,13 +216,13 @@ pub fn try_attach_pasted_image<S: ComposerHost>(
         return PasteOutcome::Unhandled;
     }
     if bytes.len() > MAX_BYTES {
-        let title = opencode_i18n::t!("rune.attach.failed");
-        let desc = opencode_i18n::t!("desktop.picker.error.sizeLimit", limit = MAX_BYTES >> 20);
+        let title = dak_i18n::t!("rune.attach.failed");
+        let desc = dak_i18n::t!("desktop.picker.error.sizeLimit", limit = MAX_BYTES >> 20);
         s.composer_paste_rejected(title, &desc);
         return PasteOutcome::Rejected;
     }
     if !s.composer_accepts_images() {
-        let title = opencode_i18n::t!("rune.attach.failed");
+        let title = dak_i18n::t!("rune.attach.failed");
         s.composer_paste_rejected(title, "The selected model does not support image attachments.");
         return PasteOutcome::Rejected;
     }
@@ -368,11 +368,11 @@ pub(super) fn launch_prompt<S: crate::TimelineHost>(
     let has_text = prompt.map(|(text, _)| text).unwrap_or_else(|| s.inbox_for(session)
         .and_then(|i| i.items.iter().find(|i| i.id == local))
         .is_some_and(|i| !i.text.trim().is_empty()));
-    let refs = opencode_kit::mention::user_path_attachments(local);
-    let files = opencode_kit::model::user_files(local);
+    let refs = dak_kit::mention::user_path_attachments(local);
+    let files = dak_kit::model::user_files(local);
     let has_bubble = has_text
-        || !opencode_kit::model::user_comments(local).is_empty()
-        || (refs.is_empty() && files.is_empty() && opencode_kit::model::user_secrets(local).is_empty());
+        || !dak_kit::model::user_comments(local).is_empty()
+        || (refs.is_empty() && files.is_empty() && dak_kit::model::user_secrets(local).is_empty());
     let fades = &s.working_state().fades;
     if files.iter().any(|f| f.is_image()) { fades.launch_attachments(local); }
     // Pending owns its own presence fade. Only a real opening flight can hold Working.

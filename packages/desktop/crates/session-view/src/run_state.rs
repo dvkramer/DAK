@@ -3,7 +3,7 @@
 //! keeping its own busy, stopped and blocking predicates, so they never disagree. A stopped run
 //! can't show Move to background, and a finished one can't show Working.
 
-use opencode_kit::model::{Assistant, Message, Part, Retry, ToolStatus, Transcript};
+use dak_kit::model::{Assistant, Message, Part, Retry, ToolStatus, Transcript};
 
 use crate::TimelineHost;
 use crate::working::Waiting;
@@ -55,15 +55,15 @@ impl LiveActivity {
     pub fn words(self) -> &'static str {
         match self {
             LiveActivity::Preparing(words) => words,
-            LiveActivity::Thinking => opencode_i18n::t!("ui.sessionTurn.status.thinking"),
-            LiveActivity::WaitingUser(Waiting::Approval) => opencode_i18n::t!("session.timeline.status.waitingApproval"),
-            LiveActivity::WaitingUser(Waiting::Answer) => opencode_i18n::t!("session.timeline.status.waitingAnswer"),
-            LiveActivity::WaitingBackground => opencode_i18n::t!("rune.session.status.waitingBackground"),
-            LiveActivity::WaitingShell => opencode_i18n::t!("session.timeline.status.waitingShell"),
-            LiveActivity::WaitingSubagents { count: 1 } => opencode_i18n::t!("rune.session.status.waitingSubagent"),
-            LiveActivity::WaitingSubagents { count: 2.. } => opencode_i18n::t!("rune.session.status.waitingSubagents"),
+            LiveActivity::Thinking => dak_i18n::t!("ui.sessionTurn.status.thinking"),
+            LiveActivity::WaitingUser(Waiting::Approval) => dak_i18n::t!("session.timeline.status.waitingApproval"),
+            LiveActivity::WaitingUser(Waiting::Answer) => dak_i18n::t!("session.timeline.status.waitingAnswer"),
+            LiveActivity::WaitingBackground => dak_i18n::t!("rune.session.status.waitingBackground"),
+            LiveActivity::WaitingShell => dak_i18n::t!("session.timeline.status.waitingShell"),
+            LiveActivity::WaitingSubagents { count: 1 } => dak_i18n::t!("rune.session.status.waitingSubagent"),
+            LiveActivity::WaitingSubagents { count: 2.. } => dak_i18n::t!("rune.session.status.waitingSubagents"),
             LiveActivity::Working | LiveActivity::WaitingScript | LiveActivity::WaitingSubagents { count: 0 } | LiveActivity::Retrying => {
-                opencode_i18n::t!("session.timeline.status.working")
+                dak_i18n::t!("session.timeline.status.working")
             }
         }
     }
@@ -128,7 +128,7 @@ pub fn current_step<'a>(t: &'a Transcript, revert: Option<&str>) -> Option<(&'a 
     let end = t.visible_len(revert);
     let start = t.prev_turn_boundary_before(end).unwrap_or(0);
     let last = t.messages[start..end].iter().rev().find(|m| {
-        !matches!(m, Message::Notice(n) if n.kind != opencode_kit::model::NoticeKind::Idle)
+        !matches!(m, Message::Notice(n) if n.kind != dak_kit::model::NoticeKind::Idle)
     });
     match last {
         Some(Message::Assistant(a)) if a.completed.is_none() && (!a.has_error() || a.retry().is_some()) => {
@@ -164,7 +164,7 @@ pub fn derive<S: TimelineHost>(s: &S, session: &str) -> SessionRunState {
 pub(crate) fn thought_folded_in_group<S: TimelineHost>(s: &S, session: &str, detail: &crate::detail::Detail) -> bool {
     use crate::detail::{Category, Placement, notice_placement};
     use crate::turns::{Block, Entry, Step, all_thoughts, fold_with_flags, step_halted};
-    use opencode_kit::model::NoticeKind;
+    use dak_kit::model::NoticeKind;
     if detail.placement(Category::Thinking) != Placement::Grouped || s.session_revert(session).is_some() {
         return false;
     }

@@ -6,7 +6,7 @@
 
 use std::rc::Rc;
 
-use opencode_kit::integration::{Authorization, Method, MethodKind};
+use dak_kit::integration::{Authorization, Method, MethodKind};
 
 use super::dialog::{ReturnTo, Step};
 use super::machine::{Catalog, Paste, Retry, Sel, Signin, State};
@@ -72,8 +72,8 @@ fn single_models(s: &mut App) {
 
 /// Multi-provider Console workspace models (tests sticky provider headers + prefix strip).
 fn multi_models(s: &mut App) {
-    use opencode_feature_connect::{ProviderInfo, seed_catalogs};
-    use opencode_kit::integration::Integration;
+    use dak_feature_connect::{ProviderInfo, seed_catalogs};
+    use dak_kit::integration::Integration;
     seed_catalogs(
         s,
         vec![Integration { id: "opencode".into(), name: "OpenCode".into(), ..Default::default() }],
@@ -93,8 +93,8 @@ fn multi_models(s: &mut App) {
 
 /// Anthropic and Claude Agent, both still to connect: the list shows one row for the two.
 fn anthropic_and_claude(s: &mut App) {
-    use opencode_feature_connect::seed_catalogs;
-    use opencode_kit::integration::Integration;
+    use dak_feature_connect::seed_catalogs;
+    use dak_kit::integration::Integration;
     let claude = Method { kind: MethodKind::External, id: Some("claude-login".into()), label: Some("Claude Agent".into()), form: vec![] };
     let integration = |id: &str, name: &str, method| Integration { id: id.into(), name: name.into(), methods: vec![method], ..Default::default() };
     seed_catalogs(s, vec![integration("anthropic", "Anthropic", api_key_method()), integration("claude-agent", "Claude Agent", claude)], vec![]);
@@ -138,8 +138,8 @@ rune_register::register!(crate::scenes::SCENE_LIST: crate::scenes::Scene = [
     // An unfunded workspace with no Go and no providers of its own: after the sign-in's
     // re-sync, OpenCode lists only free models (opencode-console#10374).
     ("connect-console-unfunded", |s| {
-        use opencode_feature_connect::{CatalogRead, ConnectReply, SyncAfter, apply_reply};
-        use opencode_kit::integration::{Connection, Integration};
+        use dak_feature_connect::{CatalogRead, ConnectReply, SyncAfter, apply_reply};
+        use dak_kit::integration::{Connection, Integration};
         let method = oauth("device", "Sign in with OpenCode");
         let signin = Signin::Key(method.clone());
         super::preview_step(s, "opencode", connect(State::Refreshing(sel(method), signin)));

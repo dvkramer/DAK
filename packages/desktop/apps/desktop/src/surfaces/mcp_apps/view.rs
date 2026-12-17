@@ -2,9 +2,9 @@
 //! `packages/session-ui/src/tools/mcp-app-view.tsx` and `message-part.css:785-855`).
 
 use browser_pane::{BrowserHost, ENGINE_DOWNLOAD_MB, EngineStatus};
-use opencode_i18n::t;
-use opencode_ui::focus::FocusExt;
-use opencode_ui::palette::{Pal, kit};
+use dak_i18n::t;
+use dak_ui::focus::FocusExt;
+use dak_ui::palette::{Pal, kit};
 use rune::{Align, El, Icon, Tx, col, icon, row, text};
 #[allow(deprecated)]
 use rune_kit::ButtonSize;

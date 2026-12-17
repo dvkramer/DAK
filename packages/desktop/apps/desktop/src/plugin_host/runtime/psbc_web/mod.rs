@@ -8,12 +8,12 @@ mod pending;
 use std::collections::BTreeMap;
 use std::sync::Arc;
 
-use opencode_plugin_runtime::dormant::{Record, parse_records};
-use opencode_plugin_spec::Manifest;
+use dak_plugin_runtime::dormant::{Record, parse_records};
+use dak_plugin_spec::Manifest;
 use rune::Tx;
 
 use crate::App;
-use opencode_plugin_runtime::hot;
+use dak_plugin_runtime::hot;
 use crate::plugin_host::{Life, LifeEvent, Origin, bump, drive, stores};
 
 pub(super) use self::fetch::{
@@ -34,7 +34,7 @@ pub(super) const MAX_PACK_BYTES: u32 = 4 * 1024 * 1024;
 /// Maximum module entries accepted from one `.psbcpack` archive. Matches `apps/desktop/web_plugins.rs`.
 pub(super) const MAX_PACK_MODULES: usize = 1024;
 
-/// Pre-baked English `dormant::Record`s captured from the real `opencode-web` build for all
+/// Pre-baked English `dormant::Record`s captured from the real `dak-web` build for all
 /// bundled web plugins. Entries are accepted only when `locale == "en"` and `record.hash` matches
 /// `sources::embedded_hash(id)`; stale entries fall back to `PageLater` recording automatically.
 const PREBAKED_EN: &str = include_str!("../../../../assets/web-plugin-records-en.json");
@@ -48,7 +48,7 @@ pub(super) type PackModules = Arc<[(Box<str>, Box<[u8]>)]>;
 pub(super) fn seed_prebaked(
     mut found: Option<BTreeMap<String, Record>>,
 ) -> Option<BTreeMap<String, Record>> {
-    if opencode_i18n::locale().id() != "en" {
+    if dak_i18n::locale().id() != "en" {
         return found;
     }
     let prebaked = parse_records(PREBAKED_EN);

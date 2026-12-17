@@ -48,7 +48,7 @@ pub(super) fn composer_stamp(s: &App, p: &Pal) -> u64 {
             missing,
             retained,
             super::draft_location::used_state(),
-            s.draft_project().is_some_and(|proj| opencode_kit::model::project_git(&proj.id)),
+            s.draft_project().is_some_and(|proj| dak_kit::model::project_git(&proj.id)),
         ),
         super::composer::selected_model_badge(s),
         (
@@ -138,7 +138,7 @@ pub(crate) fn draft_page(s: &App, p: &Pal, panel_sz: (f32, f32)) -> El {
             super::project_servers_stamp(),
             s.kernel.slots.version(&crate::new_worktree::NEW_WORKTREE),
             super::draft_location::used_state(),
-            s.draft_project().is_some_and(|proj| opencode_kit::model::project_git(&proj.id)),
+            s.draft_project().is_some_and(|proj| dak_kit::model::project_git(&proj.id)),
             show_folder,
         );
         // Sibling region keeps `has_retained` from propagating onto the location bar; the inner

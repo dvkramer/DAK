@@ -1,4 +1,4 @@
-use opencode_kit::client::Request;
+use dak_kit::client::Request;
 use rune::Tx;
 
 use crate::pickers::PickerHost as _;
@@ -25,8 +25,8 @@ pub(crate) enum PageLoad { Deferred, Done }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub(crate) enum SideEffectsTarget {
-    Session { server: opencode_kit::servers::ServerKey, session: String, diff: DiffPrefetch, page: PageLoad },
-    Draft { server: opencode_kit::servers::ServerKey, id: String },
+    Session { server: dak_kit::servers::ServerKey, session: String, diff: DiffPrefetch, page: PageLoad },
+    Draft { server: dak_kit::servers::ServerKey, id: String },
 }
 
 /// Delay after the last held-key repeat before firing deferred background HTTP/RPC fan-out.
@@ -133,8 +133,8 @@ impl PendingRouteSideEffects {
     }
 }
 
-pub(crate) static PENDING_SIDE_EFFECTS: opencode_kernel::Slot<PendingRouteSideEffects> =
-    opencode_kernel::Slot::new();
+pub(crate) static PENDING_SIDE_EFFECTS: dak_kernel::Slot<PendingRouteSideEffects> =
+    dak_kernel::Slot::new();
 
 fn route_matches_target(s: &App, target: &SideEffectsTarget) -> bool {
     let active = crate::servers::runtime::active(s);
@@ -191,7 +191,7 @@ fn apply_side_effects_effect(s: &mut App, effect: SideEffectsEffect, tx: &mut Tx
 /// Whether background route side effects are currently deferred for `(server, session)`.
 pub(crate) fn is_side_effects_armed(
     s: &App,
-    server: &opencode_kit::servers::ServerKey,
+    server: &dak_kit::servers::ServerKey,
     session: &str,
 ) -> bool {
     matches!(
@@ -207,7 +207,7 @@ pub(crate) fn is_side_effects_armed(
 }
 
 /// Whether boot-preview hydration and `open_page` are deferred for `(server, session)`.
-pub(crate) fn is_page_load_deferred(s: &App, server: &opencode_kit::servers::ServerKey, session: &str) -> bool {
+pub(crate) fn is_page_load_deferred(s: &App, server: &dak_kit::servers::ServerKey, session: &str) -> bool {
     matches!(
         s.kernel.slots.untracked(&PENDING_SIDE_EFFECTS),
         PendingRouteSideEffects::Armed {

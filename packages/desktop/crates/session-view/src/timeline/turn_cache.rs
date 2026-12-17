@@ -13,7 +13,7 @@ mod chunks;
 
 pub use chunks::turn_rows;
 
-use opencode_kit::model::Transcript;
+use dak_kit::model::Transcript;
 
 use super::lru::SessionLru;
 use super::span::SpanBuilder;

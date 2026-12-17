@@ -42,7 +42,7 @@ impl TipRoute {
 }
 
 /// Host state and callbacks required by paced one-time tips.
-pub trait TipsHost: opencode_kernel::AppEnv {
+pub trait TipsHost: dak_kernel::AppEnv {
     fn tips(&self) -> &Tips;
     fn tips_mut(&mut self) -> &mut Tips;
     /// Whether the server connection is up (replaces `!crate::reconnect::down(s)`).
@@ -126,7 +126,7 @@ fn save(host: &dyn TipsHost, history: &History) {
 }
 
 fn now_ms() -> i64 {
-    opencode_platform::wall_ms()
+    dak_platform::wall_ms()
 }
 
 /// Steps the tips and carries out what they ask; true when a toast came or went.

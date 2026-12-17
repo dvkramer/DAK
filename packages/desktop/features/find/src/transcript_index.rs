@@ -17,11 +17,11 @@ use rune_kit::search::Fold;
 /// inline without boxing or touching the shared off-UI drop queue.
 const RETIRE_MIN_BYTES: usize = 64 * 1024;
 
-/// Frees `x` on the shared off-UI drop queue (`opencode_ui::drop_off_ui`): a dense query's matches
+/// Frees `x` on the shared off-UI drop queue (`dak_ui::drop_off_ui`): a dense query's matches
 /// or a large index take tens of milliseconds to free, which a key's frame mustn't spend.
 pub fn retire<T: Send + 'static>(x: T) {
     if std::mem::needs_drop::<T>() {
-        opencode_ui::drop_off_ui(x);
+        dak_ui::drop_off_ui(x);
     }
 }
 
@@ -341,7 +341,7 @@ pub type TranscriptIndex = Index;
 impl Index {
     /// The index of `source`, taking each unchanged row's letters and rendered text from `prev`.
     pub fn build(source: Arc<Source>, prev: Option<&Index>) -> Index {
-        let fold = opencode_search::SearchFold::default();
+        let fold = dak_search::SearchFold::default();
         let old: HashMap<(&str, u32, Kind), usize> = prev
             .map(|p| (0..p.source.len()).map(|i| ((p.source.id(i), p.source.rows[i].n, p.source.rows[i].kind), i)).collect())
             .unwrap_or_default();
@@ -412,7 +412,7 @@ impl Index {
     /// [`Self::candidates`] in order, found as they're asked for: one letters scan from the
     /// start, a hit a row however many it holds, outlines always.
     fn candidate_rows<'a>(&'a self, query: &str) -> Box<dyn Iterator<Item = usize> + 'a> {
-        let needle = opencode_search::SearchFold::default().letters(query);
+        let needle = dak_search::SearchFold::default().letters(query);
         let n = self.source.len();
         if needle.is_empty() {
             return Box::new(0..n);

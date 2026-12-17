@@ -25,7 +25,7 @@ impl Pages {
             q.bridge_users.remove(id);
         }
         if !dropped.is_empty() {
-            opencode_ui::drop_off_ui(dropped);
+            dak_ui::drop_off_ui(dropped);
         }
     }
 
@@ -94,7 +94,7 @@ impl crate::App {
         let stale: std::collections::HashSet<Box<str>> = t
             .messages
             .iter()
-            .map(opencode_kit::model::Message::id)
+            .map(dak_kit::model::Message::id)
             .filter(|&mid| !self.composer_ext.attach.echoes.iter().any(|(s, id, _)| s.as_str() == sid && id.as_str() == mid))
             .map(Box::from)
             .collect();
@@ -141,12 +141,12 @@ impl crate::App {
                 }
             }
             None => {
-                r.send(opencode_kit::client::Request::Session(id.to_owned())).ok();
+                r.send(dak_kit::client::Request::Session(id.to_owned())).ok();
             }
         }
     }
 
-    fn resolve_prefetch_target<'a>(&'a self, key: &'a str) -> Option<(opencode_kit::servers::ServerKey, &'a str)> {
+    fn resolve_prefetch_target<'a>(&'a self, key: &'a str) -> Option<(dak_kit::servers::ServerKey, &'a str)> {
         let server = crate::servers::runtime::active(self);
         let id = match self.tab(key) {
             Some(t) if t.is_draft() || t.server != *server => return None,
@@ -536,7 +536,7 @@ impl crate::App {
         let (id, read_of, explicit_open) = match outcome {
             super::DeliveredOutcome::Direct(owned) => {
                 let meta = (owned.page.key.id.clone(), owned.page.read_of.clone(), owned.page.explicit_open);
-                opencode_ui::drop_off_ui(owned);
+                dak_ui::drop_off_ui(owned);
                 meta
             }
             super::DeliveredOutcome::Ready { slot_id, key, explicit_open, read_of } => {
@@ -609,7 +609,7 @@ enum HoverPrefetchState {
     Idle,
     Pending {
         key: String,
-        server: opencode_kit::servers::ServerKey,
+        server: dak_kit::servers::ServerKey,
         id: String,
         due: f64,
     },
@@ -618,7 +618,7 @@ enum HoverPrefetchState {
 enum HoverPrefetchEvent<'a> {
     Enter {
         key: &'a str,
-        server: opencode_kit::servers::ServerKey,
+        server: dak_kit::servers::ServerKey,
         id: &'a str,
         now: f64,
     },
@@ -636,7 +636,7 @@ enum HoverPrefetchEffect {
     WakeAt(f64),
     CancelWake,
     Prefetch {
-        server: opencode_kit::servers::ServerKey,
+        server: dak_kit::servers::ServerKey,
         id: String,
     },
 }
@@ -691,7 +691,7 @@ impl HoverPrefetch {
     }
 }
 
-pub(crate) static HOVER_PREFETCH: opencode_kernel::Slot<HoverPrefetch> = opencode_kernel::Slot::new();
+pub(crate) static HOVER_PREFETCH: dak_kernel::Slot<HoverPrefetch> = dak_kernel::Slot::new();
 
 fn apply_hover_prefetch(s: &crate::App, effect: HoverPrefetchEffect, tx: &mut rune::Tx) {
     match effect {

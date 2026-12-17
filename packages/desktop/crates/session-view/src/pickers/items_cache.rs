@@ -142,7 +142,7 @@ impl ModelItemsStamp {
             providers_ptr: Arc::as_ptr(&cat.providers.0).addr(),
             prefs_hash: h.finish(),
             prefs_lens: (prefs.favorites.len(), prefs.recent.len(), prefs.user.len()),
-            locale_id: opencode_i18n::locale().id(),
+            locale_id: dak_i18n::locale().id(),
         }
     }
 }
@@ -251,7 +251,7 @@ impl Pickers {
     /// Approximate heap bytes owned by window-scoped `PickersState` (excluding `self.catalog`,
     /// which is reported separately under `app.connect.catalogs`), without touching `Tracked`.
     pub fn state_estimated_bytes(&self) -> usize {
-        fn model_bytes(m: &opencode_kit::model::ModelRef) -> usize {
+        fn model_bytes(m: &dak_kit::model::ModelRef) -> usize {
             m.id.capacity()
                 .saturating_add(m.provider.capacity())
                 .saturating_add(m.variant.capacity())
@@ -267,7 +267,7 @@ impl Pickers {
             .saturating_add(
                 s.last_switched
                     .capacity()
-                    .saturating_mul(size_of::<String>() + size_of::<opencode_kit::model::ModelRef>() + 1),
+                    .saturating_mul(size_of::<String>() + size_of::<dak_kit::model::ModelRef>() + 1),
             )
             .saturating_add(
                 s.choices

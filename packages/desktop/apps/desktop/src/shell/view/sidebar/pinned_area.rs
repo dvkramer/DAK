@@ -10,7 +10,7 @@ use super::*;
 use crate::popup::{self, Item, Menu, MenuButton as _};
 use crate::session_menu::{Spot, Target, preferences};
 use crate::tabs::pins::{self, HiddenMark, PinColor, PinGroup, PinItem, PinRef};
-use opencode_i18n::t;
+use dak_i18n::t;
 use session_view::style::{DOT, DOT_BADGE, Dot, dot_color, status_dot};
 
 /// `sessions-stack` (`packages/ui/src/icons/catalog.ts:393`): Home's glyph in every layout
@@ -104,14 +104,14 @@ pub(crate) fn vertical_with_nav(s: &App, p: &Pal, divider: bool, nav_order: &[St
     let _ = &*s.appearance_state.icons;
     let menus = s.kernel.slots.get(&crate::session_menu::MENUS);
     let ctx = VerticalPinCtx {
-        pal_key: (p.theme, p.generation, p.dark, p.forced, p.readable, opencode_ui::readability::stamp()),
+        pal_key: (p.theme, p.generation, p.dark, p.forced, p.readable, dak_ui::readability::stamp()),
         icons_ver: (
             rune::Tracked::id(&s.appearance_state.icons),
             rune::Tracked::version(&s.appearance_state.icons),
         ),
         scale_bits: session_view::scroller::device_scale().to_bits(),
-        locale_id: opencode_i18n::locale().id(),
-        rtl: opencode_i18n::direction() == opencode_i18n::Direction::Rtl,
+        locale_id: dak_i18n::locale().id(),
+        rtl: dak_i18n::direction() == dak_i18n::Direction::Rtl,
         hover_none: session_view::style::hover_none(),
         show_hints: crate::tab_hints::shown(s),
         menu_on: menus.on.as_ref(),
@@ -307,7 +307,7 @@ fn horizontal_session(s: &App, p: &Pal, r: &PinRef, nav_order: &[String], show_h
     let mut lead = if let Some(dot) = dot {
         // `El::cutout_circle` is physical (not mirrored in RTL), while `.pin(..., Some(-3.0), ...)`
         // mirrors to the start edge in RTL, so place the hole at physical `[0.0, 0.0]` in RTL.
-        let cut_x = if opencode_i18n::direction() == opencode_i18n::Direction::Rtl { 0.0 } else { 16.0 };
+        let cut_x = if dak_i18n::direction() == dak_i18n::Direction::Rtl { 0.0 } else { 16.0 };
         let mark = el().key("mark").size(16.0, 16.0).center().cutout_circle([cut_x, 0.0], 4.0, 5.0).child(avatar);
         el().size(16.0, 16.0).center().child(mark).child(
             el().key("dot").pin(None, Some(-3.0), Some(-3.0), None).size(DOT_BADGE, DOT_BADGE).radius(DOT_BADGE / 2.0).fill(dot_color(p, dot)).a11y_hidden(),
@@ -463,7 +463,7 @@ fn vertical_group(s: &App, p: &Pal, g: &PinGroup, nav_order: &[String], ctx: Ver
 
 fn horizontal_group(s: &App, p: &Pal, g: &PinGroup, nav_order: &[String], show_hints: bool) -> El {
     let open = !pins::state(s).doc.collapsed.get(&g.id).copied().unwrap_or(false);
-    let rtl = opencode_i18n::direction() == opencode_i18n::Direction::Rtl;
+    let rtl = dak_i18n::direction() == dak_i18n::Direction::Rtl;
     let hidden_draft = group_has_hidden_draft(s, g, open);
     let marker = group_marker(p, g.color, pins::hidden_mark(s, g), false, rtl);
     let (_, _, outline) = group_colors(g.color, p.dark);

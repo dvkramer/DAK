@@ -3,9 +3,9 @@
 
 mod reads;
 
-use opencode_code_view::data::review::{ChangeList, ReviewFetchScope, fetch_live_file_text};
-use opencode_code_view::ExpandMode;
-use opencode_kit::client::Server;
+use dak_code_view::data::review::{ChangeList, ReviewFetchScope, fetch_live_file_text};
+use dak_code_view::ExpandMode;
+use dak_kit::client::Server;
 use rune::Tx;
 use rune::time::Instant;
 use rune_kit::diff::{DiffMode, FileStatus, Side};
@@ -53,7 +53,7 @@ pub fn apply_reply(host: &mut dyn ReviewHost, reply: ReviewReply, tx: &mut Tx) {
 
 /// Lands the reads in flight; reads again after file events while the changes show.
 pub fn poll(host: &mut dyn ReviewHost, tx: &mut Tx) -> bool {
-    let mut changed = if host.review_surface_visible() && opencode_code_view::any_pending_docs() {
+    let mut changed = if host.review_surface_visible() && dak_code_view::any_pending_docs() {
         crate::mobile::poll_syntax(host, tx)
     } else {
         false
@@ -764,7 +764,7 @@ fn stamp_all_sessions(host: &mut dyn ReviewHost, mut f: impl FnMut(&mut SessionR
 }
 
 fn related_directory(a: &str, b: &str) -> bool {
-    opencode_kit::path::contains(a, b) || opencode_kit::path::contains(b, a)
+    dak_kit::path::contains(a, b) || dak_kit::path::contains(b, a)
 }
 
 impl ReviewPane {

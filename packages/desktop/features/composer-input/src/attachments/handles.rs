@@ -11,9 +11,9 @@ use std::sync::Arc;
 use std::sync::atomic::AtomicBool;
 use std::sync::mpsc::Sender;
 
-use opencode_kit::client::Server;
-use opencode_kit::model::Attachment;
-use opencode_kit::servers::ServerKey;
+use dak_kit::client::Server;
+use dak_kit::model::Attachment;
+use dak_kit::servers::ServerKey;
 use rune::Waker;
 use rune::machine::Attempt;
 use session_view::composer::attachments::audio;
@@ -417,7 +417,7 @@ fn spawn_handle_batch(
                                     });
                                     (fallback_mime, size, source)
                                 };
-                                let id = opencode_kit::client::message_id();
+                                let id = dak_kit::client::message_id();
                                 let tag = format!("upload:{id}");
                                 let stop = Arc::new(AtomicBool::new(false));
                                 guard.track_attempt(fallback_attempt);
@@ -487,8 +487,8 @@ fn spawn_handle_batch(
         }
         if had_non_upload {
             host.toast_fail(
-                opencode_i18n::t!("rune.attach.failed").into(),
-                opencode_ui::toast::plain(&err.to_string()),
+                dak_i18n::t!("rune.attach.failed").into(),
+                dak_ui::toast::plain(&err.to_string()),
             );
         }
     }

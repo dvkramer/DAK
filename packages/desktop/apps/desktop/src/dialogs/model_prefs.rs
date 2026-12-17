@@ -12,7 +12,7 @@
 //! active session already carries an explicit model) stay [`HydrationState::Deferred`] until
 //! either `on_ready` runs immediately after Frame 0 or a caller demands them earlier.
 
-use opencode_kernel::Slot;
+use dak_kernel::Slot;
 pub use session_view::pickers::{ModelPrefs, ModelPresetsStore};
 
 use crate::pickers::Effort;

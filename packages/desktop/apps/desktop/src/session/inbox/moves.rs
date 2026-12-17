@@ -9,9 +9,9 @@
 //! has answered).
 //!
 //! One machine for the moves in flight. A session's writes reach its server in the order they
-//! were made (`opencode-kit`'s write lanes), so its answers come back in the order its moves went.
+//! were made (`dak-kit`'s write lanes), so its answers come back in the order its moves went.
 
-use opencode_kit::servers::ServerKey;
+use dak_kit::servers::ServerKey;
 use rune::Tx;
 
 use crate::App;
@@ -111,7 +111,7 @@ impl App {
             Was::Listed { .. } => {}
             Was::Archived(at) => {
                 // Search sessions' copies too, which its row's Unarchive cleared.
-                opencode_feature_switcher::SwitcherHost::switcher_mut(s).set_archived_on(
+                dak_feature_switcher::SwitcherHost::switcher_mut(s).set_archived_on(
                     &active_server,
                     &server,
                     &session,
@@ -119,7 +119,7 @@ impl App {
                     crate::servers::runtime::same_peer_key,
                 );
                 let Some(info) = s.sessions.iter_mut().find(|i| i.id == session) else { return };
-                info.set_archived(opencode_kit::model::OptTimestamp::some(at));
+                info.set_archived(dak_kit::model::OptTimestamp::some(at));
                 let info = info.clone();
                 s.inbox_file(info);
             }

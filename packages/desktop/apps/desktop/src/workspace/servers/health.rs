@@ -1,7 +1,7 @@
 //! Every listed server's health, app-wide, as Desktop's health checks run
 //! (`runtime/server/health-machine.ts`, `health.ts`): one `/api/info` probe per server when it is
 //! listed or its endpoint changes, then every 10 s, and a `retry` that probes all of them now.
-//! The machine is MS-1's [`opencode_kit::servers::health`]; this runs its effects: each probe on a
+//! The machine is MS-1's [`dak_kit::servers::health`]; this runs its effects: each probe on a
 //! worker thread, its answer back through a channel any window's poll drains, the poll's timer
 //! on the app's clock. A probe that answers 401 tells the server's controller, which stops its
 //! connection until a probe with the same credentials answers again (`machine.ts:203-242`).
@@ -15,9 +15,9 @@ use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::mpsc::{Receiver, Sender, channel};
 
-use opencode_kit::servers::ServerKey;
-use opencode_servers::ServerConn;
-use opencode_servers::health::{self, Effect, Event, Health, Indicator, Input, ProbeResult};
+use dak_kit::servers::ServerKey;
+use dak_servers::ServerConn;
+use dak_servers::health::{self, Effect, Event, Health, Indicator, Input, ProbeResult};
 use rune::Tx;
 use rune::machine::Attempt;
 
@@ -41,7 +41,7 @@ pub(crate) enum HealthWake {
     Armed { due: f64 },
 }
 
-pub(crate) static HEALTH_WAKE: opencode_kernel::Slot<std::cell::Cell<HealthWake>> = opencode_kernel::Slot::new();
+pub(crate) static HEALTH_WAKE: dak_kernel::Slot<std::cell::Cell<HealthWake>> = dak_kernel::Slot::new();
 
 fn sync_wake(s: &App, want_due: Option<f64>, tx: &mut Tx) {
     let now = *s.clock;
@@ -70,7 +70,7 @@ enum Answer {
         pid: Option<u32>,
         sidecar_gen: u64,
         notice_gen: u64,
-        discovered: Option<(opencode_kit::client::Server, bool)>,
+        discovered: Option<(dak_kit::client::Server, bool)>,
     },
     /// Its home folder, asked for once it answers (`sync.data.path.home`), after the probe's
     /// answer: a server that just started takes seconds over it.
@@ -78,7 +78,7 @@ enum Answer {
 }
 
 /// 750 ms `/api/info` response deduplication TTL on native (`packages/app/src/runtime/server/health.ts:32-36,161-178`);
-/// on `wasm32`, deduplication and single-flight coalescing live in `opencode_kit::client::web::probe_info_cached`.
+/// on `wasm32`, deduplication and single-flight coalescing live in `dak_kit::client::web::probe_info_cached`.
 #[cfg(not(target_arch = "wasm32"))]
 const INFO_CACHE_TTL: std::time::Duration = std::time::Duration::from_millis(750);
 
@@ -469,13 +469,13 @@ fn run(s: &App, before: Shown, fx: rune::machine::Effects<Effect>, tx: &mut Tx) 
                     HEALTH.with_borrow_mut(|h| h.hostnames.insert(probe.key.clone(), name.clone()));
                 }
                 #[cfg(target_arch = "wasm32")]
-                let mirrored: Vec<opencode_servers::health::Probe> = HEALTH.with_borrow(|h| {
+                let mirrored: Vec<dak_servers::health::Probe> = HEALTH.with_borrow(|h| {
                     h.aliases
                         .iter()
                         .filter(|(_, target)| **target == probe.key)
                         .filter_map(|(alias_key, _)| {
                             let auth = h.conns.get(alias_key).and_then(|c| c.credentials().auth)?;
-                            Some(opencode_servers::health::Probe {
+                            Some(dak_servers::health::Probe {
                                 key: alias_key.clone(),
                                 auth,
                                 result: probe.result.clone(),
@@ -540,21 +540,21 @@ fn shown(h: &Runtime) -> Shown {
 /// Health probe timeout: official 30 s on native, capped at 5 s on `wasm32` so unreachable
 /// background servers cannot pin the 4-fiber JSPI pool.
 #[cfg(not(target_arch = "wasm32"))]
-const HEALTH_PROBE_TIMEOUT: std::time::Duration = opencode_kit::servers::probe::PROBE_TIMEOUT;
+const HEALTH_PROBE_TIMEOUT: std::time::Duration = dak_kit::servers::probe::PROBE_TIMEOUT;
 #[cfg(target_arch = "wasm32")]
 const HEALTH_PROBE_TIMEOUT: std::time::Duration = std::time::Duration::from_secs(5);
 
 /// `checkServerHealth` (`packages/app/src/runtime/server/health.ts:26-143`): 30 s native timeout,
 /// 2 transport retries (100 ms, 200 ms), 401 -> Unauthorized, validated `ServerInfo` JSON.
 #[cfg(not(target_arch = "wasm32"))]
-fn probe_http(server: &opencode_kit::client::Server, conn: &ServerConn) -> (ProbeResult, Option<u32>) {
+fn probe_http(server: &dak_kit::client::Server, conn: &ServerConn) -> (ProbeResult, Option<u32>) {
     if let Some(http) = conn.http().filter(|_| !conn.builtin()) {
         return (
-            opencode_kit::servers::probe::probe_with(
+            dak_kit::servers::probe::probe_with(
                 http,
                 HEALTH_PROBE_TIMEOUT,
-                opencode_kit::servers::probe::PROBE_RETRIES,
-                opencode_kit::servers::probe::PROBE_RETRY_DELAY,
+                dak_kit::servers::probe::PROBE_RETRIES,
+                dak_kit::servers::probe::PROBE_RETRY_DELAY,
             ),
             None,
         );
@@ -569,7 +569,7 @@ fn probe_http(server: &opencode_kit::client::Server, conn: &ServerConn) -> (Prob
             return (ProbeResult::Unreachable, None);
         }
         match server.get_within("/api/info", remaining) {
-            Ok(v) => match opencode_kit::servers::probe::ServerInfo::from_json(&v) {
+            Ok(v) => match dak_kit::servers::probe::ServerInfo::from_json(&v) {
                 Some(info) => {
                     let pid = info.pid.and_then(|p| u32::try_from(p).ok());
                     return (
@@ -583,11 +583,11 @@ fn probe_http(server: &opencode_kit::client::Server, conn: &ServerConn) -> (Prob
                 None => return (ProbeResult::Unreachable, None),
             },
             Err(e) if matches!(e.status(), Some(401 | 403)) => return (ProbeResult::Unauthorized, None),
-            Err(e) if count < opencode_kit::servers::probe::PROBE_RETRIES
-                && matches!(e.kind, opencode_kit::wire_error::WireKind::Unreachable(_) | opencode_kit::wire_error::WireKind::Dropped(_) | opencode_kit::wire_error::WireKind::Tls(_)) =>
+            Err(e) if count < dak_kit::servers::probe::PROBE_RETRIES
+                && matches!(e.kind, dak_kit::wire_error::WireKind::Unreachable(_) | dak_kit::wire_error::WireKind::Dropped(_) | dak_kit::wire_error::WireKind::Tls(_)) =>
             {
                 count += 1;
-                let wait = opencode_kit::servers::probe::PROBE_RETRY_DELAY * count;
+                let wait = dak_kit::servers::probe::PROBE_RETRY_DELAY * count;
                 if rune::time::Instant::now() + wait >= deadline {
                     return (ProbeResult::Unreachable, None);
                 }
@@ -598,7 +598,7 @@ fn probe_http(server: &opencode_kit::client::Server, conn: &ServerConn) -> (Prob
     }
 }
 
-/// On `wasm32`, runs `/api/info` through `opencode_kit::client::web::probe_info_cached` (shared
+/// On `wasm32`, runs `/api/info` through `dak_kit::client::web::probe_info_cached` (shared
 /// single-flight + 750 ms cache with `client::web::lifecycle` resume probes, using zero JSPI
 /// fibers) and fetches `/api/location` once on first healthy answer to infer the home folder.
 #[cfg(target_arch = "wasm32")]
@@ -613,10 +613,10 @@ fn probe(s: &App, key: &ServerKey, attempt: Attempt) -> Option<ProbeResult> {
     let (send, has_answers) = HEALTH.with_borrow(|h| (h.answers.0.clone(), h.has_answers.clone()));
     let key = key.clone();
     wasm_bindgen_futures::spawn_local(async move {
-        let (result, pid) = opencode_kit::client::web::probe_info_cached(
+        let (result, pid) = dak_kit::client::web::probe_info_cached(
             &server,
             HEALTH_PROBE_TIMEOUT,
-            opencode_kit::client::web::ProbePolicy::Cached,
+            dak_kit::client::web::ProbePolicy::Cached,
             None,
         )
         .await;
@@ -640,12 +640,12 @@ fn probe(s: &App, key: &ServerKey, attempt: Attempt) -> Option<ProbeResult> {
         }
         if ask_home && healthy {
             crate::plugin_host::tasks::run_health(move || {
-                let Ok((dir, project_dir)) = server.get_json_with("/api/location", opencode_kit::project::parse_location_dirs_bytes) else { return };
+                let Ok((dir, project_dir)) = server.get_json_with("/api/location", dak_kit::project::parse_location_dirs_bytes) else { return };
                 let home = dir
                     .as_deref()
-                    .map(opencode_kit::path::infer_home)
+                    .map(dak_kit::path::infer_home)
                     .filter(|h| !h.is_empty())
-                    .unwrap_or_else(|| opencode_kit::path::infer_home(project_dir.as_deref().unwrap_or_default()));
+                    .unwrap_or_else(|| dak_kit::path::infer_home(project_dir.as_deref().unwrap_or_default()));
                 if send.send(Answer::Home { key, home }).is_ok() {
                     has_answers.store(true, Ordering::Release);
                 }
@@ -659,8 +659,8 @@ fn probe(s: &App, key: &ServerKey, attempt: Attempt) -> Option<ProbeResult> {
 }
 
 #[cfg(not(target_arch = "wasm32"))]
-fn server_from_local(svc: opencode_kit::local_service::LocalService) -> opencode_kit::client::Server {
-    let srv = opencode_kit::client::Server::anonymous(&svc.base);
+fn server_from_local(svc: dak_kit::local_service::LocalService) -> dak_kit::client::Server {
+    let srv = dak_kit::client::Server::anonymous(&svc.base);
     match svc.password.as_deref() {
         Some(pw) => srv.with_password(pw),
         None => srv,
@@ -669,12 +669,12 @@ fn server_from_local(svc: opencode_kit::local_service::LocalService) -> opencode
 
 /// Resolves the managed local sidecar target without adopting an outdated daemon or dead `:4096`.
 #[cfg(not(target_arch = "wasm32"))]
-fn managed_sidecar_candidate(sidecar_gen: u64, skip_unreachable: bool) -> Option<opencode_kit::client::Server> {
+fn managed_sidecar_candidate(sidecar_gen: u64, skip_unreachable: bool) -> Option<dak_kit::client::Server> {
     if sidecar_gen > 0 && let Some(published) = super::sidecar::current() {
         return (!skip_unreachable || published.reachable()).then_some(published);
     }
     let file = super::sidecar::registration_file_cached()?;
-    opencode_kit::local_service::read_local_service_from(&[file])
+    dak_kit::local_service::read_local_service_from(&[file])
         .map(server_from_local)
         .filter(|c| !skip_unreachable || c.reachable())
         .filter(super::sidecar::head_start_matches)
@@ -712,7 +712,7 @@ fn probe(s: &App, key: &ServerKey, attempt: Attempt) -> Option<ProbeResult> {
         let (mut server, mut accepted) = if managed {
             managed_sidecar_candidate(sidecar_gen, unversioned_idle).map_or_else(|| (server, false), |c| (c, true))
         } else if discover_sidecar {
-            (opencode_kit::local_service::discover_local_server(&server), true)
+            (dak_kit::local_service::discover_local_server(&server), true)
         } else {
             (server, true)
         };
@@ -722,7 +722,7 @@ fn probe(s: &App, key: &ServerKey, attempt: Attempt) -> Option<ProbeResult> {
             && (!accepted || matches!(result, ProbeResult::Unreachable | ProbeResult::Unauthorized))
             && !super::sidecar::is_starting()
         {
-            let (fallback, up) = opencode_kit::local_service::discover_local_reach(&server, None);
+            let (fallback, up) = dak_kit::local_service::discover_local_reach(&server, None);
             if up != Some(false)
                 && (!accepted || fallback.base != server.base || fallback.auth_header() != server.auth_header())
                 && super::sidecar::published_version() == sidecar_gen
@@ -770,14 +770,14 @@ fn probe(s: &App, key: &ServerKey, attempt: Attempt) -> Option<ProbeResult> {
             w();
         }
         let Some((dir, project_dir)) = (ask_home && healthy)
-            .then(|| server.get_json_with("/api/location", opencode_kit::project::parse_location_dirs_bytes).ok())
+            .then(|| server.get_json_with("/api/location", dak_kit::project::parse_location_dirs_bytes).ok())
             .flatten()
         else { return };
         let home = dir
             .as_deref()
-            .map(opencode_kit::path::infer_home)
+            .map(dak_kit::path::infer_home)
             .filter(|h| !h.is_empty())
-            .unwrap_or_else(|| opencode_kit::path::infer_home(project_dir.as_deref().unwrap_or_default()));
+            .unwrap_or_else(|| dak_kit::path::infer_home(project_dir.as_deref().unwrap_or_default()));
         if send.send(Answer::Home { key, home }).is_ok() {
             has_answers.store(true, Ordering::Release);
         }

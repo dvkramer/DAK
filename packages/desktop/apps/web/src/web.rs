@@ -6,7 +6,7 @@
 
 use std::cell::Cell;
 
-use opencode_desktop::{App, web_api};
+use dak_desktop::{App, web_api};
 use wasm_bindgen::{JsCast, closure::Closure, prelude::wasm_bindgen};
 
 use crate::{browser_history, icons};
@@ -35,7 +35,7 @@ thread_local! {
 mod preview {
     use std::cell::Cell;
 
-    use opencode_desktop::web_api;
+    use dak_desktop::web_api;
 
     /// Validated initial preview target for the opt-in static browser playground.
     #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -127,9 +127,9 @@ pub fn playground_mode() -> bool {
 pub fn start(server: Option<String>, password: Option<String>) {
     rune::task::start_runners();
     let pointer = initial_pointer();
-    opencode_ui::style::set_pointer(pointer & 1 != 0, pointer & 2 != 0);
+    dak_ui::style::set_pointer(pointer & 1 != 0, pointer & 2 != 0);
     let cpu_only = initial_cpu_canvas_only();
-    opencode_ui::style::set_permanent_cpu_canvas(cpu_only);
+    dak_ui::style::set_permanent_cpu_canvas(cpu_only);
     // The dictionaries beside the page (`spell/`, scripts/web.ps1).
     rune::spell::set_web_dictionaries(&["en-US"]);
     CACHED_DPR.set(device_scale());
@@ -150,7 +150,7 @@ pub fn start(server: Option<String>, password: Option<String>) {
         web_api::init_features();
         let cpu_only = cpu_only || web_api::launch_cpu_only();
         if cpu_only {
-            opencode_ui::style::set_permanent_cpu_canvas(true);
+            dak_ui::style::set_permanent_cpu_canvas(true);
         }
         // Zero-backend preview: leave storage strictly in-memory (no localStorage/IndexedDB open,
         // no live discovery, no first reads, no pagehide flush).
@@ -163,7 +163,7 @@ pub fn start(server: Option<String>, password: Option<String>) {
         let handle = app.handle();
         let wake = web_api::launch_inbox_waker(handle.clone());
         let i18n_wake = wake.clone();
-        opencode_i18n::on_loaded(move || i18n_wake());
+        dak_i18n::on_loaded(move || i18n_wake());
         let syntax_handle = handle.clone();
         rune_kit::syntax::set_web_waker(move || {
             syntax_handle.update(|_, tx| tx.wake_after(std::time::Duration::ZERO));
@@ -185,7 +185,7 @@ pub fn start(server: Option<String>, password: Option<String>) {
             }
             if let Some(dpr) = CACHED_DPR.get() {
                 let _ = web_api::set_window_scale(&mut s, dpr);
-                opencode_ui::scroller::set_device_scale(web_api::view_scale(&s));
+                dak_ui::scroller::set_device_scale(web_api::view_scale(&s));
             }
             if let Some(width) = viewport_width() {
                 web_api::seed_narrow(&mut s, width);
@@ -208,14 +208,14 @@ pub fn start(server: Option<String>, password: Option<String>) {
     #[cfg(not(feature = "playground"))]
     {
         if let (Some(srv), Some(password)) = (&resolved_server, password.filter(|p| !p.is_empty())) {
-            opencode_kit::local_service::remember_page_password(srv, &password);
+            dak_kit::local_service::remember_page_password(srv, &password);
         }
         // The app's state: the browser's storage, as the database is natively.
         web_api::init_features();
         web_api::storage_start();
         let cpu_only = cpu_only || web_api::launch_cpu_only();
         if cpu_only {
-            opencode_ui::style::set_permanent_cpu_canvas(true);
+            dak_ui::style::set_permanent_cpu_canvas(true);
         }
         // Start the reads before the first view. If they are already in, setup can connect here.
         web_api::launch_defer();
@@ -225,7 +225,7 @@ pub fn start(server: Option<String>, password: Option<String>) {
         let handle = app.handle();
         let wake = web_api::launch_inbox_waker(handle.clone());
         let i18n_wake = wake.clone();
-        opencode_i18n::on_loaded(move || i18n_wake());
+        dak_i18n::on_loaded(move || i18n_wake());
         let syntax_handle = handle.clone();
         rune_kit::syntax::set_web_waker(move || {
             syntax_handle.update(|_, tx| tx.wake_after(std::time::Duration::ZERO));
@@ -248,7 +248,7 @@ pub fn start(server: Option<String>, password: Option<String>) {
             }
             if let Some(dpr) = CACHED_DPR.get() {
                 let _ = web_api::set_window_scale(&mut s, dpr);
-                opencode_ui::scroller::set_device_scale(web_api::view_scale(&s));
+                dak_ui::scroller::set_device_scale(web_api::view_scale(&s));
             }
             if let Some(width) = viewport_width() {
                 web_api::seed_narrow(&mut s, width);
@@ -269,7 +269,7 @@ pub fn start(server: Option<String>, password: Option<String>) {
             // or undo commits so BFCache hide/restore resumes cleanly.
             s.poll_restore(true);
             web_api::terminal_flush();
-            web_api::storage_flush(opencode_storage::FlushReason::Close, false);
+            web_api::storage_flush(dak_storage::FlushReason::Close, false);
         })
         .run();
     }
@@ -317,7 +317,7 @@ fn sync_device_scale(handle: rune::AppHandle<App>) {
         CACHED_DPR.set(Some(dpr));
         handle.update_if(move |s, _| {
             if web_api::set_window_scale(s, dpr) {
-                opencode_ui::scroller::set_device_scale(web_api::view_scale(s));
+                dak_ui::scroller::set_device_scale(web_api::view_scale(s));
                 true
             } else {
                 false
@@ -344,7 +344,7 @@ fn poll(s: &mut App, now: f64, tx: &mut rune::Tx) -> bool {
 fn sync_keyboard_dismiss(handle: rune::AppHandle<App>) {
     let on_dismiss = Closure::<dyn FnMut()>::new(move || {
         handle.update_if(|s, _| {
-            if !opencode_ui::style::touch_controls() {
+            if !dak_ui::style::touch_controls() {
                 return false;
             }
             web_api::dismiss_touch_keyboard(s)
@@ -360,10 +360,10 @@ fn sync_keyboard_dismiss(handle: rune::AppHandle<App>) {
 fn sync_permanent_cpu_canvas(handle: rune::AppHandle<App>) {
     let on_change = Closure::<dyn FnMut(bool)>::new(move |permanent: bool| {
         handle.update_if(move |_, _| {
-            if opencode_ui::style::permanent_cpu_canvas() == permanent {
+            if dak_ui::style::permanent_cpu_canvas() == permanent {
                 return false;
             }
-            opencode_ui::style::set_permanent_cpu_canvas(permanent);
+            dak_ui::style::set_permanent_cpu_canvas(permanent);
             true
         });
     });
@@ -379,7 +379,7 @@ fn flush_on_pagehide() {
     let Some(window) = web_sys::window() else { return };
     let on_hide = Closure::<dyn FnMut()>::new(|| {
         web_api::terminal_flush();
-        web_api::storage_flush(opencode_storage::FlushReason::Close, false);
+        web_api::storage_flush(dak_storage::FlushReason::Close, false);
     });
     window.add_event_listener_with_callback("pagehide", on_hide.as_ref().unchecked_ref()).ok();
     on_hide.forget();
@@ -387,7 +387,7 @@ fn flush_on_pagehide() {
         let on_vis = Closure::<dyn FnMut()>::new(|| {
             if web_sys::window().and_then(|w| w.document()).is_some_and(|d| d.hidden()) {
                 web_api::terminal_flush();
-                web_api::storage_flush(opencode_storage::FlushReason::Hide, false);
+                web_api::storage_flush(dak_storage::FlushReason::Hide, false);
             }
         });
         doc.add_event_listener_with_callback("visibilitychange", on_vis.as_ref().unchecked_ref()).ok();

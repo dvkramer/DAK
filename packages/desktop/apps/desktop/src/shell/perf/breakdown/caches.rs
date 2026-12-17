@@ -10,7 +10,7 @@ use std::collections::HashSet;
 use std::sync::Arc;
 use std::sync::atomic::AtomicU32;
 
-use opencode_plugin_runtime::contribs::{Contrib, Contribs};
+use dak_plugin_runtime::contribs::{Contrib, Contribs};
 use serde_json::Value;
 
 use super::{data_bytes, sat_sum, string_set_bytes, table_bytes, vec_bytes};
@@ -62,7 +62,7 @@ pub(super) fn collect(app: &App, (custom_diff_bytes, tree_tls_bytes): (usize, us
         .saturating_add(crate::view::tab_strip::cache::estimated_bytes())
         .saturating_add(crate::view::stamps::estimated_bytes());
     push("app.shell.view_tls", view_tls);
-    push("app.platform.web_fetch", opencode_platform::web_fetch::estimated_bytes());
+    push("app.platform.web_fetch", dak_platform::web_fetch::estimated_bytes());
     push(
         "app.prompts.history",
         slots
@@ -174,7 +174,7 @@ pub(super) fn half_tables_bytes(
     let mut tables = 0usize;
     let mut events = 0usize;
     if let Ok(map) = half.resources.try_borrow() {
-        tables = tables.saturating_add(table_bytes::<String, opencode_plugin_runtime::js::Resource>(
+        tables = tables.saturating_add(table_bytes::<String, dak_plugin_runtime::js::Resource>(
             map.capacity(),
         ));
     }
@@ -249,7 +249,7 @@ pub(super) fn plugin_editors_and_events_bytes(plugins: &crate::plugin_host::Plug
     if let Ok(calls) = plugins.mcp_calls.try_borrow() {
         total = total.saturating_add(table_bytes::<
             u64,
-            (opencode_kit::client_mcp::McpCall, rune::time::Instant),
+            (dak_kit::client_mcp::McpCall, rune::time::Instant),
         >(calls.capacity()));
         for (call, _) in calls.values() {
             total = total
@@ -276,8 +276,8 @@ pub(super) fn plugin_editors_and_events_bytes(plugins: &crate::plugin_host::Plug
     total
 }
 
-fn pending_heap_bytes(p: &opencode_kit::model::Pending) -> usize {
-    use opencode_kit::model::Pending;
+fn pending_heap_bytes(p: &dak_kit::model::Pending) -> usize {
+    use dak_kit::model::Pending;
     match p {
         Pending::Permission { id, session, action, resources, message, input, .. } => id
             .capacity()
@@ -327,7 +327,7 @@ pub(super) fn server_runtime_state_bytes(
     running: &HashSet<String>,
     stops: &crate::stop::Stops,
     requests: &HashSet<(String, String)>,
-    pending: (&[opencode_kit::model::Pending], usize),
+    pending: (&[dak_kit::model::Pending], usize),
     unsent: &crate::send_failed::Log,
     seen_bytes: &mut HashSet<usize>,
 ) -> usize {
@@ -336,7 +336,7 @@ pub(super) fn server_runtime_state_bytes(
         .saturating_add(stops.estimated_bytes())
         .saturating_add(table_bytes::<(String, String), ()>(requests.capacity()))
         .saturating_add(sat_sum(requests.iter().map(|(a, b)| a.capacity().saturating_add(b.capacity()))))
-        .saturating_add(pending_cap.saturating_mul(size_of::<opencode_kit::model::Pending>()))
+        .saturating_add(pending_cap.saturating_mul(size_of::<dak_kit::model::Pending>()))
         .saturating_add(sat_sum(pending_slice.iter().map(pending_heap_bytes)))
         .saturating_add(unsent.estimated_bytes(seen_bytes))
 }
@@ -346,7 +346,7 @@ pub(super) fn browser_pane_bytes(browser: &crate::browser::BrowserPane) -> usize
     let mut total = browser
         .host
         .estimated_bytes()
-        .saturating_add(table_bytes::<(opencode_kit::servers::ServerKey, String), Vec<u64>>(browser.session_tabs.capacity()).saturating_add(sat_sum(browser.session_tabs.keys().map(|(_, id)| id.capacity()))))
+        .saturating_add(table_bytes::<(dak_kit::servers::ServerKey, String), Vec<u64>>(browser.session_tabs.capacity()).saturating_add(sat_sum(browser.session_tabs.keys().map(|(_, id)| id.capacity()))))
         .saturating_add(table_bytes::<u64, crate::browser::PendingDevtools>(browser.devtools.capacity()))
         .saturating_add(table_bytes::<u64, crate::browser::preview::PreviewTabBinding>(
             browser.preview_bindings.capacity(),
@@ -418,7 +418,7 @@ fn status_toast_bytes(
     toast: &crate::status_toast::StatusToast,
     seen_bytes: &mut HashSet<usize>,
 ) -> usize {
-    use opencode_ui::toast::{Entry, Shown, ToastAction};
+    use dak_ui::toast::{Entry, Shown, ToastAction};
     let entries = toast.stack.entries();
     let mut total = std::mem::size_of_val(entries);
     for slot in entries {

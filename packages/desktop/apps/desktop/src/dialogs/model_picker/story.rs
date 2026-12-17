@@ -90,7 +90,7 @@ fn open(s: &mut App, _: &mut Play<App>) {
     }
     s.composer.focused = false;
     if variant == 3 {
-        let label = opencode_i18n::t!("usage.budget.left", amount = opencode_i18n::usd(72.0, 2));
+        let label = dak_i18n::t!("usage.budget.left", amount = dak_i18n::usd(72.0, 2));
         let mut badges = std::collections::HashMap::with_capacity(2);
         for id in ["opencode:claude-opus-4-1", "opencode:claude-sonnet-4-5"] {
             badges.insert(id.to_owned(), (label.clone(), false, Some(72.0)));
@@ -124,7 +124,7 @@ fn open(s: &mut App, _: &mut Play<App>) {
 
 fn seed_free_group_catalog(s: &mut App) {
     use crate::connect::catalog::ProviderInfo;
-    use opencode_kit::integration::{Connection, Integration};
+    use dak_kit::integration::{Connection, Integration};
 
     crate::open_scene(s);
     s.finish_stream();
@@ -186,6 +186,6 @@ rune_register::register!(crate::scenes::SCENE_LIST: crate::scenes::Scene = [
     }),
     ("settings-models-free-group", |s| {
         seed_free_group_catalog(s);
-        s.open_settings_at(opencode_feature_settings::pages::Page::Models);
+        s.open_settings_at(dak_feature_settings::pages::Page::Models);
     }),
 ]);

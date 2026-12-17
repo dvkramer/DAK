@@ -2,7 +2,7 @@
 //! helpers, matching the pre-migration `packages/session-ui/src/tools/mcp-app.ts` contract.
 
 use base64::Engine as _;
-use opencode_kit::model::{ToolPayload, ToolStatus};
+use dak_kit::model::{ToolPayload, ToolStatus};
 use serde_json::{Map, Value, json};
 
 /// Protocol version OpenCode speaks to MCP App views (extension stable spec).

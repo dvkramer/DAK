@@ -9,8 +9,8 @@ mod machine;
 use std::collections::{HashMap, HashSet};
 use std::time::Duration;
 
-use opencode_kit::model::{OptTimestamp, Pending, Project, SessionInfo};
-use opencode_kit::servers::ServerKey;
+use dak_kit::model::{OptTimestamp, Pending, Project, SessionInfo};
+use dak_kit::servers::ServerKey;
 use rune::{Tracked, Tx, WakeKey};
 
 use self::machine::{Effect, Event, LockMask, Obstruction, PowerKind, ResumeProbe};
@@ -230,8 +230,8 @@ fn settle_and_wake(s: &mut App, key: &ServerKey, tx: Option<&mut Tx>) {
 fn wake_native_streams() {
     #[cfg(not(target_arch = "wasm32"))]
     {
-        opencode_kit::client::Server::wake_reconnects();
-        opencode_kit::client::verify_streams();
+        dak_kit::client::Server::wake_reconnects();
+        dak_kit::client::verify_streams();
     }
 }
 
@@ -668,7 +668,7 @@ pub(super) fn apply_pending_kind(
         session != "global"
             || match (p.directory(), directory.filter(|d| !d.is_empty())) {
                 (Some(a), Some(b)) => {
-                    opencode_kit::path::same(opencode_kit::path::trim(a), opencode_kit::path::trim(b))
+                    dak_kit::path::same(dak_kit::path::trim(a), dak_kit::path::trim(b))
                 }
                 (None, None) => true,
                 _ => false,

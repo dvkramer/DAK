@@ -14,7 +14,7 @@ use std::sync::{Arc, Mutex as StdMutex, MutexGuard, PoisonError, TryLockError};
 use std::time::Duration;
 use rune_core::time::Instant;
 
-use opencode_kit::client::Server;
+use dak_kit::client::Server;
 use rune_core::Waker;
 
 use crate::compress::{self, Compress};

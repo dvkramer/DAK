@@ -6,7 +6,7 @@ use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
-use opencode_kit::servers::ServerKey;
+use dak_kit::servers::ServerKey;
 use rune::Tx;
 use rustc_hash::FxHashMap;
 
@@ -29,7 +29,7 @@ type BranchKey = (ServerKey, String);
 /// sharing a path (e.g. `/workspace`) stay isolated and Windows drive/UNC paths compare
 /// case-insensitively (`packages/util/src/path.ts:60-72`).
 fn branch_key(server: &ServerKey, dir: &str) -> BranchKey {
-    (server.clone(), opencode_servers::home::same_directory_key(dir))
+    (server.clone(), dak_servers::home::same_directory_key(dir))
 }
 
 /// Checked-out Git HEAD state for a folder: named branch, detached HEAD, or not a git checkout.
@@ -659,8 +659,8 @@ impl Branches {
                 let result = server
                     .get_json_within_with(
                         &path,
-                        opencode_kit::project::VCS_TIMEOUT,
-                        opencode_kit::project::parse_vcs_bytes,
+                        dak_kit::project::VCS_TIMEOUT,
+                        dak_kit::project::parse_vcs_bytes,
                     )
                     .map_err(|_| ())
                     .map(|(branch, detached)| match GitHead::from_vcs(branch, detached) {

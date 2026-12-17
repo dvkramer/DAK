@@ -3,8 +3,8 @@
 
 use std::cell::RefCell;
 
-use opencode_kernel::Slot;
-use opencode_kit::servers::ServerKey;
+use dak_kernel::Slot;
+use dak_kit::servers::ServerKey;
 use rustc_hash::FxHashMap;
 
 use crate::App;

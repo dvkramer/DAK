@@ -20,7 +20,7 @@ use super::pairing;
 use crate::App;
 use crate::jobs::Apply;
 use crate::palette::{Pal, kit};
-use opencode_i18n::t;
+use dak_i18n::t;
 
 /// The dialog's open session: `state` and any redeemed pairing token live only while open, so
 /// closing drops both and any late link-redeem completion is ignored.
@@ -148,7 +148,7 @@ impl Drop for Dialog {
 
 pub const OVERLAY_ID: &str = "dialog.servers";
 
-pub(crate) static DIALOG: opencode_kernel::Slot<Dialog> = opencode_kernel::Slot::new();
+pub(crate) static DIALOG: dak_kernel::Slot<Dialog> = dak_kernel::Slot::new();
 
 /// Whether the Add/Edit server dialog is currently open.
 pub fn is_open(s: &App) -> bool {
@@ -194,7 +194,7 @@ fn open_with_state(s: &mut App, state: State) {
     }
     focus_primary(d, state.method);
     d.session.step(SessionEvent::Open(state));
-    opencode_kernel::AppOverlays::on_overlay_opened(s, OVERLAY_ID, None);
+    dak_kernel::AppOverlays::on_overlay_opened(s, OVERLAY_ID, None);
 }
 
 fn original(server: &super::Server) -> Original {
@@ -407,14 +407,14 @@ fn run(s: &mut App, effect: Effect, tx: &mut Tx) {
         }
         Effect::Close { .. } => {
             s.kernel.slots.get_mut(&DIALOG).close_session();
-            opencode_kernel::AppOverlays::on_overlay_closed(s, OVERLAY_ID);
+            dak_kernel::AppOverlays::on_overlay_closed(s, OVERLAY_ID);
         }
     }
 }
 
 /// Settings' own server becomes the one saved at `url`.
 fn follow(s: &mut App, url: &str) {
-    if let Some(key) = pairing::normalize(url).and_then(|u| opencode_servers::ServerConn::http_server(&u)).map(|c| c.key()) {
+    if let Some(key) = pairing::normalize(url).and_then(|u| dak_servers::ServerConn::http_server(&u)).map(|c| c.key()) {
         s.kernel.slots.get_mut(&crate::settings::SETTINGS_PAGES).server.key = key;
     }
 }
@@ -423,29 +423,29 @@ fn follow(s: &mut App, url: &str) {
 /// without reloading the page or creating a duplicate `servers.json` entry.
 pub(super) fn apply_page_server_auth(
     s: &mut App,
-    own: &opencode_kit::client::Server,
+    own: &dak_kit::client::Server,
     server: &machine::Saved,
     tx: &mut Tx,
 ) {
     #[cfg(target_arch = "wasm32")]
     if let Some(pw) = server.http.password.as_ref() {
         pw.expose_secret(|p| {
-            opencode_kit::local_service::remember_page_password(&own.base, p);
+            dak_kit::local_service::remember_page_password(&own.base, p);
             crate::page_sign_in::store_page_token(&own.base, p);
         });
     }
-    let mut http = opencode_kit::servers::HttpBase {
+    let mut http = dak_kit::servers::HttpBase {
         url: own.base.clone(),
         username: server.http.username.as_deref().map(str::trim).filter(|u| !u.is_empty()).map(str::to_owned),
         password: server.http.password.as_ref().map(|pw| pw.expose_secret(str::to_owned)),
     };
-    let next = http.apply_auth(opencode_kit::client::Server::anonymous(&own.base));
+    let next = http.apply_auth(dak_kit::client::Server::anonymous(&own.base));
     if let Some(pw) = http.password.as_mut() {
         machine::wipe_string(pw);
     }
     super::runtime::set_sidecar(&next);
     super::runtime::poll(s, tx);
-    super::health::nudge(s, &opencode_kit::servers::ServerKey::sidecar(), tx);
+    super::health::nudge(s, &dak_kit::servers::ServerKey::sidecar(), tx);
 }
 
 /// `controller.ts`'s `pair`: redeems the link (or reuses the token of the code it redeemed last),
@@ -464,7 +464,7 @@ pub(super) fn pair(attempt: u64, value: &str, preferred: Option<String>, last: O
         None => match pairing::redeem(&link) {
             pairing::Redeemed::Paired(p) => p,
             pairing::Redeemed::Expired => return failed(Error::Redeem(t!("server.connect.link.expired").to_owned())),
-            pairing::Redeemed::Unreachable => return failed(Error::Redeem(opencode_i18n::t!("server.connect.link.unreachable", url = link.urls.join(", ")))),
+            pairing::Redeemed::Unreachable => return failed(Error::Redeem(dak_i18n::t!("server.connect.link.unreachable", url = link.urls.join(", ")))),
         },
     };
     if let Some(url) = preferred.filter(|u| *u != paired.url)
@@ -498,7 +498,7 @@ fn check_paired(url: &str, password: &SecretString) -> super::Health {
 pub(crate) fn close(s: &mut App, tx: &mut Tx) {
     dispatch(s, Event::Disposed, tx);
     s.kernel.slots.get_mut(&DIALOG).close_session();
-    opencode_kernel::AppOverlays::on_overlay_closed(s, OVERLAY_ID);
+    dak_kernel::AppOverlays::on_overlay_closed(s, OVERLAY_ID);
 }
 
 fn error_words(e: &Error) -> String {

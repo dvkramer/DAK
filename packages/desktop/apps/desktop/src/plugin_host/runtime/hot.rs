@@ -1,6 +1,6 @@
-//! Desktop hot-reload wrapper delegating to `opencode_plugin_runtime::hot`.
+//! Desktop hot-reload wrapper delegating to `dak_plugin_runtime::hot`.
 
-pub use opencode_plugin_runtime::hot::{Prepared, Watcher, prepare};
+pub use dak_plugin_runtime::hot::{Prepared, Watcher, prepare};
 
 use std::path::PathBuf;
 

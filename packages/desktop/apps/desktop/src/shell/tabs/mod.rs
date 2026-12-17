@@ -19,8 +19,8 @@ pub mod strip_motion;
 
 use std::sync::Arc;
 
-use opencode_servers::tabs as doc;
-use opencode_kit::servers::{ServerKey, TabKey};
+use dak_servers::tabs as doc;
+use dak_kit::servers::{ServerKey, TabKey};
 
 use crate::Route;
 
@@ -200,8 +200,8 @@ impl Tab {
     }
 
     /// Pure-data descriptor shared with feature crates (`projects`, `session-menu`).
-    pub fn summary(&self) -> opencode_runtime::TabSummary {
-        opencode_runtime::TabSummary {
+    pub fn summary(&self) -> dak_runtime::TabSummary {
+        dak_runtime::TabSummary {
             uid: self.uid(),
             id: self.id.clone(),
             directory: self.directory.clone(),
@@ -269,12 +269,12 @@ fn fnv(text: &str) -> u32 {
 /// a fixed-height sidebar row.
 pub fn draft_title(raw: Option<&str>) -> String {
     raw.and_then(|text| {
-        text.split(opencode_ui::style::is_line_break).find_map(|line| {
+        text.split(dak_ui::style::is_line_break).find_map(|line| {
             let trimmed = line.trim();
-            (!trimmed.is_empty()).then(|| opencode_ui::style::collapse_inline_whitespace(trimmed))
+            (!trimmed.is_empty()).then(|| dak_ui::style::collapse_inline_whitespace(trimmed))
         })
     })
-    .unwrap_or_else(|| opencode_i18n::t!("command.session.new").to_owned())
+    .unwrap_or_else(|| dak_i18n::t!("command.session.new").to_owned())
 }
 
 /// A tab's label: drafts, sessions still starting and untitled sessions all read "Session", as
@@ -284,9 +284,9 @@ pub fn tab_title(title: &str) -> String {
     let trimmed = title.trim();
     let fallback = ["New session - ", "Child session - "].iter().any(|p| trimmed.strip_prefix(p).is_some_and(is_iso_stamp));
     if trimmed.is_empty() || fallback {
-        opencode_i18n::t!("session.tab.session").into()
+        dak_i18n::t!("session.tab.session").into()
     } else {
-        opencode_ui::style::single_line_title(trimmed, opencode_i18n::t!("session.tab.session")).into_owned()
+        dak_ui::style::single_line_title(trimmed, dak_i18n::t!("session.tab.session")).into_owned()
     }
 }
 
@@ -306,7 +306,7 @@ fn is_iso_stamp(s: &str) -> bool {
 
 /// A fresh draft id, unique as a session id is (Desktop uses a UUID).
 pub fn draft_id() -> String {
-    let id = opencode_kit::client::session_id();
+    let id = dak_kit::client::session_id();
     format!("draft_{}", id.strip_prefix("ses_").unwrap_or(&id))
 }
 
@@ -490,8 +490,8 @@ pub fn load_projects(server: &str) -> crate::projects::SavedProjects {
         return crate::projects::SavedProjects::default();
     };
     let primary = scope(server);
-    let legacy_fallback = (primary == opencode_kit::servers::ServerScope::LOCAL)
-        .then(|| opencode_kit::servers::key::normalize_server_url(server))
+    let legacy_fallback = (primary == dak_kit::servers::ServerScope::LOCAL)
+        .then(|| dak_kit::servers::key::normalize_server_url(server))
         .flatten()
         .filter(|fb| fb.as_str() != primary.as_str());
     parse_saved_projects(&raw, &primary, None, legacy_fallback.as_deref())
@@ -507,26 +507,26 @@ pub fn load_projects_for_key(key: &ServerKey, server_base: &str) -> crate::proje
     let primary = key.scope();
     let used_fallback = (!key.is_sidecar())
         .then(|| ServerKey::new(server_base).scope())
-        .filter(|fb| fb.as_str() != opencode_kit::servers::ServerScope::LOCAL && *fb != primary);
+        .filter(|fb| fb.as_str() != dak_kit::servers::ServerScope::LOCAL && *fb != primary);
     let legacy_fallback = used_fallback
         .as_ref()
         .map(|fb| fb.as_str().to_owned())
         .or_else(|| {
             key.is_sidecar()
-                .then(|| opencode_kit::servers::key::normalize_server_url(server_base))
+                .then(|| dak_kit::servers::key::normalize_server_url(server_base))
                 .flatten()
                 .filter(|fb| fb.as_str() != primary.as_str())
         });
     parse_saved_projects(
         &raw,
         primary.as_str(),
-        used_fallback.as_ref().map(opencode_kit::servers::ServerScope::as_str),
+        used_fallback.as_ref().map(dak_kit::servers::ServerScope::as_str),
         legacy_fallback.as_deref(),
     )
 }
 
 fn parse_zoom_str(raw: &str) -> Option<f32> {
-    serde_json::from_str::<opencode_kit::json::lenient::StrictLenientF64>(raw)
+    serde_json::from_str::<dak_kit::json::lenient::StrictLenientF64>(raw)
         .ok()?
         .0
         .map(|v| v as f32)
@@ -538,7 +538,7 @@ fn parse_saved_projects(
     used_fallback: Option<&str>,
     legacy_fallback: Option<&str>,
 ) -> crate::projects::SavedProjects {
-    use opencode_kit::json::lenient::{
+    use dak_kit::json::lenient::{
         KeyStr, StrictIgnored, StrictLenientString, strict_drain_map, strict_drain_seq,
     };
     use serde::de::{
@@ -554,7 +554,7 @@ fn parse_saved_projects(
         fn deserialize<D: Deserializer<'de>>(d: D) -> Result<Self, D::Error> {
             struct V;
             impl<'de> Visitor<'de> for V {
-                opencode_kit::json::lenient::lenient_arms!(StrictStringArray, StrictStringArray(None));
+                dak_kit::json::lenient::lenient_arms!(StrictStringArray, StrictStringArray(None));
                 fn visit_map<A: MapAccess<'de>>(self, map: A) -> Result<Self::Value, A::Error> {
                     strict_drain_map(map)?;
                     Ok(StrictStringArray(None))
@@ -583,7 +583,7 @@ fn parse_saved_projects(
         fn deserialize<D: Deserializer<'de>>(d: D) -> Result<Self, D::Error> {
             struct V;
             impl<'de> Visitor<'de> for V {
-                opencode_kit::json::lenient::lenient_arms!(StrictWorktreeEntry, StrictWorktreeEntry(None));
+                dak_kit::json::lenient::lenient_arms!(StrictWorktreeEntry, StrictWorktreeEntry(None));
                 fn visit_seq<A: SeqAccess<'de>>(self, seq: A) -> Result<Self::Value, A::Error> {
                     strict_drain_seq(seq)?;
                     Ok(StrictWorktreeEntry(None))
@@ -609,7 +609,7 @@ fn parse_saved_projects(
         fn deserialize<D: Deserializer<'de>>(d: D) -> Result<Self, D::Error> {
             struct V;
             impl<'de> Visitor<'de> for V {
-                opencode_kit::json::lenient::lenient_arms!(StrictWorktreeArray, StrictWorktreeArray(None));
+                dak_kit::json::lenient::lenient_arms!(StrictWorktreeArray, StrictWorktreeArray(None));
                 fn visit_map<A: MapAccess<'de>>(self, map: A) -> Result<Self::Value, A::Error> {
                     strict_drain_map(map)?;
                     Ok(StrictWorktreeArray(None))
@@ -650,7 +650,7 @@ fn parse_saved_projects(
                 _marker: std::marker::PhantomData<fn() -> T>,
             }
             impl<'de, T: OptStringList> Visitor<'de> for V<'_, T> {
-                opencode_kit::json::lenient::lenient_arms!(Option<Vec<String>>, None);
+                dak_kit::json::lenient::lenient_arms!(Option<Vec<String>>, None);
                 fn visit_seq<A: SeqAccess<'de>>(self, seq: A) -> Result<Self::Value, A::Error> {
                     strict_drain_seq(seq)?;
                     Ok(None)
@@ -693,7 +693,7 @@ fn parse_saved_projects(
     }
 
     impl<'de> Visitor<'de> for RootV<'_> {
-        opencode_kit::json::lenient::lenient_arms!(
+        dak_kit::json::lenient::lenient_arms!(
             crate::projects::SavedProjects,
             crate::projects::SavedProjects::default()
         );
@@ -738,18 +738,18 @@ fn parse_saved_projects(
 /// The scope Desktop keys a server's projects by (`ServerKey::scope`): the app's own server's
 /// is `local`.
 fn scope(server: &str) -> String {
-    let key = if crate::servers::runtime::own_server().is_some_and(|s| s.base == server) || server == opencode_kit::client::DEFAULT_SERVER { ServerKey::sidecar() } else { ServerKey::new(server) };
+    let key = if crate::servers::runtime::own_server().is_some_and(|s| s.base == server) || server == dak_kit::client::DEFAULT_SERVER { ServerKey::sidecar() } else { ServerKey::new(server) };
     key.scope().to_string()
 }
 
 /// Desktop's tabs for its own sidecar server (the local `:4096` service) from the window it
 /// wrote last, read once into a fresh profile's first window after the first frame. Read-only
-/// and in process (`opencode_storage::native::seed`): the newest of Desktop's databases (its
+/// and in process (`dak_storage::native::seed`): the newest of Desktop's databases (its
 /// production, Beta and Dev builds).
 pub fn from_beta() -> Option<Vec<Tab>> {
-    let (tabs, info) = opencode_storage::desktop_recent_tabs(&crate::dirs::official())?;
+    let (tabs, info) = dak_storage::desktop_recent_tabs(&crate::dirs::official())?;
     // Desktop's rows are already in the mixed-server shape; its own sidecar's tabs are this app's.
-    let beta = opencode_servers::migration::window::from_beta(&tabs, &info);
+    let beta = dak_servers::migration::window::from_beta(&tabs, &info);
     let list = beta.tabs.iter().flatten().filter(|t| matches!(t, doc::Tab::Session(s) if s.server.is_sidecar())).map(|t| Tab::from_doc(t, beta.info(&t.key()))).collect();
     Some(list)
 }

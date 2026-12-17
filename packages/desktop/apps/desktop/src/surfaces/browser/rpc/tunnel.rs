@@ -20,9 +20,9 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::time::Duration;
 
 use browser_pane::RemoteProxyConfig;
-use opencode_kit::browser_rpc::{AttachState, LocationRef, PROXY_REALM, TunnelProxy, TunnelTarget};
-use opencode_kit::client::Server;
-use opencode_kit::servers::ServerKey;
+use dak_kit::browser_rpc::{AttachState, LocationRef, PROXY_REALM, TunnelProxy, TunnelTarget};
+use dak_kit::client::Server;
+use dak_kit::servers::ServerKey;
 use rune::time::Instant;
 
 use super::{BROWSER_RPC, WorkerMsg};
@@ -365,7 +365,7 @@ pub(super) fn sync_remote_tunnels(app: &mut App) {
                     key.as_str(),
                     serde_json::json!({
                         "port": proxy.port,
-                        "streamCapable": want.capabilities.iter().any(|c| c == opencode_kit::browser_rpc::STREAM_CAPABILITY),
+                        "streamCapable": want.capabilities.iter().any(|c| c == dak_kit::browser_rpc::STREAM_CAPABILITY),
                     }),
                 );
                 let tx_ready = worker_tx.clone();
@@ -431,7 +431,7 @@ pub(super) fn sync_remote_tunnels(app: &mut App) {
                     "error",
                     "tunnel proxy start failed",
                     key.as_str(),
-                    serde_json::json!({ "error": opencode_kit::browser_rpc::sanitize_token(&e, 160) }),
+                    serde_json::json!({ "error": dak_kit::browser_rpc::sanitize_token(&e, 160) }),
                 );
                 app.workspace_panes.browser.host.set_partition_proxy(key.as_str(), None);
                 if let Some(mut prev) = mgr.tunnels.remove(&key) {

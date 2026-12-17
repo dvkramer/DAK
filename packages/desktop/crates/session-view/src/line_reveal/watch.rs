@@ -1,7 +1,7 @@
 //! The watched session's per-frame Adaptive Drip pass: skips unchanged frames, then steps the
 //! pending parts in place or rediscovers them from the transcript.
 
-use opencode_kit::model::{Message, NoticeKind, Part, Transcript};
+use dak_kit::model::{Message, NoticeKind, Part, Transcript};
 use rune::Tx;
 
 use super::drip::{Drip, DripEvent, DripPhase, DripRole, MAX_ARMED_SPAN, Origin, drip_step};

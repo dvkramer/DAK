@@ -11,7 +11,7 @@ use std::cmp::Ordering;
 use std::collections::VecDeque;
 use std::hash::{DefaultHasher, Hash, Hasher};
 
-use opencode_kit::model::Pending;
+use dak_kit::model::Pending;
 use rune::Tracked;
 
 use crate::App;

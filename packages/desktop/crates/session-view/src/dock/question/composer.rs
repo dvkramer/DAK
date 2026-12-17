@@ -25,7 +25,7 @@ const COMPOSER_INPUT: TextStyle = TextStyle::new(13.0, 440.0).lh(20.0);
 const FOOTER_H: f32 = 52.0;
 
 fn answer_label() -> &'static str {
-    opencode_i18n::t!("ui.question.custom.placeholder")
+    dak_i18n::t!("ui.question.custom.placeholder")
 }
 
 fn active_option<S: DockHost>(

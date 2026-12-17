@@ -173,7 +173,7 @@ fn tool_body_height<S: TimelineHost>(
     after_changes: bool,
 ) -> f32 {
     const CALL_H: f32 = 20.0;
-    if *c.status == opencode_kit::model::ToolStatus::Error
+    if *c.status == dak_kit::model::ToolStatus::Error
         && (c.is_script_error() || c.name != "execute")
         && !c.is_stopped()
     {

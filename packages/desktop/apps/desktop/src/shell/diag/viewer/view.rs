@@ -1,13 +1,13 @@
 //! Modal drawer UI hosting [`rune::rewind::capture::viewer::CaptureViewer`] inside Desktop's
-//! standard `DialogSize::XLarge` preset (`opencode_ui::widgets::sized_modal`).
+//! standard `DialogSize::XLarge` preset (`dak_ui::widgets::sized_modal`).
 
-use opencode_i18n::t;
-use opencode_ui::dialog::TITLE;
-use opencode_ui::focus::FocusExt;
-use opencode_ui::palette::{Elevate as _, Pal, kit};
+use dak_i18n::t;
+use dak_ui::dialog::TITLE;
+use dak_ui::focus::FocusExt;
+use dak_ui::palette::{Elevate as _, Pal, kit};
 #[cfg(not(target_arch = "wasm32"))]
-use opencode_ui::widgets::status_row;
-use opencode_ui::widgets::{
+use dak_ui::widgets::status_row;
+use dak_ui::widgets::{
     BODY, DIALOG_CLOSE, DialogSize, Fit, button, dialog_window, sized_modal,
 };
 use rune::{Cx, El, TextStyle, Tx, col, el, icon, row, spacer, text};

@@ -1,17 +1,17 @@
-//! Desktop host adapter for `opencode-feature-dictation` (`features/dictation`).
+//! Desktop host adapter for `dak-feature-dictation` (`features/dictation`).
 //!
 //! Hex voice dictation drives a local desktop process via `hex-client` and a filesystem watcher,
 //! neither of which exists in a browser; on `wasm32` the feature crate is omitted and the host
 //! hooks are no-ops.
 
 #[cfg(not(target_arch = "wasm32"))]
-pub use opencode_feature_dictation::*;
+pub use dak_feature_dictation::*;
 
 #[cfg(not(target_arch = "wasm32"))]
 use std::path::PathBuf;
 
 #[cfg(not(target_arch = "wasm32"))]
-use opencode_kernel::{Feature, KernelBuilder, Slot};
+use dak_kernel::{Feature, KernelBuilder, Slot};
 #[cfg(not(target_arch = "wasm32"))]
 use rune::{Chord, KeyEvent, TextEdit, Tx, Waker};
 
@@ -143,7 +143,7 @@ impl DictationHost for App {
     }
 
     fn dictation_target(&self) -> Option<DictationTarget<'_>> {
-        use opencode_kit::model::Pending;
+        use dak_kit::model::Pending;
         use session_view::dock::DockHost as _;
 
         if !dock_visible(self) || crate::keys::covers_input(self) {
@@ -181,7 +181,7 @@ impl DictationHost for App {
     }
 
     fn dictation_target_valid(&self, target: &DictationTarget<'_>) -> bool {
-        use opencode_kit::model::Pending;
+        use dak_kit::model::Pending;
         let current = rune::Tracked::version(&self.route);
         match target {
             DictationTarget::Prompt { route, editing, shell } => {
@@ -275,7 +275,7 @@ impl Feature<App> for DictationFeature {
             if !shown { window_left(s, true, tx); }
         });
         builder.register_escape_layer(
-            opencode_kernel::EscapeLayer::<App>::new(
+            dak_kernel::EscapeLayer::<App>::new(
                 "escape.dictation_error",
                 crate::overlays::escape_band::FALLBACK,
                 |s| s.kernel.slots.get(&DICTATION).error().is_some(),

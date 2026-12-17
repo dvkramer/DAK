@@ -4,7 +4,7 @@ use std::sync::Arc;
 use std::sync::atomic::{AtomicUsize, Ordering};
 
 use browser_pane::{ContextKind, EngineStatus};
-use opencode_kit::servers::ServerKey;
+use dak_kit::servers::ServerKey;
 use rune::Tx;
 use rune::time::Instant;
 use rustc_hash::FxHashSet;
@@ -112,7 +112,7 @@ pub(super) fn register_document(
 pub(super) fn current_host_context(app: &App) -> (bool, String, &'static str) {
     let dark = rune::Tracked::untracked(&app.plugins).dark.get();
     let bg_hex = crate::palette::pal(dark).bg_base.hex();
-    let locale = opencode_i18n::locale().id();
+    let locale = dak_i18n::locale().id();
     (dark, bg_hex, locale)
 }
 
@@ -146,7 +146,7 @@ pub(super) fn is_entry_wanted(
         Placement::SidePanel => {
             let pkey = panel::panel_key(&key.tab_id);
             app.panel_session_id() == Some(app.panel_root(&key.session))
-                && opencode_feature_panels::side_tab_visible(app, &pkey)
+                && dak_feature_panels::side_tab_visible(app, &pkey)
         }
     }
 }
@@ -240,7 +240,7 @@ pub(super) fn remove_keys(app: &mut App, keys: &[ViewKey], mut close_panel_tx: O
     }
     if let Some(tx) = close_panel_tx.as_deref_mut() {
         for (sid, pkey) in close_tabs {
-            opencode_feature_panels::close_side_tab_for_session(app, &sid, &pkey, true, tx);
+            dak_feature_panels::close_side_tab_for_session(app, &sid, &pkey, true, tx);
         }
     }
     for (srv, sid) in sessions {

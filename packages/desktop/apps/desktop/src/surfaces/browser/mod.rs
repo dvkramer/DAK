@@ -91,15 +91,15 @@ mod web {
         pub fn open_new_browser_tab_for_session(&mut self, _: Option<&str>, _: &str, _: Option<SessionPane>, _: bool) -> u64 { 0 }
         pub fn browser_agent_pages_enabled(&self) -> bool { true }
         pub fn sync_visible_browser_tabs(&mut self) {}
-        pub fn session_browser_heard(&self, _: &opencode_kit::servers::ServerKey, _: &str) -> Option<u64> { None }
+        pub fn session_browser_heard(&self, _: &dak_kit::servers::ServerKey, _: &str) -> Option<u64> { None }
         pub fn browser_heard_stamp(&self) -> u64 { 0 }
-        pub fn session_browser_audio(&self, _: &opencode_kit::servers::ServerKey, _: &str) -> Option<bool> { None }
-        pub fn set_session_browser_muted(&mut self, _: &opencode_kit::servers::ServerKey, _: &str, _: bool) {}
+        pub fn session_browser_audio(&self, _: &dak_kit::servers::ServerKey, _: &str) -> Option<bool> { None }
+        pub fn set_session_browser_muted(&mut self, _: &dak_kit::servers::ServerKey, _: &str, _: bool) {}
         pub fn reveal_browser_tab(&mut self, _: u64, _: &mut Tx) {}
         pub(crate) fn note_closing_browser_tab_viewport(&self, _: crate::panels::SessionPane, _: u64) {}
         pub fn set_browser_window_minimized(&mut self, _: bool) {}
-        pub fn close_browser_tabs_for_session(&mut self, _: &opencode_kit::servers::ServerKey, _: &str) {}
-        pub fn hibernate_browser_tabs_for_session(&mut self, _: &opencode_kit::servers::ServerKey, _: &str) {}
+        pub fn close_browser_tabs_for_session(&mut self, _: &dak_kit::servers::ServerKey, _: &str) {}
+        pub fn hibernate_browser_tabs_for_session(&mut self, _: &dak_kit::servers::ServerKey, _: &str) {}
         pub fn hibernate_orphaned_browser_tabs(&mut self) {}
     }
 }
@@ -113,7 +113,7 @@ mod native {
     use rune::time::Instant;
 
     use browser_pane::{BrowserHost, EngineStatus, bare_url};
-    use opencode_kit::servers::ServerKey;
+    use dak_kit::servers::ServerKey;
     use rune::{Tx, Waker};
 
     use super::PLUGIN;
@@ -515,7 +515,7 @@ mod native {
         }
 
         pub(crate) fn browser_file_roots_for(
-            &self, owner: Option<&opencode_kit::servers::ServerKey>, sid: Option<&str>, fallback_dir: Option<&str>,
+            &self, owner: Option<&dak_kit::servers::ServerKey>, sid: Option<&str>, fallback_dir: Option<&str>,
         ) -> Vec<String> {
             if !self.session_server_is_local_for(owner, sid) {
                 return Vec::new();

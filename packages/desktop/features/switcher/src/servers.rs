@@ -13,10 +13,10 @@ use std::collections::{HashMap, HashSet};
 use std::sync::Arc;
 use std::sync::atomic::{AtomicU64, Ordering};
 
-use opencode_kit::client::Server;
-use opencode_kit::model::{OptTimestamp, Project, SessionInfo, SharedStr};
-use opencode_kit::servers::ServerKey;
-use opencode_search::query::upsert_latest;
+use dak_kit::client::Server;
+use dak_kit::model::{OptTimestamp, Project, SessionInfo, SharedStr};
+use dak_kit::servers::ServerKey;
+use dak_search::query::upsert_latest;
 use rune::{Latest, Tx};
 
 use crate::entries::{Action, Entry, Listed, MATCHES, RECENT_SESSIONS, asks_sessions};
@@ -276,7 +276,7 @@ pub(crate) fn own_tag(host: &dyn SwitcherHost) -> Option<String> {
 /// "<project> · <server>".
 pub(crate) fn located(project: &str, tag: Option<&str>) -> String {
     match tag {
-        Some(server) => opencode_i18n::t!("palette.session.location", project = project, server = server),
+        Some(server) => dak_i18n::t!("palette.session.location", project = project, server = server),
         None => project.to_owned(),
     }
 }

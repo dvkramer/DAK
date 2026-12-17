@@ -10,11 +10,11 @@ use std::sync::atomic::{AtomicU64, Ordering};
 #[cfg(not(target_arch = "wasm32"))]
 use std::time::Duration;
 
-use opencode_plugin_spec::{DisposeReason, Manifest};
+use dak_plugin_spec::{DisposeReason, Manifest};
 use rune::Tx;
 use rune_psychoscript::{Compiled, Data, JsFn, LogLevel, Script, Sources};
 
-use opencode_plugin_runtime::machines::LiveVm;
+use dak_plugin_runtime::machines::LiveVm;
 use super::{engine::{self, ErasedCompiled, as_script, box_compiled, box_script, clone_compiled}, plugin::{Half, Kind}, vm};
 use crate::{App, plugin_host::{Catalogs, Origin, Tier, console, cx, services}};
 
@@ -183,13 +183,13 @@ pub fn ensure(
     if QUIT_PHASE.get() != AppQuitPhase::Running {
         return;
     }
-    if !opencode_plugin_runtime::boot::runs_here(manifest, services::app::channel()) {
+    if !dak_plugin_runtime::boot::runs_here(manifest, services::app::channel()) {
         return;
     }
     if HALVES.with_borrow(|h| h.iter().any(|a| *a.half.id == *manifest.id)) {
         return;
     }
-    let caps = opencode_plugin_runtime::capabilities::CapabilitySet::from_manifest(manifest, tier);
+    let caps = dak_plugin_runtime::capabilities::CapabilitySet::from_manifest(manifest, tier);
     let half = Half::new(&manifest.id, Kind::App, tier, caps, options, provenance);
     *half.catalogs.borrow_mut() = catalogs;
     let options = vm::options(half.clone()).with_ui(false);
@@ -364,7 +364,7 @@ fn run_before_quit(app: Option<&App>) {
         }
     });
     #[cfg(not(target_arch = "wasm32"))]
-    opencode_plugin_runtime::process::flush_detached(Duration::from_millis(500));
+    dak_plugin_runtime::process::flush_detached(Duration::from_millis(500));
 }
 
 #[cfg(not(target_arch = "wasm32"))]
@@ -380,7 +380,7 @@ fn run_dispose_all(app: Option<&App>) {
         a.half.clear_stopped_vm();
         services::store::withdraw_owner(&a.half.id, Kind::App, None);
     }
-    opencode_plugin_runtime::process::flush_detached(Duration::from_millis(500));
+    dak_plugin_runtime::process::flush_detached(Duration::from_millis(500));
     services::app_meta::cleanup_temp_dirs();
 }
 
@@ -760,7 +760,7 @@ pub(super) fn ensure_menubar_halves(app: &mut App) {
         let id = found.manifest.id.as_str();
         if runs(id)
             || found.error.is_some()
-            || !opencode_plugin_runtime::boot::runs_here(&found.manifest, services::app::channel())
+            || !dak_plugin_runtime::boot::runs_here(&found.manifest, services::app::channel())
             || app_ref.plugins.disabled.contains(id)
             || !super::sources::contributions(id).contains(&"MenubarItem")
             || (!found.manifest.stores.is_empty() && !crate::plugin_host::stores::answers_for(id))

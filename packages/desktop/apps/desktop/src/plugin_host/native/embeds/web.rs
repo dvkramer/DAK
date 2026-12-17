@@ -16,7 +16,7 @@ use crate::App;
 pub struct PluginEmbeds;
 
 /// Per-window kernel state slot for plugin-owned embeds.
-pub static EMBEDS: opencode_kernel::Slot<PluginEmbeds> = opencode_kernel::Slot::new();
+pub static EMBEDS: dak_kernel::Slot<PluginEmbeds> = dak_kernel::Slot::new();
 
 /// Zero-sized surface render guard on `wasm32`.
 pub struct EmbedSurfaceGuard;

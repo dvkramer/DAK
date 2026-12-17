@@ -24,7 +24,7 @@ use std::collections::{HashSet, VecDeque};
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::{Arc, Mutex, Once, Weak};
 
-use opencode_kit::servers::ServerKey;
+use dak_kit::servers::ServerKey;
 use rune::{Tx, Waker};
 
 pub use actions::{Ask, Choice, Outcome, WaitState};
@@ -35,7 +35,7 @@ pub use extensions::{
 };
 pub use host::{NotificationReply, NotificationsHost};
 pub use plugin::{PLUGIN_CAP, PluginNotice, claim_plugin_notice, clear_plugin_notifications, post_plugin_os};
-pub use opencode_runtime::{NotifyKind, NotifyKind as Kind, NotifyKinds, NotifyKinds as Kinds};
+pub use dak_runtime::{NotifyKind, NotifyKind as Kind, NotifyKinds, NotifyKinds as Kinds};
 
 /// Desktop's `MAX_ACTIVE_NOTIFICATIONS`.
 pub const CAP: usize = 40;
@@ -670,12 +670,12 @@ pub fn identify(product: &win_install::Product, headless: bool) {
     #[cfg(target_os = "windows")]
     match rune_notify::adopt(&rune_notify::Identity::new(product.id(), product.name())) {
         Ok(()) => note_status_change(),
-        Err(e) => opencode_kernel::diag_eprintln!("notifications: {e}"),
+        Err(e) => dak_kernel::diag_eprintln!("notifications: {e}"),
     }
     #[cfg(target_os = "linux")]
     {
         if let Err(e) = rune_notify::register(&rune_notify::Identity::new(product.linux_id(), product.name())) {
-            opencode_kernel::diag_eprintln!("notifications: {e}");
+            dak_kernel::diag_eprintln!("notifications: {e}");
         }
         // Install the permission-change observer and start the non-blocking D-Bus backend probe
         // early so readiness settles before the first notification or poll.
@@ -710,23 +710,23 @@ fn settle_once(product: win_install::Product) {
         // The registered install keeps its scheme pointed at itself; another copy, the exe renamed
         // or a scratch `RUNE_DIRS_ROOT` run writes nothing (`repair_scheme` checks each).
         if let Some(done) = win_install::repair_scheme(&product, &root) {
-            opencode_kernel::diag_eprintln!("notifications: {done}");
+            dak_kernel::diag_eprintln!("notifications: {done}");
         }
         if found == win_install::Identity::Installed {
             match rune_notify::adopt(&rune_notify::Identity::new(product.id(), product.name()).activation(product.scheme())) {
                 Ok(()) => note_status_change(),
-                Err(e) => opencode_kernel::diag_eprintln!("notifications: {e}"),
+                Err(e) => dak_kernel::diag_eprintln!("notifications: {e}"),
             }
         }
         // A toast's button reaches this process straight away where the install registered the
         // activator; elsewhere the registration is inert and buttons act through the toast's event.
         if let Err(e) = rune_notify::serve_activations(&product.toast_activator()) {
-            opencode_kernel::diag_eprintln!("notifications: toast activator: {e}");
+            dak_kernel::diag_eprintln!("notifications: toast activator: {e}");
         }
-        opencode_kernel::diag_eprintln!("notifications: {} ({found:?}), settled in {} µs off the UI thread", product.id(), started.elapsed().as_micros());
+        dak_kernel::diag_eprintln!("notifications: {} ({found:?}), settled in {} µs off the UI thread", product.id(), started.elapsed().as_micros());
     });
     if let Err(e) = spawned {
-        opencode_kernel::diag_eprintln!("notifications: {e}");
+        dak_kernel::diag_eprintln!("notifications: {e}");
     }
 }
 

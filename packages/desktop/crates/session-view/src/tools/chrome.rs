@@ -3,7 +3,7 @@
 use std::collections::VecDeque;
 use std::hash::{DefaultHasher, Hash};
 
-use opencode_kit::model::{ToolPayload, ToolStatus};
+use dak_kit::model::{ToolPayload, ToolStatus};
 use rune::{El, col, el, row, text};
 
 use super::{Call, Ctx, Display, Fold, Phase, Trigger, codemode, key, plain};
@@ -61,11 +61,11 @@ pub(super) fn display_of_in(
 pub(super) fn shell_message_error_payload(c: &Call) -> Option<(String, ToolPayload)> {
     let sum = c.summary();
     let error = match sum.meta_status() {
-        Some("timeout") => opencode_i18n::t!("ui.tool.shell.timeout").to_string(),
-        Some("killed") => opencode_i18n::t!("ui.tool.shell.cancelled").to_string(),
+        Some("timeout") => dak_i18n::t!("ui.tool.shell.timeout").to_string(),
+        Some("killed") => dak_i18n::t!("ui.tool.shell.cancelled").to_string(),
         Some("exited") => match sum.exit().filter(|&e| e != 0) {
             Some(code) => {
-                opencode_i18n::t!("ui.tool.shell.exit", code = code.to_string()).to_string()
+                dak_i18n::t!("ui.tool.shell.exit", code = code.to_string()).to_string()
             }
             None => return None,
         },
@@ -76,7 +76,7 @@ pub(super) fn shell_message_error_payload(c: &Call) -> Option<(String, ToolPaylo
     let err_payload = ToolPayload::new(
         c.name,
         serde_json::json!({ "command": cmd }),
-        opencode_kit::model::tool_error_metadata(&error),
+        dak_kit::model::tool_error_metadata(&error),
     );
     Some((id, err_payload))
 }
@@ -115,8 +115,8 @@ pub(super) fn begin_cached_hash(h: &mut DefaultHasher, hdr: &CachedHashHeader<'_
         hdr.p.generation,
         hdr.p.dark,
         (
-            opencode_i18n::locale().id(),
-            opencode_i18n::direction() as u8,
+            dak_i18n::locale().id(),
+            dak_i18n::direction() as u8,
         ),
         [
             crate::style::hover_none(),
@@ -477,6 +477,6 @@ pub(crate) fn byte_lru_cache_bytes<K, V>(slot: &'static ByteLruSlot<K, V>) -> us
 pub fn files_count(n: usize) -> String {
     format!(
         "{n} {}",
-        opencode_i18n::plural_text(opencode_i18n::plural_key!("ui.common.file"), n as u64)
+        dak_i18n::plural_text(dak_i18n::plural_key!("ui.common.file"), n as u64)
     )
 }

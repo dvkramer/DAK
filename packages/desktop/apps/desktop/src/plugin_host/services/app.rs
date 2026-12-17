@@ -5,11 +5,11 @@ use std::cell::RefCell;
 use std::collections::BTreeMap;
 use std::rc::Rc;
 
-use opencode_plugin_runtime::bindings::{
+use dak_plugin_runtime::bindings::{
     Encoded, TypedCompleter,
     services::{app as app_binding, system as sys_binding},
 };
-use opencode_plugin_spec as spec;
+use dak_plugin_spec as spec;
 use rustc_hash::FxHashMap;
 
 use super::app_meta;
@@ -19,8 +19,8 @@ use super::{
 use crate::plugin_host::cx::{self, Request};
 use crate::plugin_host::vm::Vmx;
 
-pub(crate) fn channel() -> opencode_plugin_spec::Channel {
-    use opencode_plugin_spec::Channel;
+pub(crate) fn channel() -> dak_plugin_spec::Channel {
+    use dak_plugin_spec::Channel;
     match crate::updater::build_channel() {
         "stable" | "prod" | "latest" => Channel::Prod,
         "beta" => Channel::Beta,
@@ -79,7 +79,7 @@ impl sys_binding::Service for SystemHost {
     }
 
     fn random_id(&self, _ctx: &mut HostCtx<'_>) -> JsResult<Encoded<String>> {
-        Ok(opencode_plugin_runtime::js::random_id().into())
+        Ok(dak_plugin_runtime::js::random_id().into())
     }
 
     fn open_path(&self, _ctx: &mut HostCtx<'_>, path: String) -> JsResult<bool> {
@@ -95,7 +95,7 @@ struct AppHost {
 impl app_binding::Service for AppHost {
     fn locale(&self, _ctx: &mut HostCtx<'_>) -> JsResult<Encoded<String>> {
         cx::read(cx::Dep::Locale);
-        Ok(opencode_i18n::locale().id().to_owned().into())
+        Ok(dak_i18n::locale().id().to_owned().into())
     }
 
     fn arg(&self, _ctx: &mut HostCtx<'_>, name: String) -> JsResult<Option<String>> {
@@ -234,7 +234,7 @@ const OFFSET_CACHE_CAP: usize = 1024;
 fn current_now_ms() -> i64 {
     cx::with_app(|app| (!app.live()).then(|| *app.now_ms))
         .flatten()
-        .unwrap_or_else(opencode_platform::wall_ms)
+        .unwrap_or_else(dak_platform::wall_ms)
 }
 
 /// Local UTC offset (seconds east of UTC) at `ms`, cached per UTC minute `ms.div_euclid(60_000)`
@@ -275,7 +275,7 @@ fn open_confined_path(plugin_id: &str, raw_path: &str) -> bool {
         }
     }
     for root in &roots {
-        let Ok((canon_root, target)) = opencode_plugin_runtime::watcher::confine_path(root, trimmed, false) else {
+        let Ok((canon_root, target)) = dak_plugin_runtime::watcher::confine_path(root, trimmed, false) else {
             continue;
         };
         let Ok(canon) = std::fs::canonicalize(&target) else {
@@ -284,7 +284,7 @@ fn open_confined_path(plugin_id: &str, raw_path: &str) -> bool {
         if !canon.starts_with(&canon_root) {
             continue;
         }
-        return opencode_plugin_runtime::open_path::open_local_path(&canon);
+        return dak_plugin_runtime::open_path::open_local_path(&canon);
     }
     false
 }

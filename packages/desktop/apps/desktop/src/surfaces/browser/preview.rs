@@ -25,8 +25,8 @@ use browser_pane::policy::preview::{
 };
 use browser_pane::protocol::RemoteScope;
 use browser_pane::{EngineStatus, PreviewSpec};
-use opencode_kit::client::PreviewAbort;
-use opencode_servers::ServerKey;
+use dak_kit::client::PreviewAbort;
+use dak_servers::ServerKey;
 
 use super::PLUGIN;
 use crate::App;
@@ -37,7 +37,7 @@ use crate::panels::{SessionPane, panel_key};
 /// concurrent-fetch counter.
 pub(crate) struct PreviewTabBinding {
     pub server_key: ServerKey,
-    pub server: opencode_kit::client::Server,
+    pub server: dak_kit::client::Server,
     pub generation: u64,
     pub alive: Arc<AtomicBool>,
     pub abort: PreviewAbort,
@@ -69,7 +69,7 @@ impl App {
 
     /// Resolves `(ServerKey, Server)` for `sid` using `App::browser_server_for_session`'s
     /// active-first precedence (never substituting `active` for a known parked-only session).
-    pub(crate) fn preview_server_for(&self, sid: Option<&str>) -> Option<(ServerKey, opencode_kit::client::Server)> {
+    pub(crate) fn preview_server_for(&self, sid: Option<&str>) -> Option<(ServerKey, dak_kit::client::Server)> {
         self.preview_server_for_owner(None, sid)
     }
 
@@ -79,7 +79,7 @@ impl App {
         &self,
         owner: Option<&ServerKey>,
         sid: Option<&str>,
-    ) -> Option<(ServerKey, opencode_kit::client::Server)> {
+    ) -> Option<(ServerKey, dak_kit::client::Server)> {
         let key = owner.cloned().unwrap_or_else(|| self.browser_server_for_session(sid));
         crate::servers::runtime::live_server_for_key(self, &key).map(|srv| (key, srv))
     }
@@ -349,11 +349,11 @@ impl App {
     /// (features/files/src/data.rs), even on the local sidecar. Never add their parent
     /// to the browser's roots or let a pasted URL or a tool request mint this grant.
     pub(crate) fn outside_html_preview(&self, sid: &str, path: &str) -> Option<(String, PreviewSpec)> {
-        let root = opencode_kit::path::parent(path);
-        let document = opencode_kit::path::basename(path);
+        let root = dak_kit::path::parent(path);
+        let document = dak_kit::path::basename(path);
         let windows = root_is_windows(root);
         if !self.opens_as_page(path)
-            || !opencode_kit::path::is_absolute(path)
+            || !dak_kit::path::is_absolute(path)
             || browser_pane::policy::is_unc_or_device_path_for(path, windows)
             || !preview_path_valid(document, windows)
             || !preview_allowed(root, document, document, true, None)

@@ -4,11 +4,11 @@
 //! available free models (if any) above a card grid of popular providers (OpenCode, OpenAI,
 //! Anthropic, Google, GitHub Copilot) and a link to view all providers in the Connect dialog.
 
-use opencode_i18n::t;
-use opencode_kit::model::Model;
-use opencode_ui::dialog::DialogSize;
-use opencode_ui::focus::FocusExt;
-use opencode_ui::palette::{Elevate as _, Pal};
+use dak_i18n::t;
+use dak_kit::model::Model;
+use dak_ui::dialog::DialogSize;
+use dak_ui::focus::FocusExt;
+use dak_ui::palette::{Elevate as _, Pal};
 use rune::{
     Color, Cx, El, Key, KeyEvent, Spring, TextStyle, Transition, Tx, col, el, icon, row, spacer,
     text,
@@ -434,7 +434,7 @@ pub fn dialog<H: ConnectHost + 'static>(s: &H, p: &Pal, win: [f32; 2]) -> Vec<El
     };
     let more_btn = |btn: El| btn.on_press(|s: &mut H, tx: &mut Tx| crate::open(s, None, false, tx));
     let scroll = |outer: El, inner: El| {
-        opencode_ui::scroller::scroller("unpaid-models-scroll").build::<H>(p, outer, inner)
+        dak_ui::scroller::scroller("unpaid-models-scroll").build::<H>(p, outer, inner)
     };
     let modal = |surface: El| surface.modal_tx(true, |s: &mut H, tx: &mut Tx| close(s, tx));
     dialog_inner(

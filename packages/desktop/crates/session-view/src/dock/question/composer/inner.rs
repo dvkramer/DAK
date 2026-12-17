@@ -151,9 +151,9 @@ pub(super) fn body_card_layout(
 #[inline(never)]
 pub(super) fn problem_alert(p: &Pal, err: Problem) -> El {
     let msg = match err {
-        Problem::Required => opencode_i18n::t!("session.question.problem.required").to_owned(),
-        Problem::Min(n) => opencode_i18n::plural!("session.question.problem.min", n),
-        Problem::Max(n) => opencode_i18n::plural!("session.question.problem.max", n),
+        Problem::Required => dak_i18n::t!("session.question.problem.required").to_owned(),
+        Problem::Min(n) => dak_i18n::plural!("session.question.problem.min", n),
+        Problem::Max(n) => dak_i18n::plural!("session.question.problem.max", n),
     };
     text(msg)
         .key("q-problem")
@@ -228,9 +228,9 @@ pub(super) fn input_wrap_el(input: El, n: usize, mark_shown: bool, reduced: bool
 #[inline(never)]
 pub(super) fn advance_button_face(p: &Pal, last: bool, live: bool) -> El {
     let advance_label = if last {
-        opencode_i18n::t!("ui.promptInput.send")
+        dak_i18n::t!("ui.promptInput.send")
     } else {
-        opencode_i18n::t!("ui.common.next")
+        dak_i18n::t!("ui.common.next")
     };
     let b = button(
         p,
@@ -369,7 +369,7 @@ pub(super) fn classify_option_key(
     if !focus_in_options(focused) {
         return OptionKeyAction::Pass;
     }
-    let forward_jump = if opencode_i18n::direction() == opencode_i18n::Direction::Rtl {
+    let forward_jump = if dak_i18n::direction() == dak_i18n::Direction::Rtl {
         ev.key == Key::Left
     } else {
         ev.key == Key::Right

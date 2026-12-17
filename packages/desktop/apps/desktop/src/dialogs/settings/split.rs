@@ -8,15 +8,15 @@
 
 use std::collections::VecDeque;
 
-use opencode_feature_settings::{
+use dak_feature_settings::{
     AboutInfo, OVERLAY_ID, SettingsJob, apply_reply, back_to_app, close_settings, execute_request,
     open_settings_at, open_settings_on_server_tx, page, pages, search, settings_key,
     toggle_settings,
 };
-use opencode_i18n::t;
-use opencode_kernel::{AppOverlays, Slot};
-use opencode_kit::integration::McpServer;
-use opencode_kit::servers::ServerKey;
+use dak_i18n::t;
+use dak_kernel::{AppOverlays, Slot};
+use dak_kit::integration::McpServer;
+use dak_kit::servers::ServerKey;
 use rune::lazy::{LazyError, LazyView};
 use rune::split::{SplitError, SplitSlot, slot};
 use rune::{Cx, El, Key, KeyEvent, Tx, Waker, col, el, row, text};

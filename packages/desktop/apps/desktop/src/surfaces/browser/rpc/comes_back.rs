@@ -6,9 +6,9 @@ mod candidates;
 
 use std::collections::BTreeMap;
 
-use opencode_kit::browser_rpc::{AttachEffect, AttachEvent, AttachMachine, AttachState, BlockReason};
-use opencode_kit::model::BrowserGrant;
-use opencode_kit::servers::ServerKey;
+use dak_kit::browser_rpc::{AttachEffect, AttachEvent, AttachMachine, AttachState, BlockReason};
+use dak_kit::model::BrowserGrant;
+use dak_kit::servers::ServerKey;
 use rune::Tracked;
 use rune::time::Instant;
 use rustc_hash::FxHashSet;
@@ -329,7 +329,7 @@ pub fn on_location_shutdown(app: &mut App, server_key: &ServerKey, directory: &s
     if directory.is_empty() {
         return;
     }
-    let dir_key = opencode_servers::home::same_directory_key(directory);
+    let dir_key = dak_servers::home::same_directory_key(directory);
     let routed = match &*app.route {
         crate::Route::Session { server, id } if server == server_key => Some(id.as_str()),
         _ => None,
@@ -349,7 +349,7 @@ pub fn on_location_shutdown(app: &mut App, server_key: &ServerKey, directory: &s
                     || super::reconcile::parked_session_busy(app, server_key, sid)
             };
             k == server_key
-                && opencode_servers::home::same_directory_key(&att.location.directory) == dir_key
+                && dak_servers::home::same_directory_key(&att.location.directory) == dir_key
                 && routed != Some(sid.as_str())
                 && !busy
                 && !has_active_work(att)

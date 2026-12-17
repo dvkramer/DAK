@@ -21,8 +21,8 @@
 
 use std::borrow::Cow;
 
-use opencode_kit::json::lenient::{KeyStr, LenientStr, LenientU64, drain_seq, lenient_arms, map_visitor, seq_visitor};
-use opencode_kit::model::ModelRef;
+use dak_kit::json::lenient::{KeyStr, LenientStr, LenientU64, drain_seq, lenient_arms, map_visitor, seq_visitor};
+use dak_kit::model::ModelRef;
 use serde::de::{Deserializer, IgnoredAny, MapAccess, SeqAccess, Visitor};
 use serde_json::{Value, json, value::RawValue};
 
@@ -208,7 +208,7 @@ pub(crate) fn save(s: &App) {
     // Prioritize the active pick, what a new session would start with, and recent picks before
     // other tabs so their base/speed pairs are not crowded out, reserving each pair atomically
     // against `MODELS` so a base model is never queued without its speed variant.
-    let mut wanted: Vec<&opencode_kit::model::Model> = Vec::with_capacity(MODELS);
+    let mut wanted: Vec<&dak_kit::model::Model> = Vec::with_capacity(MODELS);
     let mut want = |m: ModelRef| {
         if m.id.is_empty() {
             return;
@@ -263,7 +263,7 @@ pub(crate) fn save(s: &App) {
         .cloned()
         .map(|m| pickers.with_remembered_speed(m))
         .for_each(&mut want);
-    let paid = |m: &opencode_kit::model::Model| catalog.paid.contains(&m.key);
+    let paid = |m: &dak_kit::model::Model| catalog.paid.contains(&m.key);
     let models: Vec<Value> = wanted
         .into_iter()
         .map(|m| {

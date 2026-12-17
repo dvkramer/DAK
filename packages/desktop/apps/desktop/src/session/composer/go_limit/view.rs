@@ -1,10 +1,10 @@
 //! View rendering for the OpenCode Go usage-limit & subscription-standing composer tray.
 
-use opencode_i18n::t;
-use opencode_kit::model::{GoActionKind, GoProduct, GoWindow};
-use opencode_ui::focus::FocusExt;
-use opencode_ui::palette::Pal;
-use opencode_ui::style::{UI, UI_MED, dock_w};
+use dak_i18n::t;
+use dak_kit::model::{GoActionKind, GoProduct, GoWindow};
+use dak_ui::focus::FocusExt;
+use dak_ui::palette::Pal;
+use dak_ui::style::{UI, UI_MED, dock_w};
 use rune::{El, LocalTime, Span, Tx, col, icon, row, text};
 use rune_theme_opencode::icons as ic;
 use session_view::composer::submit_surface;
@@ -226,7 +226,7 @@ pub(crate) fn tray(s: &App, p: &Pal, session_id: &str) -> Option<El> {
                 .key("session-go-limit-message")
                 .grow(1.0)
                 .shrink()
-                .min_w(WRAP_MIN_W.min((opencode_ui::style::content_w() - 18.0).max(0.0)))
+                .min_w(WRAP_MIN_W.min((dak_ui::style::content_w() - 18.0).max(0.0)))
                 .child(text(title.clone()).key("title").font(UI_MED.features("\"tnum\"")).color(p.text).wrap().w_full())
                 .children(detail.as_ref().map(|d| {
                     text(d.clone()).key("body").font(UI.features("\"tnum\"")).color(p.muted).wrap().w_full()

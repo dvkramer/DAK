@@ -48,8 +48,8 @@ pub fn sync_shown(s: &App) {
         w.shown_stamp = stamp;
         w.shown.clear();
         w.servers.clear();
-        let push_server = |servers: &mut Vec<opencode_kit::servers::ServerKey>,
-                           srv: &opencode_kit::servers::ServerKey| {
+        let push_server = |servers: &mut Vec<dak_kit::servers::ServerKey>,
+                           srv: &dak_kit::servers::ServerKey| {
             if !servers
                 .iter()
                 .any(|k| crate::servers::runtime::same_peer_key(k, srv))
@@ -115,7 +115,7 @@ pub fn any_other_window_unreported(exclude_id: &str) -> bool {
 #[inline]
 pub fn other_windows_shown(
     _exclude_id: &str,
-    _server: &opencode_kit::servers::ServerKey,
+    _server: &dak_kit::servers::ServerKey,
 ) -> Vec<String> {
     Vec::new()
 }
@@ -124,7 +124,7 @@ pub fn other_windows_shown(
 #[cfg(not(target_arch = "wasm32"))]
 pub fn other_windows_shown(
     exclude_id: &str,
-    server: &opencode_kit::servers::ServerKey,
+    server: &dak_kit::servers::ServerKey,
 ) -> Vec<String> {
     OPEN.with(|o| {
         o.borrow()
@@ -146,7 +146,7 @@ pub fn other_windows_shown(
 #[inline]
 pub(crate) fn other_windows_use_server(
     _exclude_id: &str,
-    _server: &opencode_kit::servers::ServerKey,
+    _server: &dak_kit::servers::ServerKey,
 ) -> bool {
     false
 }
@@ -156,7 +156,7 @@ pub(crate) fn other_windows_use_server(
 #[cfg(not(target_arch = "wasm32"))]
 pub(crate) fn other_windows_use_server(
     exclude_id: &str,
-    server: &opencode_kit::servers::ServerKey,
+    server: &dak_kit::servers::ServerKey,
 ) -> bool {
     OPEN.with(|o| {
         o.borrow().iter().any(|w| {
@@ -195,13 +195,13 @@ pub(crate) fn other_windows_all_shown(exclude_id: &str) -> Vec<String> {
 /// Every server key whose tab or active route in any live window currently shows `session`.
 #[cfg(target_arch = "wasm32")]
 #[inline]
-pub(crate) fn session_shown_servers(_session: &str) -> Vec<opencode_kit::servers::ServerKey> {
+pub(crate) fn session_shown_servers(_session: &str) -> Vec<dak_kit::servers::ServerKey> {
     Vec::new()
 }
 
 /// Every server key whose tab or active route in any live window currently shows `session`.
 #[cfg(not(target_arch = "wasm32"))]
-pub(crate) fn session_shown_servers(session: &str) -> Vec<opencode_kit::servers::ServerKey> {
+pub(crate) fn session_shown_servers(session: &str) -> Vec<dak_kit::servers::ServerKey> {
     OPEN.with(|o| {
         o.borrow()
             .iter()
@@ -218,7 +218,7 @@ pub(crate) fn session_shown_servers(session: &str) -> Vec<opencode_kit::servers:
 #[inline]
 pub(crate) fn other_windows_all_shown_scoped(
     _exclude_id: &str,
-) -> Vec<(opencode_kit::servers::ServerKey, String)> {
+) -> Vec<(dak_kit::servers::ServerKey, String)> {
     Vec::new()
 }
 
@@ -226,7 +226,7 @@ pub(crate) fn other_windows_all_shown_scoped(
 #[cfg(not(target_arch = "wasm32"))]
 pub(crate) fn other_windows_all_shown_scoped(
     exclude_id: &str,
-) -> Vec<(opencode_kit::servers::ServerKey, String)> {
+) -> Vec<(dak_kit::servers::ServerKey, String)> {
     OPEN.with(|o| {
         o.borrow()
             .iter()

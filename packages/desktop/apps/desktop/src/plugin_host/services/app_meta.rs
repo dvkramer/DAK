@@ -1,5 +1,5 @@
 //! Host-level metadata and state for Contract 1.15 `App` & `Workspace` features:
-//! - Window visibility state machine (`App.VisibilityChanged`) stored in an `opencode_kernel::Slot`
+//! - Window visibility state machine (`App.VisibilityChanged`) stored in an `dak_kernel::Slot`
 //! - Memoized per-plugin `PluginDataDir` (`<data>/plugin-data/<id>`) and random-suffixed `0700` `TempDir`
 //! - Cached `App:PluginOptions()` from `/api/config` + local `opencode.json` / `opencode.jsonc`
 //! - `App:SetBadge(count?)` keyed per `(half_token, vm)` feeding `windows::taskbar`
@@ -14,7 +14,7 @@ use std::rc::Rc;
 use std::path::PathBuf;
 use std::sync::{Mutex, OnceLock};
 
-use opencode_kernel::Slot;
+use dak_kernel::Slot;
 #[cfg(not(target_arch = "wasm32"))]
 use rustc_hash::FxHashMap;
 use serde_json::{Map, Value};
@@ -134,7 +134,7 @@ fn process_temp_root() -> Option<&'static PathBuf> {
                 suffix.push(char::from(HEX[usize::from(b >> 4)]));
                 suffix.push(char::from(HEX[usize::from(b & 0x0f)]));
             }
-            let dir = std::env::temp_dir().join(format!("opencode-plugin-{}-{suffix}", std::process::id()));
+            let dir = std::env::temp_dir().join(format!("dak-plugin-{}-{suffix}", std::process::id()));
             create_dir_private(&dir).ok()?;
             Some(dir)
         })

@@ -7,7 +7,7 @@ pub use markdown::markdown_view;
 pub(crate) use markdown::markdown_view_find_in;
 pub(super) use markdown::markdown_view_top;
 
-use opencode_kit::model::{self, InboxItem, Message, Part, Transcript};
+use dak_kit::model::{self, InboxItem, Message, Part, Transcript};
 use rune::{Color, El, TextHighlight, TextStyle, Tx, row, text};
 
 use crate::TimelineHost;
@@ -81,7 +81,7 @@ fn copy_prompt_button<S: TimelineHost>(s: &S, p: &Pal, id: &str, body: &str) -> 
     let copy_key = copy_key(id);
     let copied = body.to_owned();
     let glyph = crate::copied::glyph(s, &copy_key, COPY_GLYPH, p.icon_muted);
-    user_action_button(p, format!("copy-{id}"), opencode_i18n::t!("ui.message.copyMessage"))
+    user_action_button(p, format!("copy-{id}"), dak_i18n::t!("ui.message.copyMessage"))
         .on_press(move |s: &mut S, tx: &mut Tx| {
             tx.copy(copied.clone());
             crate::copied::mark_copied(s, copy_key.clone(), tx);

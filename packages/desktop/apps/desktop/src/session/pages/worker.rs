@@ -8,7 +8,7 @@ use std::sync::Arc;
 use std::sync::mpsc::Sender;
 use std::time::Duration;
 
-use opencode_kit::model::{Transcript, WireMessagePage};
+use dak_kit::model::{Transcript, WireMessagePage};
 use rune::Waker;
 use rune::time::Instant;
 
@@ -352,11 +352,11 @@ pub(super) fn read(q: &Shared, fetch: &Fetch, out: &Sender<DeliveredPage>, wake:
                     }
                 }
                 match &error.kind {
-                    opencode_kit::wire_error::WireKind::TooLarge { limit: cap, length } => {
+                    dak_kit::wire_error::WireKind::TooLarge { limit: cap, length } => {
                         if !job.one && effective_limit > 1 { effective_limit = shrink_limit(effective_limit, *cap, *length); continue; }
                         if explicit_open && !single_large { single_large = true; continue; }
                     }
-                    opencode_kit::wire_error::WireKind::PartialOutput { .. } if !job.one && effective_limit > 1 => {
+                    dak_kit::wire_error::WireKind::PartialOutput { .. } if !job.one && effective_limit > 1 => {
                         effective_limit = (effective_limit / 2).max(1);
                         continue;
                     }

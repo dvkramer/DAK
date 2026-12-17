@@ -3,7 +3,7 @@
 
 use std::hash::{DefaultHasher, Hash, Hasher};
 
-use opencode_kit::model::Message;
+use dak_kit::model::Message;
 use rune::{El, col, el, row};
 
 use super::super::blocks::with_key;
@@ -42,7 +42,7 @@ pub(super) fn group_trigger_face(p: &Pal, words_text: String, open: bool, animat
         trigger = trigger
             .animate_layout()
             .animated_changes()
-            .motion(opencode_ui::roll::SLIDE);
+            .motion(dak_ui::roll::SLIDE);
     }
     trigger
 }

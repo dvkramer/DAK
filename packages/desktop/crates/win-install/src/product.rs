@@ -8,11 +8,11 @@ use rune_update::win_install::ProductSpec;
 use rune_update::win_install::folder_of;
 
 /// The app's executable in the install root.
-pub const EXE: &str = "opencode-desktop.exe";
+pub const EXE: &str = "dak-desktop.exe";
 /// The app's packaged library beside [`EXE`] (`apps/desktop-thin` + `apps/desktop-library`).
-pub const DLL: &str = "opencode-desktop.dll";
+pub const DLL: &str = "dak-desktop.dll";
 /// Display publisher name shown in Apps & features and PE `CompanyName`.
-pub const PUBLISHER: &str = "OpenCode";
+pub const PUBLISHER: &str = "DAK";
 pub const HOMEPAGE: &str = "https://opencode.ai";
 /// The official scheme and channel app IDs from `packages/desktop/electron-builder.config.ts`.
 pub const DAK_SCHEME: &str = "opencode";
@@ -38,9 +38,9 @@ pub fn side_by_side(channel: Option<&str>) -> Option<&'static str> {
 /// The name a build of `channel` shows when its title isn't set.
 pub fn default_name(channel: Option<&str>) -> &'static str {
     match side_by_side(channel) {
-        Some("stable") => "OpenCode",
-        Some(_) => "OpenCode (Rune) Beta",
-        None => "OpenCode Dev",
+        Some("stable") => "DAK",
+        Some(_) => "DAK Beta",
+        None => "DAK Dev",
     }
 }
 

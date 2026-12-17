@@ -1,15 +1,15 @@
-//! Desktop host adapter for `opencode-feature-mentions` (`features/mentions`).
+//! Desktop host adapter for `dak-feature-mentions` (`features/mentions`).
 
-pub use opencode_feature_mentions::*;
+pub use dak_feature_mentions::*;
 
 use std::borrow::Cow;
 #[cfg(feature = "perf-monitor")]
 use std::collections::HashSet;
 
-use opencode_kernel::{Feature, KernelBuilder, Slot};
-use opencode_kit::client::{Request, Server};
-use opencode_kit::mention::UserMention;
-use opencode_kit::model::SessionInfo;
+use dak_kernel::{Feature, KernelBuilder, Slot};
+use dak_kit::client::{Request, Server};
+use dak_kit::mention::UserMention;
+use dak_kit::model::SessionInfo;
 use rune::{KeyEvent, PointerPress, TextEdit, Tx};
 use session_view::session_chips::SessionRef;
 
@@ -41,7 +41,7 @@ pub(crate) fn estimated_bytes(
 
 /// Drops cached mentions and session-ref lookups belonging to `key` (or an equivalent peer)
 /// without bumping `Tracked` slots when nothing for `key` is stored.
-pub(crate) fn forget_server(app: &mut App, key: &opencode_kit::servers::ServerKey) {
+pub(crate) fn forget_server(app: &mut App, key: &dak_kit::servers::ServerKey) {
     let same = crate::servers::runtime::same_peer_key;
     if app.kernel.slots.try_untracked(&MENTIONS).is_some_and(|m| m.has_server(key, same)) {
         app.kernel.slots.get_mut(&MENTIONS).forget_server(key, same);
@@ -110,11 +110,11 @@ impl MentionsHost for App {
         &mut self.composer
     }
 
-    fn server_key(&self) -> opencode_kit::servers::ServerKey {
+    fn server_key(&self) -> dak_kit::servers::ServerKey {
         crate::servers::runtime::active(self).clone()
     }
 
-    fn same_peer_key(&self, a: &opencode_kit::servers::ServerKey, b: &opencode_kit::servers::ServerKey) -> bool {
+    fn same_peer_key(&self, a: &dak_kit::servers::ServerKey, b: &dak_kit::servers::ServerKey) -> bool {
         crate::servers::runtime::same_peer_key(a, b)
     }
 
@@ -125,7 +125,7 @@ impl MentionsHost for App {
     fn directory_home(&self, directory: &str) -> String {
         crate::servers::health::home(crate::servers::runtime::active(self))
             .filter(|home| !home.is_empty())
-            .unwrap_or_else(|| opencode_kit::path::infer_home(directory))
+            .unwrap_or_else(|| dak_kit::path::infer_home(directory))
     }
 
     fn session_info(&self, id: &str) -> Option<&SessionInfo> {
@@ -261,7 +261,7 @@ impl MentionsHost for App {
                 .filter(|img| img.error().is_none())
                 .map(|img| img.pixels().clone());
             out.push(AttachedItem {
-                id: opencode_kit::prompt::inline_attachment_key(f),
+                id: dak_kit::prompt::inline_attachment_key(f),
                 filename: f.name.clone(),
                 detail: String::new(),
                 mime: f.mime.clone(),
@@ -270,7 +270,7 @@ impl MentionsHost for App {
         }
         for p in &attach.paths {
             out.push(AttachedItem {
-                id: opencode_kit::prompt::path_attachment_key(&p.path),
+                id: dak_kit::prompt::path_attachment_key(&p.path),
                 filename: p.name.clone(),
                 detail: p.path.clone(),
                 mime: p.mime.clone(),
@@ -327,7 +327,7 @@ impl App {
     /// non-draft `(server, id)` tab's non-empty directory.
     pub(crate) fn route_session_dir(
         &self,
-        server: &opencode_kit::servers::ServerKey,
+        server: &dak_kit::servers::ServerKey,
         id: &str,
     ) -> Option<&str> {
         (!self.live()
@@ -448,7 +448,7 @@ impl Feature<App> for MentionsFeature {
             .register_slot(&MENTIONS)
             .register_slot(&SESSION_REFS);
         builder.register_overlay(
-            opencode_kernel::OverlayRegistration::<App>::new("overlay.mentions")
+            dak_kernel::OverlayRegistration::<App>::new("overlay.mentions")
                 .with_render(crate::overlays::layer::SURFACE_POPOVER, |s, cx| {
                     let p = &crate::palette::pal(s.dark(cx));
                     view(s, p, cx).into_iter().collect()
@@ -468,7 +468,7 @@ mod chip_stories {
     //! as plain text and in inline code, one the server doesn't have, and the same id in a code
     //! block. The known ids read as the session's title; the rest stay as written. R replays.
 
-    use opencode_kit::model::Message;
+    use dak_kit::model::Message;
     use rune::Play;
 
     use crate::App;

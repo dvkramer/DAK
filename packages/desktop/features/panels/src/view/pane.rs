@@ -4,7 +4,7 @@ use std::collections::hash_map::DefaultHasher;
 use std::hash::{Hash, Hasher};
 
 use rune::{Color, El, col, el, text};
-use opencode_ui::palette::Pal;
+use dak_ui::palette::Pal;
 
 use crate::host::PanelsHost;
 use crate::keys::closing_side_entry;
@@ -291,8 +291,8 @@ fn compute_bar_hash(
     (
         (
             (p.theme, p.generation, p.dark),
-            opencode_i18n::locale().id(),
-            opencode_ui::keymap::overrides::version(),
+            dak_i18n::locale().id(),
+            dak_ui::keymap::overrides::version(),
             pane as u8,
             session_id,
             pane_w.to_bits(),
@@ -411,7 +411,7 @@ fn empty_pane_view(p: &Pal) -> El {
         .child(mark)
         // Desktop's line box measures 25.2 (14 at 1.8).
         .child(
-            text(opencode_i18n::t!("session.files.selectToOpen"))
+            text(dak_i18n::t!("session.files.selectToOpen"))
                 .font(rune::TextStyle::new(14.0, 400.0).lh(25.2))
                 .color(p.v1_text_weak)
                 .wrap()

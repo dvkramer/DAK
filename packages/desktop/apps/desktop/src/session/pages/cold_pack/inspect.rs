@@ -5,7 +5,7 @@
 
 use std::collections::HashSet;
 
-use opencode_kit::model::{JobKind, Message, Part, SessionInfo, ToolPart, Transcript};
+use dak_kit::model::{JobKind, Message, Part, SessionInfo, ToolPart, Transcript};
 use rune::Tracked;
 use rune::time::Instant;
 

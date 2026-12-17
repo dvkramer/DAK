@@ -264,7 +264,7 @@ fn compact_progress_glyphs(p: &Pal) -> (El, El) {
 fn compact_progress_row(p: &Pal, tab: usize, total: usize, show_counter: bool, prev: El, next: El) -> El {
     let counter = show_counter.then(|| {
         row().key("q-progress-count").min_w(compact_counter_w(total)).h(20.0).center()
-            .help(opencode_i18n::t!("session.question.progress", current = tab + 1, total = total)).help_above()
+            .help(dak_i18n::t!("session.question.progress", current = tab + 1, total = total)).help_above()
             .child(rune::el::text_fmt(format_args!("{} / {}", tab + 1, total)).dir(rune::Direction::Ltr).font(COUNTER).color(p.muted))
     });
     row().key("q-progress").gap(2.0).center_y().hit().child(prev).children(counter).child(next)
@@ -272,7 +272,7 @@ fn compact_progress_row(p: &Pal, tab: usize, total: usize, show_counter: bool, p
 
 #[inline(never)]
 fn dash_segment_face(p: &Pal, i: usize, color: Color, live: bool) -> El {
-    let seg = el().key(format!("q-seg-{i}")).role("button").label(opencode_i18n::t!("ui.tool.questions.numbered", number = i + 1))
+    let seg = el().key(format!("q-seg-{i}")).role("button").label(dak_i18n::t!("ui.tool.questions.numbered", number = i + 1))
         .size(20.0, 20.0).radius(4.0).focus_inset(p).center().child(el().key("bar").size(14.0, 2.0).fill(color));
     if live { seg.hover(p.hover) } else { seg.disabled(true).focusable(false).hit().cursor(rune::Cursor::NotAllowed) }
 }
@@ -281,8 +281,8 @@ pub(super) fn progress<S: DockHost>(s: &S, p: &Pal, f: &Form, tab: usize, live: 
     let total = f.fields.len();
     if let ProgressMode::Compact { show_counter } = mode {
         let (prev_glyph, next_glyph) = compact_progress_glyphs(p);
-        let prev = progress_step_btn::<S>(p, "q-progress-prev", opencode_i18n::t!("rune.question.previous"), Some(crate::keymap::Bind::QuestionBack.keycaps()), prev_glyph, (live && tab > 0).then(|| tab - 1));
-        let next = progress_step_btn::<S>(p, "q-progress-next", opencode_i18n::t!("rune.question.next"), None, next_glyph, (live && tab + 1 < total).then(|| tab + 1));
+        let prev = progress_step_btn::<S>(p, "q-progress-prev", dak_i18n::t!("rune.question.previous"), Some(crate::keymap::Bind::QuestionBack.keycaps()), prev_glyph, (live && tab > 0).then(|| tab - 1));
+        let next = progress_step_btn::<S>(p, "q-progress-next", dak_i18n::t!("rune.question.next"), None, next_glyph, (live && tab + 1 < total).then(|| tab + 1));
         return compact_progress_row(p, tab, total, show_counter, prev, next);
     }
     row().key("q-progress").gap(2.0).center_y().children((0..total).map(|i| {

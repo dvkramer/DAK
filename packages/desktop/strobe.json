@@ -9,9 +9,9 @@
     "opencode-rune": {
       "kind": "native",
       "exe": {
-        "windows": "./target/release/opencode-desktop.exe",
-        "macos": "./target/release/opencode-desktop",
-        "linux": "./target/release/opencode-desktop"
+        "windows": "./target/release/dak-desktop.exe",
+        "macos": "./target/release/dak-desktop",
+        "linux": "./target/release/dak-desktop"
       },
       "env": {
         "RUNE_DIRS_ROOT": "{home}",

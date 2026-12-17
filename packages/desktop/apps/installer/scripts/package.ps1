@@ -1,6 +1,6 @@
 # Builds OpenCode (Rune)'s Windows artifacts into -Out:
 #
-#   OpenCode-Rune-<version>-windows-<arch>.tar.zst    the install folder (opencode-desktop.exe, opencode-desktop.dll,
+#   OpenCode-Rune-<version>-windows-<arch>.tar.zst    the install folder (dak-desktop.exe, dak-desktop.dll,
 #                                                     i18n/ non-English locales, the toasts' icon, the licences), the updater's windows-<arch>-zst target
 #   OpenCode-Rune-<version>-windows-<arch>.zip        legacy DEFLATE zip of the same folder (windows-<arch> target)
 #   OpenCode-Rune-<version>-windows-<arch>-setup.exe  the setup, with the .tar.zst payload embedded
@@ -23,16 +23,16 @@
 #   -PgoProfile <path> / DAK_RUNE_PGO_PROFILE (and optional -PgoStamp / DAK_RUNE_PGO_STAMP)
 #       Applies an explicit local candidate `.profdata` without modifying `apps/desktop/pgo/`.
 #   -PgoTrain dll|one-file (or DAK_RUNE_PGO_TRAIN_LAYOUT=dll with DAK_RUNE_PGO_GENERATE=1)
-#       `dll`: instruments only `opencode-desktop-library` (`opencode-desktop.dll`) while keeping
-#       `opencode-desktop-thin` (`opencode-desktop.exe`) uninstrumented, matching the shipped layout.
-#       `one-file`: retains the existing standalone `opencode-desktop.exe` training mode.
+#       `dll`: instruments only `dak-desktop-library` (`dak-desktop.dll`) while keeping
+#       `dak-desktop-thin` (`dak-desktop.exe`) uninstrumented, matching the shipped layout.
+#       `one-file`: retains the existing standalone `dak-desktop.exe` training mode.
 #       Never distribute or install training artifacts.
 #   -StageOnly
 #       Leaves the staged install folder in `<Out>\stage` and skips creating `.zip`, `.tar.zst`,
 #       and `setup.exe` (intended for local training or local A/B runs).
 #
 # Environment, as the macOS build reads it (every artifact of a build gets the same):
-#   DAK_RUNE_VERSION, DAK_RUNE_BUILD_CHANNEL   required; `opencode-desktop --version` must report them
+#   DAK_RUNE_VERSION, DAK_RUNE_BUILD_CHANNEL   required; `dak-desktop --version` must report them
 #   DAK_RUNE_WINDOW_TITLE                           default "OpenCode" on stable, "OpenCode Dev" on dev/other
 #   DAK_RUNE_BUNDLE_ID                              default "ai.opencode.desktop" on stable, "ai.opencode.desktop.dev" on dev, "ai.opencode.desktop.local" on other
 #   DAK_RUNE_URL_SCHEME                             default "opencode" on stable/dev, "opencode-local" on other
@@ -76,7 +76,7 @@ $profileDir = switch ($Profile) { 'release' { 'release' } 'release-thin' { 'rele
 [string[]]$profileFlags = @(switch ($Profile) { 'release' { '--release' } 'release-thin' { '--profile', 'release-thin' } default { } })
 $bin = Join-Path $target $profileDir
 [string[]]$flags = $profileFlags + @(if ($cross) { '--target', $triple })
-$stem = "OpenCode-Rune-$version-windows-$Arch"
+$stem = "DAK-$version-windows-$Arch"
 New-Item -ItemType Directory -Force $Out | Out-Null
 $Out = (Resolve-Path $Out).Path
 
@@ -114,8 +114,8 @@ if ($Payload) {
         Write-Warning 'Building an instrumented PGO training artifact: use for training only, never distribute or install.'
     }
 
-    # Externalize non-English locales into i18n/ beside opencode-desktop.exe
-    # (crates/opencode-i18n/build.rs, src/bundle.rs) so opencode-desktop.dll embeds English only
+    # Externalize non-English locales into i18n/ beside dak-desktop.exe
+    # (crates/dak-i18n/build.rs, src/bundle.rs) so dak-desktop.dll embeds English only
     # (~8 MiB removed from .rdata). Local `cargo run` leaves this unset and keeps all locales embedded.
     $prevBundleAssets = $env:DAK_RUNE_BUNDLE_ASSETS
     $env:DAK_RUNE_BUNDLE_ASSETS = '1'
@@ -127,14 +127,14 @@ if ($Payload) {
             # source (perf/README.md). Only the debug directory of the exe differs from a build without:
             # release.ps1 asks for the line tables, in a way that keeps every symbol's name.
             $symbols = $env:DAK_RUNE_SYMBOLS -eq '1' -or $env:GITHUB_HEAD_REF -match 'symbols'
-            # The shipped app is two files: a thin opencode-desktop.exe (apps/desktop-thin) that loads the
-            # app from opencode-desktop.dll beside it (apps/desktop-library: the same code, allocator and
+            # The shipped app is two files: a thin dak-desktop.exe (apps/desktop-thin) that loads the
+            # app from dak-desktop.dll beside it (apps/desktop-library: the same code, allocator and
             # profile as the one-file exe). Windows Defender checks a new exe before its first process
             # exists at 30-36 ms per MiB of the exe, and does not check a library that way
             # (apps/desktop-thin/src/main.rs has the numbers).
             #
             # For PGO training: `-PgoTrain dll` (or `DAK_RUNE_PGO_TRAIN_LAYOUT=dll`) instruments
-            # only `opencode-desktop-library` (`opencode-desktop.dll`) while building `opencode-desktop-thin`
+            # only `dak-desktop-library` (`dak-desktop.dll`) while building `dak-desktop-thin`
             # uninstrumented so training exercises the shipped DLL layout. Legacy `pgo-train/` branches
             # and `-PgoTrain one-file` retain the standalone one-file training mode; `one-file` branches
             # (or DAK_RUNE_ONE_FILE=1) keep the one-file timing build.
@@ -146,7 +146,7 @@ if ($Payload) {
             $releaseParams = @{
                 Cargo   = $Cargo
                 Target  = $triple
-                Package = if ($thin) { 'opencode-desktop-library' } else { 'opencode-desktop' }
+                Package = if ($thin) { 'dak-desktop-library' } else { 'dak-desktop' }
                 Profile = $Profile
             }
             if ($NoPgo) { $releaseParams.NoPgo = $true }
@@ -159,12 +159,12 @@ if ($Payload) {
             if ($LASTEXITCODE -ne 0) { throw 'the release build failed' }
             # Always build the thin loader cleanly without PGO instrumentation (`release.ps1` restores
             # CARGO_TARGET_<TRIPLE>_RUSTFLAGS in its finally block).
-            if ($thin) { Invoke-Cargo (@('build') + $profileFlags + @('-p', 'opencode-desktop-thin', '--target', $triple)) }
+            if ($thin) { Invoke-Cargo (@('build') + $profileFlags + @('-p', 'dak-desktop-thin', '--target', $triple)) }
             # release.ps1 always names the target, so the app is under target/<triple>/ even when native.
             $appBin = if ($cross) { $bin } else { Join-Path $target "$triple/$profileDir" }
         } else {
             $thin = $false
-            Invoke-Cargo (@('build', '-p', 'opencode-desktop') + $flags)
+            Invoke-Cargo (@('build', '-p', 'dak-desktop') + $flags)
             $appBin = $bin
         }
     } finally {
@@ -180,25 +180,25 @@ if ($Payload) {
     $stage = Join-Path $Out 'stage'
     Remove-Item -Recurse -Force $stage -ErrorAction SilentlyContinue
     New-Item -ItemType Directory $stage | Out-Null
-    $exe = Join-Path $stage 'opencode-desktop.exe'
+    $exe = Join-Path $stage 'dak-desktop.exe'
     if ($thin) {
-        Copy-Item (Join-Path $appBin 'opencode-desktop-thin.exe') $exe
-        Copy-Item (Join-Path $appBin 'opencode_desktop_app.dll') (Join-Path $stage 'opencode-desktop.dll')
+        Copy-Item (Join-Path $appBin 'dak-desktop-thin.exe') $exe
+        Copy-Item (Join-Path $appBin 'dak_desktop_app.dll') (Join-Path $stage 'dak-desktop.dll')
     } else {
-        Copy-Item (Join-Path $appBin 'opencode-desktop.exe') $exe
+        Copy-Item (Join-Path $appBin 'dak-desktop.exe') $exe
     }
-    # Every language but English: opencode-i18n's build script wrote `<id>.txt` and `<id>.spans`
-    # beside the built binary (`crates/opencode-i18n/build.rs`).
+    # Every language but English: dak-i18n's build script wrote `<id>.txt` and `<id>.spans`
+    # beside the built binary (`crates/dak-i18n/build.rs`).
     $i18nSrc = Join-Path $appBin 'i18n'
     if (-not (Test-Path -LiteralPath $i18nSrc -PathType Container)) {
         throw "no language files in $i18nSrc"
     }
     $i18nDst = Join-Path $stage 'i18n'
     Copy-Item -LiteralPath $i18nSrc -Destination $i18nDst -Recurse
-    $localeManifest = Get-Content -LiteralPath (Join-Path $root 'crates/opencode-i18n/locales/locales.json') -Raw | ConvertFrom-Json
+    $localeManifest = Get-Content -LiteralPath (Join-Path $root 'crates/dak-i18n/locales/locales.json') -Raw | ConvertFrom-Json
     $expectedIds = @($localeManifest.locales | ForEach-Object { $_.id } | Where-Object { $_ -ne 'en' })
     if ($expectedIds.Count -eq 0) {
-        throw 'crates/opencode-i18n/locales/locales.json lists no non-English locales'
+        throw 'crates/dak-i18n/locales/locales.json lists no non-English locales'
     }
     $expectedFiles = @($expectedIds | ForEach-Object { "$_.txt"; "$_.spans" } | Sort-Object -Unique)
     $unexpectedDirs = @(Get-ChildItem -LiteralPath $i18nDst -Directory | ForEach-Object Name)
@@ -235,7 +235,7 @@ if ($Payload) {
             }
             if ($smokeRaw) { Remove-Item -Recurse -Force $smokeRaw -ErrorAction SilentlyContinue }
         }
-        if ($reported -ne "opencode-rune $version ($channel)") { throw "opencode-desktop --version reported '$reported', expected 'opencode-rune $version ($channel)'" }
+        if ($reported -ne "dak $version ($channel)") { throw "dak-desktop --version reported '$reported', expected 'dak $version ($channel)'" }
     }
     if ($env:DAK_RUNE_BUNDLE_CLI -ne '0') {
         $js = if (Get-Command bun -ErrorAction SilentlyContinue) { 'bun' } elseif (Get-Command node -ErrorAction SilentlyContinue) { 'node' } else { throw 'Need bun or node on PATH to fetch bundled opencode-cli.' }
@@ -249,9 +249,9 @@ if ($Payload) {
 
     if ($StageOnly) {
         if ($isRelease -and $symbols) {
-            Copy-Item (Join-Path $appBin $(if ($thin) { 'opencode_desktop_app.pdb' } else { 'opencode_desktop.pdb' })) $Out
+            Copy-Item (Join-Path $appBin $(if ($thin) { 'dak_desktop_app.pdb' } else { 'dak_desktop.pdb' })) $Out
         }
-        $stagedFiles = @(if ($thin) { $exe, (Join-Path $stage 'opencode-desktop.dll') } else { $exe })
+        $stagedFiles = @(if ($thin) { $exe, (Join-Path $stage 'dak-desktop.dll') } else { $exe })
         foreach ($file in $stagedFiles) {
             $hash = (Get-FileHash -Algorithm SHA256 $file).Hash.ToLowerInvariant()
             '{0}  {1}  {2:N0} bytes' -f $hash, (Split-Path -Leaf $file), (Get-Item $file).Length
@@ -272,17 +272,17 @@ if ($Payload) {
     $embed = $tarZst
     Remove-Item -Recurse -Force $stage
     # The PDB keeps the name its image looks for beside itself: the library's, which holds the app.
-    if ($isRelease -and $symbols) { Copy-Item (Join-Path $appBin $(if ($thin) { 'opencode_desktop_app.pdb' } else { 'opencode_desktop.pdb' })) $Out }
+    if ($isRelease -and $symbols) { Copy-Item (Join-Path $appBin $(if ($thin) { 'dak_desktop_app.pdb' } else { 'dak_desktop.pdb' })) $Out }
 }
 
 $env:DAK_RUNE_SETUP_PAYLOAD = $embed
 try {
-    Invoke-Cargo (@('build', '-p', 'opencode-rune-setup') + $flags)
+    Invoke-Cargo (@('build', '-p', 'dak-setup') + $flags)
 } finally {
     Remove-Item Env:DAK_RUNE_SETUP_PAYLOAD
 }
 $setup = Join-Path $Out "$stem-setup.exe"
-Copy-Item (Join-Path $bin 'opencode-rune-setup.exe') $setup -Force
+Copy-Item (Join-Path $bin 'dak-setup.exe') $setup -Force
 
 foreach ($file in @(if (-not $Payload) { $zip, $tarZst }) + $setup) {
     $hash = (Get-FileHash -Algorithm SHA256 $file).Hash.ToLowerInvariant()

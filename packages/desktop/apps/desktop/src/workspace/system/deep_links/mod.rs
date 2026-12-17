@@ -211,7 +211,7 @@ impl DeepLinks {
                     effects.push(DeepLinkEffect::Open { server: q.server, dir: q.dir, prompt: q.prompt });
                 }
                 DeepLink::Session { session_id } => {
-                    if !ready(opencode_kit::servers::ServerKey::SIDECAR) {
+                    if !ready(dak_kit::servers::ServerKey::SIDECAR) {
                         later.push(DeepLink::Session { session_id });
                         continue;
                     }
@@ -373,7 +373,7 @@ fn run(s: &mut App, effects: Effects<DeepLinkEffect>, tx: &mut Tx) -> bool {
             DeepLinkEffect::Focus => {}
             DeepLinkEffect::Open { server, dir, prompt } => {
                 s.close_settings();
-                crate::servers::runtime::switch(s, &opencode_kit::servers::ServerKey::new(&server));
+                crate::servers::runtime::switch(s, &dak_kit::servers::ServerKey::new(&server));
                 let before = match &*s.route {
                     crate::Route::Session { id, .. } => Some(id.clone()),
                     _ => None,
@@ -395,7 +395,7 @@ fn run(s: &mut App, effects: Effects<DeepLinkEffect>, tx: &mut Tx) -> bool {
 /// The server a link opens on: the app's own (a folder on this machine).
 #[cfg(not(target_arch = "wasm32"))]
 fn server_of(_: &App) -> Option<ServerId> {
-    Some(opencode_kit::servers::ServerKey::SIDECAR.to_owned())
+    Some(dak_kit::servers::ServerKey::SIDECAR.to_owned())
 }
 
 /// The servers the window has a half of that can take writes, gated on restore hydration in live
@@ -438,7 +438,7 @@ mod scenes {
 
     fn open_deep_link_confirm(s: &mut App) {
         crate::scenes::open_scene(s);
-        let server = opencode_kit::servers::ServerKey::SIDECAR.to_owned();
+        let server = dak_kit::servers::ServerKey::SIDECAR.to_owned();
         let _ = s.services.deep_links.step(
             DeepLinkEvent::Received(DeepLink::Folder(Queued {
                 server: server.clone(),
@@ -459,7 +459,7 @@ mod scenes {
 
     fn open_deep_link_confirm_prompt(s: &mut App) {
         crate::scenes::open_scene(s);
-        let server = opencode_kit::servers::ServerKey::SIDECAR.to_owned();
+        let server = dak_kit::servers::ServerKey::SIDECAR.to_owned();
         let _ = s.services.deep_links.step(
             DeepLinkEvent::Received(DeepLink::Folder(Queued {
                 server,

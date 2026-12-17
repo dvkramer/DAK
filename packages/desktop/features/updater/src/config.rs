@@ -31,7 +31,7 @@ const HELPER_PREFIX: &str = "opencode-update-helper-";
 pub(crate) const GUI_EXE_NAMES: &[&str] = &[
     "OpenCode",
     "OpenCode Dev",
-    "opencode-desktop",
+    "dak-desktop",
     "opencode-dev",
     "opencode-dev-local",
     "opencode-rune",
@@ -40,8 +40,8 @@ pub(crate) const GUI_EXE_NAMES: &[&str] = &[
 pub(crate) const EXCLUDED_SIBLING_BINARIES: &[&str] = &[
     "opencode-cli",
     "opencode-pty",
-    "opencode-browser-engine",
-    "opencode-office-engine",
+    "dak-browser-engine",
+    "dak-office-engine",
 ];
 
 #[cfg(any(target_os = "macos", target_os = "linux"))]
@@ -367,7 +367,7 @@ pub(crate) fn format_raw_apply_error(err: &str) -> Option<String> {
         .or_else(|| err.strip_prefix("Failed to install update "))?;
     let (version, why) = rest.split_once(": ")?;
     Some(
-        opencode_i18n::t!(
+        dak_i18n::t!(
             "rune.updater.applyFailed",
             version = version,
             why = crate::default_plain_error(why)
@@ -387,7 +387,7 @@ pub(crate) struct OpenCodeUpdateHooks;
 
 impl UpdateHooks for OpenCodeUpdateHooks {
     fn holds_profile(&self) -> ProfileLease {
-        match opencode_storage::holds_profile() {
+        match dak_storage::holds_profile() {
             Some(true) => ProfileLease::Held,
             Some(false) => ProfileLease::NotHeld,
             None => ProfileLease::Unknown,

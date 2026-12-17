@@ -7,11 +7,11 @@ use std::collections::{HashMap, HashSet};
 use std::fmt;
 use std::sync::Arc;
 
-use opencode_kit::json::lenient::{
+use dak_kit::json::lenient::{
     Atom, KeyStr, StrictIgnored, lenient_arms, map_visitor, seq_visitor, strict_drain_map,
     strict_drain_seq,
 };
-use opencode_kit::model::{Model, ModelGroupName, ModelInputs, ModelPromotion, ModelRef, ModelSpeed};
+use dak_kit::model::{Model, ModelGroupName, ModelInputs, ModelPromotion, ModelRef, ModelSpeed};
 use serde::de::{self, Deserializer, MapAccess, SeqAccess, Visitor};
 use serde_json::Value;
 

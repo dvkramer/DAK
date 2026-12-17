@@ -2,10 +2,10 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use opencode_kit::browser_rpc::{AttachState, BlockReason, LocationRef};
-use opencode_kit::client::Server;
-use opencode_kit::model::BrowserGrant;
-use opencode_kit::servers::ServerKey;
+use dak_kit::browser_rpc::{AttachState, BlockReason, LocationRef};
+use dak_kit::client::Server;
+use dak_kit::model::BrowserGrant;
+use dak_kit::servers::ServerKey;
 
 use super::{BROWSER_RPC, BrowserRpcState, ServerRpcVerdict, WorkerMsg, live_server_clone};
 use crate::App;

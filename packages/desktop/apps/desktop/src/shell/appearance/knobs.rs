@@ -17,7 +17,7 @@ pub(crate) mod agent;
 pub use session_view::knobs::*;
 
 #[allow(unused_imports)]
-pub use opencode_feature_subagents::{CAPSULE_FILL, CAPSULE_RING};
+pub use dak_feature_subagents::{CAPSULE_FILL, CAPSULE_RING};
 
 /// The window's animation clock (Desktop's `motionGlobals.speed`): below 1 every animation runs
 /// slower. The debug bar's SPEED cell steps it through 0.5x and 0.25x.
@@ -165,7 +165,7 @@ pub(crate) struct SavedKnobs {
     cli: Vec<(&'static str, &'static str, f32)>,
 }
 
-pub(crate) static SAVED_KNOBS: opencode_kernel::Slot<SavedKnobs> = opencode_kernel::Slot::new();
+pub(crate) static SAVED_KNOBS: dak_kernel::Slot<SavedKnobs> = dak_kernel::Slot::new();
 
 const STORAGE_KEY: &str = "knobs";
 
@@ -533,14 +533,14 @@ pub fn persist(s: &App) {
 
 /// Applies `--table-look <name>` at launch without persisting the one-shot CLI choice.
 pub fn apply_table_look(s: &mut App, name: &str) {
-    use opencode_ui::readability::TableLook;
+    use dak_ui::readability::TableLook;
     let idx = match TableLook::parse(name) {
         TableLook::Flat => 0.0,
         TableLook::ConsoleV2 => 1.0,
         TableLook::TonalTray => 2.0,
         TableLook::Hairline => 3.0,
         TableLook::LegacyTray => {
-            opencode_ui::readability::set_default_table_look(TableLook::LegacyTray);
+            dak_ui::readability::set_default_table_look(TableLook::LegacyTray);
             return;
         }
     };

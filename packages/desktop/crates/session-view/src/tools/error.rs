@@ -59,7 +59,7 @@ pub(super) fn card_in<S: TimelineHost>(s: &S, p: &Pal, session: &str, c: &Call, 
     let mark = if inner {
         rune::icon(&rune_theme_opencode::icons::OUTLINE_HEXAGONAL_WARNING, 14.0).color(p.danger)
     } else {
-        crate::activity::tag(p, opencode_i18n::t!("ui.toolErrorCard.failed"), true)
+        crate::activity::tag(p, dak_i18n::t!("ui.toolErrorCard.failed"), true)
     };
     words = words.child(mark.key("failed"));
     let button = row()
@@ -69,7 +69,7 @@ pub(super) fn card_in<S: TimelineHost>(s: &S, p: &Pal, session: &str, c: &Call, 
         .shrink()
         .min_w(0.0)
         .role("button")
-        .label(opencode_i18n::t!("rune.tool.failed", tool = title))
+        .label(dak_i18n::t!("rune.tool.failed", tool = title))
         .expanded(open)
         .radius(4.0)
         .focus_default(p)
@@ -93,7 +93,7 @@ pub(super) fn card_in<S: TimelineHost>(s: &S, p: &Pal, session: &str, c: &Call, 
     let glyph = crate::copied::glyph_of(s, &copy_key, 16.0, p.text, &rune_theme_opencode::icons::COPY);
     let copy = crate::copied::icon_button::<S>(
         p, "copy", copy_key.clone(), crate::copied::is_copied(s, &copy_key),
-        opencode_i18n::t!("ui.toolErrorCard.copyError"), false, glyph, cleaned.clone(),
+        dak_i18n::t!("ui.toolErrorCard.copyError"), false, glyph, cleaned.clone(),
     );
     let copy = crate::style::hover_reveal(copy);
     // `tool-error-card.css:151-172`: a selection in the content is state-bg-danger under text-base,
@@ -125,7 +125,7 @@ pub(super) fn card_in<S: TimelineHost>(s: &S, p: &Pal, session: &str, c: &Call, 
 fn trigger_width(title: &str, sub: Option<&str>, font: rune::TextStyle) -> f32 {
     let name = rune::text::measure(title, &[], UI, None).0;
     let subject = sub.map_or(0.0, |text| rune::text::measure(text, &[], font, None).0 + 6.0);
-    name + subject + 6.0 + crate::activity::tag_width(opencode_i18n::t!("ui.toolErrorCard.failed")) + 6.0 + 14.0
+    name + subject + 6.0 + crate::activity::tag_width(dak_i18n::t!("ui.toolErrorCard.failed")) + 6.0 + 14.0
 }
 
 /// A failed command's card shares its width with the command above it.
@@ -138,12 +138,12 @@ pub fn shut_width<S: TimelineHost>(s: &S, session: &str, c: &Call) -> f32 {
 /// The tool's name, as its trigger says it.
 fn name(c: &Call) -> String {
     if c.is_script_error() {
-        return opencode_i18n::t!("ui.timeline.script.title").to_owned();
+        return dak_i18n::t!("ui.timeline.script.title").to_owned();
     }
     match c.name {
         // Named by what they did rather than the provider (`error-card.tsx`'s `titles`).
-        "websearch" => opencode_i18n::t!("ui.tool.searchWeb").to_owned(),
-        "webfetch" => opencode_i18n::t!("ui.tool.fetch").to_owned(),
+        "websearch" => dak_i18n::t!("ui.tool.searchWeb").to_owned(),
+        "webfetch" => dak_i18n::t!("ui.tool.fetch").to_owned(),
         "multiedit" => crate::turns::tool_title("edit").to_owned(),
         other => crate::turns::tool_title(other).to_owned(),
     }
@@ -170,7 +170,7 @@ fn subtitle<S: TimelineHost>(s: &S, session: &str, c: &Call) -> Option<String> {
         }
         "question" => match sum.input.questions_len().unwrap_or(0) {
             0 => return None,
-            n => format!("{n} {}", opencode_i18n::plural_text(opencode_i18n::plural_key!("ui.common.question"), n as u64)),
+            n => format!("{n} {}", dak_i18n::plural_text(dak_i18n::plural_key!("ui.common.question"), n as u64)),
         },
         "subagent" | "task" => non_empty(sum.input.description())?.to_owned(),
         _ => return None,
@@ -188,6 +188,6 @@ pub fn summary(tool: &str, cleaned: &str) -> String {
     let mut chars = head.chars();
     match chars.next() {
         Some(first) => first.to_uppercase().chain(chars).collect(),
-        None => opencode_i18n::t!("ui.toolErrorCard.failed").to_owned(),
+        None => dak_i18n::t!("ui.toolErrorCard.failed").to_owned(),
     }
 }

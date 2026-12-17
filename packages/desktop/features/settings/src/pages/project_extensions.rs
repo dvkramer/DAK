@@ -5,12 +5,12 @@
 //! link to Console and show "Replaces OpenCode Console" when overridden locally
 //! (`anomalyco/opencode#63125`).
 
-use opencode_i18n::t;
-use opencode_kit::integration::{McpServer, McpStatus};
-use opencode_kit::model::{ConsoleMcp, Project, SkillInfo};
-use opencode_kit::servers::ServerKey;
-use opencode_ui::focus::FocusExt;
-use opencode_ui::palette::Pal;
+use dak_i18n::t;
+use dak_kit::integration::{McpServer, McpStatus};
+use dak_kit::model::{ConsoleMcp, Project, SkillInfo};
+use dak_kit::servers::ServerKey;
+use dak_ui::focus::FocusExt;
+use dak_ui::palette::Pal;
 use rune::{El, Icon, TextStyle, Tx, col, icon, row, text};
 use rune_theme_opencode::icons as ic;
 use serde_json::Value;

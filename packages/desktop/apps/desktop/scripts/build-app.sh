@@ -7,13 +7,13 @@
 #
 # Environment:
 #   DAK_RUNE_VERSION        (stamped into apps/desktop/Cargo.toml first)
-#   DAK_RUNE_BUILD_CHANNEL  (compiled in; `opencode-desktop --version` prints both)
+#   DAK_RUNE_BUILD_CHANNEL  (compiled in; `dak-desktop --version` prints both)
 #   DAK_RUNE_APP_NAME       (default: "OpenCode" on stable, "OpenCode Dev" on dev/other)
-#   DAK_RUNE_EXECUTABLE     (default: "OpenCode" on stable, "OpenCode Dev" on dev, "opencode-desktop" on other)
+#   DAK_RUNE_EXECUTABLE     (default: "OpenCode" on stable, "OpenCode Dev" on dev, "dak-desktop" on other)
 #   DAK_RUNE_SQUIRREL_BRIDGE (1 bundles the minimal Squirrel.framework ShipIt relaunch shim for
 #                                 Electron -> Rune cutover; default: 1 on stable/dev, 0 on beta/other)
 #   DAK_RUNE_LEGACY_MACOS_TRAMPOLINE (1 bundles a signed Mach-O exec trampoline at
-#                                 Contents/MacOS/opencode-desktop when CFBundleExecutable differs so
+#                                 Contents/MacOS/dak-desktop when CFBundleExecutable differs so
 #                                 live dev Rune builds such as 0.0.0-dev-1450 can stage and apply
 #                                 in-place updates; default: 1 on dev, 0 on stable/beta/other)
 #   DAK_RUNE_BUNDLE_ID      (default: "ai.opencode.desktop" on stable, "ai.opencode.desktop.dev" on dev,
@@ -25,7 +25,7 @@
 #   DAK_RUNE_TARGET         (optional Cargo target triple, e.g. x86_64-apple-darwin)
 #   DAK_RUNE_PROFILE        (default: "release"; e.g. "release-thin" for faster dev CI; a pull request
 #                                 from a branch with "thin-build" in its name builds release-thin)
-#   DAK_RUNE_SYMBOLS        (folder for opencode-desktop.dSYM.zip; default: $RUNNER_TEMP/macos, else OUT)
+#   DAK_RUNE_SYMBOLS        (folder for dak-desktop.dSYM.zip; default: $RUNNER_TEMP/macos, else OUT)
 #   DAK_RUNE_KEEP_SYMBOLS   (1 ships the exe with its symbol names and writes no dSYM)
 #   DAK_RUNE_BUNDLE_CLI     (0 skips bundling Contents/Resources/opencode-cli + opencode-cli.version from npm;
 #                                 default 1, matching official Desktop)
@@ -82,7 +82,7 @@ case "$DAK_RUNE_BUILD_CHANNEL" in
     ;;
   beta)
     PRODUCT_NAME="OpenCode (Rune) Beta"
-    DEFAULT_EXE_NAME=opencode-desktop
+    DEFAULT_EXE_NAME=dak-desktop
     DEFAULT_BUNDLE_ID=anomaly.opencode-rune.beta
     DEFAULT_URL_SCHEME=opencode-rune-beta
     ICON_DIR=$ROOT/apps/desktop/assets
@@ -91,7 +91,7 @@ case "$DAK_RUNE_BUILD_CHANNEL" in
     ;;
   *)
     PRODUCT_NAME="OpenCode Dev"
-    DEFAULT_EXE_NAME=opencode-desktop
+    DEFAULT_EXE_NAME=dak-desktop
     DEFAULT_BUNDLE_ID=ai.opencode.desktop.local
     DEFAULT_URL_SCHEME=opencode-local
     ICON_DIR=$ROOT/apps/desktop/assets/icon-dev
@@ -126,7 +126,7 @@ case "$DAK_RUNE_VERSION" in
 esac
 
 # Part of the app's code as a library beside a smaller exe (apps/desktop/layers/layers.txt says
-# which crates). The office engines live in the standalone lazy-downloaded opencode-office-engine
+# which crates). The office engines live in the standalone lazy-downloaded dak-office-engine
 # sidecar rather than in the app bundle.
 LAYERS=${DAK_RUNE_LAYERS:-0}
 case "${GITHUB_HEAD_REF:-}" in *code-layers*) LAYERS=1 ;; esac
@@ -387,9 +387,9 @@ if [ -n "${DAK_RUNE_TARGET:-}" ] || [ "$LAYERS" = 1 ] || [ "$target_triple" = aa
 fi
 
 if [ "$use_named_target" = 1 ]; then
-  BIN="${CARGO_TARGET_DIR:-$ROOT/target}/$target_triple/$PROFILE/opencode-desktop"
+  BIN="${CARGO_TARGET_DIR:-$ROOT/target}/$target_triple/$PROFILE/dak-desktop"
 else
-  BIN="${CARGO_TARGET_DIR:-$ROOT/target}/$PROFILE/opencode-desktop"
+  BIN="${CARGO_TARGET_DIR:-$ROOT/target}/$PROFILE/dak-desktop"
 fi
 
 if [ "${DAK_RUNE_SKIP_CARGO_BUILD:-0}" != "1" ]; then
@@ -400,7 +400,7 @@ if [ "${DAK_RUNE_SKIP_CARGO_BUILD:-0}" != "1" ]; then
   if [ "${DAK_RUNE_LINK_ORDER:-1}" = 1 ] && [ "$pgo_mode" != train ]; then
     export DAK_RUNE_ORDER_LIST="$ROOT/apps/desktop/pgo/startup-order.txt"
     export "${target_env_prefix}_LINKER=$ROOT/apps/desktop/scripts/link-order.sh"
-    rm -f "$(dirname "$BIN")"/deps/opencode_desktop-*.link-order.txt
+    rm -f "$(dirname "$BIN")"/deps/dak_desktop-*.link-order.txt
   fi
   # The code libraries are linked by the same script, with or without the order (link-order.sh).
   [ "$LAYERS" != 1 ] || export "${target_env_prefix}_LINKER=$ROOT/apps/desktop/scripts/link-order.sh"
@@ -472,7 +472,7 @@ if [ "${DAK_RUNE_SKIP_CARGO_BUILD:-0}" != "1" ]; then
       fi
     fi
 
-    cargo_args=(build --profile "$PROFILE" --locked -p opencode-desktop --manifest-path "$ROOT/Cargo.toml")
+    cargo_args=(build --profile "$PROFILE" --locked -p dak-desktop --manifest-path "$ROOT/Cargo.toml")
     if [ "$use_named_target" = 1 ]; then
       cargo_args+=(--target "$target_triple")
     fi
@@ -487,7 +487,7 @@ if [ "$LAYERS" = 1 ] && [ "${DAK_RUNE_SKIP_CARGO_BUILD:-0}" != "1" ]; then
 fi
 
 # What the link said about the order (nothing when cargo had no link to do).
-cat "$(dirname "$BIN")"/deps/opencode_desktop-*.link-order.txt 2>/dev/null >&2 || true
+cat "$(dirname "$BIN")"/deps/dak_desktop-*.link-order.txt 2>/dev/null >&2 || true
 
 case "$target_triple" in
   x86_64-apple-darwin) expected_arch=x86_64 ;;
@@ -497,7 +497,7 @@ esac
 if [ -n "$expected_arch" ] && command -v lipo >/dev/null 2>&1; then
   actual_arch=$(lipo -archs "$BIN")
   [ "$actual_arch" = "$expected_arch" ] || {
-    echo "opencode-desktop arch reported '$actual_arch', expected '$expected_arch'" >&2
+    echo "dak-desktop arch reported '$actual_arch', expected '$expected_arch'" >&2
     exit 1
   }
 fi
@@ -512,7 +512,7 @@ if [ "$cross" = "0" ]; then
     ACTUAL_VER=$("$BIN" --version)
   fi
   [ "$ACTUAL_VER" = "$EXPECTED_VER" ] || {
-    echo "opencode-desktop --version reported '$ACTUAL_VER', expected '$EXPECTED_VER'" >&2
+    echo "dak-desktop --version reported '$ACTUAL_VER', expected '$EXPECTED_VER'" >&2
     exit 1
   }
 fi
@@ -535,20 +535,20 @@ cp "$BIN" "$APP_EXE"
 if [ "${DAK_RUNE_KEEP_SYMBOLS:-0}" != "1" ]; then
   SYMBOLS=${DAK_RUNE_SYMBOLS:-${RUNNER_TEMP:+$RUNNER_TEMP/macos}}
   [ -n "$SYMBOLS" ] && [ -d "$SYMBOLS" ] || SYMBOLS=$OUT
-  rm -rf "$OUT/opencode-desktop.dSYM" "$SYMBOLS/opencode-desktop.dSYM.zip"
-  dsymutil "$BIN" -o "$OUT/opencode-desktop.dSYM" 2>&1 | grep -v 'no debug symbols in executable' >&2 || true
-  [ "$(dwarfdump --uuid "$OUT/opencode-desktop.dSYM" | awk '{ print $2 }')" = "$(dwarfdump --uuid "$BIN" | awk '{ print $2 }')" ] || {
-    echo "opencode-desktop.dSYM does not carry the exe's UUID" >&2
+  rm -rf "$OUT/dak-desktop.dSYM" "$SYMBOLS/dak-desktop.dSYM.zip"
+  dsymutil "$BIN" -o "$OUT/dak-desktop.dSYM" 2>&1 | grep -v 'no debug symbols in executable' >&2 || true
+  [ "$(dwarfdump --uuid "$OUT/dak-desktop.dSYM" | awk '{ print $2 }')" = "$(dwarfdump --uuid "$BIN" | awk '{ print $2 }')" ] || {
+    echo "dak-desktop.dSYM does not carry the exe's UUID" >&2
     exit 1
   }
-  /usr/bin/ditto -c -k --keepParent "$OUT/opencode-desktop.dSYM" "$SYMBOLS/opencode-desktop.dSYM.zip"
-  rm -rf "$OUT/opencode-desktop.dSYM"
+  /usr/bin/ditto -c -k --keepParent "$OUT/dak-desktop.dSYM" "$SYMBOLS/dak-desktop.dSYM.zip"
+  rm -rf "$OUT/dak-desktop.dSYM"
   strip "$APP_EXE" 2>&1 | grep -v 'will invalidate the code signature' >&2 || true
   [ "$(stat -f %z "$APP_EXE")" -lt "$(stat -f %z "$BIN")" ] || {
     echo "strip left $EXE_NAME as large as it was" >&2
     exit 1
   }
-  echo "$EXE_NAME: $(stat -f %z "$BIN") -> $(stat -f %z "$APP_EXE") bytes without symbol names; they are in $SYMBOLS/opencode-desktop.dSYM.zip" >&2
+  echo "$EXE_NAME: $(stat -f %z "$BIN") -> $(stat -f %z "$APP_EXE") bytes without symbol names; they are in $SYMBOLS/dak-desktop.dSYM.zip" >&2
 fi
 if [ "$LAYERS" = 1 ]; then
   mkdir -p "$APP/Contents/Frameworks"
@@ -567,23 +567,23 @@ if [ "$LAYERS" = 1 ]; then
     done
   done
   if [ "${DAK_RUNE_KEEP_SYMBOLS:-0}" != "1" ]; then
-    rm -rf "$OUT/opencode-desktop-libraries" "$SYMBOLS/opencode-desktop-libraries.dSYM.zip"
-    mkdir -p "$OUT/opencode-desktop-libraries"
+    rm -rf "$OUT/dak-desktop-libraries" "$SYMBOLS/dak-desktop-libraries.dSYM.zip"
+    mkdir -p "$OUT/dak-desktop-libraries"
   fi
   for name in "${libraries[@]}"; do
     library="$APP/Contents/Frameworks/$name"
     install_name_tool -id "@executable_path/../Frameworks/$name" "$library" 2>&1 | grep -v 'will invalidate the code signature' >&2 || true
     if [ "${DAK_RUNE_KEEP_SYMBOLS:-0}" != "1" ]; then
       # The names the other files bind to stay; the local ones go into a dSYM, as the exe's do.
-      dsymutil "$(dirname "$BIN")/$name" -o "$OUT/opencode-desktop-libraries/$name.dSYM" 2>&1 | grep -v 'no debug symbols in executable' >&2 || true
+      dsymutil "$(dirname "$BIN")/$name" -o "$OUT/dak-desktop-libraries/$name.dSYM" 2>&1 | grep -v 'no debug symbols in executable' >&2 || true
       strip -x "$library" 2>&1 | grep -v 'will invalidate the code signature' >&2 || true
     fi
     codesign --force --sign - "$library"
     echo "code library: $(stat -f %z "$library") bytes in Contents/Frameworks/$name" >&2
   done
   if [ "${DAK_RUNE_KEEP_SYMBOLS:-0}" != "1" ]; then
-    /usr/bin/ditto -c -k --keepParent "$OUT/opencode-desktop-libraries" "$SYMBOLS/opencode-desktop-libraries.dSYM.zip"
-    rm -rf "$OUT/opencode-desktop-libraries"
+    /usr/bin/ditto -c -k --keepParent "$OUT/dak-desktop-libraries" "$SYMBOLS/dak-desktop-libraries.dSYM.zip"
+    rm -rf "$OUT/dak-desktop-libraries"
   fi
   echo "code libraries: ${#libraries[@]} beside an exe of $(stat -f %z "$APP_EXE") bytes" >&2
 fi
@@ -644,14 +644,14 @@ FW_PLIST
   codesign --force --sign - "$fw_ver/Resources/ShipIt"
   codesign --force --sign - "$fw"
 fi
-if [ "$LEGACY_MACOS_TRAMPOLINE" = 1 ] && [ "$EXE_NAME" != opencode-desktop ]; then
+if [ "$LEGACY_MACOS_TRAMPOLINE" = 1 ] && [ "$EXE_NAME" != dak-desktop ]; then
   [ -n "$expected_arch" ] || {
-    echo "Legacy opencode-desktop trampoline requires a macOS target triple, got '$target_triple'" >&2
+    echo "Legacy dak-desktop trampoline requires a macOS target triple, got '$target_triple'" >&2
     exit 1
   }
   shim_src="$ROOT/apps/desktop/scripts/squirrel-shipit-shim.c"
   [ -f "$shim_src" ] || { echo "missing $shim_src" >&2; exit 1; }
-  legacy_exe="$APP/Contents/MacOS/opencode-desktop"
+  legacy_exe="$APP/Contents/MacOS/dak-desktop"
   "${CC:-clang}" -arch "$expected_arch" -mmacosx-version-min=12.0 -O2 -Wall -Wextra -Wwrite-strings -Werror \
     -Wl,-dead_strip \
     -DLEGACY_MACOS_EXE_TRAMPOLINE \
@@ -695,7 +695,7 @@ if [ "${DAK_RUNE_BUNDLE_CLI:-1}" != "0" ]; then
     --target "$cli_target" --dest "$APP/Contents/Resources" --channel "$DAK_RUNE_BUILD_CHANNEL"
 fi
 cp -R "$ROOT/apps/desktop/assets/fonts" "$ROOT/apps/desktop/assets/sounds" "$APP/Contents/Resources/"
-# Every language but English: the i18n crate's build wrote them beside the exe (crates/opencode-i18n/build.rs).
+# Every language but English: the i18n crate's build wrote them beside the exe (crates/dak-i18n/build.rs).
 rm -rf "$APP/Contents/Resources/i18n"
 cp -R "$(dirname "$BIN")/i18n" "$APP/Contents/Resources/i18n"
 ls "$APP/Contents/Resources/i18n"/*.spans > /dev/null || { echo "no language files in $(dirname "$BIN")/i18n" >&2; exit 1; }

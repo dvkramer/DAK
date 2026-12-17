@@ -24,13 +24,13 @@ use std::time::Duration;
 use rune::time::Instant;
 use rustc_hash::FxHashMap;
 
-pub use opencode_kit::model::MessageStub as Stub;
-use opencode_kit::model::{MessageStubKind as Kind, SharedStr};
+pub use dak_kit::model::MessageStub as Stub;
+use dak_kit::model::{MessageStubKind as Kind, SharedStr};
 
 use crate::App;
 
 /// Oldest server message position `(time.created, id)` in `stubs`, matching server pagination
-/// order (`opencode_kit::model::parse_messages`).
+/// order (`dak_kit::model::parse_messages`).
 pub(crate) fn oldest_position(stubs: &[Stub]) -> Option<(i64, String)> {
     stubs
         .iter()
@@ -216,7 +216,7 @@ impl Windows {
     }
 
     /// True when any cached context window or active `Reader` state belongs to `server`.
-    pub(crate) fn has_server(&self, server: &opencode_kit::servers::ServerKey) -> bool {
+    pub(crate) fn has_server(&self, server: &dak_kit::servers::ServerKey) -> bool {
         self.map.keys().any(|k| same_server_str(k, server))
             || matches!(
                 &self.reader,
@@ -225,7 +225,7 @@ impl Windows {
     }
 
     /// Drops every cached context window for `server` and resets `reader` when it pointed there.
-    pub(crate) fn forget_server(&mut self, server: &opencode_kit::servers::ServerKey) {
+    pub(crate) fn forget_server(&mut self, server: &dak_kit::servers::ServerKey) {
         self.map.retain(|k, _| !same_server_str(k, server));
         if self.map.is_empty() && self.map.capacity() > 0 {
             self.map.shrink_to_fit();
@@ -298,7 +298,7 @@ const SETTLE: Duration = Duration::from_millis(300);
 enum ReaderEvent<'a> {
     Poll { server: &'a str, near: &'a str, now: Instant },
     Landed { server: &'a str, id: &'a str, at: Instant },
-    ForgetServer(&'a opencode_kit::servers::ServerKey),
+    ForgetServer(&'a dak_kit::servers::ServerKey),
 }
 
 impl Reader {
@@ -488,10 +488,10 @@ impl App {
     }
 }
 
-fn same_server_str(raw: &str, server: &opencode_kit::servers::ServerKey) -> bool {
+fn same_server_str(raw: &str, server: &dak_kit::servers::ServerKey) -> bool {
     raw == server.as_str()
         || (cfg!(target_arch = "wasm32")
-            && crate::servers::runtime::same_peer_key(&opencode_kit::servers::ServerKey::new(raw), server))
+            && crate::servers::runtime::same_peer_key(&dak_kit::servers::ServerKey::new(raw), server))
 }
 
 fn server_str(app: &App) -> &str {

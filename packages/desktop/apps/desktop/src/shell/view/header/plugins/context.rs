@@ -3,11 +3,11 @@
 use std::hash::{Hash, Hasher};
 use std::rc::Rc;
 
-use opencode_kit::model::{SessionInfo, Transcript};
-use opencode_plugin_runtime::i18n::number as format_number;
-use opencode_plugin_runtime::ui_nodes::ring_icons;
-use opencode_plugin_spec::{NumberFormat, NumberNotation, NumberStyle};
-use opencode_ui::odometer::odometer_end;
+use dak_kit::model::{SessionInfo, Transcript};
+use dak_plugin_runtime::i18n::number as format_number;
+use dak_plugin_runtime::ui_nodes::ring_icons;
+use dak_plugin_spec::{NumberFormat, NumberNotation, NumberStyle};
+use dak_ui::odometer::odometer_end;
 use rune::{Align, El, Side, TextStyle, Tx, el, icon, row, text};
 
 use crate::App;
@@ -156,7 +156,7 @@ pub(super) fn context_button(
 
     let snap = precomputed.unwrap_or_else(|| context_snapshot(s, sid, t));
     let (usage, popover_open) = (snap.usage?, snap.open);
-    let lang = opencode_i18n::locale().id();
+    let lang = dak_i18n::locale().id();
     let open = compact && popover_open;
     let region_key = scoped(scope, "session-header-context");
     let inputs = (
@@ -339,7 +339,7 @@ fn toggle_context_popover(app: &mut App, anchor: &str, tx: &mut Tx) {
 }
 
 /// Compact 16 px `ProgressCircle` (`view: 14`, `stroke: 1.5`, `pal.q.layer4` track + `pal.icon`
-/// arc), sharing `opencode_plugin_runtime::ui_nodes::ring_icons`'s ephemeral icon cache.
+/// arc), sharing `dak_plugin_runtime::ui_nodes::ring_icons`'s ephemeral icon cache.
 fn compact_progress_circle(p: &Pal, percent: u32) -> El {
     let (track, arc) = ring_icons(RING_VIEW, RING_STROKE, percent.min(100));
     let place = |e: El| e.pin(Some(0.0), Some(0.0), None, None);

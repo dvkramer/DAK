@@ -6,7 +6,7 @@ use std::hash::{DefaultHasher, Hash, Hasher};
 use std::num::NonZeroU64;
 use std::rc::Rc;
 
-use opencode_kit::model::{Message, Transcript};
+use dak_kit::model::{Message, Transcript};
 
 use super::{CACHE, SessionLru, extra_after_for, ids_disclosure_stamp, steps_from_locs, with_entry};
 use crate::TimelineHost;
@@ -99,7 +99,7 @@ impl Dependencies {
                                 deps.table_width = super::may_have_table(b);
                             }
                             if !deps.videos {
-                                deps.videos |= b.contains('[') && opencode_kit::path::mentions_video(b);
+                                deps.videos |= b.contains('[') && dak_kit::path::mentions_video(b);
                             }
                             if ses {
                                 for (_, id) in crate::session_chips::find(b) {
@@ -310,8 +310,8 @@ pub(crate) fn resolve<'a, S: TimelineHost>(
     let edits = scripts && detail.placement(crate::detail::Category::Edit) != crate::detail::Placement::Hidden;
     let version = s.transcript_version(session);
     let mut h = DefaultHasher::new();
-    (key, start, live, after, detail, opencode_i18n::locale().id(),
-        opencode_ui::readability::stamp(), rune::text::font_epoch(), s.wrap_code_blocks(), s.session_directory(session)).hash(&mut h);
+    (key, start, live, after, detail, dak_i18n::locale().id(),
+        dak_ui::readability::stamp(), rune::text::font_epoch(), s.wrap_code_blocks(), s.session_directory(session)).hash(&mut h);
     let id = h.finish();
     let mut prefix = None;
     if let Some(version) = version {

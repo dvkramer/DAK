@@ -7,10 +7,10 @@
 //! at a time (90 s timeout): repeated triggers join it, rename controls stay disabled while it
 //! runs, and its title shimmers in the header meanwhile.
 
-use opencode_i18n::t;
-use opencode_kit::client::Write;
-use opencode_kit::servers::ServerKey;
-use opencode_kit::wire_error::WireError;
+use dak_i18n::t;
+use dak_kit::client::Write;
+use dak_kit::servers::ServerKey;
+use dak_kit::wire_error::WireError;
 use rune::Tx;
 
 use crate::SessionMenuHost;

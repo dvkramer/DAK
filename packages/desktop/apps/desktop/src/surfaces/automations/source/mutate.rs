@@ -3,8 +3,8 @@
 use std::collections::BTreeMap;
 use std::sync::Arc;
 
-use opencode_kit::model::{AutomationInfo, AutomationStatus};
-use opencode_kit::servers::ServerKey;
+use dak_kit::model::{AutomationInfo, AutomationStatus};
+use dak_kit::servers::ServerKey;
 use rune::Tx;
 
 use super::super::DeleteModal;

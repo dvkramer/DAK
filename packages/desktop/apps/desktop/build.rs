@@ -25,8 +25,8 @@ fn main() {
     println!("cargo:rustc-check-cfg=cfg(rune_wasm_split)");
     // A packaged macOS app carries its fonts and sounds as files in its bundle (`system::bundle`):
     // `build-app.sh` sets the variable and copies the files. On Windows, `DAK_RUNE_BUNDLE_ASSETS=1`
-    // only externalizes non-English locales in `crates/opencode-i18n` (`i18n/` beside the exe); fonts
-    // stay demand-paged inside `opencode-desktop.dll` so Windows neither grows private heap RAM nor
+    // only externalizes non-English locales in `crates/dak-i18n` (`i18n/` beside the exe); fonts
+    // stay demand-paged inside `dak-desktop.dll` so Windows neither grows private heap RAM nor
     // holds open file-mapping locks during updates.
     println!("cargo:rustc-check-cfg=cfg(bundle_assets)");
     println!("cargo:rerun-if-env-changed=DAK_RUNE_BUNDLE_ASSETS");
@@ -74,16 +74,16 @@ fn main() {
     // `--release` build is one too, so what it measures is what ships. Debug builds keep their
     // console for logs.
     if env("DAK_RUNE_BUILD_CHANNEL").is_some_and(|c| c != "local") || env("PROFILE").as_deref() == Some("release") {
-        println!("cargo:rustc-link-arg-bin=opencode-desktop=/SUBSYSTEM:WINDOWS");
-        println!("cargo:rustc-link-arg-bin=opencode-desktop=/ENTRY:mainCRTStartup");
+        println!("cargo:rustc-link-arg-bin=dak-desktop=/SUBSYSTEM:WINDOWS");
+        println!("cargo:rustc-link-arg-bin=dak-desktop=/ENTRY:mainCRTStartup");
     }
     // System DLLs a first frame doesn't call load on first use instead of before `main`: the
     // loader maps every static import first (43 DLLs, about 14,100 µs on a Windows dev box; comctl32 alone
     // 2,800). The delay-load helper resolves each on its first call.
     for dll in DELAY_LOADED {
-        println!("cargo:rustc-link-arg-bin=opencode-desktop=/DELAYLOAD:{dll}");
+        println!("cargo:rustc-link-arg-bin=dak-desktop=/DELAYLOAD:{dll}");
     }
-    println!("cargo:rustc-link-arg-bin=opencode-desktop=delayimp.lib");
+    println!("cargo:rustc-link-arg-bin=dak-desktop=delayimp.lib");
     // The main thread reserves 8 MiB of stack, as macOS and Linux give a main thread; Windows'
     // default is 1 MiB. Layout recurses once per nesting level (about 14 KB a Markdown list level
     // in a release build), so a reply nested 60 deep overflowed 1 MiB and closed the app. Only
@@ -91,7 +91,7 @@ fn main() {
     // in .cargo/config.toml so it holds for every profile and for builds that set RUSTFLAGS (the
     // PGO recording does), and only for this executable.
     if env("CARGO_CFG_TARGET_ENV").as_deref() == Some("msvc") {
-        println!("cargo:rustc-link-arg-bin=opencode-desktop=/STACK:8388608");
+        println!("cargo:rustc-link-arg-bin=dak-desktop=/STACK:8388608");
     }
     // The exe's icon (Explorer, the taskbar, Alt+Tab, a pinned shortcut), version and manifest.
     let title = env("DAK_RUNE_WINDOW_TITLE").unwrap_or_else(|| win_install::default_name(env("DAK_RUNE_BUILD_CHANNEL").as_deref()).into());
@@ -322,11 +322,11 @@ fn embed_js_plugins(
         println!("cargo:rerun-if-changed={}", toml.display());
         let manifest_src = std::fs::read_to_string(&toml)
             .unwrap_or_else(|e| panic!("read built-in plugin manifest {id}/plugin.toml: {e}"));
-        let manifest: opencode_plugin_spec::Manifest = toml_edit::de::from_str(&manifest_src)
+        let manifest: dak_plugin_spec::Manifest = toml_edit::de::from_str(&manifest_src)
             .unwrap_or_else(|e| panic!("parse built-in plugin manifest {id}/plugin.toml: {e}"));
         if wasm
             && !manifest.os.is_empty()
-            && !manifest.os.contains(&opencode_plugin_spec::Platform::Web)
+            && !manifest.os.contains(&dak_plugin_spec::Platform::Web)
         {
             continue;
         }
@@ -340,7 +340,7 @@ fn embed_js_plugins(
         files.sort_unstable();
         if wasm {
             // Browser (`wasm32`) builds pack English (`"en"`) plugin catalogs alone, matching
-            // `crates/opencode-i18n` stripping non-English app locales from the Wasm module.
+            // `crates/dak-i18n` stripping non-English app locales from the Wasm module.
             files.retain(|(rel, _)| {
                 let Some(name) = rel.strip_prefix("locales/").and_then(|s| s.strip_suffix(".json")) else {
                     return true;
@@ -699,7 +699,7 @@ fn catalog_table(locales: &[(String, Vec<u8>)]) -> Vec<u8> {
 /// (`DAK_RUNE_BUILD_STAMP`). Always honors an explicit `DAK_RUNE_COMMIT` override.
 /// Resolves `git rev-parse HEAD` and watches `.git/HEAD` + `.git/logs/HEAD` only when
 /// `track_git_head` is set (packaged builds, CI, or `DAK_RUNE_TRACK_GIT_HEAD=1`); untracked
-/// local builds emit no commit SHA so they neither recompile `opencode-desktop` on every commit,
+/// local builds emit no commit SHA so they neither recompile `dak-desktop` on every commit,
 /// rebase, or checkout nor embed a stale SHA across commits.
 fn embed_build_commit(manifest_dir: &std::path::Path, track_git_head: bool) {
     println!("cargo:rerun-if-env-changed=DAK_RUNE_COMMIT");

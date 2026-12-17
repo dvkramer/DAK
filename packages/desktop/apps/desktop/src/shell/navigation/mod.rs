@@ -22,10 +22,10 @@ pub mod view_model;
 use std::collections::{HashMap, HashSet};
 use std::rc::Rc;
 
-use opencode_feature_settings::row_layout::RowLayout;
-use opencode_kernel::{EscapeLayer, Feature, KernelBuilder, OverlayRegistration, Slot};
-use opencode_kit::model::SharedStr;
-use opencode_kit::servers::ServerKey;
+use dak_feature_settings::row_layout::RowLayout;
+use dak_kernel::{EscapeLayer, Feature, KernelBuilder, OverlayRegistration, Slot};
+use dak_kit::model::SharedStr;
+use dak_kit::servers::ServerKey;
 
 use crate::App;
 
@@ -122,7 +122,7 @@ pub(crate) struct ReplyPruneStamp {
 pub(super) struct NavCached {
     stamp: NavCacheStamp,
     sessions_structural: CellVer,
-    settings: opencode_feature_settings::new_navigation::NavigationSettings,
+    settings: dak_feature_settings::new_navigation::NavigationSettings,
     route: CachedRoute,
     input: Rc<view_model::ViewInput>,
     pub(super) list: Rc<view_model::ListView>,
@@ -485,7 +485,7 @@ pub(crate) fn reply_prune_stamp(s: &App) -> ReplyPruneStamp {
         parked_nav_stamp: s.checkout.parked_nav_stamp(s),
         plugin_servers_ver: crate::plugin_host::server_sources::version(),
         home_store_ver: crate::projects::home::store_version(),
-        project_sandboxes_ver: opencode_kit::model::project_sandboxes_version(),
+        project_sandboxes_ver: dak_kit::model::project_sandboxes_version(),
         prefs_gen: crate::session_menu::preferences::current_generation(),
         unread_gen: crate::session_menu::unread::current_generation(),
         menus_unread_gen: s
@@ -625,12 +625,12 @@ fn read_cache_stamp(s: &App) -> NavCacheStamp {
             parked_nav_stamp: s.checkout.parked_nav_stamp(s),
             plugin_servers_ver: crate::plugin_host::server_sources::version(),
             home_store_ver: crate::projects::home::store_version(),
-            project_sandboxes_ver: opencode_kit::model::project_sandboxes_version(),
+            project_sandboxes_ver: dak_kit::model::project_sandboxes_version(),
             prefs_gen: crate::session_menu::preferences::current_generation(),
             heard: s.browser_heard_stamp(),
             unread_gen: crate::session_menu::unread::current_generation(),
             now_min,
-            locale: opencode_i18n::locale().id(),
+            locale: dak_i18n::locale().id(),
         },
         route: untracked_ver(&s.route),
         settings_open,

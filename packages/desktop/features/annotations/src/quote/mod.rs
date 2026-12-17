@@ -1,12 +1,12 @@
 //! Quoting timeline text into the composer, as Desktop does (`session/timeline/quote.tsx`): a
 //! Quote button over a settled timeline selection adds it to the composer as a card, where it
 //! can carry a comment (`cards`). It goes out as lines in the prompt's text and an entry
-//! in `metadata.comments` (`opencode_kit::quote`).
+//! in `metadata.comments` (`dak_kit::quote`).
 
 use std::cell::{Cell, RefCell};
 use std::collections::HashSet;
 
-use opencode_kit::model::{PromptComment, Quote};
+use dak_kit::model::{PromptComment, Quote};
 use rune::{SelectionChange, TextEdit, Tx, Waker};
 
 /// About 5k tokens: a longer selection says so and can't be quoted.
@@ -49,9 +49,9 @@ pub fn file_source(path: &str) -> serde_json::Value {
     } else {
         std::borrow::Cow::Borrowed(path)
     };
-    let name = opencode_kit::path::basename(&clean);
+    let name = dak_kit::path::basename(&clean);
     let label = if name.is_empty() { clean.as_ref() } else { name };
-    opencode_kit::quote::source(label, "file", &clean)
+    dak_kit::quote::source(label, "file", &clean)
 }
 
 /// The quotes waiting in the composer, the comment editor, and the toolbar's machine.
@@ -158,7 +158,7 @@ impl Quotes {
                     .text
                     .capacity()
                     .saturating_add(opt_cap(&q.comment))
-                    .saturating_add(q.source.as_ref().map_or(0, opencode_kit::json::value_heap_bytes)),
+                    .saturating_add(q.source.as_ref().map_or(0, dak_kit::json::value_heap_bytes)),
                 PromptComment::File(f) => f
                     .path
                     .capacity()
@@ -690,7 +690,7 @@ pub fn quote_selected(host: &mut dyn QuoteHost, selected: &str, tx: &mut Tx) {
 }
 
 /// [`quote_selected`] for text from outside the watched selection, such as a terminal's output or
-/// a context menu pick: the quote keeps `source` (`opencode_kit::quote::source`), which its card
+/// a context menu pick: the quote keeps `source` (`dak_kit::quote::source`), which its card
 /// and the model name. With `comment` its comment editor opens, beside its source at `anchor`
 /// (`quote.tsx`'s anchor), else at the composer.
 pub fn quote_selected_from(host: &mut dyn QuoteHost, selected: &str, source: serde_json::Value, comment: bool, anchor: Option<comment::Anchor>, tx: &mut Tx) {

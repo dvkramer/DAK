@@ -531,7 +531,7 @@ pub(super) fn note_goal_slept(app: &App) {
 
 /// Discards pre-reconnect buffered `rpc.opencode.goal.changed` events for `server`, clears cached
 /// no-goal entries for `server`, and wakes dormant `goal` when a session on `server` is active.
-pub(crate) fn invalidate_goal_server(app: &App, server: &opencode_kit::servers::ServerKey) {
+pub(crate) fn invalidate_goal_server(app: &App, server: &dak_kit::servers::ServerKey) {
     let srv = services::session::server_id(server);
     let plugins = rune::Tracked::untracked(&app.plugins);
     bump_goal_epoch_host(plugins);
@@ -607,7 +607,7 @@ pub(super) fn has_visible_composer_pill(
     i: usize,
     id: &str,
     session: &str,
-    record: &opencode_plugin_runtime::dormant::Record,
+    record: &dak_plugin_runtime::dormant::Record,
 ) -> bool {
     if !record.window.get("composer_pills").is_some_and(|es| !es.is_empty()) {
         return false;

@@ -12,8 +12,8 @@ use std::cell::Cell;
 use std::collections::HashMap;
 use std::hash::{DefaultHasher, Hash, Hasher};
 
-use opencode_kit::servers::key::Route as Page;
-use opencode_servers::tabs::ClosedTab;
+use dak_kit::servers::key::Route as Page;
+use dak_servers::tabs::ClosedTab;
 use serde_json::{Value, json};
 
 pub use self::drafts::{
@@ -457,7 +457,7 @@ fn draft_dirty(r: &crate::Restore, prev: RestoreVersions, full: (u64, u64, u64, 
 /// (leaving `draft_debounce` pending until the caller flushes and resets it).
 fn step_active_draft_debounce(
     r: &crate::Restore, prev: RestoreVersions, composer: (u64, u64, u64, u64),
-    now: f64, server: impl FnOnce() -> opencode_kit::servers::ServerKey, tx: &mut rune::Tx,
+    now: f64, server: impl FnOnce() -> dak_kit::servers::ServerKey, tx: &mut rune::Tx,
 ) -> bool {
     RouteDraftDebounce::reset(&r.route_draft_debounce);
     if composer_key(prev) == composer { r.reset_draft_debounce(); return false; }
@@ -475,7 +475,7 @@ fn step_active_draft_debounce(
 /// for [`flush_pending_active_draft`]); schedules a keyed next-frame wake on transition edge cases.
 pub fn arm_draft_persist(
     r: &crate::Restore, composer: (u64, u64, u64, u64), full: (u64, u64, u64, u64),
-    server: &opencode_kit::servers::ServerKey, now: f64, tx: &mut rune::Tx,
+    server: &dak_kit::servers::ServerKey, now: f64, tx: &mut rune::Tx,
 ) -> bool {
     let Some(prev) = r.versions.get().filter(|p| {
         p.hydrated == r.hydrated() && now.is_finite()

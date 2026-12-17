@@ -1,5 +1,5 @@
 //! Settings › Appearance, as Desktop has it (`settings/appearance/appearance.tsx`): colour
-//! scheme, theme (`opencode_ui::themes`), the UI, code and terminal fonts, interface zoom and Reduce
+//! scheme, theme (`dak_ui::themes`), the UI, code and terminal fonts, interface zoom and Reduce
 //! motion (System / On / Off). The font rows take any family name, as Desktop's do: one of the
 //! faces the app bundles picks it, and any other installed family stands before the default,
 //! which Rune loads from the system by name.
@@ -29,7 +29,7 @@ use rune::Tx;
 use crate::App;
 use crate::popup::{self, Menu};
 
-pub use opencode_feature_settings::{CODE_FONTS, ReduceMotion, UI_FONTS, families, font_index};
+pub use dak_feature_settings::{CODE_FONTS, ReduceMotion, UI_FONTS, families, font_index};
 
 static REDUCED_MOTION: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
 
@@ -97,7 +97,7 @@ const MAX_INTERNED_FAMILIES: usize = 32;
 
 /// Returns a `'static` slice for `family` without leaking on every new window: built-in presets
 /// borrow directly from `builtins`, and custom family lists are deduplicated in a bounded cache.
-fn intern_family(family: String, builtins: &[opencode_feature_settings::types::Font]) -> &'static str {
+fn intern_family(family: String, builtins: &[dak_feature_settings::types::Font]) -> &'static str {
     static CACHE: Mutex<Vec<&'static str>> = Mutex::new(Vec::new());
     if let Some(found) = builtins.iter().find(|f| f.family == family.as_str()) {
         return found.family;
@@ -211,7 +211,7 @@ pub(crate) fn warm_launch_theme() {
         .or_else(|| saved.as_ref().map(|s| s.scheme))
         .unwrap_or_default();
     let readable = saved.as_ref().is_some_and(crate::settings::Settings::readability);
-    opencode_ui::readability::set_frame(readable, false);
+    dak_ui::readability::set_frame(readable, false);
     crate::themes::set_active(&theme_id);
     match scheme {
         crate::settings::Scheme::Dark => {
@@ -425,7 +425,7 @@ impl App {
     pub fn open_theme_menu(&mut self, tx: &mut Tx) {
         custom_themes::rescan_sync(self, tx);
         let themes = crate::themes::all();
-        let menu = Menu::picker(opencode_i18n::t!("settings.general.row.theme.title"), themes.iter().map(|t| (t.id.clone(), t.name.clone())), &themes[crate::themes::index(&self.settings.theme)].id);
+        let menu = Menu::picker(dak_i18n::t!("settings.general.row.theme.title"), themes.iter().map(|t| (t.id.clone(), t.name.clone())), &themes[crate::themes::index(&self.settings.theme)].id);
         popup::open(self, menu, "theme-select", tx, |s: &mut App, picked, tx| {
             if let Some(id) = picked {
                 s.set_theme(id, tx);

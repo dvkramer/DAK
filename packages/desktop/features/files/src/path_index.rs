@@ -14,7 +14,7 @@ use std::collections::{BTreeSet, HashMap};
 use std::rc::Rc;
 use std::sync::{Arc, OnceLock};
 
-pub use opencode_search::path_index::{LivePaths, PackedPaths, PathIndex};
+pub use dak_search::path_index::{LivePaths, PackedPaths, PathIndex};
 use rune::Waker;
 
 pub(crate) use batch::{apply_dir_batch, prepare_root_load};
@@ -26,11 +26,11 @@ pub(crate) fn empty_path_set() -> Arc<BTreeSet<String>> {
     Arc::clone(EMPTY.get_or_init(|| Arc::new(BTreeSet::new())))
 }
 
-/// Normalizes a workspace directory the same way [`opencode_kit::path::same`] compares paths
+/// Normalizes a workspace directory the same way [`dak_kit::path::same`] compares paths
 /// (trims trailing separators; folds `\` -> `/` and ASCII case on Windows paths).
 fn normalize_dir_key(dir: &str) -> String {
-    let trimmed = opencode_kit::path::trim(dir);
-    if opencode_kit::path::windows(trimmed) {
+    let trimmed = dak_kit::path::trim(dir);
+    if dak_kit::path::windows(trimmed) {
         trimmed.replace('\\', "/").to_ascii_lowercase()
     } else {
         trimmed.to_owned()
@@ -83,8 +83,8 @@ impl DirKey {
         if base != server_base.trim_end_matches('/') {
             return false;
         }
-        let trimmed = opencode_kit::path::trim(directory);
-        if opencode_kit::path::windows(trimmed) {
+        let trimmed = dak_kit::path::trim(directory);
+        if dak_kit::path::windows(trimmed) {
             self.dir.len() == trimmed.len()
                 && self.dir.bytes().zip(trimmed.bytes()).all(|(a, b)| {
                     a == if b == b'\\' { b'/' } else { b.to_ascii_lowercase() }
@@ -292,16 +292,16 @@ impl FilesPane {
             }
             for (_, table) in ws.tables.drain() {
                 ws.table_find.forget(&table);
-                opencode_code_view::drop_off_ui(table);
+                dak_code_view::drop_off_ui(table);
             }
             for (_, page) in ws.html.drain() {
                 ws.html_find.forget(&page);
-                opencode_code_view::drop_off_ui(page);
+                dak_code_view::drop_off_ui(page);
             }
             had_pdfs = !ws.pdfs.is_empty();
             let pdf_bytes: Vec<_> = ws.pdfs.drain().filter_map(|(_, p)| p.bytes).collect();
             if !pdf_bytes.is_empty() {
-                opencode_code_view::drop_off_ui(pdf_bytes);
+                dak_code_view::drop_off_ui(pdf_bytes);
             }
             ws.diagram.clear_all();
             ws.diagram_find = Default::default();
@@ -364,7 +364,7 @@ impl FilesPane {
             ws.doc_last_used.remove(path);
             ws.videos.remove(path);
             if let Some(bytes) = ws.pdfs.remove(path).and_then(|p| p.bytes) {
-                opencode_code_view::drop_off_ui(bytes);
+                dak_code_view::drop_off_ui(bytes);
             }
             crate::markdown::evict_doc(sid, path);
         }

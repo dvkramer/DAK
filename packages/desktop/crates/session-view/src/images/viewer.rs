@@ -7,7 +7,7 @@ use std::sync::Arc;
 use rune::{AnimExt, Cx, El, Image, Key, KeyEvent, Spring, SpringPair, Transition, Tx, el};
 use rune_kit::{ImageZoom, Preview};
 
-use opencode_kit::model::Attachment;
+use dak_kit::model::Attachment;
 
 use super::{Dragged, draggable};
 use crate::TimelineHost;
@@ -371,7 +371,7 @@ fn push_media_images(
         {
             out.push(GalleryItem::Markdown {
                 id: crate::media::gallery::tile_id(gkey, path),
-                name: opencode_kit::path::basename(path).to_owned(),
+                name: dak_kit::path::basename(path).to_owned(),
                 directory: directory.map(str::to_owned),
                 src: resolved_src,
             });
@@ -404,17 +404,17 @@ fn push_attachments<'a>(
 }
 
 fn find_tool_files<'a>(
-    messages: &'a [opencode_kit::model::Message],
+    messages: &'a [dak_kit::model::Message],
     tool_id: &str,
 ) -> Option<&'a [Attachment]> {
     messages.iter().find_map(|m| {
         let step = match m {
-            opencode_kit::model::Message::Assistant(a) => Some(a),
-            opencode_kit::model::Message::Note { step, .. } => Some(&**step),
+            dak_kit::model::Message::Assistant(a) => Some(a),
+            dak_kit::model::Message::Note { step, .. } => Some(&**step),
             _ => None,
         };
         step?.parts.iter().find_map(|part| match part {
-            opencode_kit::model::Part::Tool(t) if &*t.id == tool_id => Some(t.files()),
+            dak_kit::model::Part::Tool(t) if &*t.id == tool_id => Some(t.files()),
             _ => None,
         })
     })
@@ -448,7 +448,7 @@ fn markdown_images(scope: &str, directory: Option<&str>, body: &str, out: &mut V
                     };
                     let id = format!("md-image:{place}:{nth}");
                     let name = if alt.is_empty() {
-                        opencode_i18n::t!("ui.imagePreview.alt").to_owned()
+                        dak_i18n::t!("ui.imagePreview.alt").to_owned()
                     } else {
                         alt
                     };
@@ -633,12 +633,12 @@ pub fn viewer<S: TimelineHost>(s: &S, p: &Pal, cx: &Cx<S>) -> Vec<El> {
             &rune_theme_opencode::icons::PLUS,
         )
         .labels(
-            opencode_i18n::t!("ui.imagePreview.zoomOut"),
-            opencode_i18n::t!("ui.imagePreview.zoomToFit"),
-            opencode_i18n::t!("ui.imagePreview.zoomIn"),
-            opencode_i18n::t!("ui.common.close"),
+            dak_i18n::t!("ui.imagePreview.zoomOut"),
+            dak_i18n::t!("ui.imagePreview.zoomToFit"),
+            dak_i18n::t!("ui.imagePreview.zoomIn"),
+            dak_i18n::t!("ui.common.close"),
         )
-        .format_level(|n| opencode_i18n::percent(f64::from(n) / 100.0))
+        .format_level(|n| dak_i18n::percent(f64::from(n) / 100.0))
         .controls_transition(Transition::opacity().springs(fade))
         // A zoomed image keeps the arrow: official's grab and grabbing there
         // (`packages/ui/src/components/image-preview.css:134,139`) are reset to the default

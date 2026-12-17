@@ -12,10 +12,10 @@
 use std::collections::hash_map::Entry;
 use std::sync::Arc;
 
-use opencode_kit::json::lenient::{
+use dak_kit::json::lenient::{
     KeyStr, StrictIgnored, StrictLenientString, lenient_arms, strict_drain_map, strict_drain_seq,
 };
-use opencode_kit::model::ModelRef;
+use dak_kit::model::ModelRef;
 use rune::Tracked;
 use rustc_hash::FxHashMap;
 use serde::de::{self, Deserialize, Deserializer, MapAccess, SeqAccess, Visitor};

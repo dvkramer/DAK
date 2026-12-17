@@ -46,7 +46,7 @@ function bundleExe(bundle: string): string {
     const m = readFileSync(plist, "utf8").match(/<key>CFBundleExecutable<\/key>\s*<string>([^<]+)<\/string>/)
     if (m?.[1]) return join(bundle, "Contents", "MacOS", m[1].trim())
   }
-  return join(bundle, "Contents", "MacOS", "opencode-desktop")
+  return join(bundle, "Contents", "MacOS", "dak-desktop")
 }
 
 async function launch(bundle: string, root: string, extra: string[], quit: number, way: string) {

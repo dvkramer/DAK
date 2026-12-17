@@ -8,17 +8,17 @@ use std::hash::{DefaultHasher, Hash, Hasher};
 use std::rc::Rc;
 use std::time::Duration;
 
-use opencode_i18n::t;
-use opencode_ui::focus::FocusExt;
-use opencode_ui::popup::{self, Item, Menu, PopupHost};
-use opencode_ui::widgets::{self, badge};
-use opencode_ui::model_paint::Event as PaintEvent;
+use dak_i18n::t;
+use dak_ui::focus::FocusExt;
+use dak_ui::popup::{self, Item, Menu, PopupHost};
+use dak_ui::widgets::{self, badge};
+use dak_ui::model_paint::Event as PaintEvent;
 use rune::{Align, Color, Cursor, Drag, DragHandler, El, Phase, PointerButton, Tx, col, el, icon, row, rule, text};
 use rune_kit::Switch;
 use rune_theme_opencode::icons as ic;
 use serde_json::{Value, json};
-use opencode_ui::palette::{Pal, kit};
-use opencode_kit::model::Model;
+use dak_ui::palette::{Pal, kit};
+use dak_kit::model::Model;
 
 use super::{NAME, NAME_REGULAR, catalog, filter_field, header_with, page, tab_no_results};
 use crate::host::{ProviderRow, SettingsHost};
@@ -188,7 +188,7 @@ impl Folds {
         let srv = server(s);
         if let Some(base) = srv.as_deref() {
             let collapsed: serde_json::Map<String, Value> = shut.iter().map(|p| (p.clone(), Value::Bool(true))).collect();
-            opencode_platform::storage::update_json(stored::GLOBAL, KEY, |all| {
+            dak_platform::storage::update_json(stored::GLOBAL, KEY, |all| {
                 all.insert(base.to_owned(), json!({ "collapsed": collapsed }));
             });
         }
@@ -199,7 +199,7 @@ impl Folds {
 const KEY: &str = "settings-v2.models.providers";
 
 fn read() -> Value {
-    opencode_platform::storage::read_json(stored::GLOBAL, KEY).unwrap_or_else(|| json!({}))
+    dak_platform::storage::read_json(stored::GLOBAL, KEY).unwrap_or_else(|| json!({}))
 }
 
 /// The server the folds are kept for; none while nothing persists (headless, a fixture).
@@ -222,7 +222,7 @@ pub(super) fn group_models<'a>(models: &'a [Model], query: &str) -> Vec<(String,
     let mut ranked: Vec<((usize, String), &Model)> = models
         .iter()
         .filter(|m| !m.is_speed())
-        .filter(|m| query.is_empty() || opencode_search::model_search::score(query, &[m.group.as_ref(), m.name.as_ref(), m.id()]).is_some())
+        .filter(|m| query.is_empty() || dak_search::model_search::score(query, &[m.group.as_ref(), m.name.as_ref(), m.id()]).is_some())
         .map(|m| (rank(m), m))
         .collect();
     ranked.sort_by(|(ra, a), (rb, b)| ra.cmp(rb).then_with(|| rune::text::compare_names(&a.name, &b.name)));
@@ -319,7 +319,7 @@ fn set_provider_visibility(s: &mut dyn SettingsHost, provider: &str, visible: bo
 }
 
 #[inline(never)]
-fn retain_mounted_models(s: &dyn SettingsHost, split: &opencode_kit::model::FreeSplit<'_>, managed: Option<&ConsoleGroup>, searching: bool) -> bool {
+fn retain_mounted_models(s: &dyn SettingsHost, split: &dak_kit::model::FreeSplit<'_>, managed: Option<&ConsoleGroup>, searching: bool) -> bool {
     s.settings_pages().collapsed.with(s, |collapsed| {
         let open = |key: &str| searching || !collapsed.contains(key);
         let console_open = open(CONSOLE_GROUP_KEY);
@@ -357,7 +357,7 @@ fn is_section_open(s: &dyn SettingsHost, key: &str, searching: bool) -> bool {
 }
 
 #[inline(never)]
-fn collect_console_nested<'a, 'm>(split: &'a opencode_kit::model::FreeSplit<'m>, cg: &ConsoleGroup) -> Vec<(&'a String, &'a Vec<&'m Model>)> {
+fn collect_console_nested<'a, 'm>(split: &'a dak_kit::model::FreeSplit<'m>, cg: &ConsoleGroup) -> Vec<(&'a String, &'a Vec<&'m Model>)> {
     split.groups.iter().filter(|x| cg.ids.contains(&x.category)).map(|x| (&x.category, &x.items)).collect()
 }
 
@@ -399,7 +399,7 @@ fn record_model_rect(s: &dyn SettingsHost, key: &str, rect: [f32; 4], tx: &mut T
 #[inline(never)]
 pub fn view<H: SettingsHost + PopupHost + 'static>(s: &H, p: &Pal) -> El {
     let searching = !s.settings_pages().search.text.trim().is_empty();
-    let split = opencode_kit::model::split_free_models(groups(s));
+    let split = dak_kit::model::split_free_models(groups(s));
     let managed = console_group(s);
     let console_open = retain_mounted_models(s, &split, managed.as_ref(), searching);
     let mut sections = Vec::new();
@@ -440,7 +440,7 @@ fn section_header_trigger_face(p: &Pal, key: &str, icon_el: El, title: &str, bad
         .child(
             el().size(20.0, 20.0).center()
                 // `.settings-models-group-chevron` (`provider-group.tsx:100`): default 16 pt `<Icon name="chevron-down" />`.
-                .child(opencode_ui::style::turn_icon(icon(&ic::CHEVRON_DOWN, 16.0).color(p.icon_muted), if open { 0.0 } else { -std::f32::consts::FRAC_PI_2 }).mirror_in_rtl()),
+                .child(dak_ui::style::turn_icon(icon(&ic::CHEVRON_DOWN, 16.0).color(p.icon_muted), if open { 0.0 } else { -std::f32::consts::FRAC_PI_2 }).mirror_in_rtl()),
         )
         .child(label)
 }
@@ -547,8 +547,8 @@ fn console_provider_card<H: SettingsHost + PopupHost + 'static>(
         menu_open,
         rows_hash,
         super::pal_key(p),
-        opencode_i18n::locale().id(),
-        opencode_ui::style::settled_software(),
+        dak_i18n::locale().id(),
+        dak_ui::style::settled_software(),
     );
     rune::memo(key, version, || {
         build_console_provider_card(s, p, provider, models, open, searching, trailing_mb, anchor, menu_open)
@@ -561,7 +561,7 @@ fn console_provider_trigger_face(p: &Pal, provider: &str, name: &str, open: bool
         .grow(1.0).shrink().min_w(0.0).min_h(48.0).px(16.0).py(12.0).gap(8.0).center_y().radius(8.0).focus_inset(p)
         .child(widgets::provider_mark(provider, p.icon))
         .child(text(name.to_owned()).font(NAME).color(p.text).truncate().shrink().min_w(0.0))
-        .child(opencode_ui::style::turn_icon(icon(&ic::CHEVRON_DOWN, 14.0).color(p.icon_muted), if open { 0.0 } else { -std::f32::consts::FRAC_PI_2 }).mirror_in_rtl())
+        .child(dak_ui::style::turn_icon(icon(&ic::CHEVRON_DOWN, 14.0).color(p.icon_muted), if open { 0.0 } else { -std::f32::consts::FRAC_PI_2 }).mirror_in_rtl())
 }
 
 #[inline(never)]
@@ -646,8 +646,8 @@ fn group<H: SettingsHost + PopupHost + 'static>(
         menu_open,
         rows_hash,
         super::pal_key(p),
-        opencode_i18n::locale().id(),
-        opencode_ui::style::settled_software(),
+        dak_i18n::locale().id(),
+        dak_ui::style::settled_software(),
     );
     rune::memo(key, version, || {
         build_group(s, p, category, models, free, open, searching, anchor, menu_open)
@@ -690,7 +690,7 @@ fn build_group<H: SettingsHost + PopupHost + 'static>(
 #[inline(never)]
 fn model_row<H: SettingsHost + 'static>(s: &H, p: &Pal, m: &Model) -> El {
     let shown = s.model_visible(m);
-    let version = (&*m.key, &*m.name, shown, super::pal_key(p), opencode_i18n::locale().id());
+    let version = (&*m.key, &*m.name, shown, super::pal_key(p), dak_i18n::locale().id());
     rune::memo(model_row_key(&m.key), version, || build_model_row::<H>(p, m, shown))
 }
 

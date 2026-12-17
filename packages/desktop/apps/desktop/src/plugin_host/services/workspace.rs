@@ -8,10 +8,10 @@ use std::sync::atomic::{AtomicU64, Ordering};
 #[cfg(not(target_arch = "wasm32"))]
 use std::time::UNIX_EPOCH;
 
-use opencode_plugin_runtime::bindings::{
+use dak_plugin_runtime::bindings::{
     Bytes, EncodeData, Encoded, HostHandle, TypedCompleter, services::workspace as binding,
 };
-use opencode_plugin_spec as spec;
+use dak_plugin_spec as spec;
 
 use super::{Data, HostCtx, JsError, JsResult, JsVal, Val, lazy_signals, spec_half};
 use crate::App;
@@ -258,9 +258,9 @@ fn resolve_symlink_hop(
     };
     #[cfg(not(windows))]
     let strip = |p: &Path| p.to_path_buf();
-    let lex_root = opencode_plugin_runtime::watcher::normalize_lexical(&strip(canon_root))?;
+    let lex_root = dak_plugin_runtime::watcher::normalize_lexical(&strip(canon_root))?;
     let joined = if link.is_absolute() { link.to_path_buf() } else { strip(canon_parent).join(link) };
-    let norm = opencode_plugin_runtime::watcher::normalize_lexical(&joined)?;
+    let norm = dak_plugin_runtime::watcher::normalize_lexical(&joined)?;
     #[cfg(windows)]
     let inside = {
         let mut pc = norm.components();
@@ -367,7 +367,7 @@ fn resolve_write_target(
                 Err(e) if e.kind() == std::io::ErrorKind::NotFound => {
                     let link_target = std::fs::read_link(&candidate).map_err(|e| io_fail("cannot read symlink target", &e))?;
                     let link_str = link_target.to_str().ok_or("symlink target is not valid UTF-8")?;
-                    opencode_plugin_runtime::watcher::validate_raw_path(link_str, true)?;
+                    dak_plugin_runtime::watcher::validate_raw_path(link_str, true)?;
                     current = resolve_symlink_hop(canon_root, &canon_parent, &link_target)?;
                 }
                 Err(e) => return Err(io_fail("cannot resolve symlink target", &e)),
@@ -380,9 +380,9 @@ fn resolve_write_target(
 #[cfg(not(target_arch = "wasm32"))]
 fn write_confined_atomic(root: &str, path: &str, bytes: &[u8], create_dirs: bool) -> Result<(), String> {
     use std::io::Write as _;
-    opencode_plugin_runtime::watcher::validate_raw_path(path.trim(), true)?;
-    let (canon_root, initial_target) = opencode_plugin_runtime::watcher::confine_parent(root, path, true)
-        .or_else(|_| opencode_plugin_runtime::watcher::confine_path(root, path, true))?;
+    dak_plugin_runtime::watcher::validate_raw_path(path.trim(), true)?;
+    let (canon_root, initial_target) = dak_plugin_runtime::watcher::confine_parent(root, path, true)
+        .or_else(|_| dak_plugin_runtime::watcher::confine_path(root, path, true))?;
     let (canon_write_parent, final_target, existing_perms) = resolve_write_target(&canon_root, initial_target, create_dirs)?;
     let seq = TMP_SEQ.fetch_add(1, Ordering::Relaxed);
     let tmp_path = canon_write_parent.join(format!(".opencode-tmp-{}-{seq}.tmp", std::process::id()));
@@ -505,11 +505,11 @@ fn list_dir(rel: String, done: TypedCompleter<Vec<spec::DirEntry>>) {
 
 #[cfg(not(target_arch = "wasm32"))]
 fn list_dir_confined(root: &str, rel: &str) -> Vec<spec::DirEntry> {
-    let Ok((canon_root, target)) = opencode_plugin_runtime::watcher::confine_path(root, rel, false)
+    let Ok((canon_root, target)) = dak_plugin_runtime::watcher::confine_path(root, rel, false)
     else {
         return Vec::new();
     };
-    let Some(dir_rel) = opencode_plugin_runtime::watcher::relative_slash(&canon_root, &target)
+    let Some(dir_rel) = dak_plugin_runtime::watcher::relative_slash(&canon_root, &target)
     else {
         return Vec::new();
     };
@@ -562,7 +562,7 @@ fn missing_stat() -> spec::StatResult {
 
 #[cfg(not(target_arch = "wasm32"))]
 fn stat_confined(root: &str, rel: &str) -> spec::StatResult {
-    let Ok((canon_root, target)) = opencode_plugin_runtime::watcher::confine_path(root, rel, false)
+    let Ok((canon_root, target)) = dak_plugin_runtime::watcher::confine_path(root, rel, false)
     else {
         return missing_stat();
     };
@@ -588,15 +588,15 @@ fn mtime_ms(meta: &std::fs::Metadata) -> f64 {
 
 /// Server file search distinguishing HTTP failure (`None`) from legitimate 0 matches (`Some([])`).
 fn try_live_find(
-    server: &opencode_kit::client::Server,
+    server: &dak_kit::client::Server,
     directory: &str,
     query: &str,
     limit: usize,
 ) -> Option<Vec<String>> {
     let url = format!(
         "/api/fs/find?location%5Bdirectory%5D={}&query={}&type=file&limit={limit}",
-        opencode_search::query::percent_encode(directory),
-        opencode_search::query::percent_encode(query)
+        dak_search::query::percent_encode(directory),
+        dak_search::query::percent_encode(query)
     );
     let v = server.get(&url).ok()?;
     let arr = v["data"].as_array().or_else(|| v.as_array())?;
@@ -671,7 +671,7 @@ fn search_files(query: String, opts: spec::SearchFilesOptions, done: TypedComple
 
 #[cfg(not(target_arch = "wasm32"))]
 fn search_local_workspace(root: &str, query: &str, limit: usize) -> Vec<String> {
-    let Ok((canon_root, _)) = opencode_plugin_runtime::watcher::confine_path(root, "", false) else {
+    let Ok((canon_root, _)) = dak_plugin_runtime::watcher::confine_path(root, "", false) else {
         return Vec::new();
     };
     let mut files = Vec::new();
@@ -725,7 +725,7 @@ fn search_local_workspace(root: &str, query: &str, limit: usize) -> Vec<String> 
         return files;
     }
     let mut ranked =
-        opencode_search::file_rank::rank_file_query_with(&files, q, rune::text::compare_names);
+        dak_search::file_rank::rank_file_query_with(&files, q, rune::text::compare_names);
     ranked.truncate(limit);
     ranked
 }

@@ -84,7 +84,7 @@ def main():
             return "rune"
         return "third"
 
-    app = next(i for i, p in packages.items() if p["name"] == "opencode-desktop")
+    app = next(i for i, p in packages.items() if p["name"] == "dak-desktop")
     graph = closure([app])
     tokens = {
         "@rune": [i for i in graph if family(i) == "rune"],

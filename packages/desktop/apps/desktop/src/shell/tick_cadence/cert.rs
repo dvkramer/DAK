@@ -354,10 +354,10 @@ fn capture_cert_key(
             conn_ver,
             outbound_ver,
             crate::updater::revision_untracked(s)
-                ^ opencode_kit::model::project_sandboxes_version().rotate_left(29),
+                ^ dak_kit::model::project_sandboxes_version().rotate_left(29),
             crate::themes::generation()
                 ^ (crate::themes::active() as u64).rotate_left(17)
-                ^ (opencode_i18n::I18N.locale_untracked() as u64).rotate_left(33),
+                ^ (dak_i18n::I18N.locale_untracked() as u64).rotate_left(33),
             crate::plugin_host::services::app_meta::host_window_closed_seq()
                 ^ crate::plugin_host::services::app_meta::workspace_removed_seq().rotate_left(19)
                 ^ sidecar_pub.rotate_left(41),

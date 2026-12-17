@@ -1,6 +1,6 @@
 //! Zero-sized `wasm32` no-op stubs: MCP Apps run on native desktop only.
 
-use opencode_kernel::{Feature, KernelBuilder, Slot};
+use dak_kernel::{Feature, KernelBuilder, Slot};
 
 use crate::App;
 

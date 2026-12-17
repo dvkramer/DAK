@@ -6,10 +6,10 @@ use std::cell::RefCell;
 use std::collections::{BTreeMap, VecDeque};
 use std::sync::Arc;
 
-use opencode_kit::client_mcp::{McpCall, McpResult};
-use opencode_kit::servers::ServerKey;
-use opencode_plugin_runtime::dormant::Entry;
-use opencode_plugin_spec::CommandSpec;
+use dak_kit::client_mcp::{McpCall, McpResult};
+use dak_kit::servers::ServerKey;
+use dak_plugin_runtime::dormant::Entry;
+use dak_plugin_spec::CommandSpec;
 use rune::{Keybind, Tx};
 use serde::Deserialize;
 use serde_json::Value;

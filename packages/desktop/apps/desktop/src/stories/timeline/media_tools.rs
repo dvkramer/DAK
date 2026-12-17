@@ -5,7 +5,7 @@
 
 use std::sync::{Arc, OnceLock};
 
-use opencode_kit::model::{Assistant, Message, Part, ToolPart, ToolPayload, ToolStatus};
+use dak_kit::model::{Assistant, Message, Part, ToolPart, ToolPayload, ToolStatus};
 use rune::El;
 use serde_json::json;
 

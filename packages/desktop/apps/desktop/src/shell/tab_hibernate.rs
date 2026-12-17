@@ -32,7 +32,7 @@
 
 pub(crate) mod sweep;
 
-use opencode_kit::servers::ServerKey;
+use dak_kit::servers::ServerKey;
 use rune::Tracked;
 use rustc_hash::{FxHashMap, FxHashSet};
 
@@ -421,7 +421,7 @@ struct TabHibernateInner {
 #[derive(Default)]
 pub(crate) struct TabHibernate(std::cell::RefCell<TabHibernateInner>);
 
-pub(crate) static HIBERNATE: opencode_kernel::Slot<TabHibernate> = opencode_kernel::Slot::new();
+pub(crate) static HIBERNATE: dak_kernel::Slot<TabHibernate> = dak_kernel::Slot::new();
 
 /// Scheduled hook (`stage::PERSIST_FLUSH`): zero allocations, zero `DerefMut` bumps, and zero
 /// wakeups on steady-state frames. Always returns `false` (offscreen eviction alters no pixels).

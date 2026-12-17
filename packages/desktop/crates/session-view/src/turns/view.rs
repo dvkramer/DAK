@@ -144,7 +144,7 @@ pub(crate) fn planned_group<S: TimelineHost>(
     session: &str,
     key: &str,
     plan: &Rc<GroupPlan>,
-    messages: &[opencode_kit::model::Message],
+    messages: &[dak_kit::model::Message],
     turn: std::ops::Range<usize>,
     live: bool,
     fade: f32,

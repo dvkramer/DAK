@@ -4,8 +4,8 @@
 //! (`GET /api/location` with no directory, `packages/server/src/location.ts`), read when its
 //! stream opens and again after it comes back.
 
-use opencode_kit::client::Request;
-use opencode_kit::servers::ServerKey;
+use dak_kit::client::Request;
+use dak_kit::servers::ServerKey;
 use rustc_hash::{FxHashMap, FxHashSet};
 
 use crate::settings::{StartIn, Worktree};
@@ -40,7 +40,7 @@ impl ServerDirectories {
     }
 }
 
-pub(crate) static SERVER_DIRECTORIES: opencode_kernel::Slot<ServerDirectories> = opencode_kernel::Slot::new();
+pub(crate) static SERVER_DIRECTORIES: dak_kernel::Slot<ServerDirectories> = dak_kernel::Slot::new();
 
 /// Drops the cached default directory and one-shot empty-catalog refresh flag for `server`.
 pub(crate) fn forget_server(app: &mut App, server: &ServerKey) {
@@ -172,7 +172,7 @@ impl App {
     /// A remote server owns its folders. Keep the original draft and its contents until
     /// that server replies, ignoring the reply if the user left or dismissed the picker.
     pub(crate) fn start_scratch(&mut self, action: Scratch, tx: &mut rune::Tx) {
-        if matches!(action, Scratch::Pick) && opencode_kit::path::is_scratch(self.draft_dir()) {
+        if matches!(action, Scratch::Pick) && dak_kit::path::is_scratch(self.draft_dir()) {
             self.close_project_switcher(true);
             return;
         }
@@ -205,7 +205,7 @@ impl App {
                 }
                 match result {
                     Ok(dir) => apply(s, dir, tx),
-                    Err(error) => crate::status_toast::failed_wire(s, opencode_i18n::t!("common.requestFailed"), &error),
+                    Err(error) => crate::status_toast::failed_wire(s, dak_i18n::t!("common.requestFailed"), &error),
                 }
             }) as crate::jobs::Apply
         });

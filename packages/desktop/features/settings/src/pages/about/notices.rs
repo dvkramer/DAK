@@ -7,11 +7,11 @@ use std::collections::BTreeSet;
 #[cfg(not(target_arch = "wasm32"))]
 use std::sync::OnceLock;
 
-use opencode_i18n::t;
-use opencode_ui::focus::FocusExt;
-use opencode_ui::palette::{Elevate as _, Pal};
-use opencode_ui::scroller::scroller;
-use opencode_ui::widgets::{self, DialogSize, Fit, dialog_window};
+use dak_i18n::t;
+use dak_ui::focus::FocusExt;
+use dak_ui::palette::{Elevate as _, Pal};
+use dak_ui::scroller::scroller;
+use dak_ui::widgets::{self, DialogSize, Fit, dialog_window};
 use rune::{Cursor, Cx, El, Link, LinkPaint, Span, TextStyle, Tx, col, row, rule, text};
 
 use crate::ABOUT_NOTICES_OVERLAY_ID;
@@ -234,7 +234,7 @@ mod web {
 
     fn spawn_fetch() {
         let started = rune::task::spawn("about-notices", || {
-            let fetched = opencode_kit::client::Server::anonymous("")
+            let fetched = dak_kit::client::Server::anonymous("")
                 .get_bytes_with_limit(URL, MAX_BYTES)
                 .ok()
                 .and_then(|bytes| String::from_utf8(bytes).ok())

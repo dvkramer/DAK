@@ -6,7 +6,7 @@
 //!   checkpoint indexing via a single active `"runecap-viewer"` worker with latest-request
 //!   generation fencing (`io.rs`).
 //! - Explicit [`CaptureDrawerState`] machine (`machine.rs`) stored in a per-window kernel
-//!   [`opencode_kernel::Slot`] (`0` new `struct App` fields, `0` idle threads or timers, full
+//!   [`dak_kernel::Slot`] (`0` new `struct App` fields, `0` idle threads or timers, full
 //!   memory release on close).
 //! - Pure-memory [`open_bytes`] entry point works on both native and `wasm32`.
 
@@ -24,10 +24,10 @@ mod view;
 use std::sync::mpsc::TryRecvError;
 
 #[cfg(not(target_arch = "wasm32"))]
-use opencode_i18n::t;
-use opencode_kernel::{AppOverlays as _, Feature, KernelBuilder, OverlayRegistration, Slot};
+use dak_i18n::t;
+use dak_kernel::{AppOverlays as _, Feature, KernelBuilder, OverlayRegistration, Slot};
 #[cfg(not(target_arch = "wasm32"))]
-use opencode_kernel::{CommandEntry, EscapeLayer};
+use dak_kernel::{CommandEntry, EscapeLayer};
 use rune::rewind::capture::viewer::{CaptureViewer, PlaybackState};
 #[cfg(not(target_arch = "wasm32"))]
 use rune::{FileDialogOptions, FileDialogResult};
@@ -79,11 +79,11 @@ impl Feature<App> for CaptureViewerFeature {
         builder.add_command(
             CommandEntry::<App>::from_key(
                 "diag.open_capture",
-                opencode_i18n::key!("rune.command.diag.openCapture"),
+                dak_i18n::key!("rune.command.diag.openCapture"),
                 crate::commands::order::DIAG_OPEN_CAPTURE,
                 open_picker,
             )
-            .describe(opencode_i18n::key!(
+            .describe(dak_i18n::key!(
                 "rune.command.diag.openCapture.description"
             )),
         );

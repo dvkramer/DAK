@@ -7,10 +7,10 @@ use std::path::Path;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex, OnceLock};
 
-use opencode_kit::client::PluginEndpoint;
-use opencode_kit::model::{PluginInfo, PluginSource, PluginState};
-use opencode_plugin_runtime::sidecar_gui::{SidecarGuiContent, SidecarGuiEntry};
-use opencode_plugin_spec::Manifest;
+use dak_kit::client::PluginEndpoint;
+use dak_kit::model::{PluginInfo, PluginSource, PluginState};
+use dak_plugin_runtime::sidecar_gui::{SidecarGuiContent, SidecarGuiEntry};
+use dak_plugin_spec::Manifest;
 use rune_psychoscript::LogLevel;
 
 use super::super::sources;
@@ -140,7 +140,7 @@ pub(super) fn require_home_dir() -> Option<String> {
 }
 
 pub(super) fn spawn_fetch(
-    server: opencode_kit::client::Server,
+    server: dak_kit::client::Server,
     home_dir: String,
     attempt: u64,
     sidecar_gen: u64,
@@ -153,7 +153,7 @@ pub(super) fn spawn_fetch(
 }
 
 fn fetch_on_worker(
-    server: &opencode_kit::client::Server,
+    server: &dak_kit::client::Server,
     home_dir: &str,
     attempt: u64,
     sidecar_gen: u64,
@@ -266,7 +266,7 @@ fn read_package_folder(
     dir: &Path,
     options: &serde_json::Value,
 ) -> sources::Found {
-    if let Some(mut found) = opencode_plugin_runtime::sources::read(Tier::Package, dir) {
+    if let Some(mut found) = dak_plugin_runtime::sources::read(Tier::Package, dir) {
         if found.error.is_none() && found.tier.needs_trust() {
             found.hash = Some(found.origin.content_hash());
         }
@@ -275,7 +275,7 @@ fn read_package_folder(
         return found;
     }
     sources::Found {
-        manifest: opencode_plugin_runtime::sources::placeholder_manifest(
+        manifest: dak_plugin_runtime::sources::placeholder_manifest(
             &sanitize_id(server_id),
             server_id,
         ),

@@ -13,8 +13,8 @@ pub(super) use viewable::{can_view_code, forget_viewable_sessions, viewable_cach
 
 use std::borrow::Cow;
 
-use opencode_kit::json::lenient::{KeyStr, map_visitor};
-use opencode_kit::model::ToolStatus;
+use dak_kit::json::lenient::{KeyStr, map_visitor};
+use dak_kit::model::ToolStatus;
 use rune::{El, Tx, col, el, icon, row, text};
 use serde_json::{Value, value::RawValue};
 
@@ -140,8 +140,8 @@ pub fn execute<S: TimelineHost>(s: &S, p: &Pal, cx: Ctx, c: &Call, after_changes
     let opens = any_calls || error.is_some() || output_here;
     let mut d = Display::of(s, cx, c, opens);
     d.fold = if opens { Fold::Expanded } else { Fold::Collapsed };
-    let tag = error.as_ref().map(|_| (opencode_i18n::t!("ui.toolErrorCard.failed").to_owned(), true));
-    let t = Trigger { title: opencode_i18n::t!("ui.tool.execute").into(), compact: true, tag, ..Default::default() };
+    let tag = error.as_ref().map(|_| (dak_i18n::t!("ui.toolErrorCard.failed").to_owned(), true));
+    let t = Trigger { title: dak_i18n::t!("ui.tool.execute").into(), compact: true, tag, ..Default::default() };
     let has_code = c.summary().input.has_code;
     let view_code = (has_code && *c.status != ToolStatus::Pending).then(|| view_code_button::<S>(p, cx.session, c.id).ml(4.0));
     let line = trigger(s, p, cx, c, d, t, Press::None, view_code);
@@ -210,7 +210,7 @@ fn calls_key(id: &str) -> String {
 }
 
 fn more_button<S: TimelineHost>(p: &Pal, id: &str, press: usize, hidden: usize) -> El {
-    let label = opencode_i18n::plural!("ui.common.moreCount", hidden);
+    let label = dak_i18n::plural!("ui.common.moreCount", hidden);
     let reveal = crate::disclosure::toggle::<S>(sub_key(id, format!("more-{press}")), format!("tool-{id}"));
     let (list, last) = (calls_key(id), hidden <= CALLS_REVEALED);
     row()
@@ -235,7 +235,7 @@ fn more_button<S: TimelineHost>(p: &Pal, id: &str, press: usize, hidden: usize) 
 pub fn error(c: &Call) -> Option<String> {
     c.script_failed().then(|| {
         crate::turns::codemode::script_runtime_error_payload(c.status, c.payload)
-            .unwrap_or_else(|| opencode_i18n::t!("ui.toolErrorCard.failed").to_owned())
+            .unwrap_or_else(|| dak_i18n::t!("ui.toolErrorCard.failed").to_owned())
     })
 }
 
@@ -371,8 +371,8 @@ pub(super) fn output_row_header<S: TimelineHost>(p: &Pal, id: &str, lines: usize
     let name_font = if flat { UI.lh(20.0) } else { TOOL_CODE };
     let name_color = if flat { p.muted } else { p.text };
     line = line
-        .child(text(opencode_i18n::t!("ui.tool.execute.output")).key("name").font(name_font).color(name_color))
-        .child(text(opencode_i18n::plural!("ui.tool.execute.lines", lines)).key("args").font(TOOL_CODE).color(p.muted).group_color(p.text));
+        .child(text(dak_i18n::t!("ui.tool.execute.output")).key("name").font(name_font).color(name_color))
+        .child(text(dak_i18n::plural!("ui.tool.execute.lines", lines)).key("args").font(TOOL_CODE).color(p.muted).group_color(p.text));
     col().key(if flat { format!("script-output-{id}") } else { "output-item".into() }).w_full().child(line)
 }
 
@@ -418,8 +418,8 @@ pub(super) fn view_code_button<S: TimelineHost>(p: &Pal, session: &str, id: &str
         row()
             .key("view-code")
             .role("button")
-            .label_static(opencode_i18n::t!("ui.tool.execute.viewCode"))
-            .help(opencode_i18n::t!("ui.tool.execute.viewCode"))
+            .label_static(dak_i18n::t!("ui.tool.execute.viewCode"))
+            .help(dak_i18n::t!("ui.tool.execute.viewCode"))
             .help_above()
             .size(20.0, 20.0)
             .center()

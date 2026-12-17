@@ -4,7 +4,7 @@
 
 use std::collections::{HashMap, HashSet};
 
-use opencode_kit::model::SessionInfo;
+use dak_kit::model::SessionInfo;
 
 /// High-water retention ceiling for total `ServerData::sessions` rows after merging a fresh
 /// newest-500 page. Protected rows and the separate [`MAX_RETAINED_ROOTS`] active-root budget are
@@ -30,11 +30,11 @@ const PARKED_NO_TAB_MAX_SESSIONS: usize = 250;
 
 /// Ceiling on unread root session pinning outside `SESSION_INDEX_LIMIT` so large historical unread
 /// backlogs cannot pin unbounded rows in `ServerData::sessions`.
-pub(super) const MAX_UNREAD_ROOT_PINS: usize = opencode_kit::client::SESSION_INDEX_LIMIT;
+pub(super) const MAX_UNREAD_ROOT_PINS: usize = dak_kit::client::SESSION_INDEX_LIMIT;
 
 #[derive(Clone, Copy)]
 pub(super) struct PruneRequest<'a> {
-    pub(super) here: &'a opencode_kit::servers::ServerKey,
+    pub(super) here: &'a dak_kit::servers::ServerKey,
     pub(super) incoming_len: usize,
     pub(super) keep_incoming: usize,
     pub(super) verify: &'a [String],

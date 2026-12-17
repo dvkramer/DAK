@@ -24,7 +24,7 @@ fn next_scan_attempt() -> u64 {
     NEXT_SCAN_ATTEMPT.fetch_add(1, Ordering::Relaxed)
 }
 
-use opencode_i18n::t;
+use dak_i18n::t;
 use rune::{SecretInput, TextEdit, Tx};
 
 use self::camera::{CAMERA_PROBE_TIMEOUT_MS, CameraState, CameraSupport, ScanError, ScanState};
@@ -300,7 +300,7 @@ impl Drop for ConnectScreen {
     }
 }
 
-pub(crate) static CONNECT_SCREEN: opencode_kernel::Slot<ConnectScreen> = opencode_kernel::Slot::new();
+pub(crate) static CONNECT_SCREEN: dak_kernel::Slot<ConnectScreen> = dak_kernel::Slot::new();
 
 /// Whether the window should currently render `ConnectServerScreen` instead of the workspace
 /// shell (`packages/app/src/shell/routes/routes.tsx:120-139`).
@@ -341,9 +341,9 @@ fn needs_screen(s: &App) -> Option<Option<String>> {
     // Match official `routes.tsx:125-130`: only HTTP servers (and the explicit page/remote
     // sidecar) fall back to `ConnectServerScreen`; never hijack a lone plugin server's recovery UI.
     let url = match &only.conn {
-        opencode_servers::ServerConn::Http { http, .. }
-        | opencode_servers::ServerConn::Sidecar { http, .. } => http.url.clone(),
-        opencode_servers::ServerConn::Plugin { .. } => return None,
+        dak_servers::ServerConn::Http { http, .. }
+        | dak_servers::ServerConn::Sidecar { http, .. } => http.url.clone(),
+        dak_servers::ServerConn::Plugin { .. } => return None,
     };
     super::runtime::signed_out(&only.key()).then_some(Some(url))
 }

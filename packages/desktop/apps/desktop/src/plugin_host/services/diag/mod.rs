@@ -11,8 +11,8 @@ use std::collections::BTreeMap;
 use std::hash::{Hash, Hasher};
 use std::rc::Rc;
 
-use opencode_plugin_runtime::bindings::{Encoded, TypedCompleter, services::diagnostics as binding};
-use opencode_plugin_spec as spec;
+use dak_plugin_runtime::bindings::{Encoded, TypedCompleter, services::diagnostics as binding};
+use dak_plugin_spec as spec;
 use serde_json::Value as Json;
 
 use super::{
@@ -31,7 +31,7 @@ pub(crate) use memory::memory_log_active;
 pub fn debug_build() -> bool {
     matches!(
         super::app::channel(),
-        opencode_plugin_spec::Channel::Local | opencode_plugin_spec::Channel::Beta
+        dak_plugin_spec::Channel::Local | dak_plugin_spec::Channel::Beta
     )
 }
 
@@ -282,9 +282,9 @@ pub fn get(app: &App, name: &str) -> Data {
         "slow" => Data::Bool(on(k.get(&crate::knobs::SLOW))),
         "knobs" => Data::Bool(k.open),
         "memoryLog" => word(memory::log_word()),
-        "direction" => word(match opencode_i18n::direction() {
-            opencode_i18n::Direction::Ltr => "ltr",
-            opencode_i18n::Direction::Rtl => "rtl",
+        "direction" => word(match dak_i18n::direction() {
+            dak_i18n::Direction::Ltr => "ltr",
+            dak_i18n::Direction::Rtl => "rtl",
         }),
         "forceFocus" => Data::Bool(app.plugins.force_focus),
         _ => Data::Nil,
@@ -302,10 +302,10 @@ pub fn apply(app: &mut App, name: &str, value: Data, tx: &mut rune::Tx) {
             crate::knobs::toggle(app, tx);
         }
         ("components", _) => tx.open_playground(),
-        ("direction", Data::String(d)) => opencode_i18n::set_direction(if d == "rtl" {
-            opencode_i18n::Direction::Rtl
+        ("direction", Data::String(d)) => dak_i18n::set_direction(if d == "rtl" {
+            dak_i18n::Direction::Rtl
         } else {
-            opencode_i18n::Direction::Ltr
+            dak_i18n::Direction::Ltr
         }),
         ("forceFocus", Data::Bool(on)) => app.plugins.force_focus = on,
         _ => {}

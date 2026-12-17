@@ -13,7 +13,7 @@ pub mod view;
 use std::borrow::Cow;
 use std::collections::HashSet;
 
-use opencode_kit::model::{Model, ModelPromotion};
+use dak_kit::model::{Model, ModelPromotion};
 use rune::Icon;
 
 /// Presets a number key (`Mod+1..9` in the menu, `Alt+1..9` globally) can reach.
@@ -391,8 +391,8 @@ pub fn provider_display_name(group: &str, integration_id: Option<&str>) -> Strin
 /// Display label for the account group heading (`accountName` in `preset-menu.tsx`).
 pub fn account_name(provider_id: &str, group: &str, integration_id: Option<&str>, free: bool) -> String {
     match account_of(provider_id, integration_id, free).as_str() {
-        "console" => opencode_i18n::t!("model.presets.account.console").to_owned(),
-        "free" => opencode_i18n::t!("model.presets.account.free").to_owned(),
+        "console" => dak_i18n::t!("model.presets.account.console").to_owned(),
+        "free" => dak_i18n::t!("model.presets.account.free").to_owned(),
         _ => provider_display_name(group, integration_id),
     }
 }
@@ -467,25 +467,25 @@ fn matches_o_series(name: &str) -> bool {
 /// Localized display name for a speed (`useSpeedName` in `preset-menu.tsx`).
 pub fn speed_name(speed: Option<&str>) -> String {
     match speed {
-        None => opencode_i18n::t!("model.speed.standard").to_owned(),
-        Some("fast") => opencode_i18n::t!("model.speed.fast").to_owned(),
-        Some("priority") => opencode_i18n::t!("model.speed.priority").to_owned(),
-        Some("ultrafast") => opencode_i18n::t!("model.speed.ultrafast").to_owned(),
-        Some("flex") => opencode_i18n::t!("model.speed.flex").to_owned(),
-        Some("standby") => opencode_i18n::t!("model.speed.standby").to_owned(),
-        Some(other) => opencode_kit::model::capitalize(other),
+        None => dak_i18n::t!("model.speed.standard").to_owned(),
+        Some("fast") => dak_i18n::t!("model.speed.fast").to_owned(),
+        Some("priority") => dak_i18n::t!("model.speed.priority").to_owned(),
+        Some("ultrafast") => dak_i18n::t!("model.speed.ultrafast").to_owned(),
+        Some("flex") => dak_i18n::t!("model.speed.flex").to_owned(),
+        Some("standby") => dak_i18n::t!("model.speed.standby").to_owned(),
+        Some(other) => dak_kit::model::capitalize(other),
     }
 }
 
 /// Short description shown in the speed submenu (`speedDescription` in `preset-menu.tsx`).
 pub fn speed_description(speed: Option<&str>, offered: &[Speed]) -> &'static str {
     let Some(speed) = speed else {
-        return opencode_i18n::t!("model.speed.normal");
+        return dak_i18n::t!("model.speed.normal");
     };
     match bolts_of(speed, offered) {
-        0 => opencode_i18n::t!("model.speed.slower"),
-        1 => opencode_i18n::t!("model.speed.faster"),
-        _ => opencode_i18n::t!("model.speed.fastest"),
+        0 => dak_i18n::t!("model.speed.slower"),
+        1 => dak_i18n::t!("model.speed.faster"),
+        _ => dak_i18n::t!("model.speed.fastest"),
     }
 }
 
@@ -508,13 +508,13 @@ pub fn offer_label(offer: &Offer) -> String {
     let percent = (offer.off * 100.0).round() as i64;
     if offer.free {
         match date {
-            Some(date) => opencode_i18n::t!("model.presets.offer.freeUntil", date = date),
-            None => opencode_i18n::t!("model.presets.offer.free").to_owned(),
+            Some(date) => dak_i18n::t!("model.presets.offer.freeUntil", date = date),
+            None => dak_i18n::t!("model.presets.offer.free").to_owned(),
         }
     } else {
         match date {
-            Some(date) => opencode_i18n::t!("model.presets.offer.offUntil", percent = percent, date = date),
-            None => opencode_i18n::t!("model.presets.offer.off", percent = percent),
+            Some(date) => dak_i18n::t!("model.presets.offer.offUntil", percent = percent, date = date),
+            None => dak_i18n::t!("model.presets.offer.off", percent = percent),
         }
     }
 }
@@ -527,8 +527,8 @@ fn format_until_date(until: &str) -> Option<String> {
     if !(1..=12).contains(&month) || !(1..=31).contains(&day) {
         return None;
     }
-    let moment = opencode_i18n::date::Moment { year, month, day, hour: 0, minute: 0, offset: 0 };
-    Some(opencode_i18n::date::format(opencode_i18n::date::Style::MonthDay, moment))
+    let moment = dak_i18n::date::Moment { year, month, day, hour: 0, minute: 0, offset: 0 };
+    Some(dak_i18n::date::format(dak_i18n::date::Style::MonthDay, moment))
 }
 
 /// Effort label in the segmented bar, shortening crowded names (`SHORT_EFFORTS`).
@@ -537,7 +537,7 @@ pub fn short_effort_label(level: &str, crowded: bool) -> String {
         "minimal" if crowded => "Min".to_owned(),
         "medium" if crowded => "Med".to_owned(),
         "xhigh" if crowded => "Xhigh".to_owned(),
-        other => opencode_kit::model::effort_label(other),
+        other => dak_kit::model::effort_label(other),
     }
 }
 

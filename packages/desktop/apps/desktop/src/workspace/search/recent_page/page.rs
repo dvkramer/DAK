@@ -5,7 +5,7 @@ use std::cell::Cell;
 use std::collections::{HashMap, HashSet, VecDeque};
 use std::hash::Hash;
 
-use opencode_kit::model::{SessionInfo, SharedStr};
+use dak_kit::model::{SessionInfo, SharedStr};
 
 use super::SHRINK_HEADROOM;
 

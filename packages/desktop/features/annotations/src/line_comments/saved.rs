@@ -7,8 +7,8 @@
 use std::collections::{BTreeMap, HashMap, HashSet};
 use std::sync::{Arc, Mutex};
 
-use opencode_kit::servers::ServerKey;
-use opencode_kit::servers::key::SCOPE_SEPARATOR;
+use dak_kit::servers::ServerKey;
+use dak_kit::servers::key::SCOPE_SEPARATOR;
 use rune_kit::diff::Side;
 use serde_json::{Value, json};
 

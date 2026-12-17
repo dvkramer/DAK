@@ -122,7 +122,7 @@ fn disarm(host: &mut dyn SubagentsHost, key: &str) {
 
 /// The Stop pill's width: its widest word, "Stop?", 6 in each side (at least the 20 pt loader).
 fn stop_w() -> f32 {
-    let words = format!("{}?", opencode_i18n::t!("session.activity.shell.stop"));
+    let words = format!("{}?", dak_i18n::t!("session.activity.shell.stop"));
     (rune::text::measure(&words, &[], STOP, None).0 + 12.0).ceil().max(20.0)
 }
 
@@ -208,12 +208,12 @@ pub fn panel<H: SubagentsHost + 'static>(host: &H, p: &Pal, id: &str) -> Option<
             started: sc.started,
             completed,
             body: (!body.trim().is_empty()).then_some(body),
-            empty_label: opencode_i18n::t!("ui.tool.execute.running"),
+            empty_label: dak_i18n::t!("ui.tool.execute.running"),
         };
         let scroller_key = format!("script-output-{id}-{}", sc.id);
         let (header, output_box, output_inner) = build_detail_sections(host, p, content, back, status, 0.0);
         let output = session_view::scroller::scroller(scroller_key).build::<H>(p, output_box, output_inner);
-        let label = opencode_i18n::t!("ui.timeline.script.title");
+        let label = dak_i18n::t!("ui.timeline.script.title");
         return Some(build_panel_frame(host.knobs(), p, id, label, header, output).on_press(|_: &mut H| {}));
     }
     let (sh, phase, read, back_lit) = host.shells().activity.shown()?;
@@ -240,7 +240,7 @@ pub fn panel<H: SubagentsHost + 'static>(host: &H, p: &Pal, id: &str) -> Option<
     let header = col().w_full().child(header).child(command);
     // `session-activity-shell-output`: a plain `overflow-y: auto` box's bar (`activity-chips.css:207-212`).
     let output = session_view::scroller::scroller(format!("shell-output-{id}")).stick_bottom().build::<H>(p, output_box, output_inner);
-    let label = opencode_i18n::t!("session.activity.section.shells");
+    let label = dak_i18n::t!("session.activity.section.shells");
     Some(build_panel_frame(host.knobs(), p, id, label, header, output).on_press(|_: &mut H| {}))
 }
 
@@ -306,11 +306,11 @@ pub fn one_line(command: &str) -> String {
 /// "Stop?" that a second press confirms. While the stop is out, the loader.
 fn build_stop_button_shell(p: &Pal, kind: Kind, stopping: bool, armed: bool) -> El {
     let label = match kind {
-        Kind::Subagent => opencode_i18n::t!("session.running.stop.subagent"),
-        Kind::Script => opencode_i18n::t!("session.running.stop.script"),
-        Kind::Image => opencode_i18n::t!("session.running.stop.image"),
-        Kind::Video => opencode_i18n::t!("session.running.stop.video"),
-        Kind::Shell => opencode_i18n::t!("session.running.stop.shell"),
+        Kind::Subagent => dak_i18n::t!("session.running.stop.subagent"),
+        Kind::Script => dak_i18n::t!("session.running.stop.script"),
+        Kind::Image => dak_i18n::t!("session.running.stop.image"),
+        Kind::Video => dak_i18n::t!("session.running.stop.video"),
+        Kind::Shell => dak_i18n::t!("session.running.stop.shell"),
     };
     // Do not set `hover_alone()`: `build_end_layout` reveals this button via the row's
     // `group_opacity(0.0, 1.0)`, so shadowing the row's hover would hide the button as soon as
@@ -319,7 +319,7 @@ fn build_stop_button_shell(p: &Pal, kind: Kind, stopping: bool, armed: bool) -> 
     if stopping {
         return b.w(20.0).child(rune_kit::Loader::new().size(14.0).build(&kit(p))).disabled(true).busy(true);
     }
-    let word = opencode_i18n::t!("session.activity.shell.stop");
+    let word = dak_i18n::t!("session.activity.shell.stop");
     let (words, ink, fill, hover) = if armed {
         (format!("{word}?"), p.danger, p.danger.alpha(0.14), p.danger.alpha(0.2))
     } else {
@@ -367,7 +367,7 @@ fn build_back_button_shell(p: &Pal, back_lit: bool) -> El {
     row()
         .key("back")
         .role("button")
-        .label_static(opencode_i18n::t!("session.activity.shell.back"))
+        .label_static(dak_i18n::t!("session.activity.shell.back"))
         .size(28.0, 28.0)
         .center()
         .radius(ROW_RADIUS)
@@ -382,25 +382,25 @@ fn build_back_button_shell(p: &Pal, back_lit: bool) -> El {
 
 fn build_ended_status(p: &Pal, e: End) -> El {
     let (words, failed) = match (e.status, e.exit) {
-        (EndStatus::Timeout, _) => (opencode_i18n::t!("session.activity.shell.timeout").to_owned(), true),
-        (EndStatus::Killed, _) => (opencode_i18n::t!("session.activity.shell.killed").to_owned(), false),
-        (EndStatus::Exited, None) => (opencode_i18n::t!("session.activity.shell.exited").to_owned(), false),
-        (EndStatus::Exited, Some(code)) => (opencode_i18n::t!("session.activity.shell.exitCode", code = code.to_string()).to_string(), code != 0),
+        (EndStatus::Timeout, _) => (dak_i18n::t!("session.activity.shell.timeout").to_owned(), true),
+        (EndStatus::Killed, _) => (dak_i18n::t!("session.activity.shell.killed").to_owned(), false),
+        (EndStatus::Exited, None) => (dak_i18n::t!("session.activity.shell.exited").to_owned(), false),
+        (EndStatus::Exited, Some(code)) => (dak_i18n::t!("session.activity.shell.exitCode", code = code.to_string()).to_string(), code != 0),
     };
     text(words).key("status").role("status").font(UI).color(if failed { p.danger } else { p.muted }).px(6.0)
 }
 
 fn build_script_ended_status(p: &Pal, e: ScriptEnd) -> El {
     let (words, failed) = match e.status {
-        ScriptEndStatus::Completed => (opencode_i18n::t!("ui.tool.execute.completed"), false),
-        ScriptEndStatus::Stopped => (opencode_i18n::t!("session.activity.shell.killed"), false),
-        ScriptEndStatus::Failed => (opencode_i18n::t!("session.child.status.failed"), true),
+        ScriptEndStatus::Completed => (dak_i18n::t!("ui.tool.execute.completed"), false),
+        ScriptEndStatus::Stopped => (dak_i18n::t!("session.activity.shell.killed"), false),
+        ScriptEndStatus::Failed => (dak_i18n::t!("session.child.status.failed"), true),
     };
     text(words).key("status").role("status").font(UI).color(if failed { p.danger } else { p.muted }).px(6.0)
 }
 
 fn build_panel_stop_shell(p: &Pal, stopping: bool, disabled: bool) -> El {
-    let words = if stopping { opencode_i18n::t!("session.activity.shell.stopping") } else { opencode_i18n::t!("session.activity.shell.stop") };
+    let words = if stopping { dak_i18n::t!("session.activity.shell.stopping") } else { dak_i18n::t!("session.activity.shell.stop") };
     let stop = row()
         .key("shell-stop")
         .role("button")
@@ -456,11 +456,11 @@ fn shell_content(sh: &Shell, phase: Phase, read: &tail::Text) -> DetailContent<'
     let lines: Vec<&str> = clean.trim_end().split('\n').collect();
     let tail = lines[lines.len().saturating_sub(TAIL_LINES)..].join("\n");
     DetailContent {
-        title: opencode_i18n::t!("ui.tool.shell"),
+        title: dak_i18n::t!("ui.tool.shell"),
         started: sh.started,
         completed,
         body: (!tail.trim().is_empty()).then_some(tail),
-        empty_label: opencode_i18n::t!("session.activity.shell.empty"),
+        empty_label: dak_i18n::t!("session.activity.shell.empty"),
     }
 }
 

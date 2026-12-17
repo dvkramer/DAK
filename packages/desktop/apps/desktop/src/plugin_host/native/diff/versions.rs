@@ -86,7 +86,7 @@ pub fn narrow_version(app: &App, session: &str) -> u64 {
 }
 pub(crate) fn narrow_version_impl(app: &App, session: &str) -> u64 {
     let mut h = std::hash::DefaultHasher::new();
-    opencode_ui::style::touch_controls().hash(&mut h);
+    dak_ui::style::touch_controls().hash(&mut h);
     if let Some(sr) = session_review(app, session) {
         sr.stamp.hash(&mut h);
         sr.narrow.open_diffs().len().hash(&mut h);

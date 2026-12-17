@@ -4,13 +4,13 @@
 //! `opencode.window.<id>.dat`), each draft its own document, and the window's frame
 //! (`window_state`). All of it lives in the app's database (`crate::storage`).
 
-use opencode_kit::json::lenient::StrictIgnored;
+use dak_kit::json::lenient::StrictIgnored;
 use serde_json::Value;
 
 use super::Window;
 
 #[cfg(not(target_arch = "wasm32"))]
-pub use opencode_storage::WindowFrame as Frame;
+pub use dak_storage::WindowFrame as Frame;
 
 /// The window ids saved at the last quit, in the order they opened; none when no list was
 /// ever saved (a fresh profile).
@@ -24,7 +24,7 @@ pub fn save_ids(ids: &[String]) {
 
 /// A new window's id (Desktop's `randomUUID`).
 pub fn new_id() -> String {
-    let id = opencode_kit::client::session_id();
+    let id = dak_kit::client::session_id();
     id.strip_prefix("ses_").unwrap_or(&id).to_owned()
 }
 
@@ -126,7 +126,7 @@ fn copy_window_rows(dst_id: &str, rows: std::collections::BTreeMap<String, std::
     if rows.is_empty() {
         return;
     }
-    let dst_ns = opencode_storage::window_namespace(dst_id);
+    let dst_ns = dak_storage::window_namespace(dst_id);
     for (k, v) in rows {
         crate::storage::set(&dst_ns, &k, v.to_string());
     }
@@ -353,7 +353,7 @@ pub(super) fn made_before(id: &str, mark: &str) -> bool {
 
 /// Window `w`'s namespace (`opencode.window.<id>.dat`).
 fn namespace(w: &Window) -> String {
-    opencode_storage::window_namespace(&w.id)
+    dak_storage::window_namespace(&w.id)
 }
 
 /// Sets `key` of window `w`'s namespace (`Null` removes it), serializing JSON off the UI thread.
@@ -395,7 +395,7 @@ fn logical_frame_slot(id: &str) -> (String, &'static str) {
     if id == super::SETTINGS_WINDOW_ID {
         ("opencode.settings".to_owned(), SETTINGS_LOGICAL_FRAME_KEY)
     } else {
-        (opencode_storage::window_namespace(id), LOGICAL_FRAME_KEY)
+        (dak_storage::window_namespace(id), LOGICAL_FRAME_KEY)
     }
 }
 
@@ -435,13 +435,13 @@ pub fn load_layout(id: &str) -> Option<rune::LayoutSeed> {
     if id.is_empty() || rune::env::var("DAK_RUNE_LAYOUT_SEED").is_some_and(|v| v == "off") {
         return None;
     }
-    let raw = crate::storage::text(&opencode_storage::window_namespace(id), LAYOUT)?;
+    let raw = crate::storage::text(&dak_storage::window_namespace(id), LAYOUT)?;
     parse_layout_seed(&raw)
 }
 
 #[cfg(not(target_arch = "wasm32"))]
 fn parse_layout_seed(raw: &str) -> Option<rune::LayoutSeed> {
-    use opencode_kit::json::lenient::{
+    use dak_kit::json::lenient::{
         KeyStr, StrictLenientF64, lenient_arms, strict_drain_map, strict_drain_seq,
     };
     use serde::de::{self, Deserialize, Deserializer, MapAccess, SeqAccess, Visitor};
@@ -623,7 +623,7 @@ pub fn save_layout(id: &str, seed: &rune::LayoutSeed) {
         rects: &seed.rects,
     };
     if let Ok(text) = serde_json::to_string(&row) {
-        crate::storage::set(&opencode_storage::window_namespace(id), LAYOUT, text);
+        crate::storage::set(&dak_storage::window_namespace(id), LAYOUT, text);
     }
 }
 
@@ -652,7 +652,7 @@ pub fn load_appearance() -> Option<rune::Appearance> {
 
 #[cfg(target_os = "linux")]
 fn parse_appearance(raw: &str) -> Option<rune::Appearance> {
-    use opencode_kit::json::lenient::{KeyStr, StrictLenientBool, lenient_arms, strict_drain_seq};
+    use dak_kit::json::lenient::{KeyStr, StrictLenientBool, lenient_arms, strict_drain_seq};
     use serde::de::{Deserializer, MapAccess, SeqAccess, Visitor};
 
     struct RootV;

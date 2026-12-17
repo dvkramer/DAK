@@ -10,8 +10,8 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const DTS_SOURCE = join(REPO_ROOT, "plugins", "opencode.d.ts");
-const CONTRACT_JSON = join(REPO_ROOT, "crates", "opencode-plugin-spec", "contract.json");
+const DTS_SOURCE = join(REPO_ROOT, "plugins", "dak.d.ts");
+const CONTRACT_JSON = join(REPO_ROOT, "crates", "dak-plugin-spec", "contract.json");
 const BUILTINS_DIR = join(REPO_ROOT, "plugins");
 
 function readContractVersion() {
@@ -566,10 +566,10 @@ function makeTsconfig(lang) {
     types: [],
   };
   const include = isJs
-    ? ["./opencode.d.ts", "./init.js", "./**/*.js"]
+    ? ["./dak.d.ts", "./init.js", "./**/*.js"]
     : isTsx
-      ? ["./opencode.d.ts", "./init.tsx", "./**/*.ts", "./**/*.tsx"]
-      : ["./opencode.d.ts", "./init.ts", "./**/*.ts", "./**/*.tsx"];
+      ? ["./dak.d.ts", "./init.tsx", "./**/*.ts", "./**/*.tsx"]
+      : ["./dak.d.ts", "./init.ts", "./**/*.ts", "./**/*.tsx"];
   return JSON.stringify({ compilerOptions, include }, null, 2);
 }
 
@@ -660,7 +660,7 @@ function main() {
         : makeInitJs(opts.name, title),
   );
   writeUtf8Lf(join(targetDir, "tsconfig.json"), makeTsconfig(opts.lang));
-  copyFileSync(DTS_SOURCE, join(targetDir, "opencode.d.ts"));
+  copyFileSync(DTS_SOURCE, join(targetDir, "dak.d.ts"));
 
   console.log(`Created OpenCode plugin "${opts.name}" (${opts.lang.toUpperCase()}) in ${targetDir}`);
   console.log("");
@@ -668,10 +668,10 @@ function main() {
   console.log(`  - ${join(targetDir, "plugin.toml")}`);
   console.log(`  - ${join(targetDir, entry)}`);
   console.log(`  - ${join(targetDir, "tsconfig.json")}`);
-  console.log(`  - ${join(targetDir, "opencode.d.ts")}`);
+  console.log(`  - ${join(targetDir, "dak.d.ts")}`);
   console.log("");
   console.log("Next:");
-  console.log(`  opencode-desktop --plugin-dir ${quoteShellPath(targetDir)} --plugin-hot`);
+  console.log(`  dak-desktop --plugin-dir ${quoteShellPath(targetDir)} --plugin-hot`);
 }
 
 main();

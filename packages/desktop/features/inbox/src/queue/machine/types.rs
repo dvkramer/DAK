@@ -1,8 +1,8 @@
 //! Data types for the per-session prompt queue state machine (`queue-machine.ts`).
 
-use opencode_kit::client::PathAttachment;
-use opencode_kit::model::{Attachment, Delivery};
-use opencode_kit::wire_error::WireError;
+use dak_kit::client::PathAttachment;
+use dak_kit::model::{Attachment, Delivery};
+use dak_kit::wire_error::WireError;
 use rune::machine::Attempt;
 
 pub use super::super::edit::{Draft, Edit};

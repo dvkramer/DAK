@@ -1,7 +1,7 @@
 //! Host-to-VM signal firing and per-VM event/process/watcher/WebSocket/media dispatch for
 //! [`super::poll`].
 
-use opencode_plugin_runtime::machines::LiveVm;
+use dak_plugin_runtime::machines::LiveVm;
 use rune::Tx;
 use rune_psychoscript::bridge::{HostCtx, Val};
 use rune_psychoscript::{Data, JsVal, Script};
@@ -19,7 +19,7 @@ pub(super) fn fire_disposing(
     app: &App,
     half: &plugin::Half,
     script: &Script,
-    reason: opencode_plugin_spec::DisposeReason,
+    reason: dak_plugin_spec::DisposeReason,
 ) {
     let Some(vm) = script.vm_id() else { return };
     let Some(signal) = half.signal(vm, "ctx.Disposing") else {
@@ -153,7 +153,7 @@ pub(super) struct VmDispatchCtx<'a> {
     pub(super) active_srv: Option<&'a str>,
     pub(super) events: &'a [(String, String, std::sync::Arc<serde_json::Value>)],
     pub(super) video_changes: &'a [(String, u32)],
-    pub(super) audio_levels: &'a [opencode_plugin_runtime::audio::CaptureLevel],
+    pub(super) audio_levels: &'a [dak_plugin_runtime::audio::CaptureLevel],
     pub(super) embed_messages: &'a [(std::rc::Rc<str>, Option<u64>, String, Data)],
 }
 

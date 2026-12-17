@@ -1,26 +1,26 @@
 [package]
-name = "opencode-desktop"
+name = "dak-desktop"
 version = "0.0.1"
 description = "OpenCode (Rune), the native Rune desktop client for OpenCode"
 edition.workspace = true
 license.workspace = true
 
 [lib]
-name = "opencode_desktop"
+name = "dak_desktop"
 path = "src/lib.rs"
 test = false
 doctest = false
 
 [[bin]]
-name = "opencode-desktop"
+name = "dak-desktop"
 path = "src/main.rs"
 test = false
 
 [features]
 default = ["knobs", "office", "perf-monitor", "stories"]
-# Word, Excel and PowerPoint previews (`office`): lazy-downloaded standalone `opencode-office-engine`
+# Word, Excel and PowerPoint previews (`office`): lazy-downloaded standalone `dak-office-engine`
 # sidecar and WGPU bitmap compositor. A build without it shows Office files as binary.
-office = ["dep:opencode-feature-office"]
+office = ["dep:dak-feature-office"]
 # Live GPU performance monitor panel and trace export (`rune-perf-monitor`).
 perf-monitor = ["dep:rune-perf-monitor"]
 # Standalone storybook modules under `stories/{composer,shell,timeline}/`.
@@ -45,41 +45,41 @@ net-trust = { path = "../../crates/net-trust" }
 url.workspace = true
 browser-policy = { path = "../../crates/browser-policy" }
 harness-log = { path = "../../crates/harness-log" }
-opencode-code-view = { path = "../../crates/opencode-code-view" }
-opencode-feature-annotations = { path = "../../features/annotations" }
-opencode-feature-composer-input = { path = "../../features/composer-input" }
-opencode-feature-connect = { path = "../../features/connect" }
-opencode-feature-files = { path = "../../features/files" }
-opencode-feature-find = { path = "../../features/find" }
-opencode-feature-history = { path = "../../features/history" }
-opencode-feature-inbox = { path = "../../features/inbox" }
-opencode-feature-mcp = { path = "../../features/mcp" }
-opencode-feature-mentions = { path = "../../features/mentions" }
-opencode-feature-narrow = { path = "../../features/narrow" }
-opencode-feature-office = { path = "../../features/office", optional = true }
-opencode-feature-panels = { path = "../../features/panels" }
-opencode-feature-projects = { path = "../../features/projects" }
-opencode-feature-restore = { path = "../../features/restore" }
-opencode-feature-review = { path = "../../features/review" }
-opencode-feature-session-menu = { path = "../../features/session-menu" }
-opencode-feature-settings = { path = "../../features/settings" }
-opencode-feature-subagents = { path = "../../features/subagents" }
-opencode-feature-switcher = { path = "../../features/switcher" }
-opencode-feature-terminal-surface = { path = "../../features/terminal-surface" }
-opencode-feature-timeline-extras = { path = "../../features/timeline-extras" }
-opencode-feature-tips = { path = "../../features/tips" }
-opencode-feature-workspace-tools = { path = "../../features/workspace-tools" }
-opencode-kernel = { path = "../../crates/opencode-kernel" }
-opencode-platform = { path = "../../crates/opencode-platform" }
-opencode-servers = { path = "../../crates/opencode-servers" }
-opencode-i18n = { path = "../../crates/opencode-i18n" }
-opencode-kit = { path = "../../crates/opencode-kit" }
-opencode-runtime = { path = "../../crates/opencode-runtime" }
-opencode-search = { path = "../../crates/opencode-search" }
-opencode-storage = { path = "../../crates/opencode-storage" }
-opencode-ui = { path = "../../crates/opencode-ui" }
-opencode-plugin-runtime = { path = "../../crates/opencode-plugin-runtime" }
-opencode-plugin-spec = { path = "../../crates/opencode-plugin-spec" }
+dak-code-view = { path = "../../crates/dak-code-view" }
+dak-feature-annotations = { path = "../../features/annotations" }
+dak-feature-composer-input = { path = "../../features/composer-input" }
+dak-feature-connect = { path = "../../features/connect" }
+dak-feature-files = { path = "../../features/files" }
+dak-feature-find = { path = "../../features/find" }
+dak-feature-history = { path = "../../features/history" }
+dak-feature-inbox = { path = "../../features/inbox" }
+dak-feature-mcp = { path = "../../features/mcp" }
+dak-feature-mentions = { path = "../../features/mentions" }
+dak-feature-narrow = { path = "../../features/narrow" }
+dak-feature-office = { path = "../../features/office", optional = true }
+dak-feature-panels = { path = "../../features/panels" }
+dak-feature-projects = { path = "../../features/projects" }
+dak-feature-restore = { path = "../../features/restore" }
+dak-feature-review = { path = "../../features/review" }
+dak-feature-session-menu = { path = "../../features/session-menu" }
+dak-feature-settings = { path = "../../features/settings" }
+dak-feature-subagents = { path = "../../features/subagents" }
+dak-feature-switcher = { path = "../../features/switcher" }
+dak-feature-terminal-surface = { path = "../../features/terminal-surface" }
+dak-feature-timeline-extras = { path = "../../features/timeline-extras" }
+dak-feature-tips = { path = "../../features/tips" }
+dak-feature-workspace-tools = { path = "../../features/workspace-tools" }
+dak-kernel = { path = "../../crates/dak-kernel" }
+dak-platform = { path = "../../crates/dak-platform" }
+dak-servers = { path = "../../crates/dak-servers" }
+dak-i18n = { path = "../../crates/dak-i18n" }
+dak-kit = { path = "../../crates/dak-kit" }
+dak-runtime = { path = "../../crates/dak-runtime" }
+dak-search = { path = "../../crates/dak-search" }
+dak-storage = { path = "../../crates/dak-storage" }
+dak-ui = { path = "../../crates/dak-ui" }
+dak-plugin-runtime = { path = "../../crates/dak-plugin-runtime" }
+dak-plugin-spec = { path = "../../crates/dak-plugin-spec" }
 project-icon = { path = "../../crates/project-icon" }
 rune-knobs.workspace = true
 rune-parts = { path = "../../crates/rune-parts", features = ["view"] }
@@ -114,11 +114,11 @@ jpeg-encoder = { version = "0.6", default-features = false, features = ["std"] }
 png = "0.18"
 zune-core = { version = "0.5", default-features = false, features = ["std"] }
 zune-jpeg = { version = "0.5", default-features = false, features = ["std", "x86", "neon"] }
-opencode-feature-dictation = { path = "../../features/dictation" }
-opencode-feature-egg = { path = "../../features/egg" }
-opencode-feature-notifications = { path = "../../features/notifications" }
-opencode-feature-open-in = { path = "../../features/open-in" }
-opencode-feature-updater = { path = "../../features/updater" }
+dak-feature-dictation = { path = "../../features/dictation" }
+dak-feature-egg = { path = "../../features/egg" }
+dak-feature-notifications = { path = "../../features/notifications" }
+dak-feature-open-in = { path = "../../features/open-in" }
+dak-feature-updater = { path = "../../features/updater" }
 procwatch.workspace = true
 rune = { workspace = true, features = ["accessibility", "avif", "bmp", "dbus", "gif", "icc", "ico", "jpeg", "keys-overlay", "metal-backend", "metal-wgsl-compiler", "native-file-dialog", "png", "svg", "svg-raster", "tooling", "webp", "x11"] }
 rune-mac.workspace = true
@@ -175,7 +175,7 @@ windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Network
 # The exe's icon, version and manifest resources on Windows.
 win-install = { path = "../../crates/win-install", default-features = false, features = ["resources"] }
 # Built-in plugin manifest types + TOML parser for emitting pre-parsed JSON manifests at build time.
-opencode-plugin-spec = { path = "../../crates/opencode-plugin-spec" }
+dak-plugin-spec = { path = "../../crates/dak-plugin-spec" }
 toml_edit = { version = "0.25", default-features = false, features = ["parse", "serde"] }
 # The built-in plugins' `locales/*.json`, read into one table each at build time.
 serde_json.workspace = true

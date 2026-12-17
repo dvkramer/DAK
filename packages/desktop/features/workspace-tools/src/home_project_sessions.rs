@@ -3,10 +3,10 @@
 //! `/api/session?parentID=null&archived=false&order=desc&limit=500` index, so selecting a project on
 //! Home queries each checkout directory directly and merges the returned root sessions into the Home list.
 
-use opencode_kit::client::Server;
-use opencode_kit::model::SessionInfo;
-use opencode_kit::servers::ServerKey;
-use opencode_search::query::percent_encode;
+use dak_kit::client::Server;
+use dak_kit::model::SessionInfo;
+use dak_kit::servers::ServerKey;
+use dak_search::query::percent_encode;
 use rune::machine::{Attempt, Effects, Seq};
 use rune::{Latest, Waker};
 

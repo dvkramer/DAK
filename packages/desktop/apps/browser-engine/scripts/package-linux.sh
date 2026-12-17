@@ -174,14 +174,14 @@ if [ -n "$combine_cef" ]; then
   app="$work/$bundle"
   tar --zstd -xf "$combine_cef" -C "$work"
   tar --zstd -xf "$combine_wrapper" -C "$work"
-  [ -f "$app/libcef.so" ] && [ -x "$app/opencode-browser-engine" ] && [ -x "$app/opencode-browser-engine-helper" ] || {
+  [ -f "$app/libcef.so" ] && [ -x "$app/dak-browser-engine" ] && [ -x "$app/dak-browser-engine-helper" ] || {
     echo "package-linux: combined archive missing required binaries under $app" >&2
     exit 1
   }
   if [ -n "${DAK_RUNE_MAX_GLIBC:-}" ]; then
     check_elf_glibc "$app/libcef.so" "$DAK_RUNE_MAX_GLIBC" 0
-    check_elf_glibc "$app/opencode-browser-engine" "$DAK_RUNE_MAX_GLIBC"
-    check_elf_glibc "$app/opencode-browser-engine-helper" "$DAK_RUNE_MAX_GLIBC"
+    check_elf_glibc "$app/dak-browser-engine" "$DAK_RUNE_MAX_GLIBC"
+    check_elf_glibc "$app/dak-browser-engine-helper" "$DAK_RUNE_MAX_GLIBC"
   fi
   name="OpenCode-Browser-Engine-$cef_build.$revision-$target_key.tar.zst"
   tar --format=ustar --sort=name --mtime=@0 --owner=0 --group=0 -C "$work" -cf - "$bundle" | zstd -T2 -10 -o "$work/$name"
@@ -249,7 +249,7 @@ cef="$cef_dir"
 if [ "$component" != "cef" ]; then
   cargo build --locked --release --bins
   bin=$(cargo metadata --no-deps --format-version 1 | jq -r .target_directory)/release
-  cef=$("$bin/opencode-browser-engine" --print-cef-dir)
+  cef=$("$bin/dak-browser-engine" --print-cef-dir)
 fi
 
 version=$(sed -n 's/^#define CEF_VERSION "\([0-9.]*\)+.*"/\1/p' "$cef/include/cef_version.h")
@@ -263,10 +263,10 @@ app="$work/$bundle"
 mkdir -p "$app"
 
 if [ "$component" != "cef" ]; then
-  install -m755 "$bin/opencode-browser-engine" "$bin/opencode-browser-engine-helper" "$app/"
+  install -m755 "$bin/dak-browser-engine" "$bin/dak-browser-engine-helper" "$app/"
   if [ -n "${DAK_RUNE_MAX_GLIBC:-}" ]; then
-    check_elf_glibc "$app/opencode-browser-engine" "$DAK_RUNE_MAX_GLIBC"
-    check_elf_glibc "$app/opencode-browser-engine-helper" "$DAK_RUNE_MAX_GLIBC"
+    check_elf_glibc "$app/dak-browser-engine" "$DAK_RUNE_MAX_GLIBC"
+    check_elf_glibc "$app/dak-browser-engine-helper" "$DAK_RUNE_MAX_GLIBC"
   fi
 fi
 
@@ -285,7 +285,7 @@ if [ "$component" != "wrapper" ]; then
     archive=$(jq -er .name "$cef/archive.json")
     tar -xOjf "$(dirname "$cef")/$archive" "${archive%.tar.bz2}/LICENSE.txt" > "$app/LICENSE.txt"
   fi
-  for locale in $(jq -r '.locales[].id' ../../crates/opencode-i18n/locales/locales.json); do
+  for locale in $(jq -r '.locales[].id' ../../crates/dak-i18n/locales/locales.json); do
     case $locale in en) locale=en-US;; zh) locale=zh-CN;; zht) locale=zh-TW;; no) locale=nb;; esac
     if [[ -f "$cef/locales/$locale.pak" ]]; then install -m644 "$cef/locales/$locale.pak" "$app/locales/"; fi
   done

@@ -1,19 +1,19 @@
-//! Desktop host adapter for `opencode-feature-annotations::quote` (`features/annotations`).
+//! Desktop host adapter for `dak-feature-annotations::quote` (`features/annotations`).
 
-pub use opencode_feature_annotations::quote::*;
+pub use dak_feature_annotations::quote::*;
 
 #[cfg(all(not(target_arch = "wasm32"), feature = "stories"))]
 mod card_stories;
 #[cfg(all(not(target_arch = "wasm32"), feature = "stories"))]
 mod stories;
 
-use opencode_kit::client::Server;
+use dak_kit::client::Server;
 use rune::Tx;
 use rune_knobs::Knobs;
 
 use crate::{App, Route, Source};
 
-pub(crate) static QUOTE: opencode_kernel::Slot<Quotes> = opencode_kernel::Slot::new();
+pub(crate) static QUOTE: dak_kernel::Slot<Quotes> = dak_kernel::Slot::new();
 
 /// Per-session expanded quote-card sets (`"Show more"` on sent prompts), isolated from global
 /// [`QUOTE`] composer edits so expanding quotes in Session B produces zero stamp changes in
@@ -46,7 +46,7 @@ impl QuoteMore {
     }
 }
 
-pub(crate) static QUOTE_MORE: opencode_kernel::Slot<QuoteMore> = opencode_kernel::Slot::new();
+pub(crate) static QUOTE_MORE: dak_kernel::Slot<QuoteMore> = dak_kernel::Slot::new();
 
 pub(crate) fn open_more(app: &mut App, session: Option<&str>, id: String) {
     if app.kernel.slots.try_untracked(&QUOTE_MORE).is_some_and(|m| m.open.contains(&id)) {

@@ -11,13 +11,13 @@
 
 use std::collections::{BTreeMap, HashMap, HashSet};
 
-use opencode_kit::client::{FlagsOutcome, Request};
-use opencode_kit::servers::ServerKey;
+use dak_kit::client::{FlagsOutcome, Request};
+use dak_kit::servers::ServerKey;
 
 use crate::{App, Route, Source};
 
-/// Per-window resolved server UI feature flags, stored in `opencode_kernel::StateSlots`.
-pub(crate) static FLAGS: opencode_kernel::Slot<LocationFlags> = opencode_kernel::Slot::new();
+/// Per-window resolved server UI feature flags, stored in `dak_kernel::StateSlots`.
+pub(crate) static FLAGS: dak_kernel::Slot<LocationFlags> = dak_kernel::Slot::new();
 
 /// Backoff bounds, in seconds of the app clock.
 const BASE_RETRY: f64 = 2.0;

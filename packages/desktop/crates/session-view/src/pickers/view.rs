@@ -2,7 +2,7 @@
 //! over its window ([`layer`]). The model picker is a dialog of its own ([`super::dialog`]).
 
 use crate::focus::FocusExt;
-use opencode_kit::model::{ModelRef, capitalize, effort_label, is_default_effort};
+use dak_kit::model::{ModelRef, capitalize, effort_label, is_default_effort};
 use rune::{Align, Color, El, Side, Spring, Tx, col, el, icon, row, text};
 use rune_theme_opencode::icons as ic;
 
@@ -57,10 +57,10 @@ pub const TRIGGER_BADGE: rune::TextStyle = rune::TextStyle::new(11.0, 530.0)
 /// `opencode#66845`): `auto` drops cents on whole amounts; a sliver below a cent reads `<$0.01`.
 fn format_trigger_money(value: f64) -> String {
     if value > 0.0 && value < 0.01 {
-        return format!("< {}", opencode_i18n::usd(0.01, 2)).replacen("< ", "<", 1);
+        return format!("< {}", dak_i18n::usd(0.01, 2)).replacen("< ", "<", 1);
     }
     let whole = (value - value.trunc()).abs() < 1e-9;
-    opencode_i18n::usd(value, if whole { 0 } else { 2 })
+    dak_i18n::usd(value, if whole { 0 } else { 2 })
 }
 
 #[inline(never)]
@@ -74,12 +74,12 @@ fn model_trigger_budget_badge(pk: &Pickers, model_key: &str, left: f64) -> Optio
     let request = (context / 1_000_000.0) * input_cost;
     if left < request {
         Some((
-            opencode_i18n::t!("usage.budget.left", amount = format_trigger_money(left)),
+            dak_i18n::t!("usage.budget.left", amount = format_trigger_money(left)),
             true,
         ))
     } else if left < request * 3.0 {
         Some((
-            opencode_i18n::t!("usage.budget.left", amount = format_trigger_money(left)),
+            dak_i18n::t!("usage.budget.left", amount = format_trigger_money(left)),
             false,
         ))
     } else {
@@ -96,7 +96,7 @@ pub fn model_trigger_badge<S: PickerHost>(s: &S, model_key: &str) -> Option<(Str
     let pk = s.pickers();
     let model = pk.catalog.models.find_key(model_key)?;
     if model.free() {
-        return Some((opencode_i18n::t!("model.tag.free").into(), false));
+        return Some((dak_i18n::t!("model.tag.free").into(), false));
     }
     let left = s.model_budget_left(model_key)?;
     model_trigger_budget_badge(pk, model_key, left)
@@ -341,9 +341,9 @@ fn wrap_button_face(p: &Pal, kind: Kind, open_here: bool, uses_drawer: bool, but
     if !open_here && !uses_drawer {
         button = button.help(kind.choose_label()).help_above();
         if let Some(bind) = match kind {
-            Kind::Agent => Some(opencode_ui::keymap::Bind::Agent),
-            Kind::Model => Some(opencode_ui::keymap::Bind::Model),
-            Kind::Effort => Some(opencode_ui::keymap::Bind::Variant),
+            Kind::Agent => Some(dak_ui::keymap::Bind::Agent),
+            Kind::Model => Some(dak_ui::keymap::Bind::Model),
+            Kind::Effort => Some(dak_ui::keymap::Bind::Variant),
             Kind::Speed | Kind::Project => None,
         } {
             button = button.help_keys(bind.keycaps());
@@ -373,7 +373,7 @@ fn agent_icon_face(p: &Pal, name: &str, open_here: bool) -> El {
     let b = el()
         .key(Kind::Agent.key())
         .role("button")
-        .label_static(opencode_i18n::t!("ui.promptInput.chooseAgent"))
+        .label_static(dak_i18n::t!("ui.promptInput.chooseAgent"))
         .expanded(open_here)
         .size(28.0, 28.0)
         .radius(6.0)
@@ -387,7 +387,7 @@ fn agent_icon_face(p: &Pal, name: &str, open_here: bool) -> El {
     } else {
         b.help(format!(
             "{} ({name})",
-            opencode_i18n::t!("ui.promptInput.chooseAgent")
+            dak_i18n::t!("ui.promptInput.chooseAgent")
         ))
         .help_above()
         .hover(p.hover)
@@ -501,7 +501,7 @@ fn effort_trigger_wrap(button: El, shown: bool) -> El {
 pub fn effort_trigger<S: PickerHost>(s: &S, p: &Pal, variant: &str, chevron: bool) -> El {
     let default = is_default_effort(variant);
     let label = if default {
-        opencode_i18n::t!("common.default").to_owned()
+        dak_i18n::t!("common.default").to_owned()
     } else {
         effort_label(variant)
     };
@@ -547,11 +547,11 @@ fn picker_menu_width(kind: Kind, items: &[Item]) -> f32 {
         kind: kind as u8,
         len: items.len(),
         labels_hash: h.finish(),
-        locale: opencode_i18n::locale().id(),
+        locale: dak_i18n::locale().id(),
         font_epoch: rune::text::font_epoch(),
         system_fonts: rune::text::system_fonts_enabled(),
         scale_bits: if scale.is_finite() && scale > 0.0 { scale.to_bits() } else { 0 },
-        readability: opencode_ui::readability::stamp(),
+        readability: dak_ui::readability::stamp(),
     };
     if let Some((cached_key, width)) = CACHE.get()
         && cached_key == key

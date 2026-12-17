@@ -359,7 +359,7 @@ impl App {
         }
     }
 
-    fn active_server_owns_visible_tab(&self, active_srv: &opencode_kit::servers::ServerKey, pane: Option<SessionPane>, id: u64) -> bool {
+    fn active_server_owns_visible_tab(&self, active_srv: &dak_kit::servers::ServerKey, pane: Option<SessionPane>, id: u64) -> bool {
         match self.browser_tab_owner(id) {
             Some((srv, _)) => *srv == *active_srv,
             None => pane.is_none(),
@@ -715,7 +715,7 @@ impl App {
                         self.persists(), "error", "browser tab closed by fatal proxy failure",
                         Some(closed_id), serde_json::json!({ "fatalClose": true }),
                     );
-                    crate::status_toast::fail(self, opencode_i18n::t!("rune.browser.proxy.closed").to_owned(), String::new());
+                    crate::status_toast::fail(self, dak_i18n::t!("rune.browser.proxy.closed").to_owned(), String::new());
                     changed = true;
                 }
             }

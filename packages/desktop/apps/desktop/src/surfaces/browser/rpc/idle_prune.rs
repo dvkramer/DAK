@@ -26,8 +26,8 @@
 
 use std::time::Duration;
 
-use opencode_kit::browser_rpc::AttachState;
-use opencode_kit::servers::ServerKey;
+use dak_kit::browser_rpc::AttachState;
+use dak_kit::servers::ServerKey;
 use rune::Tracked;
 use rune::time::Instant;
 use rustc_hash::{FxHashMap, FxHashSet};
