@@ -416,24 +416,24 @@ describe("Config", () => {
   )
 
   test("resolves the system configuration directory per platform", () => {
-    expect(ConfigDiscovery.systemDirectory("darwin")).toBe(AbsolutePath.make("/Library/Application Support/opencode"))
-    expect(ConfigDiscovery.systemDirectory("linux")).toBe(AbsolutePath.make("/etc/opencode"))
+    expect(ConfigDiscovery.systemDirectory("darwin")).toBe(AbsolutePath.make("/Library/Application Support/dak"))
+    expect(ConfigDiscovery.systemDirectory("linux")).toBe(AbsolutePath.make("/etc/dak"))
   })
 
   it.effect("resolves the Windows system directory from the Windows directory, never the environment", () =>
     withEnv({ ProgramData: "D:\\Redirected", ALLUSERSPROFILE: "D:\\Redirected", SystemDrive: "D:" }, () =>
       Effect.sync(() =>
         expect(ConfigDiscovery.systemDirectory("win32", () => "E:\\WINDOWS")).toBe(
-          AbsolutePath.make("E:\\ProgramData\\opencode"),
+          AbsolutePath.make("E:\\ProgramData\\dak"),
         ),
       ),
     ),
   )
 
   test("checks per-user managed preferences only for a name that is one path segment", () => {
-    const machine = AbsolutePath.make("/Library/Managed Preferences/ai.opencode.managed.plist")
+    const machine = AbsolutePath.make("/Library/Managed Preferences/ai.dak.managed.plist")
     expect(ConfigDiscovery.preferencePaths("alex")).toEqual([
-      AbsolutePath.make("/Library/Managed Preferences/alex/ai.opencode.managed.plist"),
+      AbsolutePath.make("/Library/Managed Preferences/alex/ai.dak.managed.plist"),
       machine,
     ])
     for (const user of ["", ".", "..", "../../tmp/evil", "a/b", "a\0b"]) {
@@ -462,8 +462,8 @@ describe("Config", () => {
         ConfigDiscovery.stripPreferenceMetadata(
           JSON.stringify({
             PayloadDisplayName: "OpenCode",
-            PayloadIdentifier: "ai.opencode.managed",
-            PayloadType: "ai.opencode.managed",
+            PayloadIdentifier: "ai.dak.managed",
+            PayloadType: "ai.dak.managed",
             PayloadUUID: "00000000-0000-0000-0000-000000000000",
             PayloadVersion: 1,
             _manualProfile: true,
@@ -477,7 +477,7 @@ describe("Config", () => {
   test("reads the Config value from reg.exe output", () => {
     expect(
       ConfigHost.parseRegistryConfig(
-        '\r\nHKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\opencode\r\n    Config    REG_SZ    {\r\n  "share": "disabled"\r\n}\r\n\r\n',
+        '\r\nHKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\dak\r\n    Config    REG_SZ    {\r\n  "share": "disabled"\r\n}\r\n\r\n',
       ),
     ).toBe('{\r\n  "share": "disabled"\r\n}')
     expect(ConfigHost.parseRegistryConfig("")).toBeUndefined()
@@ -489,10 +489,10 @@ describe("Config", () => {
       const native = await import("@dak/core/config/host.bun")
       const reg = (...args: string[]) =>
         Bun.spawnSync([path.join(native.ConfigHost.windowsDirectory(), "System32", "reg.exe"), ...args])
-      const remove = () => reg("delete", "HKLM\\SOFTWARE\\Policies\\opencode", "/f", "/reg:64")
+      const remove = () => reg("delete", "HKLM\\SOFTWARE\\Policies\\dak", "/f", "/reg:64")
       const write = (text: string) =>
         expect(
-          reg("add", "HKLM\\SOFTWARE\\Policies\\opencode", "/v", "Config", "/t", "REG_SZ", "/d", text, "/f", "/reg:64")
+          reg("add", "HKLM\\SOFTWARE\\Policies\\dak", "/v", "Config", "/t", "REG_SZ", "/d", text, "/f", "/reg:64")
             .exitCode,
         ).toBe(0)
       remove()
@@ -1942,7 +1942,7 @@ describe("Config", () => {
               {
                 type: "entries",
                 path: tmp.path,
-                names: [".agents", ".claude", ".opencode", "opencode.json", "opencode.jsonc"],
+                names: [".agents", ".claude", ".dak", ".opencode", "dak.json", "dak.jsonc", "opencode.json", "opencode.jsonc"],
               },
             ])
           }).pipe(Effect.provide(testLayer(tmp.path, undefined, undefined, undefined, Watcher.testLayer)))
@@ -2313,7 +2313,7 @@ describe("Config", () => {
             expect(yield* watcher.subscriptions()).toContainEqual({
               path: tmp.path,
               type: "entries",
-              names: [".agents", ".claude", ".opencode", "opencode.json", "opencode.jsonc"],
+              names: [".agents", ".claude", ".dak", ".opencode", "dak.json", "dak.jsonc", "opencode.json", "opencode.jsonc"],
             })
           }).pipe(Effect.provide(testLayer(tmp.path)))
         }),

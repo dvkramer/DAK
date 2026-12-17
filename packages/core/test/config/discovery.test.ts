@@ -127,6 +127,34 @@ describe("ConfigDiscovery.discover", () => {
     ),
   )
 
+  it.live("discovers dak.json and .dak project directories", () =>
+    Effect.acquireDisposable(Effect.promise(() => tmpdir())).pipe(
+      Effect.flatMap((tmp) =>
+        Effect.gen(function* () {
+          const root = yield* Effect.promise(() => fs.realpath(tmp.path))
+          const project = path.join(root, "proj")
+          yield* Effect.promise(async () => {
+            await fs.mkdir(path.join(project, ".dak"), { recursive: true })
+            await fs.writeFile(path.join(project, "dak.json"), "{}")
+            await fs.writeFile(path.join(project, "opencode.json"), "{}")
+          })
+
+          const sources = yield* discoverWith(root, project, project)
+          expect(sources.project).toContainEqual({
+            path: AbsolutePath.make(path.join(project, ".dak")),
+            present: true,
+          })
+          expect(sources.direct).toContain(AbsolutePath.make(path.join(project, "dak.json")))
+          expect(sources.direct).toContain(AbsolutePath.make(path.join(project, "opencode.json")))
+          // dak.json ranks above the legacy opencode.json in priority order (later wins).
+          expect(sources.direct.indexOf(AbsolutePath.make(path.join(project, "dak.json")))).toBeGreaterThan(
+            sources.direct.indexOf(AbsolutePath.make(path.join(project, "opencode.json"))),
+          )
+        }),
+      ),
+    ),
+  )
+
   it.live("probes candidates when readDirectory reports a differently cased entry", () =>
     Effect.acquireDisposable(Effect.promise(() => tmpdir())).pipe(
       Effect.flatMap((tmp) =>

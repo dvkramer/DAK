@@ -49,6 +49,22 @@ built on its MIT-licensed source. The upstream LICENSE and copyright are unchang
   as DAK, the node bundle builds as `dist-node/dak.mjs` and runs,
   and `packages/cli` updater-install tests pass (38 pass, 5 skip).
 
+- Config and data directories: the global XDG paths now root at `dak`
+  (`~/.config/dak`, `~/.local/share/dak`, `~/.cache/dak`,
+  `~/.local/state/dak`, plus the tmp root) in both the TypeScript
+  `Global` service (`packages/util`) and the Rust client
+  (`packages/cli-rs` `paths.rs`). The system config directory is
+  `/etc/dak` (macOS `/Library/Application Support/dak`, Windows
+  `ProgramData\dak`), the macOS managed-preferences plist is
+  `ai.dak.managed.plist`, and the Windows Group Policy key is
+  `HKLM\SOFTWARE\Policies\dak`. New config files are `dak.json` /
+  `dak.jsonc` and the project config directory is `.dak/`; the log file
+  is `dak.log`, shell captures live under the `dak` cache dir, the plan
+  dir is `~/.dak/plan`, and the git project-ID cache file is named
+  `dak`. Legacy `opencode.json(c)` files and `.opencode/` project dirs
+  are still read (they rank below the `dak` names) so existing user
+  configs keep working; DAK only writes the `dak` names.
+
 ## Exceptions: upstream names that stay until a DAK replacement exists
 
 Renaming these today would break installs or point users at packages and
@@ -102,7 +118,6 @@ references, not branding.
 
 ## Deliberately still upstream naming (later passes)
 
-- Config and data directories (`~/.config/opencode` and friends)
 - The desktop workspace under `packages/desktop` (crate and app names)
 - Logo artwork in `packages/identity` and `.github/assets`
 - `opencode.ai` links throughout the docs and the translated READMEs
