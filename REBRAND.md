@@ -90,6 +90,22 @@ built on its MIT-licensed source. The upstream LICENSE and copyright are unchang
   reason, and the models.dev snapshot was left untouched (external
   catalog data, below).
 
+- Desktop i18n (stage 1f, part 2): `OpenCode` -> `DAK` in the desktop
+  app's own voice across all 252 locale files in
+  `packages/desktop/crates/dak-i18n/locales` (official, rune, and fill
+  layers; 7,232 values in 188 files): app menu, crash/recovery/storage
+  messages, macOS privacy-usage strings, browser-pane and updater
+  messages, and settings prose. In the same keys, `opencode pair` ->
+  `dak pair`, `opencode service` -> `dak service`, and
+  `opencode.json` -> `dak.json`. Left as documented exceptions below:
+  the OpenCode Go / Console / Free service phrases, the console and
+  opencode provider sign-in keys, the usage meters, the trademark
+  notice, the updater's Beta -> Stable migration text, and the
+  `rune.storage.seed*` strings that name the legacy OpenCode Desktop
+  app an import comes *from*. Verified 2026-12-17: all 252 locale JSON
+  files parse, and `cargo check -p dak-i18n` passes (run from
+  `packages/desktop`).
+
 ## Exceptions: upstream names that stay until a DAK replacement exists
 
 Renaming these today would break installs or point users at packages and
