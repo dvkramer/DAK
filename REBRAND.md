@@ -32,6 +32,22 @@ built on its MIT-licensed source. The upstream LICENSE and copyright are unchang
   (lint + turbo typecheck, 35/35 tasks) passes. Outside the exceptions
   below, the only `OPENCODE_*` strings left in tracked files are the
   three upstream service key names.
+- Binary and output names: the `opencode2` bin entry and its
+  `bin/opencode2.cjs` shim are removed (the shim already pointed at a
+  file that no longer exists), the Node SEA binary is `dak-node`
+  (was `opencode2-node`), the Node bundle is `dist-node/dak.mjs`
+  (was `opencode.mjs`), the node build's `DAK_CLI_NAME` define is
+  `dak-node`, the pack scripts emit `dak` / `dak-node` commands with
+  a `dakSourceBinary` metadata key, the Docker image installs and
+  runs `dak` (`dak-image.tar`), and the release workflows/scripts
+  reference the `dak` / `dak-node` / `dak-cli-*` artifact names the
+  builds actually produce. The updater's installed-package detection
+  now matches `@dak/cli` / `@dak/cli-node` (it still matched only the
+  upstream `@opencode/cli` names, so DAK npm installs were not
+  detected). Verified 2026-12-17: `bun run check` passes (35/35),
+  the compiled `dist/cli-linux-x64/bin/dak` runs `--version`/`--help`
+  as DAK, the node bundle builds as `dist-node/dak.mjs` and runs,
+  and `packages/cli` updater-install tests pass (38 pass, 5 skip).
 
 ## Exceptions: upstream names that stay until a DAK replacement exists
 
@@ -63,6 +79,20 @@ references, not branding.
   `OPENCODE_*`): documents the upstream console service, including the
   Zen/Go key names above. Deferred to the site pass; renaming its API
   documentation now would misdescribe the live upstream service.
+- `.github/release/publish-cli.sh` and `.github/release/render-aur.sh`:
+  the upstream release publisher (uploads update artifacts to the
+  opencode.ai update service) and the AUR renderer for the upstream
+  `opencode-beta` package. Both are install-channel infrastructure for
+  services DAK does not publish to yet; their artifact names follow
+  the upstream service, not the local build outputs.
+- The `nix/` packaging and `check-nix.yml` workflow: the upstream Nix
+  install channel, including its `opencode-cli` resource names.
+  Deferred with the other install channels.
+- Internal, non-user-visible identifiers that form a protocol with
+  separately compiled plugins: the vite plugin module specifiers
+  (`opencode:plugin-*`, `virtual:opencode-app-assets`) and the
+  `Symbol.for("opencode.plugin.v2.*")` keys. Renaming them in one
+  place would break plugin loading; they are never shown to users.
 - The models.dev data snapshot and fixtures
   (`packages/core/src/models-dev/snapshot.txt`,
   `packages/core/test/plugin/fixtures/models-dev*.json`): external
@@ -72,9 +102,6 @@ references, not branding.
 
 ## Deliberately still upstream naming (later passes)
 
-- The `opencode2` bin entry
-- Compiled binary names produced by the build/pack scripts (`opencode`,
-  `opencode2-node`)
 - Config and data directories (`~/.config/opencode` and friends)
 - The desktop workspace under `packages/desktop` (crate and app names)
 - Logo artwork in `packages/identity` and `.github/assets`

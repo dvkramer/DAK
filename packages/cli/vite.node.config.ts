@@ -196,7 +196,7 @@ __cjs_mod__.registerHooks({
   },
 })
 const __ocUid = typeof process.getuid === "function" ? process.getuid() : undefined
-const __ocCacheRoot = __ocPath.join(__ocTmpdir(), \`opencode-node-\${__ocUid ?? "user"}\`)
+const __ocCacheRoot = __ocPath.join(__ocTmpdir(), \`dak-node-\${__ocUid ?? "user"}\`)
 if (__ocIsSea()) {
   try {
     __ocMkdir(__ocCacheRoot, { mode: 0o700 })
@@ -279,7 +279,7 @@ export function mainConfig(input: NodeBuildInput): UserConfig {
     esbuild: { jsx: "automatic" },
     define: {
       DAK_VERSION: JSON.stringify(input.version),
-      DAK_CLI_NAME: JSON.stringify("opencode2-node"),
+      DAK_CLI_NAME: JSON.stringify("dak-node"),
       DAK_CHANNEL: JSON.stringify(input.channel),
       DAK_ARTIFACT: JSON.stringify("cli-node"),
       ...(input.highlights ? { DAK_RELEASE_HIGHLIGHTS: JSON.stringify(input.highlights) } : {}),
@@ -295,7 +295,7 @@ export function mainConfig(input: NodeBuildInput): UserConfig {
       emptyOutDir: false,
       minify: true,
       rollupOptions: {
-        output: output("opencode.mjs", nodePrelude(input)),
+        output: output("dak.mjs", nodePrelude(input)),
       },
     },
   })

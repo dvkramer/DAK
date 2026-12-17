@@ -48,9 +48,9 @@ fi
 if [ "${1:-}" = --sign-desktop-all ]; then
   in_root=${2:?} out_arm64=${3:?} out_x64=${4:?} cli_dir=${5:?}
   command -v zstd > /dev/null || die "zstd is required on PATH"
-  bash "$0" --sign-desktop arm64 "$in_root/build-desktop-macos-arm64" "$out_arm64" "$cli_dir/opencode-cli-darwin-arm64-$DAK_VERSION.tgz" &
+  bash "$0" --sign-desktop arm64 "$in_root/build-desktop-macos-arm64" "$out_arm64" "$cli_dir/dak-cli-darwin-arm64-$DAK_VERSION.tgz" &
   pid_arm64=$!
-  bash "$0" --sign-desktop x64 "$in_root/build-desktop-macos-x64" "$out_x64" "$cli_dir/opencode-cli-darwin-x64-baseline-$DAK_VERSION.tgz" &
+  bash "$0" --sign-desktop x64 "$in_root/build-desktop-macos-x64" "$out_x64" "$cli_dir/dak-cli-darwin-x64-baseline-$DAK_VERSION.tgz" &
   pid_x64=$!
   rc=0; wait "$pid_arm64" || rc=$?; wait "$pid_x64" || rc=$?; exit "$rc"
 fi
@@ -211,7 +211,7 @@ if [ -n "$inject_cli_tgz" ]; then
   [ ! -e "$target/Contents/Resources/opencode-cli" ] || die "Bundle already contains Contents/Resources/opencode-cli"
   mkdir -p "$target/Contents/Resources"
   cli_dest="$target/Contents/Resources/opencode-cli"
-  /usr/bin/tar -xzqOf "$inject_cli_tgz" package/bin/opencode > "$cli_dest"
+  /usr/bin/tar -xzqOf "$inject_cli_tgz" package/bin/dak > "$cli_dest"
   [ -s "$cli_dest" ] || die "Empty opencode binary in $inject_cli_tgz"
   chmod 755 "$cli_dest"
   file -b "$cli_dest" | grep -q 'Mach-O' || die "Injected CLI is not a Mach-O binary"

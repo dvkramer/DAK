@@ -24,9 +24,8 @@ if (!nodeOnly) {
   await packDistribution({
     root,
     name: pkg.name,
-    command: "opencode",
-    legacyCommand: "opencode2",
-    binary: "opencode",
+    command: "dak",
+    binary: "dak",
     packagePrefix: "@dak/cli-",
     archive: (target) => target.startsWith("linux-"),
   })
@@ -36,8 +35,8 @@ if (nodeOnly || existsSync(path.join(root, "node"))) {
   await packDistribution({
     root: path.join(root, "node"),
     name: "@dak/cli-node",
-    command: "opencode2-node",
-    binary: "opencode2-node",
+    command: "dak-node",
+    binary: "dak-node",
     packagePrefix: "@dak/cli-node-",
     archive: () => true,
     writeWrapper,
@@ -106,7 +105,7 @@ async function packDistribution(input: {
           [input.command]: `./bin/${input.command}.exe`,
           ...(input.legacyCommand ? { [input.legacyCommand]: `./bin/${input.command}.exe` } : {}),
         },
-        ...(input.command !== input.binary ? { opencodeSourceBinary: input.binary } : {}),
+        ...(input.command !== input.binary ? { dakSourceBinary: input.binary } : {}),
         scripts: { postinstall: "node ./postinstall.mjs" },
         version,
         license: pkg.license,

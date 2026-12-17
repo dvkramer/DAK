@@ -7,6 +7,6 @@ in=$(posix "$1") work=$(posix "$2")
 mkdir -p "$work"
 for target in windows-arm64 windows-x64 windows-x64-baseline; do
   mkdir -p "$work/cli/$target"
-  tar -xzf "$in/opencode-cli-$target-$DAK_VERSION.tgz" -C "$work/cli/$target"
-  test -s "$work/cli/$target/package/bin/opencode.exe" || die "Missing opencode.exe for $target"
+  tar -xzf "$in/dak-cli-$target-$DAK_VERSION.tgz" -C "$work/cli/$target"
+  test -s "$work/cli/$target/package/bin/dak.exe" || die "Missing dak.exe for $target"
 done

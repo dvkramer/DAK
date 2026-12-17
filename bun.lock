@@ -59,7 +59,6 @@
       "version": "2.6.1",
       "bin": {
         "dak": "./bin/dak.cjs",
-        "opencode2": "./bin/opencode2.cjs",
       },
       "dependencies": {
         "@agentclientprotocol/sdk": "1.6.0",
