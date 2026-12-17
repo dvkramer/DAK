@@ -9,13 +9,13 @@ const TIMEOUT: Duration = Duration::from_secs(5 * 60);
 
 /// The port when the process runs as the askpass helper.
 pub fn port() -> Option<String> {
-    std::env::var("OPENCODE_SSH_ASKPASS_PORT").ok().filter(|port| !port.is_empty())
+    std::env::var("DAK_SSH_ASKPASS_PORT").ok().filter(|port| !port.is_empty())
 }
 
 /// Runs the helper from the process environment and returns its exit code.
 pub fn run(port: &str) -> u8 {
     let request = Request {
-        token: std::env::var("OPENCODE_SSH_ASKPASS_TOKEN").ok(),
+        token: std::env::var("DAK_SSH_ASKPASS_TOKEN").ok(),
         text: std::env::args_os().skip(1).map(|arg| arg.to_string_lossy().into_owned()).collect::<Vec<_>>().join(" "),
         confirm: std::env::var("SSH_ASKPASS_PROMPT").as_deref() == Ok("confirm"),
     };

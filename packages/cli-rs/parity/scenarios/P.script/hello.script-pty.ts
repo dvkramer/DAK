@@ -16,7 +16,7 @@ export default definePty({
   server: { fallback: "tui" },
   // Script plugins are on by default; devtools is off because the TS client from source runs on the `local`
   // channel and Rust has no devtools bar.
-  env: { OPENCODE_CLI_CONFIG_CONTENT: JSON.stringify({ debug: { devtools: false } }) },
+  env: { DAK_CLI_CONFIG_CONTENT: JSON.stringify({ debug: { devtools: false } }) },
   setup: async (root) => {
     const directory = path.join(root, "home/.config/opencode/plugins/hello")
     await mkdir(directory, { recursive: true })

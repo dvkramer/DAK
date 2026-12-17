@@ -19,8 +19,8 @@ impl LaunchMode {
         if args.iter().any(|a| a == "--cpu-frames") {
             return Self::Software { reason: "host negotiated --cpu-frames" };
         }
-        if env_truthy("OPENCODE_BROWSER_CPU_FRAMES") {
-            return Self::Software { reason: "OPENCODE_BROWSER_CPU_FRAMES" };
+        if env_truthy("DAK_BROWSER_CPU_FRAMES") {
+            return Self::Software { reason: "DAK_BROWSER_CPU_FRAMES" };
         }
         #[cfg(target_os = "linux")]
         if env_truthy("LIBGL_ALWAYS_SOFTWARE") {
@@ -41,7 +41,7 @@ impl LaunchMode {
     }
 }
 
-/// Optional microsecond startup trace emitter (`--trace-startup` or `OPENCODE_BROWSER_ENGINE_TRACE`).
+/// Optional microsecond startup trace emitter (`--trace-startup` or `DAK_BROWSER_ENGINE_TRACE`).
 #[derive(Clone, Copy)]
 pub struct StartupTrace {
     entered: Instant,
@@ -51,7 +51,7 @@ pub struct StartupTrace {
 impl StartupTrace {
     pub fn new(args: &[String]) -> Self {
         let enabled = args.iter().any(|a| a == "--trace-startup")
-            || std::env::var_os("OPENCODE_BROWSER_ENGINE_TRACE").is_some();
+            || std::env::var_os("DAK_BROWSER_ENGINE_TRACE").is_some();
         Self { entered: Instant::now(), enabled }
     }
 
@@ -111,7 +111,7 @@ impl StartupArgs {
 /// Handles diagnostic CLI probes that exit immediately before starting CEF or binding sockets.
 pub fn handle_early_probe(args: &[String]) -> Option<i32> {
     if args.iter().any(|a| a == "--print-cef-dir") {
-        if let Some(dir) = option_env!("OPENCODE_CEF_DIR") {
+        if let Some(dir) = option_env!("DAK_CEF_DIR") {
             println!("{dir}");
         } else if let Some(dir) = cef_dll_sys::get_cef_dir() {
             println!("{}", dir.display());

@@ -1,6 +1,6 @@
 [package]
 name = "opencode-drive"
-description = "The simulation UI endpoint, OPENCODE_DRIVE (H.4)."
+description = "The simulation UI endpoint, DAK_DRIVE (H.4)."
 version.workspace = true
 edition.workspace = true
 license.workspace = true

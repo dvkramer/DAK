@@ -37,7 +37,7 @@ During `_build-desktop.yml`, the `linux-x64` build compiles `crates/update-delta
 
 Clients stream the matching `.ocpatch`, verify its exact size and SHA-256 against the HTTPS manifest, fail-closed validate `from_sha256` and `to_sha256` in the patch header, reconstruct the new release directly from the running install directory in O(1) RAM while verifying every output file's exact size and SHA-256 (archive container bytes are never reconstructed), confirm the reconstructed app version, and run full OS code-signature verification (`codesign --verify --deep --strict` + Gatekeeper on macOS; Authenticode `WinVerifyTrust` on every `.exe`/`.dll` on Windows). Any failure falls back cleanly into a fresh staging directory to download the full `.tar.zst` archive, then the legacy `.zip`.
 
-Linux packages (`.tar.zst`, AppImage, DEB, RPM) are built on Ubuntu 24.04 targeting glibc 2.31 and published via `opencode.ai/update`. Set the AppImage's executable bit before launching it (`chmod +x`). Unpacked `.tar.zst` installs and writable AppImages update through `opencode.ai/update` (preferring `ocpatch-v1` deltas on `.tar.zst`); non-writable AppImages, `.deb`, and `.rpm` installs open external download redirects. Legacy `anomalyco/opencode-rune` `gh-releases-zsync` AppImage embedding is disabled by default unless `OPENCODE_RUNE_APPIMAGE_ZSYNC=1` is set.
+Linux packages (`.tar.zst`, AppImage, DEB, RPM) are built on Ubuntu 24.04 targeting glibc 2.31 and published via `opencode.ai/update`. Set the AppImage's executable bit before launching it (`chmod +x`). Unpacked `.tar.zst` installs and writable AppImages update through `opencode.ai/update` (preferring `ocpatch-v1` deltas on `.tar.zst`); non-writable AppImages, `.deb`, and `.rpm` installs open external download redirects. Legacy `anomalyco/opencode-rune` `gh-releases-zsync` AppImage embedding is disabled by default unless `DAK_RUNE_APPIMAGE_ZSYNC=1` is set.
 
 ## Packaging & signing summary
 
@@ -64,8 +64,8 @@ The desktop starts without CEF and downloads the embedded browser engine on firs
 
 - **Windows (`windows-x64`, `windows-arm64`) release builds:** `publisher:Anomaly Innovations, Inc https://anoma.ly/` — verifies the Authenticode signature of every `.exe` and `.dll` in both the CEF runtime and wrapper archives against `features/updater/src/windows.rs` (`EXPECTED_PUBLISHER`). Windows debug builds keep the local stand-in (`http://127.0.0.1:47981/index.json`, `local`).
 - **macOS (`macos-arm64`, `macos-x64`):** `publisher:5NZ4Q7NXJ4` — verifies `OpenCode Browser Engine.app` before cloning CEF and independently verifies `Chromium Embedded Framework.framework` with `codesign --verify --deep --strict` against Developer ID team `5NZ4Q7NXJ4`.
-- **Channel fail-closed default (`OPENCODE_RUNE_BUILD_CHANNEL`):** `stable`/`latest` selects `api/latest`, `dev` selects `api/dev`, unset/empty/`local` fails closed as empty in release builds (while local debug builds default to `api/dev`), and any unknown channel fails at compile time.
-- **Linux (`linux-x64`, `linux-arm64`):** release builds set `OPENCODE_RUNE_BUILD_CHANNEL` and pin `OPENCODE_BROWSER_ENGINE_TRUST=sha256:<wrapper-hex>` and `OPENCODE_BROWSER_CEF_TRUST=sha256:<cef-hex>` at build time for each architecture. A Linux build without both a channel/source and trust pins fails closed at startup as `Fault::NotPublished`.
+- **Channel fail-closed default (`DAK_RUNE_BUILD_CHANNEL`):** `stable`/`latest` selects `api/latest`, `dev` selects `api/dev`, unset/empty/`local` fails closed as empty in release builds (while local debug builds default to `api/dev`), and any unknown channel fails at compile time.
+- **Linux (`linux-x64`, `linux-arm64`):** release builds set `DAK_RUNE_BUILD_CHANNEL` and pin `DAK_BROWSER_ENGINE_TRUST=sha256:<wrapper-hex>` and `DAK_BROWSER_CEF_TRUST=sha256:<cef-hex>` at build time for each architecture. A Linux build without both a channel/source and trust pins fails closed at startup as `Fault::NotPublished`.
 
 ### Versioning and installed-app updates
 
@@ -81,10 +81,10 @@ CEF comes from Anomaly's prebuilt proprietary-codec releases in `anomalyco/cef-b
 
 ### Testing a local browser engine index
 
-`.github/workflows/release.yml` plans and publishes sidecar engines automatically on `dev` and `latest` releases (gated with CLI and Docker builds/publishes). Local debug builds on macOS/Linux default unset/`local` `OPENCODE_RUNE_BUILD_CHANNEL` to the `dev` feed while release builds strictly fail closed as empty unless `dev`, `stable`, or `latest` is set. To test a locally built or downloaded engine bundle (`index.json`, `.tar.zst`, and `SHA256SUMS`) against a debug desktop build, point the client at the local index:
+`.github/workflows/release.yml` plans and publishes sidecar engines automatically on `dev` and `latest` releases (gated with CLI and Docker builds/publishes). Local debug builds on macOS/Linux default unset/`local` `DAK_RUNE_BUILD_CHANNEL` to the `dev` feed while release builds strictly fail closed as empty unless `dev`, `stable`, or `latest` is set. To test a locally built or downloaded engine bundle (`index.json`, `.tar.zst`, and `SHA256SUMS`) against a debug desktop build, point the client at the local index:
 
 ```sh
-OPENCODE_BROWSER_ENGINE_SOURCE=file:$PWD/index.json OPENCODE_BROWSER_ENGINE_TRUST=local cargo run -p opencode-desktop
+DAK_BROWSER_ENGINE_SOURCE=file:$PWD/index.json DAK_BROWSER_ENGINE_TRUST=local cargo run -p opencode-desktop
 ```
 
 ## Office engine
@@ -95,8 +95,8 @@ The desktop starts without BetterOffice or Vello and downloads the standalone `o
 
 - **Windows (`windows-x64`, `windows-arm64`) release builds:** `publisher:Anomaly Innovations, Inc https://anoma.ly/` — verifies the Authenticode signature of `opencode-office-engine.exe` against `features/updater/src/windows.rs` (`EXPECTED_PUBLISHER`). Windows debug builds read `http://127.0.0.1:47982/index.json` (`local`) via `bun apps/office-engine/scripts/serve.ts`.
 - **macOS (`macos-arm64`, `macos-x64`):** `publisher:5NZ4Q7NXJ4` — verifies `OpenCode Office Engine.app` with `codesign --verify --deep --strict` against Developer ID team `5NZ4Q7NXJ4`.
-- **Channel fail-closed default (`OPENCODE_RUNE_BUILD_CHANNEL`):** matches `browser-pane` (`stable`/`latest` -> `api/latest`, `dev` -> `api/dev`, unset/empty/`local` -> empty in release builds / `api/dev` in debug builds, unknown values -> compile-time error).
-- **Linux (`linux-x64`, `linux-arm64`):** release builds set `OPENCODE_RUNE_BUILD_CHANNEL` and pass `OPENCODE_OFFICE_ENGINE_TRUST=sha256:<hex>` at build time for each architecture. A Linux build without both a channel/source and trust pin fails closed as `Fault::NotPublished`.
+- **Channel fail-closed default (`DAK_RUNE_BUILD_CHANNEL`):** matches `browser-pane` (`stable`/`latest` -> `api/latest`, `dev` -> `api/dev`, unset/empty/`local` -> empty in release builds / `api/dev` in debug builds, unknown values -> compile-time error).
+- **Linux (`linux-x64`, `linux-arm64`):** release builds set `DAK_RUNE_BUILD_CHANNEL` and pass `DAK_OFFICE_ENGINE_TRUST=sha256:<hex>` at build time for each architecture. A Linux build without both a channel/source and trust pin fails closed as `Fault::NotPublished`.
 
 ### Versioning and installed-app updates
 

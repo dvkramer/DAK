@@ -54,10 +54,10 @@ libc.workspace = true
 
 [features]
 # TypeScript TUI plugins on the JS host: the pipe carrier, the JS host and its embedded `host.ts` and `compat.js`
-# (ts-feature). On by default; `OPENCODE_PLUGIN_JS=0` still turns the host off at run time.
+# (ts-feature). On by default; `DAK_PLUGIN_JS=0` still turns the host off at run time.
 default = ["ts", "script"]
 ts = ["opencode-tui/ts", "opencode-plugin/ts"]
-# Script plugins, in process. On by default; `OPENCODE_PLUGIN_SCRIPT=0` turns them off at run time.
+# Script plugins, in process. On by default; `DAK_PLUGIN_SCRIPT=0` turns them off at run time.
 script = ["opencode-tui/script"]
 
 [dev-dependencies]

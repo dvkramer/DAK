@@ -18,11 +18,11 @@
 # so the setup installs the same signed files the updater downloads. It writes the setup alone.
 #
 # PGO A/B & training options (forwarded to apps/desktop/scripts/release.ps1):
-#   -NoPgo / OPENCODE_NO_PGO=1 / OPENCODE_RUNE_PGO_USE=0
+#   -NoPgo / DAK_NO_PGO=1 / DAK_RUNE_PGO_USE=0
 #       Builds the exact same thin loader + DLL layout with PGO disabled (A/B off control).
-#   -PgoProfile <path> / OPENCODE_RUNE_PGO_PROFILE (and optional -PgoStamp / OPENCODE_RUNE_PGO_STAMP)
+#   -PgoProfile <path> / DAK_RUNE_PGO_PROFILE (and optional -PgoStamp / DAK_RUNE_PGO_STAMP)
 #       Applies an explicit local candidate `.profdata` without modifying `apps/desktop/pgo/`.
-#   -PgoTrain dll|one-file (or OPENCODE_RUNE_PGO_TRAIN_LAYOUT=dll with OPENCODE_RUNE_PGO_GENERATE=1)
+#   -PgoTrain dll|one-file (or DAK_RUNE_PGO_TRAIN_LAYOUT=dll with DAK_RUNE_PGO_GENERATE=1)
 #       `dll`: instruments only `opencode-desktop-library` (`opencode-desktop.dll`) while keeping
 #       `opencode-desktop-thin` (`opencode-desktop.exe`) uninstrumented, matching the shipped layout.
 #       `one-file`: retains the existing standalone `opencode-desktop.exe` training mode.
@@ -32,10 +32,10 @@
 #       and `setup.exe` (intended for local training or local A/B runs).
 #
 # Environment, as the macOS build reads it (every artifact of a build gets the same):
-#   OPENCODE_RUNE_VERSION, OPENCODE_RUNE_BUILD_CHANNEL   required; `opencode-desktop --version` must report them
-#   OPENCODE_RUNE_WINDOW_TITLE                           default "OpenCode" on stable, "OpenCode Dev" on dev/other
-#   OPENCODE_RUNE_BUNDLE_ID                              default "ai.opencode.desktop" on stable, "ai.opencode.desktop.dev" on dev, "ai.opencode.desktop.local" on other
-#   OPENCODE_RUNE_URL_SCHEME                             default "opencode" on stable/dev, "opencode-local" on other
+#   DAK_RUNE_VERSION, DAK_RUNE_BUILD_CHANNEL   required; `opencode-desktop --version` must report them
+#   DAK_RUNE_WINDOW_TITLE                           default "OpenCode" on stable, "OpenCode Dev" on dev/other
+#   DAK_RUNE_BUNDLE_ID                              default "ai.opencode.desktop" on stable, "ai.opencode.desktop.dev" on dev, "ai.opencode.desktop.local" on other
+#   DAK_RUNE_URL_SCHEME                             default "opencode" on stable/dev, "opencode-local" on other
 #
 # -Cargo runs cargo another way, such as a build throttle ("pwsh tools/cargo.ps1 +1.99.1").
 #
@@ -60,9 +60,9 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 
-$version = $env:OPENCODE_RUNE_VERSION
-$channel = $env:OPENCODE_RUNE_BUILD_CHANNEL
-if (-not $version -or -not $channel) { throw 'Set OPENCODE_RUNE_VERSION and OPENCODE_RUNE_BUILD_CHANNEL.' }
+$version = $env:DAK_RUNE_VERSION
+$channel = $env:DAK_RUNE_BUILD_CHANNEL
+if (-not $version -or -not $channel) { throw 'Set DAK_RUNE_VERSION and DAK_RUNE_BUILD_CHANNEL.' }
 if ($StageOnly -and $Payload) { throw 'Cannot combine -StageOnly with -Payload.' }
 $root = (Resolve-Path (Join-Path $PSScriptRoot '../../..')).Path
 $target = if ($env:CARGO_TARGET_DIR) { $env:CARGO_TARGET_DIR } else { Join-Path $root 'target' }
@@ -89,23 +89,23 @@ function Invoke-Cargo([string[]] $Arguments) {
 if ($Payload) {
     $embed = (Resolve-Path $Payload).Path
 } else {
-    $envTrainLayout = if ($env:OPENCODE_RUNE_PGO_TRAIN_LAYOUT) { $env:OPENCODE_RUNE_PGO_TRAIN_LAYOUT.Trim().ToLowerInvariant() } else { '' }
+    $envTrainLayout = if ($env:DAK_RUNE_PGO_TRAIN_LAYOUT) { $env:DAK_RUNE_PGO_TRAIN_LAYOUT.Trim().ToLowerInvariant() } else { '' }
     if ($envTrainLayout -and $envTrainLayout -notin @('dll', 'one-file')) {
-        throw "Invalid OPENCODE_RUNE_PGO_TRAIN_LAYOUT '$envTrainLayout' (expected 'dll' or 'one-file')."
+        throw "Invalid DAK_RUNE_PGO_TRAIN_LAYOUT '$envTrainLayout' (expected 'dll' or 'one-file')."
     }
     $trainLayout = if ($PgoTrain) { $PgoTrain } else { $envTrainLayout }
-    $isTrain = [bool]$PgoTrain -or $env:OPENCODE_RUNE_PGO_GENERATE -eq '1' -or $env:GITHUB_HEAD_REF -match '^pgo-train/'
-    $wantNoPgo = $NoPgo -or $env:OPENCODE_NO_PGO -eq '1' -or $env:OPENCODE_RUNE_PGO_USE -eq '0' -or $env:GITHUB_HEAD_REF -match 'no-profile'
-    $wantOneFile = $env:OPENCODE_RUNE_ONE_FILE -eq '1' -or $env:GITHUB_HEAD_REF -match 'one-file'
+    $isTrain = [bool]$PgoTrain -or $env:DAK_RUNE_PGO_GENERATE -eq '1' -or $env:GITHUB_HEAD_REF -match '^pgo-train/'
+    $wantNoPgo = $NoPgo -or $env:DAK_NO_PGO -eq '1' -or $env:DAK_RUNE_PGO_USE -eq '0' -or $env:GITHUB_HEAD_REF -match 'no-profile'
+    $wantOneFile = $env:DAK_RUNE_ONE_FILE -eq '1' -or $env:GITHUB_HEAD_REF -match 'one-file'
 
     if (-not $isRelease -and ($PgoTrain -or $NoPgo -or $PgoProfile -or $PgoStamp)) {
         throw "PGO switches (-PgoTrain, -NoPgo, -PgoProfile, -PgoStamp) require -Profile release or release-thin (got -Profile $Profile)."
     }
     if ($isTrain -and $wantNoPgo) {
-        throw 'Cannot combine PGO training (-PgoTrain / OPENCODE_RUNE_PGO_GENERATE=1) with PGO-off (-NoPgo / OPENCODE_NO_PGO=1 / OPENCODE_RUNE_PGO_USE=0).'
+        throw 'Cannot combine PGO training (-PgoTrain / DAK_RUNE_PGO_GENERATE=1) with PGO-off (-NoPgo / DAK_NO_PGO=1 / DAK_RUNE_PGO_USE=0).'
     }
     if ($trainLayout -eq 'dll' -and $wantOneFile) {
-        throw 'Cannot combine DLL PGO training (-PgoTrain dll) with one-file layout (OPENCODE_RUNE_ONE_FILE=1).'
+        throw 'Cannot combine DLL PGO training (-PgoTrain dll) with one-file layout (DAK_RUNE_ONE_FILE=1).'
     }
     if ($isTrain -and $channel -in @('release', 'stable')) {
         throw "Refusing to build an instrumented PGO training artifact on channel '$channel'."
@@ -117,27 +117,27 @@ if ($Payload) {
     # Externalize non-English locales into i18n/ beside opencode-desktop.exe
     # (crates/opencode-i18n/build.rs, src/bundle.rs) so opencode-desktop.dll embeds English only
     # (~8 MiB removed from .rdata). Local `cargo run` leaves this unset and keeps all locales embedded.
-    $prevBundleAssets = $env:OPENCODE_RUNE_BUNDLE_ASSETS
-    $env:OPENCODE_RUNE_BUNDLE_ASSETS = '1'
+    $prevBundleAssets = $env:DAK_RUNE_BUNDLE_ASSETS
+    $env:DAK_RUNE_BUNDLE_ASSETS = '1'
     try {
         # A release app is the shipped build: its profile-guided optimisation profile comes with it.
         if ($isRelease) {
-            # A pull request from a branch with "symbols" in its name (or OPENCODE_RUNE_SYMBOLS=1) builds
+            # A pull request from a branch with "symbols" in its name (or DAK_RUNE_SYMBOLS=1) builds
             # the shipped code with line tables and leaves its PDB in -Out, for profilers that name the
             # source (perf/README.md). Only the debug directory of the exe differs from a build without:
             # release.ps1 asks for the line tables, in a way that keeps every symbol's name.
-            $symbols = $env:OPENCODE_RUNE_SYMBOLS -eq '1' -or $env:GITHUB_HEAD_REF -match 'symbols'
+            $symbols = $env:DAK_RUNE_SYMBOLS -eq '1' -or $env:GITHUB_HEAD_REF -match 'symbols'
             # The shipped app is two files: a thin opencode-desktop.exe (apps/desktop-thin) that loads the
             # app from opencode-desktop.dll beside it (apps/desktop-library: the same code, allocator and
             # profile as the one-file exe). Windows Defender checks a new exe before its first process
             # exists at 30-36 ms per MiB of the exe, and does not check a library that way
             # (apps/desktop-thin/src/main.rs has the numbers).
             #
-            # For PGO training: `-PgoTrain dll` (or `OPENCODE_RUNE_PGO_TRAIN_LAYOUT=dll`) instruments
+            # For PGO training: `-PgoTrain dll` (or `DAK_RUNE_PGO_TRAIN_LAYOUT=dll`) instruments
             # only `opencode-desktop-library` (`opencode-desktop.dll`) while building `opencode-desktop-thin`
             # uninstrumented so training exercises the shipped DLL layout. Legacy `pgo-train/` branches
             # and `-PgoTrain one-file` retain the standalone one-file training mode; `one-file` branches
-            # (or OPENCODE_RUNE_ONE_FILE=1) keep the one-file timing build.
+            # (or DAK_RUNE_ONE_FILE=1) keep the one-file timing build.
             if ($isTrain) {
                 $thin = ($trainLayout -eq 'dll')
             } else {
@@ -169,9 +169,9 @@ if ($Payload) {
         }
     } finally {
         if ($null -eq $prevBundleAssets) {
-            Remove-Item Env:OPENCODE_RUNE_BUNDLE_ASSETS -ErrorAction SilentlyContinue
+            Remove-Item Env:DAK_RUNE_BUNDLE_ASSETS -ErrorAction SilentlyContinue
         } else {
-            $env:OPENCODE_RUNE_BUNDLE_ASSETS = $prevBundleAssets
+            $env:DAK_RUNE_BUNDLE_ASSETS = $prevBundleAssets
         }
     }
 
@@ -237,7 +237,7 @@ if ($Payload) {
         }
         if ($reported -ne "opencode-rune $version ($channel)") { throw "opencode-desktop --version reported '$reported', expected 'opencode-rune $version ($channel)'" }
     }
-    if ($env:OPENCODE_RUNE_BUNDLE_CLI -ne '0') {
+    if ($env:DAK_RUNE_BUNDLE_CLI -ne '0') {
         $js = if (Get-Command bun -ErrorAction SilentlyContinue) { 'bun' } elseif (Get-Command node -ErrorAction SilentlyContinue) { 'node' } else { throw 'Need bun or node on PATH to fetch bundled opencode-cli.' }
         & $js (Join-Path $root 'scripts/fetch-cli.mjs') --target "windows-$Arch" --dest $stage --channel $channel
         if ($LASTEXITCODE -ne 0) { throw 'fetching bundled opencode-cli failed' }
@@ -275,11 +275,11 @@ if ($Payload) {
     if ($isRelease -and $symbols) { Copy-Item (Join-Path $appBin $(if ($thin) { 'opencode_desktop_app.pdb' } else { 'opencode_desktop.pdb' })) $Out }
 }
 
-$env:OPENCODE_RUNE_SETUP_PAYLOAD = $embed
+$env:DAK_RUNE_SETUP_PAYLOAD = $embed
 try {
     Invoke-Cargo (@('build', '-p', 'opencode-rune-setup') + $flags)
 } finally {
-    Remove-Item Env:OPENCODE_RUNE_SETUP_PAYLOAD
+    Remove-Item Env:DAK_RUNE_SETUP_PAYLOAD
 }
 $setup = Join-Path $Out "$stem-setup.exe"
 Copy-Item (Join-Path $bin 'opencode-rune-setup.exe') $setup -Force

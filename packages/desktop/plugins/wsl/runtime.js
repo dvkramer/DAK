@@ -44,8 +44,8 @@ const FISH_PATH_PROBE_CMD = "printf '\\n__OC_%s__=%s\\n' PATH (string join : -- 
 const ENV_KEY = /^[A-Za-z_][A-Za-z0-9_]*$/;
 const RESERVED_ENV_KEYS = new Set([
     "XDG_STATE_HOME",
-    "OPENCODE_SERVER_PASSWORD",
-    "OPENCODE_CLIENT",
+    "DAK_SERVER_PASSWORD",
+    "DAK_CLIENT",
     "WSLENV",
 ]);
 
@@ -67,12 +67,12 @@ runtime.DISCOVER_SCRIPT =
 
 // Prints the saved `service.json` (or `service-local.json` for local builds) inside a
 // format-split sentinel so login-shell startup output cannot corrupt JSON parsing. Matches
-// `shell_env.rs` config-dir resolution: `OPENCODE_CONFIG_DIR`, else `<XDG_CONFIG_HOME ||
+// `shell_env.rs` config-dir resolution: `DAK_CONFIG_DIR`, else `<XDG_CONFIG_HOME ||
 // $HOME/.config>/opencode`. Prints nothing when absent or unreadable.
 runtime.serviceConfigScript = function serviceConfigScript(packaged, marker) {
     const file = packaged ? "service.json" : "service-local.json";
     const lines = [
-        '__oc_d="${OPENCODE_CONFIG_DIR:-}"',
+        '__oc_d="${DAK_CONFIG_DIR:-}"',
         '[ -n "$__oc_d" ] || [ -z "${XDG_CONFIG_HOME:-}" ] || __oc_d="$XDG_CONFIG_HOME/opencode"',
         '[ -n "$__oc_d" ] || [ -z "${HOME:-}" ] || __oc_d="$HOME/.config/opencode"',
         `__oc_f="$__oc_d/${file}"`,
@@ -256,7 +256,7 @@ runtime.sidecarScript = function sidecarScript(opencode, password, port, package
         'PATH="$__oc_clean"',
         "export PATH",
         "export WSLENV=",
-        "export OPENCODE_EXPERIMENTAL_DISABLE_FILEWATCHER=true",
+        "export DAK_EXPERIMENTAL_DISABLE_FILEWATCHER=true",
         ...envLines,
         '__oc_no_proxy=""',
         'for __oc_np_src in "${NO_PROXY:-}" "${no_proxy:-}" "127.0.0.1,localhost,::1"; do',
@@ -275,8 +275,8 @@ runtime.sidecarScript = function sidecarScript(opencode, password, port, package
         "done",
         'export NO_PROXY="$__oc_no_proxy"',
         'export no_proxy="$__oc_no_proxy"',
-        "export OPENCODE_CLIENT=desktop",
-        `export OPENCODE_SERVER_PASSWORD=${runtime.quote(password)}`,
+        "export DAK_CLIENT=desktop",
+        `export DAK_SERVER_PASSWORD=${runtime.quote(password)}`,
         'export XDG_STATE_HOME="${HOME:-}/.local/state"',
         `exec ${runtime.quote(opencode)} --log-level ${packaged ? "warn" : "info"} serve --hostname 0.0.0.0 --port ${port}`,
         "",

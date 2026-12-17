@@ -81,8 +81,8 @@ if ($Mode -eq 'PackEngines') {
 }
 
 if ($Mode -eq 'UnpackDesktop') {
-  $cliVer = $env:OPENCODE_VERSION
-  if ($cliVer -notmatch '^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?\z') { throw "Invalid OPENCODE_VERSION: '$cliVer'" }
+  $cliVer = $env:DAK_VERSION
+  if ($cliVer -notmatch '^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?\z') { throw "Invalid DAK_VERSION: '$cliVer'" }
   $data = @('notification-icon.png','LICENSE','THIRD_PARTY_NOTICES.md')
   $tarExe = Join-Path $env:SystemRoot 'System32\tar.exe'
   foreach ($a in 'x64', 'arm64') {
@@ -250,7 +250,7 @@ if ($OverlayFrom) {
   }
 }
 
-if ($env:OPENCODE_DRY_RUN -ne 'true') {
+if ($env:DAK_DRY_RUN -ne 'true') {
   $pes = @(Get-ChildItem -LiteralPath $root -Recurse -File | Where-Object { $_.Name -match '\.(exe|dll)$' })
   if ($pes.Count -eq 0) { throw "No PE files found under $root to verify." }
   $thumbs = @{}
@@ -282,7 +282,7 @@ if ($OutTarZst) {
   $ordered = @($priority | Where-Object { $rels -contains $_ }) + @($rels | Where-Object { $priority -notcontains $_ } | Sort-Object)
   [string[]]$entries = @(if ($BundleRoot -eq '.') { $ordered } else { $ordered | ForEach-Object { "$BundleRoot/$_" } })
   if ($entries.Count -eq 0) { throw "No files found under $root to pack" }
-  $zstLevel = if ($env:OPENCODE_CHANNEL -eq 'latest') { 19 } else { 3 }
+  $zstLevel = if ($env:DAK_CHANNEL -eq 'latest') { 19 } else { 3 }
   & $tarExe --format ustar --zstd --options "zstd:compression-level=$zstLevel,zstd:threads=0" -cf $OutTarZst -C $StageDir @entries
   if ($LASTEXITCODE -ne 0) { throw "tar failed creating $OutTarZst" }
   Write-Output "ok - packed $OutTarZst ($(Get-Item -LiteralPath $OutTarZst | ForEach-Object Length) bytes)"
@@ -291,7 +291,7 @@ if ($OutZip) {
   $parent = Split-Path -Parent $OutZip
   if ($parent) { New-Item -ItemType Directory -Force -Path $parent | Out-Null }
   if (Test-Path -LiteralPath $OutZip) { Remove-Item -Force -LiteralPath $OutZip }
-  $zipLevel = if ($env:OPENCODE_CHANNEL -eq 'latest') { [IO.Compression.CompressionLevel]::Optimal } else { [IO.Compression.CompressionLevel]::Fastest }
+  $zipLevel = if ($env:DAK_CHANNEL -eq 'latest') { [IO.Compression.CompressionLevel]::Optimal } else { [IO.Compression.CompressionLevel]::Fastest }
   [IO.Compression.ZipFile]::CreateFromDirectory($StageDir, $OutZip, $zipLevel, $false)
   Write-Output "ok - packed $OutZip ($(Get-Item -LiteralPath $OutZip | ForEach-Object Length) bytes)"
 }

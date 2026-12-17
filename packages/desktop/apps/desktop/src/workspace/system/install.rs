@@ -403,9 +403,9 @@ fn delete_self() {
     let Some(system) = system_folder() else { return };
     Command::new(system.join("cmd.exe"))
         .args(["/d", "/v:on", "/c"])
-        .raw_arg("ping -n 3 127.0.0.1 >nul & del /f /q \"!OPENCODE_UNINSTALL_SELF!\" & if defined OPENCODE_UNINSTALL_LIBRARY del /f /q \"!OPENCODE_UNINSTALL_LIBRARY!\"")
-        .env("OPENCODE_UNINSTALL_SELF", &exe)
-        .envs(library().map(|library| ("OPENCODE_UNINSTALL_LIBRARY", library)))
+        .raw_arg("ping -n 3 127.0.0.1 >nul & del /f /q \"!DAK_UNINSTALL_SELF!\" & if defined DAK_UNINSTALL_LIBRARY del /f /q \"!DAK_UNINSTALL_LIBRARY!\"")
+        .env("DAK_UNINSTALL_SELF", &exe)
+        .envs(library().map(|library| ("DAK_UNINSTALL_LIBRARY", library)))
         .current_dir(&system)
         .creation_flags(DETACHED_PROCESS | CREATE_NO_WINDOW)
         .spawn()

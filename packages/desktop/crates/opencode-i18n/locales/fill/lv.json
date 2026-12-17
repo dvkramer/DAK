@@ -959,7 +959,7 @@
   "rune.settings.server.disabled.description": "Pievienojiet attālo serveri vai iespējojiet lokālo serveri, lai pārvaldītu servera iestatījumus.",
   "rune.settings.server.disabled.title": "Lokālais serveris ir atspējots",
   "rune.settings.servers.disabled": "Atspējots",
-  "rune.settings.servers.localForcedDisabled": "Atspējots šai sesijai ar --no-local-server vai OPENCODE_NO_LOCAL_SERVER",
+  "rune.settings.servers.localForcedDisabled": "Atspējots šai sesijai ar --no-local-server vai DAK_NO_LOCAL_SERVER",
   "rune.settings.shortcuts.leader.clear": "Notīrīt",
   "rune.settings.shortcuts.leader.description": "Nodod saīsnes tieši terminālim. Vispirms nospiediet vadošo taustiņu, lai izpildītu OpenCode saīsni, vai nospiediet to divreiz, lai nosūtītu terminālim.",
   "rune.settings.shortcuts.leader.off": "Izslēgts",

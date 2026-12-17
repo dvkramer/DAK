@@ -1,7 +1,7 @@
 fn main() {
     println!("cargo::rerun-if-env-changed=DEP_CEF_DLL_WRAPPER_CEF_DIR");
     if let Ok(cef_dir) = std::env::var("DEP_CEF_DLL_WRAPPER_CEF_DIR") {
-        println!("cargo::rustc-env=OPENCODE_CEF_DIR={cef_dir}");
+        println!("cargo::rustc-env=DAK_CEF_DIR={cef_dir}");
     }
     if std::env::var("CARGO_CFG_TARGET_OS").as_deref() == Ok("linux") {
         // Both the engine and its renderer helper load the libcef shipped beside them.

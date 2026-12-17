@@ -258,7 +258,7 @@ fn continue_finds_no_session_or_yields_to_session_and_keeps_the_startup_prompt()
     drop(tui);
 }
 
-/// `--continue` mounts no route until it resolves, so the first one (`OPENCODE_ROUTE`) is never read, and with nothing
+/// `--continue` mounts no route until it resolves, so the first one (`DAK_ROUTE`) is never read, and with nothing
 /// to continue it ends home.
 #[test]
 fn continue_reads_no_first_route_and_ends_home() {

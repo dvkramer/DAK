@@ -261,7 +261,7 @@ describe("custom providers from the Promise entry", () => {
     const bare = Provider.make({ id: "bare", apis: { language: capture } })
     const keyed = Provider.make({
       id: "keyed",
-      auth: Provider.apiKey("OPENCODE_AI_TEST_CUSTOM_KEY", { authToken: true }),
+      auth: Provider.apiKey("DAK_AI_TEST_CUSTOM_KEY", { authToken: true }),
       apis: { language: capture },
     })
 
@@ -284,19 +284,19 @@ describe("custom providers from the Promise entry", () => {
     })
 
     test("reads env defaults per call and passes undefined when unset", async () => {
-      const previous = process.env.OPENCODE_AI_TEST_CUSTOM_KEY
+      const previous = process.env.DAK_AI_TEST_CUSTOM_KEY
       try {
-        process.env.OPENCODE_AI_TEST_CUSTOM_KEY = "sk-env"
+        process.env.DAK_AI_TEST_CUSTOM_KEY = "sk-env"
         expect(await ai.text({ model: keyed().model("m"), prompt: "hi" })).toBe("sk-env")
         const events = await Array.fromAsync(ai.stream({ model: keyed().model("m"), prompt: "hi" }))
         expect(events[0]).toMatchObject({ type: "text-delta", text: "sk-env" })
 
-        delete process.env.OPENCODE_AI_TEST_CUSTOM_KEY
+        delete process.env.DAK_AI_TEST_CUSTOM_KEY
         const unset = await ai.generate({ model: keyed().model("m"), prompt: "hi" })
         expect(unset.message.content).toEqual([])
       } finally {
-        if (previous === undefined) delete process.env.OPENCODE_AI_TEST_CUSTOM_KEY
-        if (previous !== undefined) process.env.OPENCODE_AI_TEST_CUSTOM_KEY = previous
+        if (previous === undefined) delete process.env.DAK_AI_TEST_CUSTOM_KEY
+        if (previous !== undefined) process.env.DAK_AI_TEST_CUSTOM_KEY = previous
       }
     })
 

@@ -5,8 +5,8 @@
 //! legacy redraw after any script execution. Choosing a mode only consults the source tier and
 //! manifest id, never a VM.
 //!
-//! Debug builds compare the two on one run: `OPENCODE_PLUGIN_REDRAW=implicit` puts every
-//! built-in on the legacy redraw, and `OPENCODE_PLUGIN_REDRAW=explicit:updater,browser` also
+//! Debug builds compare the two on one run: `DAK_PLUGIN_REDRAW=implicit` puts every
+//! built-in on the legacy redraw, and `DAK_PLUGIN_REDRAW=explicit:updater,browser` also
 //! moves the named built-ins to their own redraws, for proving a row before it says "live".
 
 use crate::machines::LiveVm;
@@ -32,7 +32,7 @@ pub fn explicit(tier: Tier, id: &str) -> bool {
 fn comparison(id: &str) -> Option<bool> {
     static MODE: std::sync::OnceLock<Option<String>> = std::sync::OnceLock::new();
     #[allow(clippy::disallowed_methods)]
-    let mode = MODE.get_or_init(|| std::env::var("OPENCODE_PLUGIN_REDRAW").ok()).as_deref()?;
+    let mode = MODE.get_or_init(|| std::env::var("DAK_PLUGIN_REDRAW").ok()).as_deref()?;
     if mode == "implicit" {
         return Some(false);
     }

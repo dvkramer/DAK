@@ -313,9 +313,9 @@ describe("web UI", () => {
   test("resolves local disk-backed Rune Web builds dynamically across first build, snippet swaps, and edits", async () => {
     const parent = await mkdtemp(path.join(tmpdir(), "opencode-web-live-"))
     const dir = path.join(parent, "web")
-    const previous = process.env.OPENCODE_WEB_DIR
+    const previous = process.env.DAK_WEB_DIR
     try {
-      process.env.OPENCODE_WEB_DIR = dir
+      process.env.DAK_WEB_DIR = dir
 
       await Effect.runPromise(
         Effect.scoped(
@@ -381,8 +381,8 @@ describe("web UI", () => {
         ).pipe(Effect.provide(NodeFileSystem.layer)),
       )
     } finally {
-      if (previous === undefined) delete process.env.OPENCODE_WEB_DIR
-      else process.env.OPENCODE_WEB_DIR = previous
+      if (previous === undefined) delete process.env.DAK_WEB_DIR
+      else process.env.DAK_WEB_DIR = previous
       await rm(parent, { recursive: true, force: true })
     }
   })

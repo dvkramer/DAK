@@ -365,22 +365,22 @@ fn a_headless_tui_refuses_a_program_in_the_foreground() {
     assert!(ran.as_ref().is_err_and(|error| error.contains("headless")), "{ran:?}");
 }
 
-/// Stores `{"saved":true}` as it is disposed, then creates the file `OPENCODE_TEST_DISPOSED` names.
+/// Stores `{"saved":true}` as it is disposed, then creates the file `DAK_TEST_DISPOSED` names.
 fn saving(setup: &mut abi::Setup) -> Result<(), String> {
     setup.storage_key("state");
     setup.on_dispose(|host| {
         host.storage_set("state", json!({ "saved": true }));
-        std::fs::write(std::env::var_os("OPENCODE_TEST_DISPOSED").unwrap(), "").unwrap();
+        std::fs::write(std::env::var_os("DAK_TEST_DISPOSED").unwrap(), "").unwrap();
     });
     Ok(())
 }
 
 /// The child of [`a_storage_write_made_on_exit_reaches_the_disk`]: runs the TUI with storage under
-/// `OPENCODE_TEST_HOME` until it quits.
+/// `DAK_TEST_HOME` until it quits.
 #[test]
 #[ignore = "run by a_storage_write_made_on_exit_reaches_the_disk"]
 fn exit_with_a_saving_plugin() {
-    let home = std::path::PathBuf::from(std::env::var_os("OPENCODE_TEST_HOME").unwrap());
+    let home = std::path::PathBuf::from(std::env::var_os("DAK_TEST_HOME").unwrap());
     let options = opentui::AppOptions { exit_on_ctrl_c: false, ..opentui::AppOptions::default() };
     let app = opentui::App::headless(opentui::app::HeadlessOptions { width: 80, height: 24, app: options }).unwrap();
     let launch = opencode_tui::app::Launch {
@@ -413,8 +413,8 @@ fn a_storage_write_made_on_exit_reaches_the_disk() {
         .update("plugin.saving.state", &json!({}), |_| {
             let spawned = std::process::Command::new(std::env::current_exe().unwrap())
                 .args(["--exact", "plugins::exit_with_a_saving_plugin", "--ignored", "--test-threads=1"])
-                .env("OPENCODE_TEST_HOME", &home)
-                .env("OPENCODE_TEST_DISPOSED", &disposed)
+                .env("DAK_TEST_HOME", &home)
+                .env("DAK_TEST_DISPOSED", &disposed)
                 .stdout(std::process::Stdio::piped())
                 .stderr(std::process::Stdio::piped())
                 .spawn()

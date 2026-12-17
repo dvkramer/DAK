@@ -106,5 +106,5 @@ fn exit(result: error::Result<()>) -> ExitCode {
 #[allow(unsafe_code)]
 fn set_print_logs() {
     // SAFETY: no other thread runs yet; handlers start their runtimes after this.
-    unsafe { std::env::set_var("OPENCODE_PRINT_LOGS", "1") };
+    unsafe { std::env::set_var("DAK_PRINT_LOGS", "1") };
 }

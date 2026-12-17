@@ -1,6 +1,6 @@
 //! Fixture-backed TUI trace checks: compares bundled script twins (`counter` for screen + dialog + storage, `title`
 //! for foreground process requests) against `parity/fixtures/script/<plugin>.json`, and external ports under
-//! `OPENCODE_PORTS_DIR` against `<name>/twin.trace.json`, asserting equal screen text and server requests.
+//! `DAK_PORTS_DIR` against `<name>/twin.trace.json`, asserting equal screen text and server requests.
 
 use std::collections::HashSet;
 use std::path::{Path, PathBuf};
@@ -268,12 +268,12 @@ fn run_ports_tui(def: opencode_plugin::Definition, tui: PortsTuiSpec) -> Vec<Tui
 
 #[test]
 fn ports_twins_match_in_the_tui() {
-    let Some(root) = std::env::var_os("OPENCODE_PORTS_DIR").filter(|value| !value.is_empty()).map(PathBuf::from) else {
-        eprintln!("skipped: OPENCODE_PORTS_DIR is not set");
+    let Some(root) = std::env::var_os("DAK_PORTS_DIR").filter(|value| !value.is_empty()).map(PathBuf::from) else {
+        eprintln!("skipped: DAK_PORTS_DIR is not set");
         return;
     };
-    assert!(root.is_dir(), "OPENCODE_PORTS_DIR {} is not a directory", root.display());
-    let filter: Option<HashSet<String>> = std::env::var("OPENCODE_PORTS_ONLY")
+    assert!(root.is_dir(), "DAK_PORTS_DIR {} is not a directory", root.display());
+    let filter: Option<HashSet<String>> = std::env::var("DAK_PORTS_ONLY")
         .ok()
         .filter(|value| !value.is_empty())
         .map(|list| list.split(',').map(|item| item.trim().to_owned()).filter(|item| !item.is_empty()).collect());

@@ -49,7 +49,7 @@ pub fn warm_gpu_if_asked() {
 }
 
 /// `opencode-desktop --version`: the version and the release channel it was built for.
-/// On Linux, when `RUNE_STAGE_WARM=1` or `OPENCODE_STAGE_WARM=1` is also set by background
+/// On Linux, when `RUNE_STAGE_WARM=1` or `DAK_STAGE_WARM=1` is also set by background
 /// update staging, `rune::handoff::stage_warm_linux_on_version_if_asked` prints and flushes the
 /// banner and warms fontconfig and headless GPU caches under a hard 3 s `_exit(0)` watchdog.
 #[cfg(not(target_arch = "wasm32"))]
@@ -102,13 +102,13 @@ pub fn unwind_check_if_asked() {
     std::process::exit(if caught && alone && dropped == 34 { 0 } else { 1 });
 }
 
-/// Window title (`"OpenCode"` on stable, `"OpenCode Dev"` on dev/local, or `OPENCODE_RUNE_WINDOW_TITLE`).
+/// Window title (`"OpenCode"` on stable, `"OpenCode Dev"` on dev/local, or `DAK_RUNE_WINDOW_TITLE`).
 pub fn window_title() -> &'static str {
     #[cfg(not(target_arch = "wasm32"))]
-    let fallback = win_install::default_name(option_env!("OPENCODE_RUNE_BUILD_CHANNEL"));
+    let fallback = win_install::default_name(option_env!("DAK_RUNE_BUILD_CHANNEL"));
     #[cfg(target_arch = "wasm32")]
-    let fallback = match option_env!("OPENCODE_RUNE_BUILD_CHANNEL") { Some("stable") => "OpenCode", Some("beta") => "OpenCode (Rune) Beta", _ => "OpenCode Dev" };
-    option_env!("OPENCODE_RUNE_WINDOW_TITLE").unwrap_or(fallback)
+    let fallback = match option_env!("DAK_RUNE_BUILD_CHANNEL") { Some("stable") => "OpenCode", Some("beta") => "OpenCode (Rune) Beta", _ => "OpenCode Dev" };
+    option_env!("DAK_RUNE_WINDOW_TITLE").unwrap_or(fallback)
 }
 
 /// The build's identity: its name, its app id (the Windows AppUserModelID, the uninstall
@@ -117,10 +117,10 @@ pub fn window_title() -> &'static str {
 #[cfg(not(target_arch = "wasm32"))]
 pub fn product() -> win_install::Product {
     let product = win_install::Product::from_build(
-        option_env!("OPENCODE_RUNE_WINDOW_TITLE"),
-        option_env!("OPENCODE_RUNE_BUNDLE_ID"),
-        option_env!("OPENCODE_RUNE_BUILD_CHANNEL"),
-        option_env!("OPENCODE_RUNE_URL_SCHEME"),
+        option_env!("DAK_RUNE_WINDOW_TITLE"),
+        option_env!("DAK_RUNE_BUNDLE_ID"),
+        option_env!("DAK_RUNE_BUILD_CHANNEL"),
+        option_env!("DAK_RUNE_URL_SCHEME"),
         crate::updater::build_version(),
     );
     // `--app-id=<id>`, honoured only when `RUNE_DIRS_ROOT` moves every folder the app writes: a
@@ -171,7 +171,7 @@ pub fn apply_app_icon() {
     {
         let bundled = std::env::current_exe().ok().and_then(|exe| Some(exe.parent()?.parent()?.join("Resources/icon.icns"))).is_some_and(|icon| icon.is_file());
         if !bundled {
-            let icon: &[u8] = if matches!(option_env!("OPENCODE_RUNE_BUILD_CHANNEL"), Some("stable")) {
+            let icon: &[u8] = if matches!(option_env!("DAK_RUNE_BUILD_CHANNEL"), Some("stable")) {
                 include_bytes!("../../../../assets/icon-prod/icon.icns")
             } else {
                 include_bytes!("../../../../assets/icon-dev/icon.icns")
@@ -535,7 +535,7 @@ pub(super) fn spawn_probe_waking(s: &App, beta_tabs: bool, fallback_fixture: boo
             }
         }
         // When managing the local background service (windowed run with no explicit --server /
-        // OPENCODE_SERVER_URL), ensure `opencode serve --service` is running just like official
+        // DAK_SERVER_URL), ensure `opencode serve --service` is running just like official
         // Desktop (`packages/desktop/src/main/service/background-service.ts`).
         #[cfg(not(target_arch = "wasm32"))]
         let sidecar_result = if discover_local && crate::servers::sidecar::managed() {
@@ -555,7 +555,7 @@ pub(super) fn spawn_probe_waking(s: &App, beta_tabs: bool, fallback_fixture: boo
                 // without reading `service.json` when no bundled CLI version is required.
                 if crate::servers::sidecar::bundled_probe_version().is_none() {
                     let mut plain = Server::anonymous(opencode_kit::client::DEFAULT_SERVER);
-                    if let Some(pw) = std::env::var_os("OPENCODE_SERVER_PASSWORD")
+                    if let Some(pw) = std::env::var_os("DAK_SERVER_PASSWORD")
                         .and_then(|v| v.into_string().ok())
                         .filter(|p| !p.is_empty())
                     {

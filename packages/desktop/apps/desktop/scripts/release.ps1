@@ -9,15 +9,15 @@
 #        [-PgoProfile <path>] [-PgoStamp <path>] [-PgoRawDir <dir>]
 #
 # PGO resolves to one explicit mode: `instrument`, `use`, or `off`.
-#   - `off`: `-NoPgo`, `OPENCODE_NO_PGO=1`, `OPENCODE_RUNE_PGO_USE=0`, a pull request branch
+#   - `off`: `-NoPgo`, `DAK_NO_PGO=1`, `DAK_RUNE_PGO_USE=0`, a pull request branch
 #     matching `no-profile`, or a target with no `.profdata`. Skips both the stale check and
 #     `-Cprofile-use` while keeping every other build flag identical for clean A/B comparisons.
-#   - `instrument`: `-Instrument`, `OPENCODE_RUNE_PGO_GENERATE=1`, or a pull request branch
+#   - `instrument`: `-Instrument`, `DAK_RUNE_PGO_GENERATE=1`, or a pull request branch
 #     matching `^pgo-train/` (for targets that carry a profile). Builds with `-Cprofile-generate`
 #     for a training run; never distribute or install it.
 #   - `use`: default when a `.profdata` exists for the target, or when `-PgoProfile` /
-#     `OPENCODE_RUNE_PGO_PROFILE` points at a local candidate `.profdata` (paired with `-PgoStamp`
-#     / `OPENCODE_RUNE_PGO_STAMP`, or `<profile>.txt` beside it) so old/new/off compare on one
+#     `DAK_RUNE_PGO_PROFILE` points at a local candidate `.profdata` (paired with `-PgoStamp`
+#     / `DAK_RUNE_PGO_STAMP`, or `<profile>.txt` beside it) so old/new/off compare on one
 #     unchanged source tree.
 #
 # Orphan guard (Rune pin identity): before printing the final mode or adding compiler flags, an
@@ -25,15 +25,15 @@
 # `anomalyco/rune` pin in Cargo.lock. On a confirmed mismatch or unverifiable identity (missing or
 # malformed stamp/lockfile, or multiple lock pins), this warns with both revisions and automatically
 # falls back to `off` (omitting both `-Cprofile-use` and `-Cllvm-args=-no-pgo-warn-mismatch`)
-# instead of shipping an orphaned profile. Pass -StaleProfileOk (or OPENCODE_RUNE_STALE_PROFILE_OK=1,
-# which reaches it through package.ps1) or an explicit -PgoProfile / OPENCODE_RUNE_PGO_PROFILE
+# instead of shipping an orphaned profile. Pass -StaleProfileOk (or DAK_RUNE_STALE_PROFILE_OK=1,
+# which reaches it through package.ps1) or an explicit -PgoProfile / DAK_RUNE_PGO_PROFILE
 # candidate to force use (for example, the `old` A/B baseline). A stamp-only override (-PgoStamp /
-# OPENCODE_RUNE_PGO_STAMP) does not bypass the orphan guard.
+# DAK_RUNE_PGO_STAMP) does not bypass the orphan guard.
 #
 # Commit age is checked separately when the Rune pin matches: a profile 20 or more app commits older
 # than the code (or one whose training commit isn't an ancestor in this clone's history) warns in
-# release CI (GITHUB_ACTIONS=true with OPENCODE_RUNE_BUILD_CHANNEL set) while keeping `mode=use`,
-# and refuses outside release CI unless -StaleProfileOk (OPENCODE_RUNE_STALE_PROFILE_OK=1) or an
+# release CI (GITHUB_ACTIONS=true with DAK_RUNE_BUILD_CHANNEL set) while keeping `mode=use`,
+# and refuses outside release CI unless -StaleProfileOk (DAK_RUNE_STALE_PROFILE_OK=1) or an
 # explicit -PgoProfile is passed.
 #
 # -Cargo runs cargo another way, such as a build throttle ("pwsh tools/cargo.ps1"). The profile
@@ -45,7 +45,7 @@
 #
 # Extra flags never change a cargo profile setting: cargo hashes the profile (lto, codegen units,
 # debug info) into every symbol's name, and RUSTFLAGS are not in that hash.
-#   - `symbols` branch (or OPENCODE_RUNE_SYMBOLS=1): line tables and a PDB beside the binary, with
+#   - `symbols` branch (or DAK_RUNE_SYMBOLS=1): line tables and a PDB beside the binary, with
 #     the resolved PGO mode unchanged.
 param(
     [string] $Target = '',
@@ -65,22 +65,22 @@ $root = (Resolve-Path (Join-Path $PSScriptRoot '../../..')).Path
 $hostTriple = ((rustc -vV | Select-String '^host: ').Line -replace '^host: ', '').Trim()
 $triple = if ($Target) { $Target } else { $hostTriple }
 
-$profileOverride = if ($PgoProfile) { $PgoProfile } elseif ($env:OPENCODE_RUNE_PGO_PROFILE) { $env:OPENCODE_RUNE_PGO_PROFILE } else { '' }
-$stampOverride = if ($PgoStamp) { $PgoStamp } elseif ($env:OPENCODE_RUNE_PGO_STAMP) { $env:OPENCODE_RUNE_PGO_STAMP } else { '' }
-$rawDir = if ($PgoRawDir) { $PgoRawDir } elseif ($env:OPENCODE_RUNE_PGO_RAW_DIR) { $env:OPENCODE_RUNE_PGO_RAW_DIR } else { 'target/pgo-raw' }
+$profileOverride = if ($PgoProfile) { $PgoProfile } elseif ($env:DAK_RUNE_PGO_PROFILE) { $env:DAK_RUNE_PGO_PROFILE } else { '' }
+$stampOverride = if ($PgoStamp) { $PgoStamp } elseif ($env:DAK_RUNE_PGO_STAMP) { $env:DAK_RUNE_PGO_STAMP } else { '' }
+$rawDir = if ($PgoRawDir) { $PgoRawDir } elseif ($env:DAK_RUNE_PGO_RAW_DIR) { $env:DAK_RUNE_PGO_RAW_DIR } else { 'target/pgo-raw' }
 
-$wantOff = $NoPgo -or $env:OPENCODE_NO_PGO -eq '1' -or $env:OPENCODE_RUNE_PGO_USE -eq '0' -or $env:GITHUB_HEAD_REF -match 'no-profile'
-$explicitInstrument = $Instrument -or $env:OPENCODE_RUNE_PGO_GENERATE -eq '1'
+$wantOff = $NoPgo -or $env:DAK_NO_PGO -eq '1' -or $env:DAK_RUNE_PGO_USE -eq '0' -or $env:GITHUB_HEAD_REF -match 'no-profile'
+$explicitInstrument = $Instrument -or $env:DAK_RUNE_PGO_GENERATE -eq '1'
 $branchInstrument = $env:GITHUB_HEAD_REF -match '^pgo-train/'
 
 if ($explicitInstrument -and $wantOff) {
-    throw 'Cannot combine PGO instrumentation (-Instrument / OPENCODE_RUNE_PGO_GENERATE=1) with PGO-off (-NoPgo / OPENCODE_NO_PGO=1 / OPENCODE_RUNE_PGO_USE=0).'
+    throw 'Cannot combine PGO instrumentation (-Instrument / DAK_RUNE_PGO_GENERATE=1) with PGO-off (-NoPgo / DAK_NO_PGO=1 / DAK_RUNE_PGO_USE=0).'
 }
 if ($profileOverride -and $wantOff) {
-    throw 'Cannot combine a candidate profile override (-PgoProfile / OPENCODE_RUNE_PGO_PROFILE) with PGO-off (-NoPgo / OPENCODE_NO_PGO=1 / OPENCODE_RUNE_PGO_USE=0).'
+    throw 'Cannot combine a candidate profile override (-PgoProfile / DAK_RUNE_PGO_PROFILE) with PGO-off (-NoPgo / DAK_NO_PGO=1 / DAK_RUNE_PGO_USE=0).'
 }
 if ($profileOverride -and ($explicitInstrument -or $branchInstrument)) {
-    throw 'Cannot combine a candidate profile override (-PgoProfile / OPENCODE_RUNE_PGO_PROFILE) with PGO instrumentation (-Instrument / OPENCODE_RUNE_PGO_GENERATE=1 / pgo-train/ branch).'
+    throw 'Cannot combine a candidate profile override (-PgoProfile / DAK_RUNE_PGO_PROFILE) with PGO instrumentation (-Instrument / DAK_RUNE_PGO_GENERATE=1 / pgo-train/ branch).'
 }
 
 if ($profileOverride) {
@@ -115,7 +115,7 @@ $hasProfile = Test-Path -LiteralPath $profdata -PathType Leaf
 $offReason = ''
 if ($wantOff) {
     $pgoMode = 'off'
-    $offReason = if ($NoPgo) { '-NoPgo' } elseif ($env:OPENCODE_NO_PGO -eq '1') { 'OPENCODE_NO_PGO=1' } elseif ($env:OPENCODE_RUNE_PGO_USE -eq '0') { 'OPENCODE_RUNE_PGO_USE=0' } else { 'GITHUB_HEAD_REF matches no-profile' }
+    $offReason = if ($NoPgo) { '-NoPgo' } elseif ($env:DAK_NO_PGO -eq '1') { 'DAK_NO_PGO=1' } elseif ($env:DAK_RUNE_PGO_USE -eq '0') { 'DAK_RUNE_PGO_USE=0' } else { 'GITHUB_HEAD_REF matches no-profile' }
 } elseif ($explicitInstrument) {
     $pgoMode = 'instrument'
 } elseif ($branchInstrument -and $hasProfile) {
@@ -133,7 +133,7 @@ if ($wantOff) {
 
 $name = 'CARGO_TARGET_' + ($triple.ToUpperInvariant() -replace '[-.]', '_') + '_RUSTFLAGS'
 $before = [Environment]::GetEnvironmentVariable($name)
-$symbols = $env:OPENCODE_RUNE_SYMBOLS -eq '1' -or $env:GITHUB_HEAD_REF -match 'symbols'
+$symbols = $env:DAK_RUNE_SYMBOLS -eq '1' -or $env:GITHUB_HEAD_REF -match 'symbols'
 
 function Find-LlvmProfdata([string] $HostTriple) {
     if ($env:LLVM_PROFDATA -and (Test-Path -LiteralPath $env:LLVM_PROFDATA -PathType Leaf)) {
@@ -163,8 +163,8 @@ function Write-PgoWarning([string] $Message) {
 }
 
 $isExplicitProfile = [bool]$profileOverride
-$staleOk = $StaleProfileOk -or $env:OPENCODE_RUNE_STALE_PROFILE_OK -eq '1'
-$isReleaseCi = $env:GITHUB_ACTIONS -eq 'true' -and [bool]$env:OPENCODE_RUNE_BUILD_CHANNEL
+$staleOk = $StaleProfileOk -or $env:DAK_RUNE_STALE_PROFILE_OK -eq '1'
+$isReleaseCi = $env:GITHUB_ACTIONS -eq 'true' -and [bool]$env:DAK_RUNE_BUILD_CHANNEL
 
 switch ($pgoMode) {
     'instrument' {
@@ -224,10 +224,10 @@ switch ($pgoMode) {
             $pgoMode = 'off'
             if ($pinStatus -eq 'mismatch') {
                 $offReason = "rune pin mismatch ($pinDetail)"
-                Write-PgoWarning "PGO orphan guard: confirmed Rune pin mismatch for $profdata ($pinDetail). Falling back to mode=off (skipping -Cprofile-use) to avoid shipping an orphaned profile. Refresh or re-key the profile (apps/desktop/pgo/README.md), or pass -StaleProfileOk (OPENCODE_RUNE_STALE_PROFILE_OK=1) to force use."
+                Write-PgoWarning "PGO orphan guard: confirmed Rune pin mismatch for $profdata ($pinDetail). Falling back to mode=off (skipping -Cprofile-use) to avoid shipping an orphaned profile. Refresh or re-key the profile (apps/desktop/pgo/README.md), or pass -StaleProfileOk (DAK_RUNE_STALE_PROFILE_OK=1) to force use."
             } else {
                 $offReason = "unverifiable rune pin ($pinDetail)"
-                Write-PgoWarning "PGO orphan guard: unverifiable Rune pin identity for $profdata ($pinDetail). Falling back to mode=off (skipping -Cprofile-use). Fix the stamp or Cargo.lock, or pass -StaleProfileOk (OPENCODE_RUNE_STALE_PROFILE_OK=1) to force use."
+                Write-PgoWarning "PGO orphan guard: unverifiable Rune pin identity for $profdata ($pinDetail). Falling back to mode=off (skipping -Cprofile-use). Fix the stamp or Cargo.lock, or pass -StaleProfileOk (DAK_RUNE_STALE_PROFILE_OK=1) to force use."
             }
             Write-Host "profile-guided: mode=off package=$Package target=$triple profile=$profdata stamp_rune=$runeTrainedDisplay lock_rune=$runeNowDisplay reason=$offReason"
         } else {
@@ -315,7 +315,7 @@ switch ($pgoMode) {
                 } elseif ($isExplicitProfile) {
                     Write-Warning "$why (building anyway: -PgoProfile)"
                 } else {
-                    throw "$why; or pass -StaleProfileOk (OPENCODE_RUNE_STALE_PROFILE_OK=1) for a build whose speed doesn't matter"
+                    throw "$why; or pass -StaleProfileOk (DAK_RUNE_STALE_PROFILE_OK=1) for a build whose speed doesn't matter"
                 }
             }
         }

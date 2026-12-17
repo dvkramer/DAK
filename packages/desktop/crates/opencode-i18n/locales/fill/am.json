@@ -959,7 +959,7 @@
   "rune.settings.server.disabled.description": "የአገልጋይ ቅንጅቶችን ለማስተዳደር የርቀት አገልጋይ ያክሉ ወይም የአካባቢ አገልጋዩን ያንቁ።",
   "rune.settings.server.disabled.title": "የአካባቢ አገልጋይ ተሰናክሏል",
   "rune.settings.servers.disabled": "ተሰናክሏል",
-  "rune.settings.servers.localForcedDisabled": "ለዚህ ክፍለ ጊዜ በ --no-local-server ወይም በ OPENCODE_NO_LOCAL_SERVER ተሰናክሏል",
+  "rune.settings.servers.localForcedDisabled": "ለዚህ ክፍለ ጊዜ በ --no-local-server ወይም በ DAK_NO_LOCAL_SERVER ተሰናክሏል",
   "rune.settings.shortcuts.leader.clear": "አጽዳ",
   "rune.settings.shortcuts.leader.description": "አቋራጮችን በቀጥታ ወደ ተርሚናሉ ያስተላልፉ። የOpenCode አቋራጭን ለማስኬድ መጀመሪያ መሪ ቁልፉን ይጫኑ፣ ወይም ወደ ተርሚናሉ ለመላክ ሁለት ጊዜ ይጫኑት።",
   "rune.settings.shortcuts.leader.off": "ጠፍቷል",

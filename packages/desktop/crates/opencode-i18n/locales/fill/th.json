@@ -959,7 +959,7 @@
   "rune.settings.server.disabled.description": "เพิ่มเซิร์ฟเวอร์ระยะไกลหรือเปิดใช้งานเซิร์ฟเวอร์ในเครื่องเพื่อจัดการการตั้งค่าเซิร์ฟเวอร์",
   "rune.settings.server.disabled.title": "ปิดใช้งานเซิร์ฟเวอร์ในเครื่องอยู่",
   "rune.settings.servers.disabled": "ปิดใช้งาน",
-  "rune.settings.servers.localForcedDisabled": "ปิดใช้งานสำหรับเซสชันนี้โดย --no-local-server หรือ OPENCODE_NO_LOCAL_SERVER",
+  "rune.settings.servers.localForcedDisabled": "ปิดใช้งานสำหรับเซสชันนี้โดย --no-local-server หรือ DAK_NO_LOCAL_SERVER",
   "rune.settings.shortcuts.leader.clear": "ล้าง",
   "rune.settings.shortcuts.leader.description": "ส่งทางลัดแป้นพิมพ์ไปยังเทอร์มินัลโดยตรง กดปุ่มนำก่อนเพื่อใช้ทางลัดของ OpenCode หรือกดสองครั้งเพื่อส่งปุ่มนั้นไปยังเทอร์มินัล",
   "rune.settings.shortcuts.leader.off": "ปิด",

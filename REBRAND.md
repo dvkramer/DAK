@@ -13,7 +13,7 @@ built on its MIT-licensed source. The upstream LICENSE and copyright are unchang
 - The compiled binary is named `dak` (`binary` in
   `packages/cli/script/build.ts`), and the CLI presents itself as DAK:
   `dak --version`, and `--help` reads "DAK command line interface" /
-  "dak <subcommand>" (via the `OPENCODE_CLI_NAME` build define and the
+  "dak <subcommand>" (via the `DAK_CLI_NAME` build define and the
   command descriptions in `packages/cli/src/commands/commands.ts`).
   Verified from a real build on 2026-12-17:
   `dist/cli-linux-x64/bin/dak`, 266,279,088 bytes
@@ -23,6 +23,15 @@ built on its MIT-licensed source. The upstream LICENSE and copyright are unchang
   `bun install` succeeds and `bun run check` (lint + turbo typecheck,
   35/35 tasks) passes. DAK's own pack/publish scripts now emit `@dak/cli`
   and `@dak/cli-node` package names.
+- Environment variables and build defines `OPENCODE_*` → `DAK_*`
+  (382 distinct names; 728 files, 2,408 lines) across the CLI, core,
+  TUI, server, desktop, cli-rs, release scripts, and workflows —
+  including the `DAK_CLI_NAME` define in `packages/cli/script/build.ts`
+  and the vite configs, whose fallback CLI name is now `dak`.
+  Verified 2026-12-17: `bun install` succeeds and `bun run check`
+  (lint + turbo typecheck, 35/35 tasks) passes. Outside the exceptions
+  below, the only `OPENCODE_*` strings left in tracked files are the
+  three upstream service key names.
 
 ## Exceptions: upstream names that stay until a DAK replacement exists
 
@@ -45,10 +54,25 @@ references, not branding.
   `packages/desktop/plugins/ssh/command.js`, and
   `.github/release/render-aur.sh`. Stays until DAK publishes its own
   CLI binaries.
+- `OPENCODE_API_KEY`, `OPENCODE_ZEN_API_KEY`, and `OPENCODE_GO_API_KEY`:
+  the credential env vars for the upstream opencode Zen/Go service,
+  read by the Zen/Go provider definitions in `packages/ai`,
+  `packages/ai-rs`, and `packages/core`. Users set these names in
+  other tools too; they stay until a DAK service replaces Zen/Go.
+- `services/site` (the opencode.ai console/site tree, 657 files with
+  `OPENCODE_*`): documents the upstream console service, including the
+  Zen/Go key names above. Deferred to the site pass; renaming its API
+  documentation now would misdescribe the live upstream service.
+- The models.dev data snapshot and fixtures
+  (`packages/core/src/models-dev/snapshot.txt`,
+  `packages/core/test/plugin/fixtures/models-dev*.json`): external
+  catalog data listing every provider's env var names, including the
+  Zen entry's `OPENCODE_API_KEY`. Regenerated from upstream data.
+- `CHANGELOG.md`: release history; not rewritten.
 
 ## Deliberately still upstream naming (later passes)
 
-- `OPENCODE_*` environment variables and the `opencode2` bin entry
+- The `opencode2` bin entry
 - Compiled binary names produced by the build/pack scripts (`opencode`,
   `opencode2-node`)
 - Config and data directories (`~/.config/opencode` and friends)

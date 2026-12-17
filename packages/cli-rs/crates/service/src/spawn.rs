@@ -209,8 +209,8 @@ mod tests {
     #[test]
     fn adds_and_removes_environment_variables_in_its_own_group() {
         let contender = sh(
-            "echo \"$OPENCODE_A-${HOME:-unset}\" >&2; ps -o pgid= -p $$ >&2",
-            &[("OPENCODE_A".to_owned(), Some("set".to_owned())), ("HOME".to_owned(), None)],
+            "echo \"$DAK_A-${HOME:-unset}\" >&2; ps -o pgid= -p $$ >&2",
+            &[("DAK_A".to_owned(), Some("set".to_owned())), ("HOME".to_owned(), None)],
         );
         assert!(finished(&contender).success());
         let stderr = contender.stderr();

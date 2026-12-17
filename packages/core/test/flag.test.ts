@@ -57,7 +57,7 @@ describe("Flag.resolve", () => {
   })
 
   test.each(["todo", "codemode_wait", "env_secrets", "model_speeds", "idle_compaction"] as const)(
-    "%s is opt-in only: on only when named in OPENCODE_FLAGS or experimental.%s",
+    "%s is opt-in only: on only when named in DAK_FLAGS or experimental.%s",
     (key) => {
       expect(Flag.resolve({ entries: [], channel: "dev", overrides: "all" })[key]).toEqual({
         enabled: false,
@@ -135,7 +135,7 @@ describe("Flag.resolve", () => {
     },
   )
 
-  test("config overrides the default and OPENCODE_FLAGS overrides config", () => {
+  test("config overrides the default and DAK_FLAGS overrides config", () => {
     const entries = [document({ full_codemode: true, machines: false })]
     const flags = Flag.resolve({ entries, channel: "dev", overrides: " media_blob , -full_codemode,unknown_flag" })
     expect(
@@ -159,7 +159,7 @@ describe("Flag.resolve", () => {
     expect([flags.full_codemode.enabled, flags.full_codemode.source]).toEqual([false, "default"])
   })
 
-  test("OPENCODE_FLAGS=all turns every flag on, and a -key in the same list still wins", () => {
+  test("DAK_FLAGS=all turns every flag on, and a -key in the same list still wins", () => {
     const entries = [document({ media_blob: false })]
     expect(Flag.resolve({ entries, channel: "latest", overrides: "all" })).toEqual(
       every({ enabled: true, source: "env" }),
@@ -173,7 +173,7 @@ describe("Flag.resolve", () => {
     )
   })
 
-  test("experimental.all_flags turns every flag on below OPENCODE_FLAGS and below a per-flag setting", () => {
+  test("experimental.all_flags turns every flag on below DAK_FLAGS and below a per-flag setting", () => {
     const entries = [document({ all_flags: true, media_blob: false })]
     expect(Flag.resolve({ entries, channel: "latest", overrides: "-artifacts" })).toEqual({
       ...every({ enabled: true, source: "config" }),
@@ -182,7 +182,7 @@ describe("Flag.resolve", () => {
     })
   })
 
-  test("experimental.all_flags: false is not a kill switch, and all_flags in OPENCODE_FLAGS does nothing", () => {
+  test("experimental.all_flags: false is not a kill switch, and all_flags in DAK_FLAGS does nothing", () => {
     expect(Flag.resolve({ entries: [document({ all_flags: false })], channel: "dev" })).toEqual(
       every({ enabled: true, source: "default" }, { enabled: true, source: "default" }),
     )
@@ -239,7 +239,7 @@ describe("Flag.enabled", () => {
     }),
   )
 
-  it.effect("reads the Config, channel and OPENCODE_FLAGS in scope and follows config updates", () =>
+  it.effect("reads the Config, channel and DAK_FLAGS in scope and follows config updates", () =>
     Effect.gen(function* () {
       const config = yield* Config.Test
       const bus = yield* Bus.Service

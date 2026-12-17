@@ -27,7 +27,7 @@ perf-monitor = ["dep:rune-perf-monitor"]
 stories = []
 # The embedded browser's engine. Enabled on macOS, Windows and Linux below.
 browser = ["browser-pane/engine"]
-# Harness builds: the browser engine install's injected faults (OPENCODE_BROWSER_FAULT_DISK_FULL).
+# Harness builds: the browser engine install's injected faults (DAK_BROWSER_FAULT_DISK_FULL).
 browser-faults = ["browser-pane/faults"]
 # Measuring builds: heap dumps by allocation site, with the GPU's allocations, each plugin VM's
 # JS heap and SQLite's (procwatch `alloc-sites`).

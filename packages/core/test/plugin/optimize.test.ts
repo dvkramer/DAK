@@ -182,7 +182,7 @@ describe("OptimizePlugin", () => {
         SessionSystemPrompt.render(PROMPT_GPT, Object.keys(event.tools)),
         "Project instructions",
       ])
-      expect(event.system[0]?.text).not.toContain("${OPENCODE_TOOL_GUIDANCE}")
+      expect(event.system[0]?.text).not.toContain("${DAK_TOOL_GUIDANCE}")
       expect(Object.keys(event.tools).sort()).toEqual(["edit", "glob", "grep", "patch", "read", "shell", "write"])
     }),
   )
@@ -512,12 +512,12 @@ describe("OptimizePlugin", () => {
             const withQuestion = withTools(id, ["execute", "question"])
             yield* hooks.trigger("session", "context", withQuestion)
             expect(withQuestion.system[0]?.text).toContain("use the `question` tool instead of asking in plain text")
-            expect(withQuestion.system[0]?.text).not.toContain("${OPENCODE_TOOL_GUIDANCE}")
+            expect(withQuestion.system[0]?.text).not.toContain("${DAK_TOOL_GUIDANCE}")
 
             const withoutQuestion = withTools(id, ["execute"])
             yield* hooks.trigger("session", "context", withoutQuestion)
             expect(withoutQuestion.system[0]?.text).not.toMatch(/`?question`? tool/i)
-            expect(withoutQuestion.system[0]?.text).not.toContain("${OPENCODE_TOOL_GUIDANCE}")
+            expect(withoutQuestion.system[0]?.text).not.toContain("${DAK_TOOL_GUIDANCE}")
           }),
         { discard: true },
       )

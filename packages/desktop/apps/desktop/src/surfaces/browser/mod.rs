@@ -402,7 +402,7 @@ mod native {
         pub(crate) fn use_mock_browser(&self) -> bool {
             (crate::headless() || self.fixture_run.stage.is_some())
                 && !self.workspace_panes.browser.host.has_socket_override()
-                && std::env::var_os("OPENCODE_BROWSER_LIVE_TEST").as_deref() != Some(std::ffi::OsStr::new("1"))
+                && std::env::var_os("DAK_BROWSER_LIVE_TEST").as_deref() != Some(std::ffi::OsStr::new("1"))
         }
 
         /// Whether `experimental.browser` RPC may attach or probe on this window: requires a

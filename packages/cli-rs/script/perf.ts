@@ -102,7 +102,7 @@ async function measure(args: string[]) {
         [binaries.get(scenario)!, `perf::${scenario}`, "--exact", "--ignored", "--nocapture", "--test-threads=1"],
         {
           TZ: "UTC",
-          OPENCODE_PERF_SITES: sites,
+          DAK_PERF_SITES: sites,
         },
       )
       const lines = output.split("\n").filter((line) => line.startsWith("PERF-SITE "))

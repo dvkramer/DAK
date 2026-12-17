@@ -1,7 +1,7 @@
 //! OpenTelemetry traces for a local Motel: OTLP/HTTP JSON to 127.0.0.1 only, posted by one
 //! background thread. The UI thread only pushes finished spans onto a channel; when nothing
 //! listens the batch is dropped. Attributes carry ids, counts, sizes and timings, never
-//! message text or image data. `OPENCODE_RUNE_OTEL=0` turns it off; tests send only with `=1`.
+//! message text or image data. `DAK_RUNE_OTEL=0` turns it off; tests send only with `=1`.
 //! On `wasm32` targets OTLP trace recording compiles down to zero-cost no-ops without linking
 //! `otlp-lite`, spawning background threads, or opening loopback sockets; only [`note_read`] /
 //! [`take_read`] remain active because the page worker reads [`Read::bytes`] for session page
@@ -122,10 +122,10 @@ mod native {
         otlp_lite::on()
     }
 
-    /// `OPENCODE_RUNE_OTEL`, read once at launch: every recorded span asks (`on`).
+    /// `DAK_RUNE_OTEL`, read once at launch: every recorded span asks (`on`).
     pub fn enabled() -> bool {
         static ENABLED: OnceLock<bool> = OnceLock::new();
-        *ENABLED.get_or_init(|| std::env::var_os("OPENCODE_RUNE_OTEL").is_none_or(|v| v != "0"))
+        *ENABLED.get_or_init(|| std::env::var_os("DAK_RUNE_OTEL").is_none_or(|v| v != "0"))
     }
 
     /// Correlate a lost reply with server admission without recording prompt text or raw URLs.
@@ -429,7 +429,7 @@ mod native {
         if FIRST_FRAME.get().is_none() {
             let end = Instant::now();
             drop(FIRST_FRAME.set((end, shown.map(|(id, _)| id.to_owned()), shown.map_or(0, |(_, rows)| rows))));
-            if std::env::var_os("OPENCODE_RUNE_LAUNCH_REPORT").is_some() {
+            if std::env::var_os("DAK_RUNE_LAUNCH_REPORT").is_some() {
                 use std::io::Write as _;
                 for &(name, a, b) in PHASES.lock().unwrap_or_else(|e| e.into_inner()).iter() { writeln!(std::io::stderr(), "{name} {:.2}", ms(b - a)).ok(); }
                 let launched = LAUNCHED.get().copied().unwrap_or(end);

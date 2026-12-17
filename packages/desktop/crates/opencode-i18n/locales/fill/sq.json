@@ -959,7 +959,7 @@
   "rune.settings.server.disabled.description": "Shto një server në distancë ose aktivizo serverin lokal për të menaxhuar cilësimet e serverit.",
   "rune.settings.server.disabled.title": "Serveri lokal është i çaktivizuar",
   "rune.settings.servers.disabled": "Çaktivizuar",
-  "rune.settings.servers.localForcedDisabled": "Çaktivizuar për këtë sesion nga --no-local-server ose OPENCODE_NO_LOCAL_SERVER",
+  "rune.settings.servers.localForcedDisabled": "Çaktivizuar për këtë sesion nga --no-local-server ose DAK_NO_LOCAL_SERVER",
   "rune.settings.shortcuts.leader.clear": "Pastro",
   "rune.settings.shortcuts.leader.description": "Kalo shkurtoret drejtpërdrejt në terminal. Shtyp fillimisht tastin prijës për të ekzekutuar një shkurtore të OpenCode, ose shtype dy herë për ta dërguar në terminal.",
   "rune.settings.shortcuts.leader.off": "Joaktiv",

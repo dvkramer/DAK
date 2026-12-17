@@ -81,7 +81,7 @@ pub fn run(context: &Context, args: &RootArgs) -> error::Result<()> {
     let location = runtime.block_on(server_directory(&client, &directory.to_string_lossy()))?;
     let route = match &session {
         Some((id, true)) => Route::Session { id: id.clone() },
-        _ => std::env::var("OPENCODE_ROUTE")
+        _ => std::env::var("DAK_ROUTE")
             .ok()
             .and_then(|value| opencode_tui::features::startup::env_route(&value))
             .unwrap_or(Route::Home),
@@ -102,7 +102,7 @@ pub fn run(context: &Context, args: &RootArgs) -> error::Result<()> {
         auto: args.permissions.auto(),
         environment: local.then(opencode_store::environment::session_environment),
         no_plugins: args.no_plugins,
-        flags: std::env::var("OPENCODE_FLAGS").ok(),
+        flags: std::env::var("DAK_FLAGS").ok(),
         storage_key: context
             .server
             .server

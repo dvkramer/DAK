@@ -30,7 +30,7 @@ pub fn install() {
 #[cfg(test)]
 mod tests {
     /// Set in the process the row starts: what panics there.
-    const PROBE: &str = "OPENCODE_PANIC_PROBE";
+    const PROBE: &str = "DAK_PANIC_PROBE";
 
     #[test]
     fn a_caught_plugin_panic_leaves_the_client_running() {

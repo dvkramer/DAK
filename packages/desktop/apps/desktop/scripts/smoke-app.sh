@@ -1,13 +1,13 @@
 #!/bin/sh
 # Launches a packaged OpenCode (Rune).app with a throwaway HOME and an unreachable --server port
 # for a few seconds and fails if it exits early. Verifies headless snapshot rendering first when
-# OPENCODE_RUNE_SMOKE_HEADLESS=1 (for CI runners with no GUI WindowServer session).
+# DAK_RUNE_SMOKE_HEADLESS=1 (for CI runners with no GUI WindowServer session).
 #   apps/desktop/scripts/smoke-app.sh "<OpenCode (Rune).app>"
 set -eu
 
 [ "$#" -eq 1 ] || { echo "Usage: $0 <OpenCode (Rune).app>" >&2; exit 1; }
 bundle=$1
-seconds=${OPENCODE_RUNE_SMOKE_SECONDS:-10}
+seconds=${DAK_RUNE_SMOKE_SECONDS:-10}
 home=$(mktemp -d "${TMPDIR:-/tmp}/opencode-rune-smoke.XXXXXX")
 pid=
 trap '[ -z "$pid" ] || kill -KILL "$pid" 2>/dev/null || true; rm -rf "$home"' EXIT HUP INT TERM
@@ -16,7 +16,7 @@ exe_name=$(/usr/libexec/PlistBuddy -c "Print :CFBundleExecutable" "$bundle/Conte
 exe="$bundle/Contents/MacOS/$exe_name"
 [ -x "$exe" ] || { echo "Missing executable $exe" >&2; exit 1; }
 
-if [ "${OPENCODE_RUNE_SMOKE_HEADLESS:-0}" = "1" ]; then
+if [ "${DAK_RUNE_SMOKE_HEADLESS:-0}" = "1" ]; then
   HOME="$home" "$exe" --server http://127.0.0.1:9 --scene no-server --snap "$home/no-server.png" > "$home/headless.log" 2>&1 || {
     cat "$home/headless.log" >&2 || true
     echo "OpenCode (Rune) headless snapshot smoke failed" >&2

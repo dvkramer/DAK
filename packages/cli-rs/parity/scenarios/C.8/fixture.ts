@@ -9,7 +9,7 @@ import { command, type Side } from "../../cli/client"
 import { defineCli } from "../../cli/run"
 import type { Route } from "../../lib/fake-server"
 
-export const env = { OPENCODE_CHANNEL: "local", OPENCODE_TS_BIN: "/nonexistent/opencode-ts" }
+export const env = { DAK_CHANNEL: "local", DAK_TS_BIN: "/nonexistent/opencode-ts" }
 
 export const configFile = "home/.config/opencode/service-local.json"
 

@@ -26,7 +26,7 @@ use install::RealFs;
 use version::Version;
 
 /// The target this binary was built for, and so the archive it updates from.
-const TARGET: &str = env!("OPENCODE_NATIVE_TARGET");
+const TARGET: &str = env!("DAK_NATIVE_TARGET");
 /// The targets each release has an archive for (`release-cli-rs.yml`).
 const TARGETS: [&str; 5] = [
     "x86_64-unknown-linux-gnu",

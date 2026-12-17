@@ -41,7 +41,7 @@ revision=$(sed -n 's/^pub const OFFICE_ENGINE_REVISION: u32 = \([0-9][0-9]*\);$/
 version="$bo_ver.$revision"
 release_version="$bo_ver-$revision"
 
-OPENCODE_OFFICE_ENGINE_VERSION="$version" cargo build --release --locked --manifest-path "$engine/Cargo.toml" --target "$triple"
+DAK_OFFICE_ENGINE_VERSION="$version" cargo build --release --locked --manifest-path "$engine/Cargo.toml" --target "$triple"
 bin="$engine/target/$triple/release/opencode-office-engine"
 [ -x "$bin" ] || { echo "Missing built binary $bin" >&2; exit 1; }
 strip -x "$bin"

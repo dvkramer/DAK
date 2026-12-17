@@ -429,10 +429,10 @@ const LAYOUT: &str = "rune.layout";
 
 /// What window `id`'s view last read from layout (`rune::App::layout_seed`): its next launch's
 /// first view is given these rects, so the first frame builds the view once, not twice.
-/// `OPENCODE_RUNE_LAYOUT_SEED=off` gives it none (a bench's arm).
+/// `DAK_RUNE_LAYOUT_SEED=off` gives it none (a bench's arm).
 #[cfg(not(target_arch = "wasm32"))]
 pub fn load_layout(id: &str) -> Option<rune::LayoutSeed> {
-    if id.is_empty() || rune::env::var("OPENCODE_RUNE_LAYOUT_SEED").is_some_and(|v| v == "off") {
+    if id.is_empty() || rune::env::var("DAK_RUNE_LAYOUT_SEED").is_some_and(|v| v == "off") {
         return None;
     }
     let raw = crate::storage::text(&opencode_storage::window_namespace(id), LAYOUT)?;

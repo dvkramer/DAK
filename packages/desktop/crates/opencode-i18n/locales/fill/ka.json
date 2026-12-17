@@ -959,7 +959,7 @@
   "rune.settings.server.disabled.description": "სერვერის პარამეტრების სამართავად დაამატეთ დისტანციური სერვერი ან ჩართეთ ლოკალური სერვერი.",
   "rune.settings.server.disabled.title": "ლოკალური სერვერი გამორთულია",
   "rune.settings.servers.disabled": "გამორთულია",
-  "rune.settings.servers.localForcedDisabled": "ამ სესიისთვის გამორთულია --no-local-server-ით ან OPENCODE_NO_LOCAL_SERVER-ით",
+  "rune.settings.servers.localForcedDisabled": "ამ სესიისთვის გამორთულია --no-local-server-ით ან DAK_NO_LOCAL_SERVER-ით",
   "rune.settings.shortcuts.leader.clear": "გასუფთავება",
   "rune.settings.shortcuts.leader.description": "მალსახმობების პირდაპირ ტერმინალში გადაცემა. OpenCode-ის მალსახმობის გასაშვებად ჯერ დააჭირეთ წამყვან ღილაკს, ან დააჭირეთ ორჯერ მისი ტერმინალში გასაგზავნად.",
   "rune.settings.shortcuts.leader.off": "გამორთული",

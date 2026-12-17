@@ -42,9 +42,9 @@ pub fn approves(artifact: &Artifact) -> bool {
     artifact.sha256.starts_with(TAG)
 }
 
-/// Script plugins are on unless `OPENCODE_PLUGIN_SCRIPT` is `0`, `false` or `off`.
+/// Script plugins are on unless `DAK_PLUGIN_SCRIPT` is `0`, `false` or `off`.
 pub fn enabled() -> bool {
-    !crate::turned_off(std::env::var_os("OPENCODE_PLUGIN_SCRIPT").as_deref())
+    !crate::turned_off(std::env::var_os("DAK_PLUGIN_SCRIPT").as_deref())
 }
 
 /// Reads `plugin.toml` and every `.js` file in `dir`, and any `.ts` left so [`parse_manifest`] can refuse it.

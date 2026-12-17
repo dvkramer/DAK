@@ -959,7 +959,7 @@
   "rune.settings.server.disabled.description": "Lägg till en fjärrserver eller aktivera den lokala servern för att hantera serverinställningarna.",
   "rune.settings.server.disabled.title": "Den lokala servern är inaktiverad",
   "rune.settings.servers.disabled": "Inaktiverad",
-  "rune.settings.servers.localForcedDisabled": "Inaktiverad för den här sessionen av --no-local-server eller OPENCODE_NO_LOCAL_SERVER",
+  "rune.settings.servers.localForcedDisabled": "Inaktiverad för den här sessionen av --no-local-server eller DAK_NO_LOCAL_SERVER",
   "rune.settings.shortcuts.leader.clear": "Rensa",
   "rune.settings.shortcuts.leader.description": "Skicka kortkommandon direkt till terminalen. Tryck först på prefixtangenten för att använda ett kortkommando i OpenCode, eller tryck två gånger för att skicka själva tangenten till terminalen.",
   "rune.settings.shortcuts.leader.off": "Av",

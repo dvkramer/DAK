@@ -23,9 +23,9 @@ strobe open <rec>
 | Case | The launch |
 |---|---|
 | `first` | A fresh profile, never run before (target `none`). |
-| `first-desktop` | A fresh profile on a machine where OpenCode Desktop (the official app) left its database (target `none`): the first launch takes Desktop's windows, tabs and drafts. `desktop-profile.ts` makes the database (`OPENCODE_LAUNCH_DESKTOP_MB`, 64 by default). |
+| `first-desktop` | A fresh profile on a machine where OpenCode Desktop (the official app) left its database (target `none`): the first launch takes Desktop's windows, tabs and drafts. `desktop-profile.ts` makes the database (`DAK_LAUNCH_DESKTOP_MB`, 64 by default). |
 | `first-desktop-running` | The same while Desktop runs: its database has a WAL with frames, so the database and the WAL are read into memory (the WAL's committed frames applied) instead of the few pages a closed Desktop's file gives. |
-| `first-new-build` | A profile an earlier run made, the exe a new file, none of the exe's own caches: the launch after an update. `OPENCODE_LAUNCH_PROFILE_BY=<older exe>` makes the profile with another build. |
+| `first-new-build` | A profile an earlier run made, the exe a new file, none of the exe's own caches: the launch after an update. `DAK_LAUNCH_PROFILE_BY=<older exe>` makes the profile with another build. |
 | `cold` | The exe's pages not in memory, GPU shader cache cold. |
 | `warm` | A later launch, everything cached. |
 
@@ -35,26 +35,26 @@ strobe open <rec>
 | `small` | 5 projects, 12 sessions, a 10-message session open. |
 | `big` | 40 projects, 4,800 sessions, a 10,000-message session open. |
 
-The primary is `launch.first_frame` (the app's `frame.first.presented`). The other milestones are the app's own launch marks, printed by `--launch-marks` with each mark's time to the microsecond: `launch.main`, `launch.window`, `launch.input_ready`, `launch.server`, `launch.content_live`. A launch ends at `content_live`. A build from before 24 Nov 2026 prints no `main.entered` or `window.created`: set `OPENCODE_LAUNCH_EARLY=0` for it.
+The primary is `launch.first_frame` (the app's `frame.first.presented`). The other milestones are the app's own launch marks, printed by `--launch-marks` with each mark's time to the microsecond: `launch.main`, `launch.window`, `launch.input_ready`, `launch.server`, `launch.content_live`. A launch ends at `content_live`. A build from before 24 Nov 2026 prints no `main.entered` or `window.created`: set `DAK_LAUNCH_EARLY=0` for it.
 
 ## What it needs
 
 - **An exe per variant.** The bench never builds. Use CI's artifact (`build-opencode-rune-pr-windows-x64` of a pull request's run, the signed zip of a release) or a profiling build.
 - **A packaged Windows build is two files:** `opencode-desktop.exe` (thin) loads the app from `opencode-desktop.dll` beside it. Keep them together: copy the folder, not the exe. `exe:<folder>/opencode-desktop.exe` is still the target; the bench makes both files cold or warm. The PDB with the app's names is `opencode_desktop_app.pdb` (beside the library).
 - **A build with symbols for stacks.** CI's artifacts carry no PDB or dSYM, so their stacks do not resolve. A profiling build is `cargo build --profile perf -p opencode-desktop` (the `perf` profile in `Cargo.toml`: optimised as `release-quick`, 16 codegen units and no cross-crate LTO, with line tables kept), which leaves `opencode-desktop.pdb` beside the exe on Windows. Read strobe's `! Coverage` line and its two resolved shares before trusting a hotspot table, and say which build a recording used.
-- **A fixture server.** The app is started with `--server`; the bench does not start OpenCode's own. Either servers already running (`OPENCODE_LAUNCH_SERVER_SMALL`, `OPENCODE_LAUNCH_SERVER_BIG`: their URLs) or `OPENCODE_LAUNCH_FIXTURE=<script>`, started as `bun <script> --port <p> --projects <n> --sessions <n> --messages <n>` once per size (ports `OPENCODE_LAUNCH_PORT_SMALL` 5871 and `OPENCODE_LAUNCH_PORT_BIG` 5872). The fixture is not in this repository yet.
+- **A fixture server.** The app is started with `--server`; the bench does not start OpenCode's own. Either servers already running (`DAK_LAUNCH_SERVER_SMALL`, `DAK_LAUNCH_SERVER_BIG`: their URLs) or `DAK_LAUNCH_FIXTURE=<script>`, started as `bun <script> --port <p> --projects <n> --sessions <n> --messages <n>` once per size (ports `DAK_LAUNCH_PORT_SMALL` 5871 and `DAK_LAUNCH_PORT_BIG` 5872). The fixture is not in this repository yet.
 - **`cold` and `first-new-build` replace the variant's exe file** with a new file of the same bytes at the same path before each launch (an unbuffered copy): point them at a copy of a build, not at the only one.
 - **A scanner's check of a new exe, paid before the timed launch.** A file named `staged` beside a variant's exe makes `cold` and `first-new-build` create a suspended process from the new file and end it before the timed launch, as the updater does to an exe it has staged and the setup to the one it installed. Two copies of one build, one with the file, compare the launch after an update with and without that step; in a folder a virus scanner reads it is most of the launch (dev-478 on Windows, where Defender scans: first frame 497 ms without, 45.7 ms with, `exp_b9fa23`).
-- **`warm` and `first` start with the exe's pages in memory.** Before each of their launches the bench touches every page of the exe's image (Windows), as a launch a moment earlier leaves them. Without it a machine short of memory drops the pages between launches and a "warm" launch reads them again before `main` (`main` at 85-1,873 ms instead of 20 in 5 of 24 launches; with it 2 of 24). `OPENCODE_LAUNCH_WARM_EXE=0` turns it off.
+- **`warm` and `first` start with the exe's pages in memory.** Before each of their launches the bench touches every page of the exe's image (Windows), as a launch a moment earlier leaves them. Without it a machine short of memory drops the pages between launches and a "warm" launch reads them again before `main` (`main` at 85-1,873 ms instead of 20 in 5 of 24 launches; with it 2 of 24). `DAK_LAUNCH_WARM_EXE=0` turns it off.
 - **A window nobody can see gives no `launch.painted`.** On a hidden desktop strobe reads no frame of the window (`NoPresentSource`); the first-frame clock is the app's own `frame.first.presented` mark either way.
-- Profiles are made once per exe and size by two untimed launches of that exe and kept in `OPENCODE_LAUNCH_SCRATCH` (the system's temporary folder by default).
+- Profiles are made once per exe and size by two untimed launches of that exe and kept in `DAK_LAUNCH_SCRATCH` (the system's temporary folder by default).
 
 ## content.bench.ts: from the window to content
 
 A later launch that restores the session the window had open, against **OpenCode's own server** holding a real-size history (not the fixture): the app is given no `--server` and finds the server from `<state>/opencode/service.json`, as an installed copy does.
 
 ```sh
-OPENCODE_BENCH_SERVER=http://127.0.0.1:<port> OPENCODE_BENCH_PASSWORD=<password> OPENCODE_BENCH_SESSION=<session id> \
+DAK_BENCH_SERVER=http://127.0.0.1:<port> DAK_BENCH_PASSWORD=<password> DAK_BENCH_SESSION=<session id> \
   strobe bench perf/content.bench.ts --base exe:<A>/opencode-desktop.exe --head exe:<B>/opencode-desktop.exe --filter live
 ```
 
@@ -67,7 +67,7 @@ OPENCODE_BENCH_SERVER=http://127.0.0.1:<port> OPENCODE_BENCH_PASSWORD=<password>
 Milestones: `launch.first_frame`, `launch.input_ready`, `launch.rows` (the first frame with the session's messages: the saved copy's), `launch.server`, `launch.content_live`, `launch.session_read`. No case ends at a row of the timeline: the saved copy puts the session's last turns in the first frame, so strobe finds them in its first read of the window and refuses to time them.
 
 - The server is yours to start: any `opencode serve` whose port is not 4096 (the app's default address, which a launch falls back to when the registered server is away: the bench refuses to run while something listens there).
-- `OPENCODE_BENCH_ENGINE=<folder>`: an installed browser engine (`<state>/co.anomaly.opencode/browser-engine/<version>` of a profile that has one), linked into each launch's home. Without it every launch starts the engine's download once its content is up.
+- `DAK_BENCH_ENGINE=<folder>`: an installed browser engine (`<state>/co.anomaly.opencode/browser-engine/<version>` of a profile that has one), linked into each launch's home. Without it every launch starts the engine's download once its content is up.
 - Layout shifts: start the app with `--launch-trace <file> --launch-trace-shifts` and read `shifts` in its line (frames in which an element on screen moved, how many moved, and the first of them by name). It walks every frame's elements, so it is off in a timed launch.
 ## The pinned strobe, beside another install
 
@@ -116,7 +116,7 @@ strobe run --base "bun perf/macos-open.ts /path/Old.app" --head "bun perf/macos-
 ```
 
 - Profiles `small` (the default), `first` and `cold` (a copy of the bundle at a new path); a fourth argument `child` starts the bundle's exe directly.
-- The fixture server must already answer at `OPENCODE_LAUNCH_SERVER_SMALL`: a run that started one and left it behind is refused by strobe.
+- The fixture server must already answer at `DAK_LAUNCH_SERVER_SMALL`: a run that started one and left it behind is refused by strobe.
 - The bundle must be signed (ad hoc is enough). A file added inside a signed bundle makes every later start from that path hang before `main`.
 - For stacks, record the child launch (`strobe record --bench perf/launch.bench.ts#warm --head exe:<.app>/Contents/MacOS/opencode-desktop`) with the dSYM beside the bundle. macOS samples are untimed snapshots: rows are counts, not ms, and the sampler inflates `dlopen`.
 ## Linux, on a desktop session
@@ -133,8 +133,8 @@ bun perf/linux-launch.ts /usr/bin/opencode-rune        # or the path of an unpac
 | `cold` | A later launch with the exe's pages dropped from the page cache first (`posix_fadvise`, no root): the first launch after a boot or an update. |
 | `warm` | A later launch, everything in memory. |
 
-- With no OpenCode server at `OPENCODE_LAUNCH_SERVER_SMALL` the app has nothing to list: `content.live` is left out and each launch ends by the app's own fallback, about 12 s after it starts (the whole run takes about 4 minutes).
-- A published build's first launch of the home downloads the browser engine in the background (350 MB) and keeps it for the later ones; a build made without the release's engine pin fetches none. `OPENCODE_LAUNCH_SCRATCH` moves the home.
+- With no OpenCode server at `DAK_LAUNCH_SERVER_SMALL` the app has nothing to list: `content.live` is left out and each launch ends by the app's own fallback, about 12 s after it starts (the whole run takes about 4 minutes).
+- A published build's first launch of the home downloads the browser engine in the background (350 MB) and keeps it for the later ones; a build made without the release's engine pin fetches none. `DAK_LAUNCH_SCRATCH` moves the home.
 - A launch that goes wrong is listed under the table: how long the process ran, how it ended, and the app's last word on stderr. The app writes its trace as the last step of its quit, so a launch whose window came up and whose quit then stalled is counted by the marks it printed and listed as "the quit wrote no trace"; one that printed no mark drew nothing and is not counted.
 - The app's clock on Linux starts at `/proc/self/stat`'s start time, which has 10 ms steps; the script counts from its own spawn call and `main.entered`'s wall-clock time instead.
 - `launch.bench.ts` on Linux: `cold` and `first-new-build` drop the new file's pages (`linux-pages.ts`), `warm` and `first` read the exe into the page cache. Not run under strobe on Linux yet (24 Nov 2026): no Linux machine with a display; the published build starts under headless weston, headless sway and Xvfb, where the GPU is llvmpipe and nothing after `gpu.begin` says anything about a real GPU.
@@ -156,11 +156,11 @@ $work = Join-Path $env:TEMP ("opencode\pgo-ab-" + [guid]::NewGuid().ToString('N'
 New-Item -ItemType Directory -Force $work | Out-Null
 
 $env:CARGO_TARGET_DIR = "$work\target"
-$env:OPENCODE_RUNE_VERSION = '0.0.0-dev-1'
-$env:OPENCODE_RUNE_BUILD_CHANNEL = 'dev'
-$env:OPENCODE_RUNE_BUNDLE_CLI = '0'
+$env:DAK_RUNE_VERSION = '0.0.0-dev-1'
+$env:DAK_RUNE_BUILD_CHANNEL = 'dev'
+$env:DAK_RUNE_BUNDLE_CLI = '0'
 
-# 1) PGO-off control (exact same thin loader + DLL layout, PGO disabled via -NoPgo / OPENCODE_NO_PGO=1 / OPENCODE_RUNE_PGO_USE=0)
+# 1) PGO-off control (exact same thin loader + DLL layout, PGO disabled via -NoPgo / DAK_NO_PGO=1 / DAK_RUNE_PGO_USE=0)
 pwsh -NoProfile -File apps/installer/scripts/package.ps1 -Out "$work\off" -Arch x64 -NoPgo -StageOnly
 
 # 2) Current checked-in profile (baseline; -StaleProfileOk explicitly bypasses the Rune pin-mismatch
@@ -210,7 +210,7 @@ Get-Content "$work\coverage.json"
    Push-Location perf
    try {
        $env:LOCALAPPDATA = "$work\strobe-state"
-       $env:OPENCODE_LAUNCH_SCRATCH = "$work\launch"
+       $env:DAK_LAUNCH_SCRATCH = "$work\launch"
        foreach ($case in 'cold', 'warm') {
            bunx --no-install strobe bench launch.bench.ts --base "exe:$offExe" --head "exe:$newExe" --filter $case --target small --pairs 12
            bunx --no-install strobe bench launch.bench.ts --base "exe:$oldExe" --head "exe:$newExe" --filter $case --target small --pairs 12
@@ -220,15 +220,15 @@ Get-Content "$work\coverage.json"
 2. **Offline first-frame smoke check (no fixture server required; fresh app state, uncontrolled OS page cache):**
    ```powershell
    $fixture = Join-Path $src 'apps\desktop\assets\fixture.json'
-   $env:OPENCODE_RUNE_OTEL = '0'
-   $env:OPENCODE_RUNE_HOLD_UPDATER_DORMANT = '1'
+   $env:DAK_RUNE_OTEL = '0'
+   $env:DAK_RUNE_HOLD_UPDATER_DORMANT = '1'
    $rows = foreach ($pair in 1..12) {
        $order = if ($pair % 2) { 'off', 'new' } else { 'new', 'off' }
        foreach ($v in $order) {
            $dir = "$work\offline-$pair-$v"
            New-Item -ItemType Directory -Force "$dir\home", "$dir\tmp" | Out-Null
            $env:RUNE_DIRS_ROOT = $dir
-           $env:OPENCODE_RUNE_HOME = $dir
+           $env:DAK_RUNE_HOME = $dir
            $trace = "$dir\launch.jsonl"
            $p = Start-Process -FilePath "$work\$v\stage\opencode-desktop.exe" -PassThru `
                -ArgumentList @('--fixture', "`"$fixture`"", '--scene', 'session', '--launch-trace', "`"$trace`"", '--launch-trace-quit', '2000')
@@ -241,7 +241,7 @@ Get-Content "$work\coverage.json"
    $rows | Format-Table
    ```
 3. **Held-out representative fixture frame timing:** replay fixed interactive scripts excluded from the training driver (for example, `--fixture apps/desktop/assets/fixture.json --scene demo --window-script apps/desktop/scripts/send.json` and `apps/desktop/scripts/scroll.json` are held-out only when not run by your training command; note `pgo-train-macos.sh` already runs both in headless macOS training, so macOS evaluations should use separate held-out scripts) against the same packaged loader (`opencode-desktop.exe` + `opencode-desktop.dll`), holding window size, display, and power plan constant. Normalize host UI thread CPU by actual presented frames and record per-frame p50/p95 elapsed work separately from sidecar CPU (Office/CEF).
-4. **Path resolution:** PowerShell script parameters (`-PgoProfile`, `-PgoStamp`, `-OutProfile`, `-CoverageReport`, `-RawDir`) resolve relative paths against the current working directory, whereas `build-app.sh` resolves relative `OPENCODE_RUNE_PGO_PROFILE` / `OPENCODE_RUNE_PGO_STAMP` against the repository root. Pass absolute paths when invoking from outside the repo root.
+4. **Path resolution:** PowerShell script parameters (`-PgoProfile`, `-PgoStamp`, `-OutProfile`, `-CoverageReport`, `-RawDir`) resolve relative paths against the current working directory, whereas `build-app.sh` resolves relative `DAK_RUNE_PGO_PROFILE` / `DAK_RUNE_PGO_STAMP` against the repository root. Pass absolute paths when invoking from outside the repo root.
 
 ### 4. macOS `release-thin` thin-vs-thin A/B
 
@@ -249,20 +249,20 @@ Get-Content "$work\coverage.json"
 
 ```sh
 # 1) Unprofiled thin control (order unchanged)
-OPENCODE_RUNE_VERSION=0.0.0-dev-1 OPENCODE_RUNE_BUILD_CHANNEL=dev OPENCODE_RUNE_BUNDLE_CLI=0 \
-  OPENCODE_RUNE_TARGET=aarch64-apple-darwin OPENCODE_RUNE_PROFILE=release-thin OPENCODE_RUNE_PGO_USE=0 \
+DAK_RUNE_VERSION=0.0.0-dev-1 DAK_RUNE_BUILD_CHANNEL=dev DAK_RUNE_BUNDLE_CLI=0 \
+  DAK_RUNE_TARGET=aarch64-apple-darwin DAK_RUNE_PROFILE=release-thin DAK_RUNE_PGO_USE=0 \
   apps/desktop/scripts/build-app.sh "$WORK/off"
 
 # 2) Instrumented thin training build + staged candidate profile (leaves startup-order.txt untouched)
-OPENCODE_RUNE_VERSION=0.0.0-dev-1 OPENCODE_RUNE_BUILD_CHANNEL=dev OPENCODE_RUNE_BUNDLE_CLI=0 \
-  OPENCODE_RUNE_TARGET=aarch64-apple-darwin OPENCODE_RUNE_PROFILE=release-thin OPENCODE_RUNE_PGO_TRAIN=1 \
+DAK_RUNE_VERSION=0.0.0-dev-1 DAK_RUNE_BUILD_CHANNEL=dev DAK_RUNE_BUNDLE_CLI=0 \
+  DAK_RUNE_TARGET=aarch64-apple-darwin DAK_RUNE_PROFILE=release-thin DAK_RUNE_PGO_TRAIN=1 \
   apps/desktop/scripts/build-app.sh "$WORK/train"
-OPENCODE_RUNE_PROFILE=release-thin OPENCODE_RUNE_PGO_OUT="$WORK/aarch64-apple-darwin-release-thin" \
+DAK_RUNE_PROFILE=release-thin DAK_RUNE_PGO_OUT="$WORK/aarch64-apple-darwin-release-thin" \
   apps/desktop/scripts/pgo-train-macos.sh "$WORK/train/OpenCode (Rune).app"
 
 # 3) Profiled thin candidate build on the same unchanged tree
-OPENCODE_RUNE_VERSION=0.0.0-dev-1 OPENCODE_RUNE_BUILD_CHANNEL=dev OPENCODE_RUNE_BUNDLE_CLI=0 \
-  OPENCODE_RUNE_TARGET=aarch64-apple-darwin OPENCODE_RUNE_PROFILE=release-thin \
-  OPENCODE_RUNE_PGO_PROFILE="$WORK/aarch64-apple-darwin-release-thin.profdata" \
+DAK_RUNE_VERSION=0.0.0-dev-1 DAK_RUNE_BUILD_CHANNEL=dev DAK_RUNE_BUNDLE_CLI=0 \
+  DAK_RUNE_TARGET=aarch64-apple-darwin DAK_RUNE_PROFILE=release-thin \
+  DAK_RUNE_PGO_PROFILE="$WORK/aarch64-apple-darwin-release-thin.profdata" \
   apps/desktop/scripts/build-app.sh "$WORK/new"
 ```

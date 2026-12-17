@@ -3,7 +3,7 @@
 
     layers.py <target triple> [--meta <cargo metadata json>] [--check]
 
-build-app.sh runs it when OPENCODE_RUNE_LAYERS=1. It reads apps/desktop/layers/layers.txt (one
+build-app.sh runs it when DAK_RUNE_LAYERS=1. It reads apps/desktop/layers/layers.txt (one
 library per line, lowest first) and the build's crate graph (`cargo metadata`), and writes, under
 apps/desktop/layers/gen/ (never checked in):
 

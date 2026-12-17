@@ -959,7 +959,7 @@
   "rune.settings.server.disabled.description": "Aggiungi un server remoto o abilita il server locale per gestire le impostazioni del server.",
   "rune.settings.server.disabled.title": "Il server locale è disabilitato",
   "rune.settings.servers.disabled": "Disabilitato",
-  "rune.settings.servers.localForcedDisabled": "Disabilitato per questa sessione da --no-local-server o OPENCODE_NO_LOCAL_SERVER",
+  "rune.settings.servers.localForcedDisabled": "Disabilitato per questa sessione da --no-local-server o DAK_NO_LOCAL_SERVER",
   "rune.settings.shortcuts.leader.clear": "Cancella",
   "rune.settings.shortcuts.leader.description": "Invia le scorciatoie direttamente al terminale. Premi prima il tasto leader per eseguire una scorciatoia di OpenCode, oppure premilo due volte per inviarlo al terminale.",
   "rune.settings.shortcuts.leader.off": "Disattivato",

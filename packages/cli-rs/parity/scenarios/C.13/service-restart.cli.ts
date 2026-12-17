@@ -11,7 +11,7 @@ export default defineCli({
   args: [],
   env: {
     PATH: `${path.join(import.meta.dir, "bin")}:${process.env.PATH ?? "/usr/bin:/bin"}`,
-    OPENCODE_CHANNEL: "local",
+    DAK_CHANNEL: "local",
   },
   timeout: 30_000,
   stderrLines: 1,

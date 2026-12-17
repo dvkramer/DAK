@@ -81,7 +81,7 @@ on which the client serves MCP tools to the server.
 3. The first ready, compatible service among the registrations in the state directory (`discover.rs`, `probe.rs`).
 4. Otherwise `ensure` starts the background service, `<opencode> serve --service`, and waits for it.
 
-`<opencode>` is `OPENCODE_TS_BIN`, else the `opencode` beside the client, else `opencode` on `PATH`
+`<opencode>` is `DAK_TS_BIN`, else the `opencode` beside the client, else `opencode` on `PATH`
 (`ts_command.rs`). The rules of `ensure.rs`:
 
 - **It starts a service only when none runs,** and waits for one that is starting.
@@ -105,7 +105,7 @@ old service is never sent twice. `stop.rs` serves `service stop`, `restart` and 
 `crates/local` reads and writes the files the client shares with the TypeScript client, with the same paths, lock
 (`lock.rs`, compatible with the TypeScript `Flock`) and atomic writes, so the two run side by side:
 
-- paths (`paths.rs`, `channel.rs`): the XDG roots, `OPENCODE_CONFIG_DIR`, and the channel that picks the registration
+- paths (`paths.rs`, `channel.rs`): the XDG roots, `DAK_CONFIG_DIR`, and the channel that picks the registration
   and storage files;
 - `cli.json` (`cli_config.rs`, `jsonc.rs`, `migrate.rs`): decoding is strict, so a wrong type anywhere makes the
   document invalid, and unknown keys are dropped. An invalid document reads as `{}` at startup, keeps the last good
@@ -118,8 +118,8 @@ old service is never sent twice. `stop.rs` serves `service stop`, `restart` and 
 
 `jsonc.rs` ports the parts of `jsonc-parser` the TypeScript client uses, because an update of `cli.json` must keep
 the user's comments and formatting byte for byte as TypeScript writes them, and other JSONC libraries format edits
-differently. `watch.rs` watches a directory with a 50 ms debounce; `OPENCODE_FILEWATCHER_DISABLE` (or
-`OPENCODE_DISABLE_FILEWATCHER`) set to `1` or `true` turns every watch off. `serial.rs` runs blocking file jobs in
+differently. `watch.rs` watches a directory with a 50 ms debounce; `DAK_FILEWATCHER_DISABLE` (or
+`DAK_DISABLE_FILEWATCHER`) set to `1` or `true` turns every watch off. `serial.rs` runs blocking file jobs in
 order on a worker thread, so a write that waits on the lock stays off the UI thread.
 
 ## The store
@@ -267,7 +267,7 @@ cells with the TypeScript client's:
   terminal's scrollback above it.
 - **`opencode-acp`** (`opencode-native acp`): the Agent Client Protocol over JSON-RPC on standard input and output,
   against a standalone server.
-- **`opencode-drive`** (`OPENCODE_DRIVE`): a WebSocket server that drives a headless TUI with keys and mouse events
+- **`opencode-drive`** (`DAK_DRIVE`): a WebSocket server that drives a headless TUI with keys and mouse events
   and captures its screen, for [P-TUI](testing.md#p-tui-the-simulated-server).
 
 ## Generated files

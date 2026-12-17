@@ -619,7 +619,7 @@ pub fn codemode_search_tool<S: TimelineHost>(s: &S, p: &Pal, cx: Ctx, c: &Call) 
     let code_act = super::source_execute_code_action(s, p, cx.session, c);
     let sum = c.summary();
     let left = if let Some(ns) = sum.namespace() {
-        let marker = "__OPENCODE_LOADED_TOOLS__";
+        let marker = "__DAK_LOADED_TOOLS__";
         let template = opencode_i18n::t!("ui.timeline.codemode.loadedTools", name = marker);
         let (before, after) = template.split_once(marker).unwrap_or(("Loaded", "tools"));
         let item = loaded_item(

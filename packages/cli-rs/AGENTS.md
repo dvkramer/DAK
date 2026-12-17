@@ -1,7 +1,7 @@
 # cli-rs
 
 The OpenCode native CLI (`opencode-native`), in Rust on OpenTUI. The root `AGENTS.md` applies too. User-facing names
-say "native"; crates, this directory, and `OPENCODE_RS_*` variables say "rs".
+say "native"; crates, this directory, and `DAK_RS_*` variables say "rs".
 
 ## Build
 
@@ -23,7 +23,7 @@ CI (`.github/workflows/check-cli-rs.yml`) runs:
 
 CI has no `opencode` binary, so a few tests that need one skip. Before merging, also run these locally:
 
-- `OPENCODE_RS_REQUIRE_TS=1 bun run cargo test --locked --workspace --no-fail-fast`, with an `opencode` binary on
+- `DAK_RS_REQUIRE_TS=1 bun run cargo test --locked --workspace --no-fail-fast`, with an `opencode` binary on
   `PATH`. Then the TypeScript interop tests fail instead of skipping.
 - `bun run parity:machines`
 

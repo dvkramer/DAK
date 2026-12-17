@@ -13,7 +13,7 @@
 #
 # Beside the exe it writes <exe>.link-order.txt: how many of the listed functions this build has.
 set -uo pipefail
-list=${OPENCODE_RUNE_ORDER_LIST:-}
+list=${DAK_RUNE_ORDER_LIST:-}
 
 # rustc passes a long command line as @file: one argument a line, in double quotes.
 args=()
@@ -46,7 +46,7 @@ keep=
 case "$(basename "${out:-none}")" in
   opencode-desktop | opencode_desktop-*) ;;
   libopencode_layer_*.dylib)
-    # One of the app's code libraries (build-app.sh, OPENCODE_RUNE_LAYERS). rustc exports a
+    # One of the app's code libraries (build-app.sh, DAK_RUNE_LAYERS). rustc exports a
     # library's Rust names only, but a higher library also calls the C code linked into this one
     # (SQLite, zstd: generic Rust wrappers are compiled where they are used). So every global
     # name is exported (rustc's list is dropped), and c-names.py has the archives with C code loaded

@@ -1896,7 +1896,7 @@ fn the_bundled_opencode_as_bun_installs_nothing_either() {
         return;
     }
     let Some(opencode) = opencode_plugin::pipe::find("opencode") else {
-        assert!(std::env::var_os("OPENCODE_RS_REQUIRE_TS").is_none(), "OPENCODE_RS_REQUIRE_TS is set: needs opencode");
+        assert!(std::env::var_os("DAK_RS_REQUIRE_TS").is_none(), "DAK_RS_REQUIRE_TS is set: needs opencode");
         return;
     };
     let home = std::env::var_os("HOME");

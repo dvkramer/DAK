@@ -2253,7 +2253,7 @@ fn provider_auth_headers_for_anthropic_compatible_and_opencode() {
 
     // Custom provider with env auth + per-API header override keeps provider env_vars
     // while applying the API's x-api-key header and no prefix.
-    let custom_env = "OPENCODE_TEST_UNSET_API_KEY_ENV";
+    let custom_env = "DAK_TEST_UNSET_API_KEY_ENV";
     let custom_env_provider = Provider::builder("custom-env")
         .base_url("https://example.test/v1")
         .auth(AuthSource::bearer_env([custom_env]))

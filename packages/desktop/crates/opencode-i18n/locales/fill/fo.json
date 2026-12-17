@@ -959,7 +959,7 @@
   "rune.settings.server.disabled.description": "Legg ein fjarserv­ara afturat ella ger staðbundna servaran virknan fyri at umsita servarainnstillingarnar.",
   "rune.settings.server.disabled.title": "Staðbundni servarin er óvirkin",
   "rune.settings.servers.disabled": "Óvirkið",
-  "rune.settings.servers.localForcedDisabled": "Óvirkið í hesi setu vegna --no-local-server ella OPENCODE_NO_LOCAL_SERVER",
+  "rune.settings.servers.localForcedDisabled": "Óvirkið í hesi setu vegna --no-local-server ella DAK_NO_LOCAL_SERVER",
   "rune.settings.shortcuts.leader.clear": "Rudda",
   "rune.settings.shortcuts.leader.description": "Send snarvegir beint til terminalin. Trýst fyrst á undanknappin fyri at brúka ein snarveg í OpenCode. Trýst tvær ferðir fyri at senda sjálvan knappin til terminalin.",
   "rune.settings.shortcuts.leader.off": "Sløkt",

@@ -235,7 +235,7 @@ impl TunnelProxy {
     }
 
     /// Activates negotiated transport once `attached` arrives: prewarms binary WebSocket `ClientMux`
-    /// when `tunnel.ws.v1` is advertised (unless `OPENCODE_BROWSER_TUNNEL_TRANSPORT=legacy`).
+    /// when `tunnel.ws.v1` is advertised (unless `DAK_BROWSER_TUNNEL_TRANSPORT=legacy`).
     pub fn activate(
         &self,
         capabilities: &[String],

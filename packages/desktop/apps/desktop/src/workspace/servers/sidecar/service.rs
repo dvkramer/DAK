@@ -119,7 +119,7 @@ pub(super) fn state_dir_with(var: impl Fn(&str) -> Option<std::ffi::OsString>) -
 const MAX_COOLDOWN_POLL_INTERVAL: Duration = Duration::from_millis(250);
 /// Consecutive non-OpenCode HTTP `500` / unauthenticated `401` responses before treating a live
 /// registration as dangling and recruiting a fresh service without waiting out the cooldown.
-const NON_OPENCODE_REJECT_ATTEMPTS: u32 = 3;
+const NON_DAK_REJECT_ATTEMPTS: u32 = 3;
 /// Minimum interval between re-probes of a rejected `service.json` registration so a transiently
 /// failing incumbent that recovers without rewriting `service.json` is still adopted without
 /// hammering loopback while a contender boots.
@@ -629,7 +629,7 @@ pub(super) fn ensure(opts: &EnsureOptions<'_>, disposed: &AtomicBool) -> Result<
                         ProbeStreak::NonOpenCode { info: prev, count } if same_registration(prev, current) => count + 1,
                         _ => 1,
                     };
-                    if count >= NON_OPENCODE_REJECT_ATTEMPTS {
+                    if count >= NON_DAK_REJECT_ATTEMPTS {
                         dangling = true;
                         eprintln!(
                             "opencode-rune: registered background service (pid {}) returned non-OpenCode errors; starting a fresh service",

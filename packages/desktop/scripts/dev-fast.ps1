@@ -6,10 +6,10 @@
   Runs `opencode-desktop` with the `dev-fast` profile (`debug = 0` on workspace crates, 64 codegen
   units, `rune` at `-O2`; note Windows MSVC still writes a PDB for std/CRT), skips optional stories
   and the office feature crate via `--no-default-features --features knobs`, externalizes
-  non-English locales via `OPENCODE_RUNE_BUNDLE_I18N=1` (~8 MiB less `.rdata` per relink while
+  non-English locales via `DAK_RUNE_BUNDLE_I18N=1` (~8 MiB less `.rdata` per relink while
   keeping all 63 locales available at runtime), and enables plugin hot reload (`--plugin-hot`).
 
-  Pass `-Sccache` (or `OPENCODE_DEV_SCCACHE=1`) when using `sccache >= 0.21` across multiple
+  Pass `-Sccache` (or `DAK_DEV_SCCACHE=1`) when using `sccache >= 0.21` across multiple
   git worktrees: remaps the worktree root to `/w` via a Cargo `--config` TOML array (preserving
   hybrid static-CRT flags and paths containing spaces) and sets `SCCACHE_BASEDIRS` while keeping
   `CARGO_MANIFEST_DIR` / `CARGO_MANIFEST_PATH` verbatim so live plugin loading stays worktree-local.
@@ -26,13 +26,13 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path (Split-Path $PSScriptRoot -Parent)).Path.TrimEnd('\', '/')
-$features = if ($Office -or $env:OPENCODE_DEV_OFFICE -eq '1') { 'knobs,office' } else { 'knobs' }
-$useSccache = $Sccache -or $env:OPENCODE_DEV_SCCACHE -eq '1'
+$features = if ($Office -or $env:DAK_DEV_OFFICE -eq '1') { 'knobs,office' } else { 'knobs' }
+$useSccache = $Sccache -or $env:DAK_DEV_SCCACHE -eq '1'
 
 $cargoArgs = @('run', '--profile', 'dev-fast', '-p', 'opencode-desktop', '--no-default-features', '--features', $features)
 
-$hadBundleI18n = Test-Path Env:OPENCODE_RUNE_BUNDLE_I18N
-$prevBundleI18n = if ($hadBundleI18n) { $env:OPENCODE_RUNE_BUNDLE_I18N } else { $null }
+$hadBundleI18n = Test-Path Env:DAK_RUNE_BUNDLE_I18N
+$prevBundleI18n = if ($hadBundleI18n) { $env:DAK_RUNE_BUNDLE_I18N } else { $null }
 $setBundleI18n = $false
 $hadBasedirs = Test-Path Env:SCCACHE_BASEDIRS
 $prevBasedirs = if ($hadBasedirs) { $env:SCCACHE_BASEDIRS } else { $null }
@@ -135,8 +135,8 @@ print(json.dumps({
 
 Push-Location $root
 try {
-  if ([string]::IsNullOrEmpty($env:OPENCODE_RUNE_BUNDLE_I18N)) {
-    $env:OPENCODE_RUNE_BUNDLE_I18N = '1'
+  if ([string]::IsNullOrEmpty($env:DAK_RUNE_BUNDLE_I18N)) {
+    $env:DAK_RUNE_BUNDLE_I18N = '1'
     $setBundleI18n = $true
   }
 
@@ -205,9 +205,9 @@ try {
   Pop-Location
   if ($setBundleI18n) {
     if ($hadBundleI18n) {
-      $env:OPENCODE_RUNE_BUNDLE_I18N = $prevBundleI18n
+      $env:DAK_RUNE_BUNDLE_I18N = $prevBundleI18n
     } else {
-      Remove-Item Env:OPENCODE_RUNE_BUNDLE_I18N -ErrorAction SilentlyContinue
+      Remove-Item Env:DAK_RUNE_BUNDLE_I18N -ErrorAction SilentlyContinue
     }
   }
   if ($touchedEnv) {

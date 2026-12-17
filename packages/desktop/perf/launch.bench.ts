@@ -30,20 +30,20 @@ import { desktopProfile } from "./desktop-profile"
 import { evict, warm } from "./linux-pages"
 
 // The OpenCode server the app talks to: a fixture that answers the v2 API with a profile's worth of
-// data. It is not in this repository yet. Give running servers (OPENCODE_LAUNCH_SERVER_SMALL, _BIG:
+// data. It is not in this repository yet. Give running servers (DAK_LAUNCH_SERVER_SMALL, _BIG:
 // their URLs) or a script this file starts once per size and leaves to its own exit
-// (OPENCODE_LAUNCH_FIXTURE: `bun <script> --port <p> --projects <n> --sessions <n> --messages <n>`).
+// (DAK_LAUNCH_FIXTURE: `bun <script> --port <p> --projects <n> --sessions <n> --messages <n>`).
 const SHAPES = {
-  none: { port: Number(process.env.OPENCODE_LAUNCH_PORT_SMALL ?? 5871), projects: 5, sessions: 12, messages: 10 },
-  small: { port: Number(process.env.OPENCODE_LAUNCH_PORT_SMALL ?? 5871), projects: 5, sessions: 12, messages: 10 },
-  big: { port: Number(process.env.OPENCODE_LAUNCH_PORT_BIG ?? 5872), projects: 40, sessions: 4800, messages: 10000 },
+  none: { port: Number(process.env.DAK_LAUNCH_PORT_SMALL ?? 5871), projects: 5, sessions: 12, messages: 10 },
+  small: { port: Number(process.env.DAK_LAUNCH_PORT_SMALL ?? 5871), projects: 5, sessions: 12, messages: 10 },
+  big: { port: Number(process.env.DAK_LAUNCH_PORT_BIG ?? 5872), projects: 40, sessions: 4800, messages: 10000 },
 } as const
 type Shape = keyof typeof SHAPES
-const serverUrl = (shape: Shape) => process.env[shape === "big" ? "OPENCODE_LAUNCH_SERVER_BIG" : "OPENCODE_LAUNCH_SERVER_SMALL"] ?? `http://127.0.0.1:${SHAPES[shape].port}`
+const serverUrl = (shape: Shape) => process.env[shape === "big" ? "DAK_LAUNCH_SERVER_BIG" : "DAK_LAUNCH_SERVER_SMALL"] ?? `http://127.0.0.1:${SHAPES[shape].port}`
 // The session the saved window of `small` and `big` has open (the fixture's long session).
-const SESSION = process.env.OPENCODE_LAUNCH_SESSION ?? "ses_e37949d95ffeScaleMain00000"
+const SESSION = process.env.DAK_LAUNCH_SESSION ?? "ses_e37949d95ffeScaleMain00000"
 // Profiles made once per exe and size, and copied into each launch's home.
-const SCRATCH = process.env.OPENCODE_LAUNCH_SCRATCH ?? join(tmpdir(), "opencode-rune-launch-bench")
+const SCRATCH = process.env.DAK_LAUNCH_SCRATCH ?? join(tmpdir(), "opencode-rune-launch-bench")
 
 async function up(shape: Shape) {
   return await fetch(`${serverUrl(shape)}/api/info`, { signal: AbortSignal.timeout(500) }).then((r) => r.ok).catch(() => false)
@@ -51,8 +51,8 @@ async function up(shape: Shape) {
 
 async function server(shape: Shape) {
   if (await up(shape)) return
-  const script = process.env.OPENCODE_LAUNCH_FIXTURE
-  if (!script) throw new Error(`no OpenCode server answers at ${serverUrl(shape)}: start one, or set OPENCODE_LAUNCH_FIXTURE to the fixture server's script (perf/README.md)`)
+  const script = process.env.DAK_LAUNCH_FIXTURE
+  if (!script) throw new Error(`no OpenCode server answers at ${serverUrl(shape)}: start one, or set DAK_LAUNCH_FIXTURE to the fixture server's script (perf/README.md)`)
   const s = SHAPES[shape]
   Bun.spawn(["bun", script, "--port", String(s.port), "--projects", String(s.projects), "--sessions", String(s.sessions), "--messages", String(s.messages)], { stdout: "ignore", stderr: "ignore", stdin: "ignore", windowsHide: true }).unref()
   for (let i = 0; i < 150 && !(await up(shape)); i++) await Bun.sleep(100)
@@ -167,10 +167,10 @@ function warmExe(exe: string) {
 }
 
 /** Desktop's `userData` folder as a first launch finds it (`desktop-profile.ts`): made once per size
- *  (OPENCODE_LAUNCH_DESKTOP_MB, 64 by default: a file that has held a few pasted screenshots), then
+ *  (DAK_LAUNCH_DESKTOP_MB, 64 by default: a file that has held a few pasted screenshots), then
  *  copied to where the app looks for it under its root (`<root>/config/ai.opencode.desktop`). */
 function desktop(home: string, running: boolean) {
-  const mb = Number(process.env.OPENCODE_LAUNCH_DESKTOP_MB ?? 64)
+  const mb = Number(process.env.DAK_LAUNCH_DESKTOP_MB ?? 64)
   const dir = join(SCRATCH, "desktop", `${mb}mb${running ? "-running" : ""}`)
   if (!existsSync(join(dir, "drafts.sqlite"))) desktopProfile(dir, { mb, running, session: SESSION })
   cpSync(dir, join(home, "config", "ai.opencode.desktop"), { recursive: true })
@@ -211,8 +211,8 @@ async function before(ctx: Before) {
   folders(ctx.home)
   if (ctx.case.startsWith("first-desktop")) desktop(ctx.home, ctx.case === "first-desktop-running")
   else if (ctx.case !== "first") {
-    // `OPENCODE_LAUNCH_PROFILE_BY`: another build's exe makes the profile, for the launch after an update from it.
-    const by = ctx.case === "first-new-build" ? (process.env.OPENCODE_LAUNCH_PROFILE_BY ?? ctx.exe) : ctx.exe
+    // `DAK_LAUNCH_PROFILE_BY`: another build's exe makes the profile, for the launch after an update from it.
+    const by = ctx.case === "first-new-build" ? (process.env.DAK_LAUNCH_PROFILE_BY ?? ctx.exe) : ctx.exe
     const tpl = await template(by, ctx.env, ctx.home, shape)
     // A new build finds the profile and none of what the last exe kept for itself (its page list, compiled shaders).
     for (const name of readdirSync(tpl)) if (name !== "ready" && name !== "home" && name !== "tmp" && !(ctx.case === "first-new-build" && name === "cache")) cpSync(join(tpl, name), join(ctx.home, name), { recursive: true })
@@ -220,7 +220,7 @@ async function before(ctx: Before) {
   if (ctx.case === "cold" || ctx.case === "first-new-build") {
     images(ctx.exe).forEach(coldExe)
     staged(ctx.exe)
-  } else if (process.env.OPENCODE_LAUNCH_WARM_EXE !== "0") images(ctx.exe).forEach(warmExe)
+  } else if (process.env.DAK_LAUNCH_WARM_EXE !== "0") images(ctx.exe).forEach(warmExe)
 }
 
 // Each milestone is a line the app prints with the mark's own time (epoch ms, to the microsecond in builds from 24 Nov).
@@ -233,8 +233,8 @@ const milestones = {
   server: mark("server.answered"),
   content_live: mark("content.live"),
 }
-// `main.entered` and `window.created` are printed by builds from 24 Nov on: OPENCODE_LAUNCH_EARLY=0 leaves them out for an older one.
-const early = process.env.OPENCODE_LAUNCH_EARLY === "0" ? [] : ["launch.main", "launch.window"]
+// `main.entered` and `window.created` are printed by builds from 24 Nov on: DAK_LAUNCH_EARLY=0 leaves them out for an older one.
+const early = process.env.DAK_LAUNCH_EARLY === "0" ? [] : ["launch.main", "launch.window"]
 const metrics = [...early, "launch.input_ready", "launch.server", "launch.content_live", "launch.painted", "cpu.work"]
 const app = (shape: Shape, name: string) => native("opencode-rune", { name, output: true, viewport: { width: 1280, height: 800 }, args: ["--server", serverUrl(shape)] })
 const launch = (profile: "fresh" | "warm") => ({ until: { milestone: "content_live" }, milestones, profile, before })

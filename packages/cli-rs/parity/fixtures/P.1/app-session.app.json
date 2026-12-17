@@ -13,7 +13,7 @@
   "sessionID": "ses_a"
  },
  "env": {
-  "OPENCODE_PARITY_PLUGIN": "app"
+  "DAK_PARITY_PLUGIN": "app"
  },
  "routes": [
   {"path":"/api/session/ses_a","json":{"data":{"id":"ses_a","title":"Plan the release","projectID":"proj_test","cost":0,"tokens":{"input":0,"output":0,"reasoning":0,"cache":{"read":0,"write":0}},"time":{"created":2,"updated":2},"location":{"directory":"/tmp/opencode/packages/tui"}}}},

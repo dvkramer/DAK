@@ -1,4 +1,4 @@
-//! Read-only live service test (`OPENCODE_LIVE=1`). Resolves an existing session without uploading an environment,
+//! Read-only live service test (`DAK_LIVE=1`). Resolves an existing session without uploading an environment,
 //! creating a session or requesting usage limits or stats.
 
 use std::time::Duration;
@@ -17,7 +17,7 @@ fn command(args: &[&str]) -> String {
 
 #[tokio::test(flavor = "local")]
 async fn live_store_reads_locations_and_resolves_a_session() {
-    if std::env::var("OPENCODE_LIVE").as_deref() != Ok("1") {
+    if std::env::var("DAK_LIVE").as_deref() != Ok("1") {
         return;
     }
     let server = command(&["service", "status"]);

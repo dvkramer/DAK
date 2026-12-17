@@ -14,7 +14,7 @@
 const THIN_VERSION: &str = "1.1.1";
 
 fn main() {
-    for name in ["OPENCODE_RUNE_BUILD_CHANNEL", "OPENCODE_RUNE_WINDOW_TITLE"] {
+    for name in ["DAK_RUNE_BUILD_CHANNEL", "DAK_RUNE_WINDOW_TITLE"] {
         println!("cargo:rerun-if-env-changed={name}");
     }
     #[allow(clippy::disallowed_methods)]
@@ -23,7 +23,7 @@ fn main() {
         return;
     }
     // No console window and no console host, as for the one-file exe (apps/desktop/build.rs).
-    if env("OPENCODE_RUNE_BUILD_CHANNEL").is_some_and(|c| c != "local") || env("PROFILE").as_deref() == Some("release") {
+    if env("DAK_RUNE_BUILD_CHANNEL").is_some_and(|c| c != "local") || env("PROFILE").as_deref() == Some("release") {
         println!("cargo:rustc-link-arg-bin=opencode-desktop-thin=/SUBSYSTEM:WINDOWS");
         println!("cargo:rustc-link-arg-bin=opencode-desktop-thin=/ENTRY:mainCRTStartup");
     }
@@ -32,9 +32,9 @@ fn main() {
         println!("cargo:rustc-link-arg-bin=opencode-desktop-thin=/STACK:8388608");
         println!("cargo:rustc-link-arg-bin=opencode-desktop-thin=/Brepro");
     }
-    let title = env("OPENCODE_RUNE_WINDOW_TITLE").unwrap_or_else(|| win_install::default_name(env("OPENCODE_RUNE_BUILD_CHANNEL").as_deref()).into());
+    let title = env("DAK_RUNE_WINDOW_TITLE").unwrap_or_else(|| win_install::default_name(env("DAK_RUNE_BUILD_CHANNEL").as_deref()).into());
     let dir = std::path::PathBuf::from(env("CARGO_MANIFEST_DIR").unwrap_or_default());
-    let icon = dir.join(if env("OPENCODE_RUNE_BUILD_CHANNEL").as_deref() == Some("stable") { "../desktop/assets/icon-prod/icon.ico" } else { "../desktop/assets/icon-dev/icon.ico" });
+    let icon = dir.join(if env("DAK_RUNE_BUILD_CHANNEL").as_deref() == Some("stable") { "../desktop/assets/icon-prod/icon.ico" } else { "../desktop/assets/icon-dev/icon.ico" });
     let manifest = dir.join("../desktop/assets/windows/app.manifest");
     let resources = win_install::resources::Resources::new(&icon, &manifest, win_install::EXE, THIN_VERSION).names(&title, &title, win_install::PUBLISHER);
     if let Err(e) = win_install::resources::embed(&resources) {

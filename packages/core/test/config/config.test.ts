@@ -317,7 +317,7 @@ describe("Config", () => {
     Effect.acquireDisposable(Effect.promise(() => tmpdir())).pipe(
       Effect.flatMap((tmp) => {
         // The global config dir is the project's own .opencode (as isolated
-        // hosts pin OPENCODE_CONFIG_DIR), and the location is the project under
+        // hosts pin DAK_CONFIG_DIR), and the location is the project under
         // a symlinked spelling, so the walk reaches the same directory under a
         // different string than the global root.
         const real = path.join(tmp.path, "real")
@@ -1632,7 +1632,7 @@ describe("Config", () => {
             `${path.join(project, "opencode.json")}:$:invalid`,
             `${malformed}:$:invalid`,
             "https://invalid.example.com:$:invalid",
-            "OPENCODE_CONFIG_CONTENT:$:invalid",
+            "DAK_CONFIG_CONTENT:$:invalid",
           ].toSorted(),
         )
         expect(JSON.stringify(output)).not.toContain("secret")
@@ -1999,9 +1999,9 @@ describe("Config", () => {
   it.live("substitutes environment variables and relative file contents", () =>
     withEnv(
       {
-        OPENCODE_TEST_FLAG: "false",
-        OPENCODE_TEST_MCP_TOKEN: String.raw`C:\Users\new\"secret"`,
-        OPENCODE_TEST_MISSING: undefined,
+        DAK_TEST_FLAG: "false",
+        DAK_TEST_MCP_TOKEN: String.raw`C:\Users\new\"secret"`,
+        DAK_TEST_MISSING: undefined,
       },
       () =>
         withTempDir((tmp) =>
@@ -2013,15 +2013,15 @@ describe("Config", () => {
                   path.join(tmp.path, "opencode.jsonc"),
                   `{
                       // Ignored reference: {file:.}
-                      "username": "user-{env:OPENCODE_TEST_MISSING}",
-                      "snapshots": {env:OPENCODE_TEST_FLAG},
+                      "username": "user-{env:DAK_TEST_MISSING}",
+                      "snapshots": {env:DAK_TEST_FLAG},
                       "mcp": {
                         "servers": {
                           "remote": {
                             "type": "remote",
                             "url": "https://example.com/mcp",
                             "headers": {
-                              "Authorization": "Bearer {env:OPENCODE_TEST_MCP_TOKEN}",
+                              "Authorization": "Bearer {env:DAK_TEST_MCP_TOKEN}",
                               "X-Token": "{file:token.txt}",
                               "X-Missing": "Bearer {file:~/.opencode-test-missing/key}",
                               "X-Folder": "{file:.}"

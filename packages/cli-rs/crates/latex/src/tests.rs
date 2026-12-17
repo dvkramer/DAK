@@ -9,13 +9,13 @@ use serde_json::Value;
 
 use crate::layout::Options;
 
-/// `OPENCODE_RS_LATEX_ORACLE=write` records only layouts that differ from the TypeScript renderer.
+/// `DAK_RS_LATEX_ORACLE=write` records only layouts that differ from the TypeScript renderer.
 #[test]
 fn layouts_match_typescript() {
     let cases: Vec<Value> = serde_json::from_str(include_str!("../../../parity/fixtures/P.2/layouts.json")).unwrap();
     let rust: Vec<Value> = serde_json::from_str(include_str!("oracle_rust.json")).unwrap();
     let key = |case: &Value| (case["source"].clone(), case["options"].clone());
-    if std::env::var("OPENCODE_RS_LATEX_ORACLE").is_ok_and(|value| value == "write") {
+    if std::env::var("DAK_RS_LATEX_ORACLE").is_ok_and(|value| value == "write") {
         let differ: Vec<String> = cases
             .iter()
             .filter_map(|case| {

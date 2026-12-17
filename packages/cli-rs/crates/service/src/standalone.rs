@@ -60,9 +60,9 @@ pub async fn start(command: &[OsString], cwd: &Path, print_logs: bool) -> Result
     let mut child = command
         .args(args)
         .current_dir(cwd)
-        // An explicit entry wins over anything inherited, so an exported OPENCODE_PASSWORD cannot
+        // An explicit entry wins over anything inherited, so an exported DAK_PASSWORD cannot
         // shadow the lease credential.
-        .env("OPENCODE_PASSWORD", &password)
+        .env("DAK_PASSWORD", &password)
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
         .stderr(if print_logs { Stdio::inherit() } else { Stdio::null() })

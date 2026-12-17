@@ -959,7 +959,7 @@
   "rune.settings.server.disabled.description": "Serwer sazlamalaryny dolandyrmak üçin uzakdaky serwer goşuň ýa-da ýerli serweri açyň.",
   "rune.settings.server.disabled.title": "Ýerli serwer öçürilen",
   "rune.settings.servers.disabled": "Öçürilen",
-  "rune.settings.servers.localForcedDisabled": "Bu sessiýa üçin --no-local-server ýa-da OPENCODE_NO_LOCAL_SERVER tarapyndan öçürilen",
+  "rune.settings.servers.localForcedDisabled": "Bu sessiýa üçin --no-local-server ýa-da DAK_NO_LOCAL_SERVER tarapyndan öçürilen",
   "rune.settings.shortcuts.leader.clear": "Arassala",
   "rune.settings.shortcuts.leader.description": "Gysga ýollary göni terminala geçir. OpenCode gysga ýoluny işletmek üçin ilki esasy düwmä basyň ýa-da terminala ibermek üçin oňa iki gezek basyň.",
   "rune.settings.shortcuts.leader.off": "Öçük",

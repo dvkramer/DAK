@@ -65,9 +65,9 @@ fn find_i18n_dir() -> Option<PathBuf> {
             return Some(parent_i18n);
         }
     }
-    // Fallback for `OPENCODE_RUNE_BUNDLE_I18N=1` dev builds using split Cargo
-    // `build.build-dir` (unset in `OPENCODE_RUNE_BUNDLE_ASSETS=1` packaged builds).
-    option_env!("OPENCODE_I18N_DEV_DIR")
+    // Fallback for `DAK_RUNE_BUNDLE_I18N=1` dev builds using split Cargo
+    // `build.build-dir` (unset in `DAK_RUNE_BUNDLE_ASSETS=1` packaged builds).
+    option_env!("DAK_I18N_DEV_DIR")
         .map(PathBuf::from)
         .filter(|dir| dir.is_dir())
 }

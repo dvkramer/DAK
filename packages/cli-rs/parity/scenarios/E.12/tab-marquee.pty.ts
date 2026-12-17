@@ -17,7 +17,7 @@ export default definePty({
   args: ["-s", "ses_m"],
   cols: 120,
   rows: 30,
-  env: { OPENCODE_CLI_CONFIG_CONTENT: config },
+  env: { DAK_CLI_CONFIG_CONTENT: config },
   // The window titles of opening a session are H.3's.
   osc: [],
   server: {

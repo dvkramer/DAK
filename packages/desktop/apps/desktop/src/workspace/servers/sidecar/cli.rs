@@ -43,7 +43,7 @@ pub(super) struct ResolvedCli {
     /// Set only when we staged a bundled binary into <data>/cli/<stage>/, so clean_stages
     /// never touches external/official-Desktop directories.
     pub(super) staged_binary: Option<PathBuf>,
-    /// True when resolved from a bundled binary or OPENCODE_DESKTOP_CLI_DEV.
+    /// True when resolved from a bundled binary or DAK_DESKTOP_CLI_DEV.
     pub(super) bundled: bool,
 }
 
@@ -112,14 +112,14 @@ pub(super) fn resolve_fast(env: &BTreeMap<String, String>, isolated: bool) -> Op
         return Some(cli.command.clone());
     }
     if !packaged()
-        && let Some(dev_dir) = env.get("OPENCODE_DESKTOP_CLI_DEV").map(String::as_str).filter(|s| !s.is_empty())
+        && let Some(dev_dir) = env.get("DAK_DESKTOP_CLI_DEV").map(String::as_str).filter(|s| !s.is_empty())
     {
         return Some(vec![
             "bun".into(),
             "run".into(),
             "--cwd".into(),
             dev_dir.into(),
-            "--define=OPENCODE_VERSION=process.env.OPENCODE_VERSION".into(),
+            "--define=DAK_VERSION=process.env.DAK_VERSION".into(),
             "src/index.ts".into(),
         ]);
     }
@@ -160,7 +160,7 @@ pub(super) fn bundled_probe_version() -> Option<String> {
 }
 
 fn build_channel() -> &'static str {
-    option_env!("OPENCODE_RUNE_BUILD_CHANNEL").unwrap_or("dev")
+    option_env!("DAK_RUNE_BUILD_CHANNEL").unwrap_or("dev")
 }
 
 fn packaged() -> bool {
@@ -330,10 +330,10 @@ pub(super) fn clean_stages(staged_binary: &Path, running_version: Option<&str>, 
 fn resolve_uncached(env: &BTreeMap<String, String>, isolated: bool) -> Result<ResolvedCli, String> {
     // 1. Development CLI override (desktop-cli.ts:55-68).
     if !packaged()
-        && let Some(dev_dir) = env.get("OPENCODE_DESKTOP_CLI_DEV").map(String::as_str).filter(|s| !s.is_empty())
+        && let Some(dev_dir) = env.get("DAK_DESKTOP_CLI_DEV").map(String::as_str).filter(|s| !s.is_empty())
     {
         let version = env
-            .get("OPENCODE_VERSION")
+            .get("DAK_VERSION")
             .cloned()
             .filter(|s| !s.is_empty())
             .unwrap_or_else(|| "local".into());
@@ -344,7 +344,7 @@ fn resolve_uncached(env: &BTreeMap<String, String>, isolated: bool) -> Result<Re
                 "run".into(),
                 "--cwd".into(),
                 dev_dir.into(),
-                "--define=OPENCODE_VERSION=process.env.OPENCODE_VERSION".into(),
+                "--define=DAK_VERSION=process.env.DAK_VERSION".into(),
                 "src/index.ts".into(),
             ],
             staged_binary: None,

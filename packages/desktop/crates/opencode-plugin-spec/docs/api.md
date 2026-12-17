@@ -374,7 +374,7 @@ The running app. Halves: window, app.
 | `.Channel` | `Channel` | Its release channel. |
 | `.Platform` | `Platform` | The operating system. |
 | `.Commit` | `string \| undefined` | The commit this build was made from, when the build knows it. |
-| `.BetaNotes` | `any \| undefined` | The changes a local or beta build carries (Desktop's `OPENCODE_BETA_NOTES`): `{ sha, commits, notes }`, each note `{ type, summary, sha, pr?, author? }`, newest first; `null \| undefined` in other builds. |
+| `.BetaNotes` | `any \| undefined` | The changes a local or beta build carries (Desktop's `DAK_BETA_NOTES`): `{ sha, commits, notes }`, each note `{ type, summary, sha, pr?, author? }`, newest first; `null \| undefined` in other builds. |
 | `.Locale` | `() => string` | The interface language, such as `"en"`. |
 | `.Arg` | `(name: string) => string \| null` | The value of command-line option `--name`. |
 | `.LogsDir` | `() => string \| null` | The folder the app writes its logs to. |

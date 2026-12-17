@@ -197,7 +197,7 @@ const CASES: &[Case] = &[
 
 #[test]
 fn the_prompts_run_the_c_p_scenarios() {
-    let out = std::env::var_os("OPENCODE_SMOKE_OUT").map(|dir| Path::new(&dir).join("C.p"));
+    let out = std::env::var_os("DAK_SMOKE_OUT").map(|dir| Path::new(&dir).join("C.p"));
     let failures: Vec<String> = CASES
         .iter()
         .filter_map(|case| {
@@ -255,7 +255,7 @@ impl Sandbox {
         let mut command = Command::new(program);
         command.current_dir(self.path("work"));
         for (name, _) in std::env::vars_os() {
-            if name.to_string_lossy().to_ascii_uppercase().starts_with("OPENCODE_") {
+            if name.to_string_lossy().to_ascii_uppercase().starts_with("DAK_") {
                 command.env_remove(name);
             }
         }
@@ -274,7 +274,7 @@ impl Sandbox {
         ] {
             command.env(name, self.path(dir));
         }
-        command.env("OPENCODE_CLI_NAME", "opencode").env("OPENCODE_DISABLE_AUTOUPDATE", "1");
+        command.env("DAK_CLI_NAME", "opencode").env("DAK_DISABLE_AUTOUPDATE", "1");
         command
     }
 }

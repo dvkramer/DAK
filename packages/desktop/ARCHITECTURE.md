@@ -74,7 +74,7 @@ Shell kernel, UI foundation, headless runtime, platform utilities, and embeddabl
 | `crates/opencode-ui` | `opencode-ui` | Bottom-layer UI design-system foundation: `palette`, `themes`, `style`, `dialog`, `scroller`, `odometer`, `sheet`, `popover`, `provider_mark`, `keymap`, `widgets`, `panel_chrome`, `popup`, `prompt_history`, `toast` (`#![forbid(unsafe_code)]`, zero `session-view` dependency) |
 | `crates/otlp-lite` | `otlp-lite` | Lightweight OTLP/HTTP trace exporter for local collectors |
 | `crates/project-icon` | `project-icon` | Procedural CPU-shaded project icons and custom icon loader |
-| `crates/rune-drive` | `rune-drive` | OpenCode Drive's simulation frontend endpoint (`OPENCODE_DRIVE`) for any `rune::Runtime`: a headless wall-clock host, the protocol's handshake and `ui.*` requests over WebSocket, the element tree as `ui.state`/`ui.snapshot`, and offscreen pixels as `ui.captureImage` (the image surface) |
+| `crates/rune-drive` | `rune-drive` | OpenCode Drive's simulation frontend endpoint (`DAK_DRIVE`) for any `rune::Runtime`: a headless wall-clock host, the protocol's handshake and `ui.*` requests over WebSocket, the element tree as `ui.state`/`ui.snapshot`, and offscreen pixels as `ui.captureImage` (the image surface) |
 | `crates/rune-parts` | `rune-parts` | Generative UI (```` ```ui ````) outline catalog, parser, checker, HTML renderer, and optional Rune `view` feature (`skills/rune-ui/SKILL.md`) |
 | `crates/session-view` | `session-view` | Embeddable virtualized session timeline built on `opencode-ui` (`TimelineHost` + composable sub-traits in `traits.rs`, `ViewState`, `examples/read_only.rs`; re-exports core `opencode-ui` modules for embedder compatibility; free of desktop shell assumptions) |
 | `crates/tar-zst` | `tar-zst` | Pure-Rust (`#![forbid(unsafe_code)]`) streaming `.tar.zst` unpacker (ustar/PAX/GNU plus strict sidecar bundle policy, bounded 8 MiB zstd window, traversal and symlink-chain confinement) shared by the updater, Windows setup, browser engine, and office engine |
@@ -308,7 +308,7 @@ pwsh scripts/guardrails.ps1   # Windows PowerShell
   - `apps/desktop/src/stories/order.rs` matches every story registered in `STORY_LIST` (no duplicates, stale entries, or unordered stories).
   - `apps/desktop/src/shell/commands/order.rs` assigns a unique order constant to every registered built-in `CommandEntry` (no raw literals, duplicate values, shared slots, unused constants, or duplicate command IDs).
   - `crates/opencode-i18n/locales/rune/*.json` reports translation coverage against `rune/en.json` and fails on invalid JSON or keys present in another locale that do not exist in `rune/en.json` (permitting valid CLDR plural sibling keys).
-  - `cargo run -q -p opencode-plugin-spec -- --check` confirms all generated contract files match `crates/opencode-plugin-spec/contract.json`. It is the one step that starts cargo (and a compiler when that crate changed); `OPENCODE_GUARDRAILS_NO_CARGO=1` skips it and says so, for a machine that must not compile. CI never sets it.
+  - `cargo run -q -p opencode-plugin-spec -- --check` confirms all generated contract files match `crates/opencode-plugin-spec/contract.json`. It is the one step that starts cargo (and a compiler when that crate changed); `DAK_GUARDRAILS_NO_CARGO=1` skips it and says so, for a machine that must not compile. CI never sets it.
 
 ### Slow / compile checks (run separately)
 

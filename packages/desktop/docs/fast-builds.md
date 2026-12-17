@@ -27,8 +27,8 @@ Skip Vello, BetterOffice, ~6 MB of Office font packs (`office`), and the standal
 # macOS / Linux
 scripts/dev-fast.sh
 scripts/dev-fast.sh --server http://127.0.0.1:4096
-OPENCODE_DEV_SCCACHE=1 scripts/dev-fast.sh         # cross-worktree sccache remap (/w)
-OPENCODE_DEV_OFFICE=1 scripts/dev-fast.sh          # opt back into Word/Excel/PPT previews
+DAK_DEV_SCCACHE=1 scripts/dev-fast.sh         # cross-worktree sccache remap (/w)
+DAK_DEV_OFFICE=1 scripts/dev-fast.sh          # opt back into Word/Excel/PPT previews
 ```
 
 ```powershell
@@ -91,7 +91,7 @@ Fast linkers are enabled automatically out of the box when installed on `$PATH`;
 | **Linux** | `ld.lld`, `ld.mold`, or `wild` | `sudo apt install lld` / `mold` or `cargo install --locked wild-linker` | Auto-detected by `apps/desktop/scripts/link-order-linux.sh` (`ld.lld` → `ld.mold` on Clang/GCC 12+ → `wild` on Clang, falling back to default `cc` if absent or if the auto-selected linker fails). Override in `~/.cargo/config.toml` with `[target.'cfg(target_os = "linux")']` and `rustflags = ["-C", "link-arg=-fuse-ld=..."]` |
 | **macOS** | `ld_prime` (default) / `lld` | Built into Xcode 15+ (`brew install lld` optional) | Default is fast; optional `[target.'cfg(target_os = "macos")']`<br>`rustflags = ["-C", "link-arg=-fuse-ld=lld"]` |
 
-For an explicit `wild` override on Linux with Clang, use `rustflags = ["-C", "link-arg=--ld-path=wild"]`. On Windows, **never** set a global `RUSTFLAGS` env var — it overrides `.cargo/config.toml`'s `+crt-static` flags (use `-Sccache` / `OPENCODE_DEV_SCCACHE=1` with `scripts/dev-fast`, which passes `--remap-path-prefix` via a target-triple `--config` array that concatenates with `[target.'cfg(...)']`).
+For an explicit `wild` override on Linux with Clang, use `rustflags = ["-C", "link-arg=--ld-path=wild"]`. On Windows, **never** set a global `RUSTFLAGS` env var — it overrides `.cargo/config.toml`'s `+crt-static` flags (use `-Sccache` / `DAK_DEV_SCCACHE=1` with `scripts/dev-fast`, which passes `--remap-path-prefix` via a target-triple `--config` array that concatenates with `[target.'cfg(...)']`).
 
 ### Reclaim `target/` disk space
 

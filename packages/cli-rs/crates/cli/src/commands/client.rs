@@ -233,8 +233,8 @@ process.exit(0)
     async fn a_standalone_server_lives_as_long_as_the_connection() {
         if std::process::Command::new("bun").arg("--version").output().is_err() {
             assert!(
-                std::env::var_os("OPENCODE_RS_REQUIRE_TS").is_none(),
-                "OPENCODE_RS_REQUIRE_TS is set, but skipped: bun is not on PATH"
+                std::env::var_os("DAK_RS_REQUIRE_TS").is_none(),
+                "DAK_RS_REQUIRE_TS is set, but skipped: bun is not on PATH"
             );
             eprintln!("skipped: bun is not on PATH");
             return;
@@ -242,7 +242,7 @@ process.exit(0)
         let dir = opencode_util::temp::tempdir().unwrap();
         let script = dir.path().join("standalone.ts");
         std::fs::write(&script, STANDALONE).unwrap();
-        // `OPENCODE_TS_BIN` names one executable.
+        // `DAK_TS_BIN` names one executable.
         let program = dir.path().join("opencode-ts");
         opencode_service::ts_command::write_script(&program, &format!("#!/bin/sh\nexec bun {}\n", script.display()));
         let root = dir.path().to_owned();

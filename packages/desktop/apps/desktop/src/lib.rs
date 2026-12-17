@@ -567,10 +567,10 @@ pub fn run_native() {
         updater::build_channel(),
     )));
     // SAFETY: called once on the main thread at startup before any worker thread is spawned;
-    // scrubs `RUNE_READY_DIR`, `RUNE_UPDATE_*`, and `OPENCODE_UPDATE_*` so child PTYs never inherit them.
+    // scrubs `RUNE_READY_DIR`, `RUNE_UPDATE_*`, and `DAK_UPDATE_*` so child PTYs never inherit them.
     #[allow(unsafe_code)]
     unsafe {
-        rune::handoff::enter_main(Some("OPENCODE_UPDATE"));
+        rune::handoff::enter_main(Some("DAK_UPDATE"));
     }
     #[cfg(target_os = "macos")]
     rune::promote_launch_qos();

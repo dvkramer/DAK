@@ -18,14 +18,14 @@ use rune_update::trust::{MacTeamPolicy, SignatureMode, TrustPolicy, WindowsPubli
 use crate::config_os::{linux_package_name, linux_wm_class};
 
 /// Channel bundle IDs eligible for macOS team updates (`packages/desktop/src/main/identity.ts`).
-pub const TEAM_BUNDLE_ID: &str = match option_env!("OPENCODE_RUNE_BUILD_CHANNEL") {
+pub const TEAM_BUNDLE_ID: &str = match option_env!("DAK_RUNE_BUILD_CHANNEL") {
     Some(ch) if matches!(ch.as_bytes(), b"stable") => "ai.opencode.desktop",
     Some(ch) if matches!(ch.as_bytes(), b"beta") => "anomaly.opencode-rune.beta",
     _ => "ai.opencode.desktop.dev",
 };
 
 const MAC_SIGNING_TEAM: &str = "5NZ4Q7NXJ4";
-pub(crate) const LEGACY_ENV_PREFIX: &str = "OPENCODE_UPDATE";
+pub(crate) const LEGACY_ENV_PREFIX: &str = "DAK_UPDATE";
 const HELPER_PREFIX: &str = "opencode-update-helper-";
 
 pub(crate) const GUI_EXE_NAMES: &[&str] = &[
@@ -68,23 +68,23 @@ pub(crate) fn debug_feed() -> Option<String> {
     }
     #[cfg(any(target_os = "macos", target_os = "linux"))]
     {
-        env("OPENCODE_RUNE_UPDATE_FEED").or_else(|| env("OPENCODE_RUNE_RELEASE_URL"))
+        env("DAK_RUNE_UPDATE_FEED").or_else(|| env("DAK_RUNE_RELEASE_URL"))
     }
     #[cfg(not(any(target_os = "macos", target_os = "linux")))]
     {
-        env("OPENCODE_RUNE_UPDATE_FEED")
+        env("DAK_RUNE_UPDATE_FEED")
     }
 }
 
 #[cfg(target_os = "macos")]
 pub(crate) fn debug_skip_gatekeeper() -> bool {
-    cfg!(debug_assertions) && env("OPENCODE_RUNE_SKIP_GATEKEEPER").as_deref() == Some("1")
+    cfg!(debug_assertions) && env("DAK_RUNE_SKIP_GATEKEEPER").as_deref() == Some("1")
 }
 
 pub(crate) fn harness_opt_in() -> bool {
-    let update_feed = env("OPENCODE_RUNE_UPDATE_FEED");
-    let release_url = env("OPENCODE_RUNE_RELEASE_URL");
-    let allow = env("OPENCODE_RUNE_ALLOW_HARNESS_UPDATES");
+    let update_feed = env("DAK_RUNE_UPDATE_FEED");
+    let release_url = env("DAK_RUNE_RELEASE_URL");
+    let allow = env("DAK_RUNE_ALLOW_HARNESS_UPDATES");
     rune_update::policy::opt_in_active(
         cfg!(debug_assertions),
         cfg!(any(target_os = "macos", target_os = "linux")),
@@ -99,10 +99,10 @@ const NIX_MACOS_BUNDLE_ID_TAG: &[u8] = b"<string>ai.opencode.desktop.nix</string
 #[cfg(target_os = "macos")]
 const INFO_PLIST_MAX_BYTES: u64 = 16 * 1024;
 
-/// True when `OPENCODE_DISABLE_AUTOUPDATE` is set to `1` or `true` (case-insensitive),
+/// True when `DAK_DISABLE_AUTOUPDATE` is set to `1` or `true` (case-insensitive),
 /// matching `packages/cli/src/services/updater.ts`.
 pub(crate) fn env_autoupdate_disabled() -> bool {
-    env("OPENCODE_DISABLE_AUTOUPDATE").is_some_and(|v| v == "1" || v.eq_ignore_ascii_case("true"))
+    env("DAK_DISABLE_AUTOUPDATE").is_some_and(|v| v == "1" || v.eq_ignore_ascii_case("true"))
 }
 
 #[cfg(unix)]
@@ -191,7 +191,7 @@ fn is_unified_service(service_base: &str) -> bool {
 fn effective_build_channel() -> &'static str {
     let ch = crate::build_channel();
     if ch == "local" {
-        option_env!("OPENCODE_RUNE_BUILD_CHANNEL")
+        option_env!("DAK_RUNE_BUILD_CHANNEL")
             .filter(|s| !s.is_empty())
             .unwrap_or(ch)
     } else {
@@ -216,7 +216,7 @@ fn wire_channel_for<'a>(service_base: &str, feed_channel: &'a str) -> &'a str {
 }
 
 fn initial_delay() -> Duration {
-    env("OPENCODE_RUNE_UPDATE_INITIAL_DELAY_MS")
+    env("DAK_RUNE_UPDATE_INITIAL_DELAY_MS")
         .and_then(|v| v.parse::<u64>().ok())
         .map_or(DEFAULT_INITIAL_DELAY, Duration::from_millis)
 }
@@ -225,7 +225,7 @@ fn manifest_timeout() -> Duration {
     #[cfg(debug_assertions)]
     if crate::build_channel() == "local"
         && let Some(ms) =
-            env("OPENCODE_RUNE_MANIFEST_TIMEOUT_MS").and_then(|s| s.parse::<u64>().ok())
+            env("DAK_RUNE_MANIFEST_TIMEOUT_MS").and_then(|s| s.parse::<u64>().ok())
     {
         return Duration::from_millis(ms.max(50));
     }
@@ -277,7 +277,7 @@ pub(crate) fn build_updater_config() -> RuneUpdaterConfig {
     cfg.initial_delay = initial_delay();
     cfg.check_interval = DEFAULT_CHECK_INTERVAL;
     cfg.auto_check = crate::auto_check_enabled();
-    cfg.auto_install_on_ready = env("OPENCODE_RUNE_AUTO_INSTALL_ON_READY").as_deref() == Some("1");
+    cfg.auto_install_on_ready = env("DAK_RUNE_AUTO_INSTALL_ON_READY").as_deref() == Some("1");
     cfg.install_on_quit = crate::install_on_quit_enabled();
     cfg.updates_dir = crate::updates_dir();
     cfg.gui_exe_names = GUI_EXE_NAMES.iter().map(|s| (*s).to_owned()).collect();

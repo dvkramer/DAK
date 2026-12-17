@@ -32,10 +32,10 @@ oxc_regular_expression = { workspace = true, optional = true }
 oxc_span = { workspace = true, optional = true }
 
 [features]
-# Disable the JS host at runtime with `OPENCODE_PLUGIN_JS=0`.
+# Disable the JS host at runtime with `DAK_PLUGIN_JS=0`.
 default = ["ts", "script"]
 ts = []
-# Disable script plugins at runtime with `OPENCODE_PLUGIN_SCRIPT=0`.
+# Disable script plugins at runtime with `DAK_PLUGIN_SCRIPT=0`.
 script = [
     "dep:psychoscript",
     "dep:psychoscript-std",

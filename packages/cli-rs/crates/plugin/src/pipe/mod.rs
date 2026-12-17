@@ -88,7 +88,7 @@ impl std::fmt::Debug for Find {
     }
 }
 
-/// Whether `OPENCODE_PLUGIN_JS` disables script plugins.
+/// Whether `DAK_PLUGIN_JS` disables script plugins.
 pub use crate::turned_off;
 
 impl Config {
@@ -110,11 +110,11 @@ impl Config {
         }
     }
 
-    /// The JS host, unless `OPENCODE_PLUGIN_JS` turns it off ([`turned_off`]). Bun is not looked for yet: that runs a
+    /// The JS host, unless `DAK_PLUGIN_JS` turns it off ([`turned_off`]). Bun is not looked for yet: that runs a
     /// binary, so it waits until a plugin needs the JS host ([`Scripts::runtime`]), and [`Config::find`] does it then
     /// for the client's `server`. A client with no TypeScript plugin starts no process.
     pub fn from_env(server: &Server) -> Option<Self> {
-        if turned_off(std::env::var_os("OPENCODE_PLUGIN_JS").as_deref()) {
+        if turned_off(std::env::var_os("DAK_PLUGIN_JS").as_deref()) {
             return None;
         }
         let server = server.clone();
@@ -125,20 +125,20 @@ impl Config {
         Some(Self { find: Some(find), ..Self::new(PathBuf::new()) })
     }
 
-    /// [`Config::find`], unless `OPENCODE_PLUGIN_JS` in `var` turns the JS host off.
+    /// [`Config::find`], unless `DAK_PLUGIN_JS` in `var` turns the JS host off.
     pub fn from_vars(
         var: impl Fn(&str) -> Option<std::ffi::OsString>,
         directory: PathBuf,
         server: &Server,
     ) -> Option<Self> {
-        if turned_off(var("OPENCODE_PLUGIN_JS").as_deref()) {
+        if turned_off(var("DAK_PLUGIN_JS").as_deref()) {
             return None;
         }
         Self::find(var, directory, server, opencode_util::bundle::server())
     }
 
     /// Bun for the JS host, over the environment `var` reads, for a client in `directory`. The runtime is
-    /// `OPENCODE_BUN` (an absolute path only), else the opencode binary of a local server run as its own Bun
+    /// `DAK_BUN` (an absolute path only), else the opencode binary of a local server run as its own Bun
     /// ([`Config::opencode`]; opencode ships with Bun), else `bundled`, the opencode installed beside the client,
     /// else `bun` on the path ([`find_in`]). The server's binary is the executable its process runs,
     /// or, where the client cannot tell, the first `opencode` on the path that answers, after `bundled`.
@@ -152,7 +152,7 @@ impl Config {
         let path = var("PATH").unwrap_or_default();
         let opencode =
             |binary: &Path| outside(binary, &directory, home.as_deref()).then(|| Self::opencode(binary)).flatten();
-        let config = match var("OPENCODE_BUN") {
+        let config = match var("DAK_BUN") {
             Some(bun) => Some(PathBuf::from(bun)).filter(|bun| bun.is_absolute()).map(Self::new),
             None => match server {
                 Server::Local(Some(executable)) => opencode(executable),
@@ -270,7 +270,7 @@ fn outside(path: &Path, directory: &Path, home: Option<&Path>) -> bool {
 
 /// Bun with the JS host's script in `dir`, its private directory, which it starts in: no `bunfig.toml` (a `preload`),
 /// `.env` or other file of the project it works for is read as Bun starts, and only the variables [`inherited`] allows
-/// reach it. The project's directory is told as data (`OPENCODE_DIRECTORY`). An opencode binary gets `BUN_BE_BUN=1`,
+/// reach it. The project's directory is told as data (`DAK_DIRECTORY`). An opencode binary gets `BUN_BE_BUN=1`,
 /// which makes it Bun, and then reads what Bun reads, so the same holds for it.
 ///
 /// Bun's auto-install is off twice over (js-no-install): `--no-install`, which a user's own bunfig cannot turn back on,
@@ -286,8 +286,8 @@ fn command(config: &Config, dir: &Path) -> std::process::Command {
     command.arg("--no-env-file").arg("--no-install").arg(format!("--config={}", dir.join("bunfig.toml").display()));
     command.args(&config.args).arg(dir.join("host.ts"));
     command.envs(config.env.iter().map(|(name, value)| (name, value)));
-    command.env("OPENCODE_VERSION", &config.version).env("OPENCODE_CHANNEL", &config.channel);
-    command.env("OPENCODE_DIRECTORY", &config.directory);
+    command.env("DAK_VERSION", &config.version).env("DAK_CHANNEL", &config.channel);
+    command.env("DAK_DIRECTORY", &config.directory);
     command
 }
 
@@ -351,7 +351,7 @@ fn inherited(name: &std::ffi::OsStr) -> bool {
     NAMES.contains(&name.as_str())
         || name.starts_with("LC_")
         || name.starts_with("XDG_")
-        || name.starts_with("OPENCODE_")
+        || name.starts_with("DAK_")
 }
 
 /// What crossed the pipe, counted outside any plugin and any mount.
@@ -3348,8 +3348,8 @@ mod tests {
     fn the_js_host_starts_apart_from_the_project() {
         let vars = |flag: Option<&'static str>, bun: &'static str| {
             move |name: &str| match name {
-                "OPENCODE_PLUGIN_JS" => flag.map(Into::into),
-                "OPENCODE_BUN" => Some(bun.into()),
+                "DAK_PLUGIN_JS" => flag.map(Into::into),
+                "DAK_BUN" => Some(bun.into()),
                 _ => None,
             }
         };
@@ -3376,14 +3376,14 @@ mod tests {
                 format!("--config={}", dir.join("bunfig.toml").display())
             ]
         );
-        let directory = command.get_envs().find(|(name, _)| *name == "OPENCODE_DIRECTORY").and_then(|(_, value)| value);
+        let directory = command.get_envs().find(|(name, _)| *name == "DAK_DIRECTORY").and_then(|(_, value)| value);
         assert_eq!(directory, Some(std::ffi::OsStr::new("/work")));
         let inherits = |name: &str| inherited(std::ffi::OsStr::new(name));
         // `BUN_BE_BUN` would make even a compiled host read a project's `bunfig.toml` and `.env`.
         for name in ["BUN_OPTIONS", "BUN_BE_BUN", "NODE_OPTIONS", "PWN_FROM_ENV"] {
             assert!(!inherits(name), "{name}");
         }
-        assert!(inherits("HOME") && inherits("XDG_CONFIG_HOME") && inherits("OPENCODE_CHANNEL"));
+        assert!(inherits("HOME") && inherits("XDG_CONFIG_HOME") && inherits("DAK_CHANNEL"));
         // What names the terminal, which a plugin reads to detect it.
         for name in ["TERM", "TERM_PROGRAM", "COLORTERM", "TMUX", "WT_SESSION", "KITTY_WINDOW_ID", "LC_TERMINAL"] {
             assert!(inherits(name), "{name}");
@@ -3451,7 +3451,7 @@ mod tests {
         let with = |server: Server, entries: &[&Path], bun: Option<&str>, bundled: Option<PathBuf>| {
             let path = std::env::join_paths(entries).unwrap();
             let var = |name: &str| match name {
-                "OPENCODE_BUN" => bun.map(Into::into),
+                "DAK_BUN" => bun.map(Into::into),
                 "PATH" => Some(path.clone()),
                 _ => None,
             };
@@ -3476,7 +3476,7 @@ mod tests {
         assert_eq!(from(Server::Remote, &all, None), chosen(&tools.join("bun"), false, "1.4.2"));
         // Nothing outside the project.
         assert_eq!(from(Server::Local(None), &[&relative[..], &[&shims, &old]].concat(), None), None);
-        // `OPENCODE_BUN` wins, unasked.
+        // `DAK_BUN` wins, unasked.
         let named = from(Server::Local(Some(server.join("opencode"))), &all, Some("/opt/bun/bin/bun"));
         assert_eq!(named, Some((PathBuf::from("/opt/bun/bin/bun"), false, None)));
         // Expected (the bundled layout): the opencode installed beside the client comes after the server's binary and before

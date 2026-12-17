@@ -465,8 +465,8 @@ pub fn mentioned<'a>(tui: &Tui, exists: &'a dyn Fn(&str, &LocationRef) -> bool) 
     model::Mentioned { home, exists }
 }
 
-/// `useRichMedia`: the `rich_media` flag, from the TUI's own config, its channel (`OPENCODE_TUI_CHANNEL`, else
-/// `OPENCODE_CHANNEL`) and `OPENCODE_FLAGS`.
+/// `useRichMedia`: the `rich_media` flag, from the TUI's own config, its channel (`DAK_TUI_CHANNEL`, else
+/// `DAK_CHANNEL`) and `DAK_FLAGS`.
 pub fn rich_media(info: &Info, channel: &str, overrides: Option<&str>) -> bool {
     opencode_local::flag::enabled("rich_media", info.experimental.as_ref(), channel, overrides)
 }

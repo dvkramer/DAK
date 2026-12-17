@@ -26,7 +26,7 @@ use serde_json::Value;
 
 use crate::App;
 
-/// Whether launch targeted an explicit server (`--server` or `OPENCODE_SERVER_URL`).
+/// Whether launch targeted an explicit server (`--server` or `DAK_SERVER_URL`).
 pub fn has_explicit_server() -> bool {
     static EXPLICIT: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
     *EXPLICIT.get_or_init(|| {
@@ -35,7 +35,7 @@ pub fn has_explicit_server() -> bool {
         }
         #[cfg(not(target_arch = "wasm32"))]
         {
-            std::env::var_os("OPENCODE_SERVER_URL")
+            std::env::var_os("DAK_SERVER_URL")
                 .and_then(|v| v.into_string().ok())
                 .is_some_and(|v| !v.trim().is_empty())
         }
@@ -77,7 +77,7 @@ fn init_boot_marker() {
 }
 
 /// Whether this run uses the controllable local "This computer" server slot (native desktop
-/// without an explicit `--server` / `OPENCODE_SERVER_URL`, `--fixture`, or `--demo`).
+/// without an explicit `--server` / `DAK_SERVER_URL`, `--fixture`, or `--demo`).
 pub fn has_local_server_slot() -> bool {
     #[cfg(target_arch = "wasm32")]
     {
@@ -92,7 +92,7 @@ pub fn has_local_server_slot() -> bool {
     }
 }
 
-/// Whether `--no-local-server` or `OPENCODE_NO_LOCAL_SERVER` forces remote-only mode for this
+/// Whether `--no-local-server` or `DAK_NO_LOCAL_SERVER` forces remote-only mode for this
 /// session without mutating saved settings.
 pub fn no_local_server_override() -> bool {
     #[cfg(target_arch = "wasm32")]
@@ -104,7 +104,7 @@ pub fn no_local_server_override() -> bool {
         static NO_LOCAL: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
         *NO_LOCAL.get_or_init(|| {
             crate::flag("--no-local-server")
-                || std::env::var_os("OPENCODE_NO_LOCAL_SERVER")
+                || std::env::var_os("DAK_NO_LOCAL_SERVER")
                     .and_then(|v| v.into_string().ok())
                     .is_some_and(|v| is_truthy_env(&v))
         })

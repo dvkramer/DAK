@@ -55,9 +55,9 @@ os.makedirs(prof, exist_ok=True)
 srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Handler)
 threading.Thread(target=srv.serve_forever, daemon=True).start()
 env = os.environ.copy()
-env.update({"OPENCODE_BROWSER_PROFILE": prof, "OPENCODE_RUNE_OTEL": "0"})
+env.update({"DAK_BROWSER_PROFILE": prof, "DAK_RUNE_OTEL": "0"})
 if platform == "macos":
-    env["OPENCODE_BROWSER_MOCK_KEYCHAIN"] = "1"
+    env["DAK_BROWSER_MOCK_KEYCHAIN"] = "1"
 else:
     env.pop("DISPLAY", None); env.pop("WAYLAND_DISPLAY", None)
 
@@ -160,7 +160,7 @@ New-Item -ItemType Directory -Force -Path $prof | Out-Null
 $port = 0; $tcp = [WinSbox]::StartHttp([ref]$port)
 $psi = [Diagnostics.ProcessStartInfo]::new($exe, "--socket `"$sockPath`" --lang en-US")
 $psi.UseShellExecute = $false; $psi.RedirectStandardOutput = $true; $psi.RedirectStandardError = $true
-$psi.Environment['OPENCODE_BROWSER_PROFILE'] = $prof; $psi.Environment['OPENCODE_RUNE_OTEL'] = '0'
+$psi.Environment['DAK_BROWSER_PROFILE'] = $prof; $psi.Environment['DAK_RUNE_OTEL'] = '0'
 $proc = [Diagnostics.Process]::Start($psi)
 try {
   if ($proc.StandardOutput.ReadLine() -ne 'listening') { throw "Engine failed to listen: $($proc.StandardError.ReadToEnd())" }

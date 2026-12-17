@@ -25,8 +25,8 @@ fn bun() -> bool {
         Command::new("bun").arg("--version").stdout(Stdio::null()).status().is_ok_and(|status| status.success());
     if !found {
         assert!(
-            std::env::var_os("OPENCODE_RS_REQUIRE_TS").is_none(),
-            "OPENCODE_RS_REQUIRE_TS is set, but skipped: bun is not on PATH"
+            std::env::var_os("DAK_RS_REQUIRE_TS").is_none(),
+            "DAK_RS_REQUIRE_TS is set, but skipped: bun is not on PATH"
         );
         eprintln!("skipped: bun is not on PATH");
     }
@@ -372,7 +372,7 @@ async fn adds_configured_environment_variables_when_starting_a_service() {
     needs_bun!();
     let mut fixture = Fixture::new();
     let mut options = fixture.options(fixture.command("environment", &[]));
-    options.env = vec![("OPENCODE_SERVICE_ENV_TEST".to_owned(), "configured".to_owned())];
+    options.env = vec![("DAK_SERVICE_ENV_TEST".to_owned(), "configured".to_owned())];
     let ensured = run(&options).await.unwrap();
     fixture.pids.push(fixture.pid());
     assert_eq!(ensured.service.endpoint.url, fixture.info()["url"]);
@@ -570,7 +570,7 @@ async fn reports_a_missing_typescript_binary_at_once() {
     let fixture = Fixture::new();
     let error = run(&fixture.options(vec!["/nonexistent/opencode".into()])).await.unwrap_err().to_string();
     assert!(error.starts_with("Failed to start server: /nonexistent/opencode: "), "{error}");
-    assert!(error.contains("OPENCODE_TS_BIN"), "{error}");
+    assert!(error.contains("DAK_TS_BIN"), "{error}");
 }
 
 #[tokio::test(flavor = "multi_thread")]
@@ -821,7 +821,7 @@ async fn a_slow_handoff_that_suspends_code_mode_scripts_is_published() {
 
 const STANDALONE: &str = r#"
 const server = Bun.serve({ port: 0, fetch: () => new Response("ok") })
-await Bun.write(process.argv[1], process.env.OPENCODE_PASSWORD ?? "")
+await Bun.write(process.argv[1], process.env.DAK_PASSWORD ?? "")
 console.log(JSON.stringify({ url: server.url.toString() }))
 for await (const _ of process.stdin.stream()) {}
 process.exit(0)

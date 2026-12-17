@@ -173,7 +173,7 @@ pub(crate) fn mac_warm_config() -> rune_update::macos::WarmConfig {
             "OpenMono-Italic.ttf".to_owned(),
         ],
         data_files: PREWARM_DATA_FILES.iter().map(|s| (*s).to_owned()).collect(),
-        disable_env_vars: vec!["OPENCODE_RUNE_IMAGE_PAGES".to_owned()],
+        disable_env_vars: vec!["DAK_RUNE_IMAGE_PAGES".to_owned()],
     }
 }
 
@@ -187,7 +187,7 @@ pub(crate) fn macos_supervisor_options() -> rune_update::macos::SupervisorOption
             .map(|s| (*s).to_owned())
             .collect(),
         warm: mac_warm_config(),
-        launch_mode_env: Some("OPENCODE_RUNE_UPDATE_LAUNCH".to_owned()),
+        launch_mode_env: Some("DAK_RUNE_UPDATE_LAUNCH".to_owned()),
         ..rune_update::macos::SupervisorOptions::default()
     };
     defaults.merge_env()
@@ -195,7 +195,7 @@ pub(crate) fn macos_supervisor_options() -> rune_update::macos::SupervisorOption
 
 #[cfg(target_os = "linux")]
 pub(crate) fn linux_package_name() -> &'static str {
-    match option_env!("OPENCODE_RUNE_BUILD_CHANNEL") {
+    match option_env!("DAK_RUNE_BUILD_CHANNEL") {
         Some("stable") => "opencode",
         Some("dev") => "opencode-dev",
         Some("beta") => "opencode-rune",
@@ -205,12 +205,12 @@ pub(crate) fn linux_package_name() -> &'static str {
 
 #[cfg(target_os = "linux")]
 pub(crate) fn linux_wm_class() -> &'static str {
-    if let Some(id) = option_env!("OPENCODE_RUNE_BUNDLE_ID")
+    if let Some(id) = option_env!("DAK_RUNE_BUNDLE_ID")
         && !id.is_empty()
     {
         return id;
     }
-    match option_env!("OPENCODE_RUNE_BUILD_CHANNEL") {
+    match option_env!("DAK_RUNE_BUILD_CHANNEL") {
         Some("stable") => "ai.opencode.desktop",
         Some("dev") => "ai.opencode.desktop.dev",
         Some("beta") => "opencode-rune",
@@ -220,12 +220,12 @@ pub(crate) fn linux_wm_class() -> &'static str {
 
 #[cfg(target_os = "linux")]
 fn linux_url_scheme() -> String {
-    if let Some(raw) = option_env!("OPENCODE_RUNE_URL_SCHEME")
+    if let Some(raw) = option_env!("DAK_RUNE_URL_SCHEME")
         && !raw.is_empty()
     {
         return raw.to_ascii_lowercase();
     }
-    match option_env!("OPENCODE_RUNE_BUILD_CHANNEL") {
+    match option_env!("DAK_RUNE_BUILD_CHANNEL") {
         Some("stable" | "dev") => "opencode".to_owned(),
         Some("beta") => "opencode-rune-beta".to_owned(),
         _ => "opencode-local".to_owned(),
@@ -244,7 +244,7 @@ pub(crate) fn build_linux_config(
         .with_stage_root_prefix("opencode-rune")
         .with_version_banner_prefix("opencode-rune")
         .with_managed_desktop_marker("X-OpenCode-Managed=true")
-        .with_legacy_stage_warm_env("OPENCODE_STAGE_WARM")
+        .with_legacy_stage_warm_env("DAK_STAGE_WARM")
         .with_appimage_inner_bin(Some(pkg.to_owned()))
         .with_user_data_sentinel("storage")
         .with_user_data_sentinel("opencode.sqlite")
@@ -333,7 +333,7 @@ pub(crate) fn make_platform() -> Option<Arc<dyn Platform>> {
                     legacy_stage_slug: Some("OpenCode-Rune".to_owned()),
                     skip_gatekeeper: skip_gk,
                     require_gatekeeper: Some(!skip_gk),
-                    auto_install_env: Some("OPENCODE_RUNE_AUTO_INSTALL_ON_READY".to_owned()),
+                    auto_install_env: Some("DAK_RUNE_AUTO_INSTALL_ON_READY".to_owned()),
                     allow_any_bundle_id: false,
                     allowed_bundle_ids: Vec::new(),
                     preferred_targets: Vec::new(),

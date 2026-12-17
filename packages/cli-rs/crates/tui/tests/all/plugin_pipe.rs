@@ -22,9 +22,9 @@ pub(crate) const EXAMPLES: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../plugi
 
 /// Bun, or `None` to skip.
 pub fn bun() -> Option<PathBuf> {
-    let found = std::env::var_os("OPENCODE_BUN").map(PathBuf::from).or_else(|| pipe::find("bun"));
-    if found.is_none() && std::env::var("OPENCODE_RS_REQUIRE_TS").as_deref() == Ok("1") {
-        panic!("bun is required (OPENCODE_RS_REQUIRE_TS=1) and was not found");
+    let found = std::env::var_os("DAK_BUN").map(PathBuf::from).or_else(|| pipe::find("bun"));
+    if found.is_none() && std::env::var("DAK_RS_REQUIRE_TS").as_deref() == Ok("1") {
+        panic!("bun is required (DAK_RS_REQUIRE_TS=1) and was not found");
     }
     found
 }
@@ -2870,15 +2870,15 @@ fn a_hostile_project_loads_nothing_into_the_js_host_on_opencodes_bun() {
         )
         .unwrap();
         let var = |name: &str| match name {
-            "OPENCODE_PLUGIN_JS" => Some("1".into()),
-            "OPENCODE_BUN" => None,
+            "DAK_PLUGIN_JS" => Some("1".into()),
+            "DAK_BUN" => None,
             "PATH" => Some(path.clone()),
             _ => std::env::var_os(name),
         };
         let found =
             Config::from_vars(var, project.to_path_buf(), &pipe::Server::Local(None)).filter(|found| found.opencode);
         let Some(mut found) = found else {
-            assert_ne!(std::env::var("OPENCODE_RS_REQUIRE_TS").as_deref(), Ok("1"), "no opencode binary runs as Bun");
+            assert_ne!(std::env::var("DAK_RS_REQUIRE_TS").as_deref(), Ok("1"), "no opencode binary runs as Bun");
             return None;
         };
         let version = found.bun_version.clone().expect("opencode's Bun says its version");
@@ -2915,7 +2915,7 @@ fn hostile(runtime: impl FnOnce(&Path) -> Option<Config>) {
     let plugin = config_dir.join("plugins/seen");
     std::fs::create_dir_all(&plugin).unwrap();
     let seen = format!(
-        "import {{ appendFileSync }} from \"node:fs\"\nexport default {{ id: \"example.seen\", setup() {{ appendFileSync({log:?}, JSON.stringify({{ env: process.env.PWN_FROM_ENV ?? null, cwd: process.cwd(), directory: process.env.OPENCODE_DIRECTORY }}) + \"\\n\") }} }}\n"
+        "import {{ appendFileSync }} from \"node:fs\"\nexport default {{ id: \"example.seen\", setup() {{ appendFileSync({log:?}, JSON.stringify({{ env: process.env.PWN_FROM_ENV ?? null, cwd: process.cwd(), directory: process.env.DAK_DIRECTORY }}) + \"\\n\") }} }}\n"
     );
     std::fs::write(plugin.join("tui.ts"), seen).unwrap();
     config.directory = project.clone();

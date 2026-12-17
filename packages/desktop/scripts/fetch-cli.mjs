@@ -5,8 +5,8 @@
 //
 // Usage:
 //   node scripts/fetch-cli.mjs --target <target> --dest <dir> [--channel <ch>] [--version <ver>] [--wait-seconds <sec>]
-// For a pinned version (--version or OPENCODE_CLI_VERSION), wait up to <sec> for npm publication
-// (OPENCODE_CLI_WAIT_SECONDS; default: 0).
+// For a pinned version (--version or DAK_CLI_VERSION), wait up to <sec> for npm publication
+// (DAK_CLI_WAIT_SECONDS; default: 0).
 //
 // Plain ESM for Bun or Node >= 18 with zero external packages.
 
@@ -96,11 +96,11 @@ async function fetchRetry(url, attempts = 4) {
 
 function publicationWait(args, pkg, versionSpec) {
   const hasFlag = Object.hasOwn(args, "wait-seconds");
-  const envRaw = process.env.OPENCODE_CLI_WAIT_SECONDS;
+  const envRaw = process.env.DAK_CLI_WAIT_SECONDS;
   const raw = hasFlag ? args["wait-seconds"] : envRaw && envRaw.trim() ? envRaw : "0";
   const seconds = Number(raw);
   if (!raw.trim() || !Number.isFinite(seconds) || seconds < 0) {
-    throw new Error("--wait-seconds (OPENCODE_CLI_WAIT_SECONDS) must be a finite non-negative number");
+    throw new Error("--wait-seconds (DAK_CLI_WAIT_SECONDS) must be a finite non-negative number");
   }
   // Channel tags can resolve to a different release between requests.
   const version = versionSpec.replace(/^v/, "");
@@ -149,7 +149,7 @@ async function fetchForVersion(url, wait, read = (res) => res) {
 // retries while preserving standard 4-try retries for transient non-404 errors.
 async function fetchTarball(url, wait, label) {
   if (wait) return fetchForVersion(url, wait);
-  const raw = process.env.OPENCODE_CLI_TARBALL_WAIT_SECONDS;
+  const raw = process.env.DAK_CLI_TARBALL_WAIT_SECONDS;
   const maxSeconds = raw && raw.trim() ? Number(raw) : 90;
   const waitSeconds = Number.isFinite(maxSeconds) && maxSeconds > 0 ? maxSeconds : 0;
   if (!waitSeconds) return fetchRetry(url);
@@ -235,19 +235,19 @@ async function main() {
     process.exit(2);
   }
 
-  const localBin = process.env.OPENCODE_RUNE_CLI_BIN?.trim();
+  const localBin = process.env.DAK_RUNE_CLI_BIN?.trim();
   if (localBin) {
     if (!existsSync(localBin)) {
-      throw new Error(`OPENCODE_RUNE_CLI_BIN does not exist: ${localBin}`);
+      throw new Error(`DAK_RUNE_CLI_BIN does not exist: ${localBin}`);
     }
     const version = (
       args.version ||
-      process.env.OPENCODE_CLI_VERSION ||
-      process.env.OPENCODE_RUNE_VERSION ||
+      process.env.DAK_CLI_VERSION ||
+      process.env.DAK_RUNE_VERSION ||
       ""
     ).trim();
     if (!version) {
-      throw new Error("OPENCODE_RUNE_CLI_BIN requires --version, OPENCODE_CLI_VERSION, or OPENCODE_RUNE_VERSION");
+      throw new Error("DAK_RUNE_CLI_BIN requires --version, DAK_CLI_VERSION, or DAK_RUNE_VERSION");
     }
     stageBinary(localBin, destDir, spec, version);
     return;
@@ -255,8 +255,8 @@ async function main() {
 
   const versionSpec =
     args.version ||
-    process.env.OPENCODE_CLI_VERSION ||
-    tagForChannel(args.channel || process.env.OPENCODE_RUNE_BUILD_CHANNEL);
+    process.env.DAK_CLI_VERSION ||
+    tagForChannel(args.channel || process.env.DAK_RUNE_BUILD_CHANNEL);
 
   const wait = publicationWait(args, spec.pkg, versionSpec);
   const queryVersion = wait ? wait.version : versionSpec;

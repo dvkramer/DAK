@@ -5,7 +5,7 @@ import { Effect, Schema } from "effect"
 import fs from "node:fs/promises"
 import os from "node:os"
 import path from "node:path"
-import { OPENCODE_VERSION } from "../src/version"
+import { DAK_VERSION } from "../src/version"
 import { isolatedEnv } from "./fixture/environment"
 
 // Real `serve --service` processes driven by the real CLI commands and client. Only behavior that
@@ -45,7 +45,7 @@ serviceTest(
   async () => {
     await using home = await serviceHome()
     const old = Bun.spawn(
-      [process.execPath, "--define", 'OPENCODE_VERSION:"2.0.0-old"', home.entry, "serve", "--service"],
+      [process.execPath, "--define", 'DAK_VERSION:"2.0.0-old"', home.entry, "serve", "--service"],
       { env: home.env, stdout: "ignore", stderr: "ignore" },
     )
     const before = await settled(home, "2.0.0-old")
@@ -53,7 +53,7 @@ serviceTest(
     await Promise.all([ensure(home), cli(home, "service", "start")])
     expect((await settled(home, "2.0.0-old")).pid).toBe(before.pid)
 
-    await Promise.all([ensure(home, OPENCODE_VERSION), ensure(home), cli(home, "service", "start")])
+    await Promise.all([ensure(home, DAK_VERSION), ensure(home), cli(home, "service", "start")])
 
     const after = await settled(home)
     expect(after.pid).not.toBe(before.pid)
@@ -82,7 +82,7 @@ serviceTest(
     await expect(ensure(home)).rejects.toThrow("incompatible health protocol")
     expect(old.exitCode).toBe(null)
 
-    await ensure(home, OPENCODE_VERSION)
+    await ensure(home, DAK_VERSION)
     await old.exited
     await settled(home)
     await stopped(home)
@@ -148,9 +148,9 @@ async function serviceHome(options: { readonly failBoot?: boolean } = {}) {
   const homeEntry = path.join(root, "opencode.ts")
   await fs.writeFile(homeEntry, `import ${JSON.stringify(entry)}\n`)
   const overrides = {
-    OPENCODE_SERVICE_BIND_TIMEOUT_MS: "2000",
-    OPENCODE_SERVICE_REGISTRATION_INTERVAL_MS: "100",
-    ...(options.failBoot ? { OPENCODE_DB: path.join(root, "database") } : {}),
+    DAK_SERVICE_BIND_TIMEOUT_MS: "2000",
+    DAK_SERVICE_REGISTRATION_INTERVAL_MS: "100",
+    ...(options.failBoot ? { DAK_DB: path.join(root, "database") } : {}),
   }
   const home = {
     root,
@@ -194,7 +194,7 @@ function ensure(home: Home, version?: string) {
 }
 
 /** One live server, registered and ready with the expected version on the configured port. */
-async function settled(home: Home, version = OPENCODE_VERSION) {
+async function settled(home: Home, version = DAK_VERSION) {
   const state = await observe(home, (state) => isSettled(home, state, version))
   if (state.info === undefined) throw new Error("Settled service has no registration")
   return state.info
@@ -205,7 +205,7 @@ async function steady(home: Home) {
   const info = await settled(home)
   await Bun.sleep(300)
   const state = await snapshot(home)
-  expect({ settled: isSettled(home, state, OPENCODE_VERSION), id: state.info?.id }).toEqual({
+  expect({ settled: isSettled(home, state, DAK_VERSION), id: state.info?.id }).toEqual({
     settled: true,
     id: info.id,
   })

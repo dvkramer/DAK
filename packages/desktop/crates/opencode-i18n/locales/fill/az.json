@@ -959,7 +959,7 @@
   "rune.settings.server.disabled.description": "Server tənzimləmələrini idarə etmək üçün uzaq server əlavə edin və ya yerli serveri aktivləşdirin.",
   "rune.settings.server.disabled.title": "Yerli server söndürülüb",
   "rune.settings.servers.disabled": "Söndürülüb",
-  "rune.settings.servers.localForcedDisabled": "Bu sessiya üçün --no-local-server və ya OPENCODE_NO_LOCAL_SERVER ilə söndürülüb",
+  "rune.settings.servers.localForcedDisabled": "Bu sessiya üçün --no-local-server və ya DAK_NO_LOCAL_SERVER ilə söndürülüb",
   "rune.settings.shortcuts.leader.clear": "Təmizlə",
   "rune.settings.shortcuts.leader.description": "Qısa yolları birbaşa terminala ötürün. OpenCode qısa yolunu icra etmək üçün əvvəlcə lider düyməsini basın və ya terminala göndərmək üçün iki dəfə basın.",
   "rune.settings.shortcuts.leader.off": "Söndürülü",

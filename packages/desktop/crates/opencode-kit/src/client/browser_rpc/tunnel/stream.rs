@@ -104,7 +104,7 @@ enum TransportState {
     Stream(Arc<ClientMux>),
     /// Permanent non-downgrading failure (or retries exhausted; never falls back to legacy RPC).
     Failed(TunnelUpgradeError),
-    /// Server did not advertise `tunnel.ws.v1` or `OPENCODE_BROWSER_TUNNEL_TRANSPORT=legacy`.
+    /// Server did not advertise `tunnel.ws.v1` or `DAK_BROWSER_TUNNEL_TRANSPORT=legacy`.
     Legacy { advertised_stream: bool },
     /// Attachment disposed; no further prewarm or stream opens allowed.
     Disposed,
@@ -307,7 +307,7 @@ impl TransportController {
         let server_advertised = capabilities.iter().any(|c| c == STREAM_CAPABILITY);
         static FORCED_LEGACY: OnceLock<bool> = OnceLock::new();
         let forced_legacy = *FORCED_LEGACY.get_or_init(|| {
-            std::env::var_os("OPENCODE_BROWSER_TUNNEL_TRANSPORT")
+            std::env::var_os("DAK_BROWSER_TUNNEL_TRANSPORT")
                 .and_then(|v| v.into_string().ok())
                 .is_some_and(|v| v.trim().eq_ignore_ascii_case("legacy"))
         });

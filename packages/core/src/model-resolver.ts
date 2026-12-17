@@ -359,7 +359,7 @@ const defaultEncoding = (
 ) => {
   const explicit = Provider.encoding(configured)
   if (explicit !== undefined) return explicit
-  if (["1", "true"].includes(globalThis.process?.env?.OPENCODE_DISABLE_GZIP?.toLowerCase() ?? "")) return undefined
+  if (["1", "true"].includes(globalThis.process?.env?.DAK_DISABLE_GZIP?.toLowerCase() ?? "")) return undefined
   return gzipProviders.has(resolved.canonical ?? resolved.providerID) && isOpencodeHost(baseURL)
     ? ("gzip" as const)
     : undefined

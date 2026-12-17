@@ -793,7 +793,7 @@
   "rune.settings.server.disabled.description": "添加远程服务器或启用本地服务器以管理服务器设置。",
   "rune.settings.server.disabled.title": "本地服务器已禁用",
   "rune.settings.servers.disabled": "已禁用",
-  "rune.settings.servers.localForcedDisabled": "此会话因 --no-local-server 或 OPENCODE_NO_LOCAL_SERVER 而禁用",
+  "rune.settings.servers.localForcedDisabled": "此会话因 --no-local-server 或 DAK_NO_LOCAL_SERVER 而禁用",
   "rune.settings.shortcuts.leader.clear": "清除",
   "rune.settings.shortcuts.leader.description": "将快捷键直接传递给终端。先按前导键以运行 OpenCode 快捷键，或连按两次将其发送到终端。",
   "rune.settings.shortcuts.leader.off": "关闭",

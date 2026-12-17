@@ -7,8 +7,8 @@ import pkg from "../package.json"
 import { resolveOpencodePty } from "./opencode-pty"
 import { resolveRipgrep } from "./ripgrep"
 
-if (process.env.OPENCODE_SIGNED_HELPERS_DIR) {
-  throw new Error("OPENCODE_SIGNED_HELPERS_DIR must not be set when staging unsigned helpers")
+if (process.env.DAK_SIGNED_HELPERS_DIR) {
+  throw new Error("DAK_SIGNED_HELPERS_DIR must not be set when staging unsigned helpers")
 }
 
 const dir = path.resolve(import.meta.dirname, "..")

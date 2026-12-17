@@ -27,8 +27,8 @@ impl Probe {
         let instructions = Instructions::open();
         let cpu = process_cpu();
         let heap = heap::measure();
-        // `OPENCODE_PERF_SITES=N` records the stack of every Nth allocation, which slows the region down.
-        let every = std::env::var("OPENCODE_PERF_SITES").ok().and_then(|every| every.parse().ok()).unwrap_or(0);
+        // `DAK_PERF_SITES=N` records the stack of every Nth allocation, which slows the region down.
+        let every = std::env::var("DAK_PERF_SITES").ok().and_then(|every| every.parse().ok()).unwrap_or(0);
         heap::sample_every(every);
         Self { heap, instructions, start: Instant::now(), cpu }
     }

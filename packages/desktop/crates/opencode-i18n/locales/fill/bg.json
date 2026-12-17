@@ -959,7 +959,7 @@
   "rune.settings.server.disabled.description": "Добавете отдалечен сървър или активирайте локалния сървър, за да управлявате настройките на сървъра.",
   "rune.settings.server.disabled.title": "Локалният сървър е деактивиран",
   "rune.settings.servers.disabled": "Деактивирано",
-  "rune.settings.servers.localForcedDisabled": "Деактивирано за тази сесия чрез --no-local-server или OPENCODE_NO_LOCAL_SERVER",
+  "rune.settings.servers.localForcedDisabled": "Деактивирано за тази сесия чрез --no-local-server или DAK_NO_LOCAL_SERVER",
   "rune.settings.shortcuts.leader.clear": "Изчистване",
   "rune.settings.shortcuts.leader.description": "Предава клавишните комбинации директно към терминала. Натиснете първо водещия клавиш, за да изпълните клавишна комбинация на OpenCode, или го натиснете два пъти, за да го изпратите към терминала.",
   "rune.settings.shortcuts.leader.off": "Изключено",

@@ -139,13 +139,13 @@ pub enum ExportOutcome {
 
 #[allow(clippy::disallowed_methods)]
 pub fn force_cpu_env() -> bool {
-    std::env::var("OPENCODE_OFFICE_USE_CPU").is_ok_and(|v| v == "1" || v.eq_ignore_ascii_case("true"))
+    std::env::var("DAK_OFFICE_USE_CPU").is_ok_and(|v| v == "1" || v.eq_ignore_ascii_case("true"))
 }
 
 #[allow(clippy::disallowed_methods)]
 pub fn gpu_lane_disabled_env() -> bool {
     force_cpu_env()
-        || std::env::var("OPENCODE_OFFICE_GPU_LANE")
+        || std::env::var("DAK_OFFICE_GPU_LANE")
             .is_ok_and(|v| v == "0" || v.eq_ignore_ascii_case("false"))
 }
 

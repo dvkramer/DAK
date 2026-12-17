@@ -6,62 +6,62 @@
 #   apps/desktop/scripts/build-app.sh OUT
 #
 # Environment:
-#   OPENCODE_RUNE_VERSION        (stamped into apps/desktop/Cargo.toml first)
-#   OPENCODE_RUNE_BUILD_CHANNEL  (compiled in; `opencode-desktop --version` prints both)
-#   OPENCODE_RUNE_APP_NAME       (default: "OpenCode" on stable, "OpenCode Dev" on dev/other)
-#   OPENCODE_RUNE_EXECUTABLE     (default: "OpenCode" on stable, "OpenCode Dev" on dev, "opencode-desktop" on other)
-#   OPENCODE_RUNE_SQUIRREL_BRIDGE (1 bundles the minimal Squirrel.framework ShipIt relaunch shim for
+#   DAK_RUNE_VERSION        (stamped into apps/desktop/Cargo.toml first)
+#   DAK_RUNE_BUILD_CHANNEL  (compiled in; `opencode-desktop --version` prints both)
+#   DAK_RUNE_APP_NAME       (default: "OpenCode" on stable, "OpenCode Dev" on dev/other)
+#   DAK_RUNE_EXECUTABLE     (default: "OpenCode" on stable, "OpenCode Dev" on dev, "opencode-desktop" on other)
+#   DAK_RUNE_SQUIRREL_BRIDGE (1 bundles the minimal Squirrel.framework ShipIt relaunch shim for
 #                                 Electron -> Rune cutover; default: 1 on stable/dev, 0 on beta/other)
-#   OPENCODE_RUNE_LEGACY_MACOS_TRAMPOLINE (1 bundles a signed Mach-O exec trampoline at
+#   DAK_RUNE_LEGACY_MACOS_TRAMPOLINE (1 bundles a signed Mach-O exec trampoline at
 #                                 Contents/MacOS/opencode-desktop when CFBundleExecutable differs so
 #                                 live dev Rune builds such as 0.0.0-dev-1450 can stage and apply
 #                                 in-place updates; default: 1 on dev, 0 on stable/beta/other)
-#   OPENCODE_RUNE_BUNDLE_ID      (default: "ai.opencode.desktop" on stable, "ai.opencode.desktop.dev" on dev,
+#   DAK_RUNE_BUNDLE_ID      (default: "ai.opencode.desktop" on stable, "ai.opencode.desktop.dev" on dev,
 #                                 "ai.opencode.desktop.local" on other)
-#   OPENCODE_RUNE_ICON           (default: "$ROOT/apps/desktop/assets/icon-prod/icon.icns" on stable, plus its
+#   DAK_RUNE_ICON           (default: "$ROOT/apps/desktop/assets/icon-prod/icon.icns" on stable, plus its
 #                                 Liquid Glass icon.icon compiled to Assets.car when actool is there;
 #                                 "$ROOT/apps/desktop/assets/icon-dev/icon.icns" on dev/other)
-#   OPENCODE_RUNE_URL_SCHEME     (default: "opencode" on stable/dev; "opencode-local" on other)
-#   OPENCODE_RUNE_TARGET         (optional Cargo target triple, e.g. x86_64-apple-darwin)
-#   OPENCODE_RUNE_PROFILE        (default: "release"; e.g. "release-thin" for faster dev CI; a pull request
+#   DAK_RUNE_URL_SCHEME     (default: "opencode" on stable/dev; "opencode-local" on other)
+#   DAK_RUNE_TARGET         (optional Cargo target triple, e.g. x86_64-apple-darwin)
+#   DAK_RUNE_PROFILE        (default: "release"; e.g. "release-thin" for faster dev CI; a pull request
 #                                 from a branch with "thin-build" in its name builds release-thin)
-#   OPENCODE_RUNE_SYMBOLS        (folder for opencode-desktop.dSYM.zip; default: $RUNNER_TEMP/macos, else OUT)
-#   OPENCODE_RUNE_KEEP_SYMBOLS   (1 ships the exe with its symbol names and writes no dSYM)
-#   OPENCODE_RUNE_BUNDLE_CLI     (0 skips bundling Contents/Resources/opencode-cli + opencode-cli.version from npm;
+#   DAK_RUNE_SYMBOLS        (folder for opencode-desktop.dSYM.zip; default: $RUNNER_TEMP/macos, else OUT)
+#   DAK_RUNE_KEEP_SYMBOLS   (1 ships the exe with its symbol names and writes no dSYM)
+#   DAK_RUNE_BUNDLE_CLI     (0 skips bundling Contents/Resources/opencode-cli + opencode-cli.version from npm;
 #                                 default 1, matching official Desktop)
-#   OPENCODE_RUNE_LAYERS         (1 ships part of the app's code as a library in Contents/Frameworks beside a
+#   DAK_RUNE_LAYERS         (1 ships part of the app's code as a library in Contents/Frameworks beside a
 #                                 smaller exe (apps/desktop/layers/layers.txt), so the first launch of a new
 #                                 build waits for the largest file and not for all the code; so does a pull
 #                                 request from a branch with "code-layers" in its name. 0 until the release's
 #                                 signing step signs every Contents/Frameworks/*.dylib.)
-#   OPENCODE_RUNE_COMPACT_UNWIND (0 keeps a DWARF unwind entry per function; see rustc-compact-unwind.sh)
-#   OPENCODE_RUNE_LINK_ORDER     (0 links without apps/desktop/pgo/startup-order.txt; see link-order.sh)
-#   OPENCODE_RUNE_PGO_TRAIN      (1 builds the instrumented training exe for the active target and profile;
+#   DAK_RUNE_COMPACT_UNWIND (0 keeps a DWARF unwind entry per function; see rustc-compact-unwind.sh)
+#   DAK_RUNE_LINK_ORDER     (0 links without apps/desktop/pgo/startup-order.txt; see link-order.sh)
+#   DAK_RUNE_PGO_TRAIN      (1 builds the instrumented training exe for the active target and profile;
 #                                 so does a pull request from a branch with "order-train" in its name;
 #                                 see apps/desktop/pgo/README.md)
-#   OPENCODE_RUNE_PGO_USE        (0 or OPENCODE_NO_PGO=1 builds without apps/desktop/pgo's profile; so does
+#   DAK_RUNE_PGO_USE        (0 or DAK_NO_PGO=1 builds without apps/desktop/pgo's profile; so does
 #                                 a pull request from a branch with "no-profile" in its name: what the
 #                                 profile is worth is that build against the profiled one)
-#   OPENCODE_RUNE_PGO_PROFILE    (optional path to a local candidate `.profdata` for A/B testing without
-#                                 modifying apps/desktop/pgo/; paired with OPENCODE_RUNE_PGO_STAMP or
+#   DAK_RUNE_PGO_PROFILE    (optional path to a local candidate `.profdata` for A/B testing without
+#                                 modifying apps/desktop/pgo/; paired with DAK_RUNE_PGO_STAMP or
 #                                 `<profile>.txt` beside it. Default lookup is keyed by
 #                                 `apps/desktop/pgo/<triple>-<profile>.{profdata,txt}`, falling back to
 #                                 legacy `<triple>.{profdata,txt}` only when PROFILE=release.)
-#   OPENCODE_RUNE_STALE_PROFILE_OK (1 forces applying a checked-in profile even when its stamped Rune pin
+#   DAK_RUNE_STALE_PROFILE_OK (1 forces applying a checked-in profile even when its stamped Rune pin
 #                                 mismatches Cargo.lock or is unverifiable, for A/B comparisons. By default,
 #                                 an implicit checked-in profile with a mismatched or unverifiable Rune pin
-#                                 warns and automatically falls back to mode=off; OPENCODE_RUNE_PGO_STAMP
+#                                 warns and automatically falls back to mode=off; DAK_RUNE_PGO_STAMP
 #                                 alone does not bypass this guard.)
 set -euo pipefail
 OUT=${1:?usage: build-app.sh OUT}
-: "${OPENCODE_RUNE_VERSION:?Set OPENCODE_RUNE_VERSION}"
-: "${OPENCODE_RUNE_BUILD_CHANNEL:?Set OPENCODE_RUNE_BUILD_CHANNEL}"
+: "${DAK_RUNE_VERSION:?Set DAK_RUNE_VERSION}"
+: "${DAK_RUNE_BUILD_CHANNEL:?Set DAK_RUNE_BUILD_CHANNEL}"
 ROOT=$(cd "$(dirname "$0")/../../.." && pwd)
 # Match official OpenCode channel identities, executables, and icons (packages/desktop/src/main/identity.ts).
 # Squirrel.Mac renames the installed bundle to <CFBundleExecutable>.app on update, so packaged stable/dev
 # channels keep Electron's CFBundleExecutable ("OpenCode" / "OpenCode Dev") and ship a minimal
 # Squirrel.framework ShipIt relaunch shim for the one-time Electron -> Rune cutover.
-case "$OPENCODE_RUNE_BUILD_CHANNEL" in
+case "$DAK_RUNE_BUILD_CHANNEL" in
   stable)
     PRODUCT_NAME=OpenCode
     DEFAULT_EXE_NAME=OpenCode
@@ -100,53 +100,53 @@ case "$OPENCODE_RUNE_BUILD_CHANNEL" in
     ;;
 esac
 DEFAULT_ICON=$ICON_DIR/icon.icns
-APP_NAME=${OPENCODE_RUNE_APP_NAME:-$PRODUCT_NAME}
-EXE_NAME=${OPENCODE_RUNE_EXECUTABLE:-$DEFAULT_EXE_NAME}
-BUNDLE_ID=${OPENCODE_RUNE_BUNDLE_ID:-$DEFAULT_BUNDLE_ID}
-ICON_PATH=${OPENCODE_RUNE_ICON:-$DEFAULT_ICON}
-URL_SCHEME=${OPENCODE_RUNE_URL_SCHEME:-$DEFAULT_URL_SCHEME}
-SQUIRREL_BRIDGE=${OPENCODE_RUNE_SQUIRREL_BRIDGE:-$DEFAULT_SQUIRREL_BRIDGE}
-LEGACY_MACOS_TRAMPOLINE=${OPENCODE_RUNE_LEGACY_MACOS_TRAMPOLINE:-$DEFAULT_LEGACY_MACOS_TRAMPOLINE}
+APP_NAME=${DAK_RUNE_APP_NAME:-$PRODUCT_NAME}
+EXE_NAME=${DAK_RUNE_EXECUTABLE:-$DEFAULT_EXE_NAME}
+BUNDLE_ID=${DAK_RUNE_BUNDLE_ID:-$DEFAULT_BUNDLE_ID}
+ICON_PATH=${DAK_RUNE_ICON:-$DEFAULT_ICON}
+URL_SCHEME=${DAK_RUNE_URL_SCHEME:-$DEFAULT_URL_SCHEME}
+SQUIRREL_BRIDGE=${DAK_RUNE_SQUIRREL_BRIDGE:-$DEFAULT_SQUIRREL_BRIDGE}
+LEGACY_MACOS_TRAMPOLINE=${DAK_RUNE_LEGACY_MACOS_TRAMPOLINE:-$DEFAULT_LEGACY_MACOS_TRAMPOLINE}
 case "$EXE_NAME" in
-  ""|*/*|*\"*|*\\*) echo "Invalid OPENCODE_RUNE_EXECUTABLE: '$EXE_NAME'" >&2; exit 1 ;;
+  ""|*/*|*\"*|*\\*) echo "Invalid DAK_RUNE_EXECUTABLE: '$EXE_NAME'" >&2; exit 1 ;;
 esac
-PROFILE=${OPENCODE_RUNE_PROFILE:-release}
+PROFILE=${DAK_RUNE_PROFILE:-release}
 # A pull request from a branch with "thin-build" in its name is built as the dev channel builds
 # (release-thin), so a change can be sized and timed as that channel ships it.
 case "${GITHUB_HEAD_REF:-}" in *thin-build*) PROFILE=release-thin ;; esac
 # The fonts and sounds are files in the bundle, not bytes in the exe (apps/desktop/build.rs:
 # cfg(bundle_assets); src/workspace/system/bundle.rs): macOS reads a new exe whole before its
 # first run, and a file in Resources only when the app opens it.
-export OPENCODE_RUNE_BUNDLE_ASSETS=1
+export DAK_RUNE_BUNDLE_ASSETS=1
 
-case "$OPENCODE_RUNE_VERSION" in
-  0.0.0-dev-[0-9]*) BUILD=${OPENCODE_RUNE_VERSION#0.0.0-dev-} ;;
-  0.0.0-pr-[0-9]*) BUILD=${OPENCODE_RUNE_VERSION##*-} ;;
-  *) BUILD=$(printf '%s\n' "${OPENCODE_RUNE_VERSION%%-*}" | awk -F. '{ print ($1 * 10000) + ($2 * 100) + $3 }') ;;
+case "$DAK_RUNE_VERSION" in
+  0.0.0-dev-[0-9]*) BUILD=${DAK_RUNE_VERSION#0.0.0-dev-} ;;
+  0.0.0-pr-[0-9]*) BUILD=${DAK_RUNE_VERSION##*-} ;;
+  *) BUILD=$(printf '%s\n' "${DAK_RUNE_VERSION%%-*}" | awk -F. '{ print ($1 * 10000) + ($2 * 100) + $3 }') ;;
 esac
 
 # Part of the app's code as a library beside a smaller exe (apps/desktop/layers/layers.txt says
 # which crates). The office engines live in the standalone lazy-downloaded opencode-office-engine
 # sidecar rather than in the app bundle.
-LAYERS=${OPENCODE_RUNE_LAYERS:-0}
+LAYERS=${DAK_RUNE_LAYERS:-0}
 case "${GITHUB_HEAD_REF:-}" in *code-layers*) LAYERS=1 ;; esac
 if [ "$LAYERS" = 1 ]; then
-  export OPENCODE_RUNE_LAYERS=1
+  export DAK_RUNE_LAYERS=1
 fi
 # A training build records which functions run, how often and in which order (temporal
 # instrumentation), for the active profile and the link order. It keeps its names.
-TRAIN=${OPENCODE_RUNE_PGO_TRAIN:-0}
+TRAIN=${DAK_RUNE_PGO_TRAIN:-0}
 case "${GITHUB_HEAD_REF:-}" in *order-train*) TRAIN=1 ;; esac
-[ "$TRAIN" != 1 ] || export OPENCODE_RUNE_KEEP_SYMBOLS=1
+[ "$TRAIN" != 1 ] || export DAK_RUNE_KEEP_SYMBOLS=1
 
-PGO_USE=${OPENCODE_RUNE_PGO_USE:-1}
+PGO_USE=${DAK_RUNE_PGO_USE:-1}
 off_reason=""
-if [ "${OPENCODE_NO_PGO:-0}" = 1 ]; then
+if [ "${DAK_NO_PGO:-0}" = 1 ]; then
   PGO_USE=0
-  off_reason="OPENCODE_NO_PGO=1"
-elif [ "${OPENCODE_RUNE_PGO_USE:-1}" != 1 ]; then
+  off_reason="DAK_NO_PGO=1"
+elif [ "${DAK_RUNE_PGO_USE:-1}" != 1 ]; then
   PGO_USE=0
-  off_reason="OPENCODE_RUNE_PGO_USE=${OPENCODE_RUNE_PGO_USE}"
+  off_reason="DAK_RUNE_PGO_USE=${DAK_RUNE_PGO_USE}"
 fi
 case "${GITHUB_HEAD_REF:-}" in
   *no-profile*)
@@ -155,8 +155,8 @@ case "${GITHUB_HEAD_REF:-}" in
     ;;
 esac
 
-PGO_PROFILE=${OPENCODE_RUNE_PGO_PROFILE:-}
-PGO_STAMP=${OPENCODE_RUNE_PGO_STAMP:-}
+PGO_PROFILE=${DAK_RUNE_PGO_PROFILE:-}
+PGO_STAMP=${DAK_RUNE_PGO_STAMP:-}
 if [ -n "$PGO_STAMP" ]; then
   case "$PGO_STAMP" in
     /*) ;;
@@ -166,20 +166,20 @@ if [ -n "$PGO_STAMP" ]; then
 fi
 
 if [ "$TRAIN" = 1 ] && [ "$PGO_USE" != 1 ]; then
-  echo "Cannot combine PGO training (OPENCODE_RUNE_PGO_TRAIN=1) with PGO-off ($off_reason)" >&2
+  echo "Cannot combine PGO training (DAK_RUNE_PGO_TRAIN=1) with PGO-off ($off_reason)" >&2
   exit 1
 fi
 if [ -n "$PGO_PROFILE" ] && [ "$TRAIN" = 1 ]; then
-  echo "Cannot combine OPENCODE_RUNE_PGO_PROFILE with OPENCODE_RUNE_PGO_TRAIN=1" >&2
+  echo "Cannot combine DAK_RUNE_PGO_PROFILE with DAK_RUNE_PGO_TRAIN=1" >&2
   exit 1
 fi
 if [ -n "$PGO_PROFILE" ] && [ "$PGO_USE" != 1 ]; then
-  echo "Cannot combine OPENCODE_RUNE_PGO_PROFILE with PGO-off ($off_reason)" >&2
+  echo "Cannot combine DAK_RUNE_PGO_PROFILE with PGO-off ($off_reason)" >&2
   exit 1
 fi
 
 host_triple=$(rustc -vV | sed -n 's/^host: //p')
-target_triple=${OPENCODE_RUNE_TARGET:-$host_triple}
+target_triple=${DAK_RUNE_TARGET:-$host_triple}
 cross=0
 [ "$target_triple" = "$host_triple" ] || cross=1
 
@@ -202,7 +202,7 @@ pgo_warn() {
 
 keyed_profile="$ROOT/apps/desktop/pgo/$target_triple-$PROFILE.profdata"
 legacy_profile="$ROOT/apps/desktop/pgo/$target_triple.profdata"
-PGO_STALE_OK=${OPENCODE_RUNE_STALE_PROFILE_OK:-0}
+PGO_STALE_OK=${DAK_RUNE_STALE_PROFILE_OK:-0}
 pgo_mode=off
 pgo_explicit_profile=0
 pgo_guard_fallback=0
@@ -219,7 +219,7 @@ pin_status=""
 pin_detail=""
 
 if [ "$TRAIN" = 1 ]; then
-  if [ "${OPENCODE_RUNE_PGO_TRAIN:-0}" = 1 ] || [ "$target_triple" = aarch64-apple-darwin ]; then
+  if [ "${DAK_RUNE_PGO_TRAIN:-0}" = 1 ] || [ "$target_triple" = aarch64-apple-darwin ]; then
     pgo_mode=train
   else
     off_reason="branch order-train skips non-arm64 target $target_triple"
@@ -253,8 +253,8 @@ fi
 # Orphan guard (Rune pin identity): compare full 40-char SHAs before printing the final mode or
 # adding compiler flags. When the pinned anomalyco/rune rev changes, Rust's crate disambiguator
 # hashes rename Rune and app symbols so an implicit checked-in profile becomes orphaned; fall back
-# to mode=off unless explicitly overridden via OPENCODE_RUNE_PGO_PROFILE or
-# OPENCODE_RUNE_STALE_PROFILE_OK=1. Commit age at matching pins warns only and keeps mode=use.
+# to mode=off unless explicitly overridden via DAK_RUNE_PGO_PROFILE or
+# DAK_RUNE_STALE_PROFILE_OK=1. Commit age at matching pins warns only and keeps mode=use.
 if [ "$pgo_mode" = use ]; then
   if [ -f "$stamp_path" ]; then
     stamp_commit_full=$(awk '/^commit[[:space:]]+/ { sub(/^commit[[:space:]]+/, ""); sub(/[[:space:]]+$/, ""); print; exit }' "$stamp_path" | tr -d '\r' | tr 'A-F' 'a-f')
@@ -325,10 +325,10 @@ if [ "$pgo_mode" = use ]; then
     pgo_guard_fallback=1
     if [ "$pin_status" = mismatch ]; then
       off_reason="rune pin mismatch ($pin_detail)"
-      pgo_warn_msg="PGO orphan guard: confirmed Rune pin mismatch for $profile_path ($pin_detail). Falling back to mode=off (skipping -Cprofile-use) to avoid shipping an orphaned profile. Refresh or re-key the profile (apps/desktop/pgo/README.md), or set OPENCODE_RUNE_STALE_PROFILE_OK=1 to force use."
+      pgo_warn_msg="PGO orphan guard: confirmed Rune pin mismatch for $profile_path ($pin_detail). Falling back to mode=off (skipping -Cprofile-use) to avoid shipping an orphaned profile. Refresh or re-key the profile (apps/desktop/pgo/README.md), or set DAK_RUNE_STALE_PROFILE_OK=1 to force use."
     else
       off_reason="unverifiable rune pin ($pin_detail)"
-      pgo_warn_msg="PGO orphan guard: unverifiable Rune pin identity for $profile_path ($pin_detail). Falling back to mode=off (skipping -Cprofile-use). Fix the stamp or Cargo.lock, or set OPENCODE_RUNE_STALE_PROFILE_OK=1 to force use."
+      pgo_warn_msg="PGO orphan guard: unverifiable Rune pin identity for $profile_path ($pin_detail). Falling back to mode=off (skipping -Cprofile-use). Fix the stamp or Cargo.lock, or set DAK_RUNE_STALE_PROFILE_OK=1 to force use."
     fi
   else
     since_commits=""
@@ -354,11 +354,11 @@ if [ "$pgo_mode" = use ]; then
 
     if [ "$pin_status" != match ]; then
       if [ "$pgo_explicit_profile" = 1 ] && [ "$PGO_STALE_OK" = 1 ]; then
-        override_by="OPENCODE_RUNE_PGO_PROFILE + OPENCODE_RUNE_STALE_PROFILE_OK=1"
+        override_by="DAK_RUNE_PGO_PROFILE + DAK_RUNE_STALE_PROFILE_OK=1"
       elif [ "$pgo_explicit_profile" = 1 ]; then
-        override_by="OPENCODE_RUNE_PGO_PROFILE"
+        override_by="DAK_RUNE_PGO_PROFILE"
       else
-        override_by="OPENCODE_RUNE_STALE_PROFILE_OK=1"
+        override_by="DAK_RUNE_STALE_PROFILE_OK=1"
       fi
       if [ "$pin_status" = mismatch ]; then
         pgo_warn_msg="PGO orphan guard overridden ($override_by): applying $profile_path despite Rune pin mismatch ($pin_detail)."
@@ -374,15 +374,15 @@ fi
 # Apple silicon: functions unwind by the linker's compact table instead of a DWARF entry each
 # (rustc-compact-unwind.sh): the exe loses its __eh_frame, 9.5 MiB of a thin-LTO build. Measured
 # and checked there (`--unwind-check` in smoke-app.sh); an Intel build keeps its entries.
-# OPENCODE_RUNE_COMPACT_UNWIND=0 builds as before.
-if [ "${OPENCODE_RUNE_COMPACT_UNWIND:-1}" = 1 ] && [ "$target_triple" = aarch64-apple-darwin ]; then
+# DAK_RUNE_COMPACT_UNWIND=0 builds as before.
+if [ "${DAK_RUNE_COMPACT_UNWIND:-1}" = 1 ] && [ "$target_triple" = aarch64-apple-darwin ]; then
   export RUSTC_WRAPPER="$ROOT/apps/desktop/scripts/rustc-compact-unwind.sh"
 fi
 
 # Keep named `--target` identical across training, profiled use, and unprofiled off builds so
 # Cargo produces matching crate/symbol hashes and BIN derives from the exact same target/profile.
 use_named_target=0
-if [ -n "${OPENCODE_RUNE_TARGET:-}" ] || [ "$LAYERS" = 1 ] || [ "$target_triple" = aarch64-apple-darwin ] || [ "$pgo_mode" != off ] || [ "$PGO_USE" != 1 ] || [ "$pgo_guard_fallback" = 1 ]; then
+if [ -n "${DAK_RUNE_TARGET:-}" ] || [ "$LAYERS" = 1 ] || [ "$target_triple" = aarch64-apple-darwin ] || [ "$pgo_mode" != off ] || [ "$PGO_USE" != 1 ] || [ "$pgo_guard_fallback" = 1 ]; then
   use_named_target=1
 fi
 
@@ -392,13 +392,13 @@ else
   BIN="${CARGO_TARGET_DIR:-$ROOT/target}/$PROFILE/opencode-desktop"
 fi
 
-if [ "${OPENCODE_RUNE_SKIP_CARGO_BUILD:-0}" != "1" ]; then
+if [ "${DAK_RUNE_SKIP_CARGO_BUILD:-0}" != "1" ]; then
   target_env_prefix="CARGO_TARGET_$(printf '%s' "$target_triple" | tr 'a-z-' 'A-Z_')"
   target_flags_var="${target_env_prefix}_RUSTFLAGS"
   # The functions a launch runs go first in the exe, together (link-order.sh): a launch whose exe
   # is not in memory then reads far fewer pages. Cargo takes the linker per target triple.
-  if [ "${OPENCODE_RUNE_LINK_ORDER:-1}" = 1 ] && [ "$pgo_mode" != train ]; then
-    export OPENCODE_RUNE_ORDER_LIST="$ROOT/apps/desktop/pgo/startup-order.txt"
+  if [ "${DAK_RUNE_LINK_ORDER:-1}" = 1 ] && [ "$pgo_mode" != train ]; then
+    export DAK_RUNE_ORDER_LIST="$ROOT/apps/desktop/pgo/startup-order.txt"
     export "${target_env_prefix}_LINKER=$ROOT/apps/desktop/scripts/link-order.sh"
     rm -f "$(dirname "$BIN")"/deps/opencode_desktop-*.link-order.txt
   fi
@@ -482,7 +482,7 @@ fi
 
 # Each code library again, exporting only the names another file takes (layers-exports.py): dyld
 # walks every exported name and looks up every taken one at each launch.
-if [ "$LAYERS" = 1 ] && [ "${OPENCODE_RUNE_SKIP_CARGO_BUILD:-0}" != "1" ]; then
+if [ "$LAYERS" = 1 ] && [ "${DAK_RUNE_SKIP_CARGO_BUILD:-0}" != "1" ]; then
   python3 "$ROOT/apps/desktop/scripts/layers-exports.py" "$(dirname "$BIN")" "$BIN"
 fi
 
@@ -503,7 +503,7 @@ if [ -n "$expected_arch" ] && command -v lipo >/dev/null 2>&1; then
 fi
 
 if [ "$cross" = "0" ]; then
-  EXPECTED_VER="opencode-rune $OPENCODE_RUNE_VERSION ($OPENCODE_RUNE_BUILD_CHANNEL)"
+  EXPECTED_VER="opencode-rune $DAK_RUNE_VERSION ($DAK_RUNE_BUILD_CHANNEL)"
   if [ "$pgo_mode" = train ]; then
     smoke_raw=$(mktemp -d "${TMPDIR:-/tmp}/pgo-version.XXXXXX")
     ACTUAL_VER=$(LLVM_PROFILE_FILE="$smoke_raw/version-%m-%p.profraw" "$BIN" --version)
@@ -532,8 +532,8 @@ cp "$BIN" "$APP_EXE"
 # thin-LTO exe and 9 MiB of a fat-LTO one. They go into a dSYM first (same UUID as the exe, so
 # crash reports, `atos -o`, `sample`, lldb and strobe resolve against it), zipped into SYMBOLS:
 # the CI job's artifact folder when it exists, else OUT. Unzip it beside an exe to profile it.
-if [ "${OPENCODE_RUNE_KEEP_SYMBOLS:-0}" != "1" ]; then
-  SYMBOLS=${OPENCODE_RUNE_SYMBOLS:-${RUNNER_TEMP:+$RUNNER_TEMP/macos}}
+if [ "${DAK_RUNE_KEEP_SYMBOLS:-0}" != "1" ]; then
+  SYMBOLS=${DAK_RUNE_SYMBOLS:-${RUNNER_TEMP:+$RUNNER_TEMP/macos}}
   [ -n "$SYMBOLS" ] && [ -d "$SYMBOLS" ] || SYMBOLS=$OUT
   rm -rf "$OUT/opencode-desktop.dSYM" "$SYMBOLS/opencode-desktop.dSYM.zip"
   dsymutil "$BIN" -o "$OUT/opencode-desktop.dSYM" 2>&1 | grep -v 'no debug symbols in executable' >&2 || true
@@ -566,14 +566,14 @@ if [ "$LAYERS" = 1 ]; then
       [ -z "$old" ] || install_name_tool -change "$old" "@executable_path/../Frameworks/$name" "$file" 2>&1 | grep -v 'will invalidate the code signature' >&2 || true
     done
   done
-  if [ "${OPENCODE_RUNE_KEEP_SYMBOLS:-0}" != "1" ]; then
+  if [ "${DAK_RUNE_KEEP_SYMBOLS:-0}" != "1" ]; then
     rm -rf "$OUT/opencode-desktop-libraries" "$SYMBOLS/opencode-desktop-libraries.dSYM.zip"
     mkdir -p "$OUT/opencode-desktop-libraries"
   fi
   for name in "${libraries[@]}"; do
     library="$APP/Contents/Frameworks/$name"
     install_name_tool -id "@executable_path/../Frameworks/$name" "$library" 2>&1 | grep -v 'will invalidate the code signature' >&2 || true
-    if [ "${OPENCODE_RUNE_KEEP_SYMBOLS:-0}" != "1" ]; then
+    if [ "${DAK_RUNE_KEEP_SYMBOLS:-0}" != "1" ]; then
       # The names the other files bind to stay; the local ones go into a dSYM, as the exe's do.
       dsymutil "$(dirname "$BIN")/$name" -o "$OUT/opencode-desktop-libraries/$name.dSYM" 2>&1 | grep -v 'no debug symbols in executable' >&2 || true
       strip -x "$library" 2>&1 | grep -v 'will invalidate the code signature' >&2 || true
@@ -581,7 +581,7 @@ if [ "$LAYERS" = 1 ]; then
     codesign --force --sign - "$library"
     echo "code library: $(stat -f %z "$library") bytes in Contents/Frameworks/$name" >&2
   done
-  if [ "${OPENCODE_RUNE_KEEP_SYMBOLS:-0}" != "1" ]; then
+  if [ "${DAK_RUNE_KEEP_SYMBOLS:-0}" != "1" ]; then
     /usr/bin/ditto -c -k --keepParent "$OUT/opencode-desktop-libraries" "$SYMBOLS/opencode-desktop-libraries.dSYM.zip"
     rm -rf "$OUT/opencode-desktop-libraries"
   fi
@@ -606,7 +606,7 @@ if [ "$SQUIRREL_BRIDGE" = 1 ]; then
   "${CC:-clang}" -arch "$expected_arch" -mmacosx-version-min=12.0 -O2 -Wall -Wextra -Wwrite-strings -Werror \
     -Wl,-dead_strip \
     "$shim_src" -o "$fw_ver/Resources/ShipIt"
-  if [ "${OPENCODE_RUNE_KEEP_SYMBOLS:-0}" != "1" ]; then
+  if [ "${DAK_RUNE_KEEP_SYMBOLS:-0}" != "1" ]; then
     strip -x "$fw_ver/Squirrel" 2>&1 | grep -v 'will invalidate the code signature' >&2 || true
     strip "$fw_ver/Resources/ShipIt" 2>&1 | grep -v 'will invalidate the code signature' >&2 || true
   fi
@@ -655,9 +655,9 @@ if [ "$LEGACY_MACOS_TRAMPOLINE" = 1 ] && [ "$EXE_NAME" != opencode-desktop ]; th
   "${CC:-clang}" -arch "$expected_arch" -mmacosx-version-min=12.0 -O2 -Wall -Wextra -Wwrite-strings -Werror \
     -Wl,-dead_strip \
     -DLEGACY_MACOS_EXE_TRAMPOLINE \
-    "-DOPENCODE_LEGACY_TRAMPOLINE_TARGET=\"$EXE_NAME\"" \
+    "-DDAK_LEGACY_TRAMPOLINE_TARGET=\"$EXE_NAME\"" \
     "$shim_src" -o "$legacy_exe"
-  if [ "${OPENCODE_RUNE_KEEP_SYMBOLS:-0}" != "1" ]; then
+  if [ "${DAK_RUNE_KEEP_SYMBOLS:-0}" != "1" ]; then
     strip "$legacy_exe" 2>&1 | grep -v 'will invalidate the code signature' >&2 || true
   fi
   chmod 0755 "$legacy_exe"
@@ -676,7 +676,7 @@ cp "$ICON_PATH" "$APP/Contents/Resources/icon.icns"
 ICON_NAME_ENTRY=""
 ACTOOL=""
 if command -v actool >/dev/null 2>&1; then ACTOOL=actool; elif xcrun --find actool >/dev/null 2>&1; then ACTOOL="xcrun actool"; fi
-if [ -n "$ICON_DIR" ] && [ -z "${OPENCODE_RUNE_ICON:-}" ] && [ -d "$ICON_DIR/icon.icon" ] && [ -n "$ACTOOL" ]; then
+if [ -n "$ICON_DIR" ] && [ -z "${DAK_RUNE_ICON:-}" ] && [ -d "$ICON_DIR/icon.icon" ] && [ -n "$ACTOOL" ]; then
   icon_build=$(mktemp -d "${TMPDIR:-/tmp}/opencode-icon.XXXXXX")
   if $ACTOOL "$ICON_DIR/icon.icon" --compile "$icon_build" --platform macosx --minimum-deployment-target 13.0 \
       --app-icon icon --include-all-app-icons --output-format human-readable-text \
@@ -689,10 +689,10 @@ if [ -n "$ICON_DIR" ] && [ -z "${OPENCODE_RUNE_ICON:-}" ] && [ -d "$ICON_DIR/ico
   fi
   rm -rf "$icon_build"
 fi
-if [ "${OPENCODE_RUNE_BUNDLE_CLI:-1}" != "0" ]; then
+if [ "${DAK_RUNE_BUNDLE_CLI:-1}" != "0" ]; then
   cli_target=$([ "$target_triple" = "x86_64-apple-darwin" ] && echo darwin-x64 || echo darwin-arm64)
   bash "$ROOT/scripts/guardrails/run-js.sh" "$ROOT/scripts/fetch-cli.mjs" \
-    --target "$cli_target" --dest "$APP/Contents/Resources" --channel "$OPENCODE_RUNE_BUILD_CHANNEL"
+    --target "$cli_target" --dest "$APP/Contents/Resources" --channel "$DAK_RUNE_BUILD_CHANNEL"
 fi
 cp -R "$ROOT/apps/desktop/assets/fonts" "$ROOT/apps/desktop/assets/sounds" "$APP/Contents/Resources/"
 # Every language but English: the i18n crate's build wrote them beside the exe (crates/opencode-i18n/build.rs).
@@ -718,7 +718,7 @@ cat > "$APP/Contents/Info.plist" <<PLIST
   <key>CFBundleExecutable</key><string>$ESC_EXE</string>
   <key>CFBundleIconFile</key><string>icon</string>$ICON_NAME_ENTRY
   <key>CFBundlePackageType</key><string>APPL</string>
-  <key>CFBundleShortVersionString</key><string>$OPENCODE_RUNE_VERSION</string>
+  <key>CFBundleShortVersionString</key><string>$DAK_RUNE_VERSION</string>
   <key>CFBundleVersion</key><string>$BUILD</string>
   <key>LSMinimumSystemVersion</key><string>13.0</string>
   <key>NSHighResolutionCapable</key><true/>
@@ -748,7 +748,7 @@ if [ "$LAYERS" = 1 ] && [ "$cross" = "0" ]; then
   else
     pkg_ver=$("$APP_EXE" --version)
   fi
-  [ "$pkg_ver" = "opencode-rune $OPENCODE_RUNE_VERSION ($OPENCODE_RUNE_BUILD_CHANNEL)" ] || {
+  [ "$pkg_ver" = "opencode-rune $DAK_RUNE_VERSION ($DAK_RUNE_BUILD_CHANNEL)" ] || {
     echo "the packaged $EXE_NAME does not run with its libraries in Contents/Frameworks" >&2
     exit 1
   }

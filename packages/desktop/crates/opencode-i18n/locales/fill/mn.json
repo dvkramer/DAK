@@ -959,7 +959,7 @@
   "rune.settings.server.disabled.description": "Серверийн тохиргоог удирдахын тулд алсын сервер нэмэх эсвэл дотоод серверийг идэвхжүүлнэ үү.",
   "rune.settings.server.disabled.title": "Дотоод сервер идэвхгүй байна",
   "rune.settings.servers.disabled": "Идэвхгүй",
-  "rune.settings.servers.localForcedDisabled": "Энэ сешнд --no-local-server эсвэл OPENCODE_NO_LOCAL_SERVER-ээр идэвхгүй болгосон",
+  "rune.settings.servers.localForcedDisabled": "Энэ сешнд --no-local-server эсвэл DAK_NO_LOCAL_SERVER-ээр идэвхгүй болгосон",
   "rune.settings.shortcuts.leader.clear": "Арилгах",
   "rune.settings.shortcuts.leader.description": "Товчлуурын хослолыг терминал руу шууд дамжуулна. OpenCode-ийн товчлуурыг ажиллуулах бол эхлээд угтвар товчийг, харин терминал руу илгээх бол хоёр удаа дарна уу.",
   "rune.settings.shortcuts.leader.off": "Унтраалттай",

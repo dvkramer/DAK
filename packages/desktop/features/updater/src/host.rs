@@ -323,13 +323,13 @@ fn log_suppressed_once(gate: HostGate) {
     static LOGGED: AtomicBool = AtomicBool::new(false);
     let reason = match gate {
         HostGate::Policy(Decision::HarnessWindowSuppressed) => {
-            "harness window (--harness-writes + RUNE_DIRS_ROOT); set OPENCODE_RUNE_ALLOW_HARNESS_UPDATES=1 or debug OPENCODE_RUNE_UPDATE_FEED to opt in"
+            "harness window (--harness-writes + RUNE_DIRS_ROOT); set DAK_RUNE_ALLOW_HARNESS_UPDATES=1 or debug DAK_RUNE_UPDATE_FEED to opt in"
         }
         HostGate::Policy(Decision::ScratchRootSuppressed) => {
-            "scratch root (RUNE_DIRS_ROOT); set OPENCODE_RUNE_ALLOW_HARNESS_UPDATES=1 or debug OPENCODE_RUNE_UPDATE_FEED to opt in"
+            "scratch root (RUNE_DIRS_ROOT); set DAK_RUNE_ALLOW_HARNESS_UPDATES=1 or debug DAK_RUNE_UPDATE_FEED to opt in"
         }
         HostGate::PackageManaged => "package-managed install (Nix)",
-        HostGate::EnvDisabled => "disabled via OPENCODE_DISABLE_AUTOUPDATE",
+        HostGate::EnvDisabled => "disabled via DAK_DISABLE_AUTOUPDATE",
         HostGate::Policy(_) => return,
     };
     if !LOGGED.swap(true, Ordering::Relaxed) {

@@ -1288,7 +1288,7 @@
   "rune.settings.server.disabled.description": "サーバー設定を管理するには、リモートサーバーを追加するかローカルサーバーを有効にしてください。",
   "rune.settings.server.disabled.title": "ローカルサーバーは無効です",
   "rune.settings.servers.disabled": "無効",
-  "rune.settings.servers.localForcedDisabled": "--no-local-server または OPENCODE_NO_LOCAL_SERVER により、このセッションでは無効になっています",
+  "rune.settings.servers.localForcedDisabled": "--no-local-server または DAK_NO_LOCAL_SERVER により、このセッションでは無効になっています",
   "rune.settings.shortcuts.leader.clear": "クリア",
   "rune.settings.shortcuts.leader.description": "ショートカットを直接ターミナルに渡します。OpenCodeのショートカットを実行するには最初にリーダーキーを押し、リーダーキー自体をターミナルに送信するには2回押します。",
   "rune.settings.shortcuts.leader.off": "オフ",

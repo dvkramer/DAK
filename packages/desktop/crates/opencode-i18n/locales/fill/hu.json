@@ -958,7 +958,7 @@
   "rune.settings.server.disabled.description": "A kiszolgálóbeállítások kezeléséhez adjon hozzá egy távoli kiszolgálót, vagy engedélyezze a helyi kiszolgálót.",
   "rune.settings.server.disabled.title": "A helyi kiszolgáló le van tiltva",
   "rune.settings.servers.disabled": "Letiltva",
-  "rune.settings.servers.localForcedDisabled": "Ebben a munkamenetben letiltva a --no-local-server vagy az OPENCODE_NO_LOCAL_SERVER által",
+  "rune.settings.servers.localForcedDisabled": "Ebben a munkamenetben letiltva a --no-local-server vagy az DAK_NO_LOCAL_SERVER által",
   "rune.settings.shortcuts.leader.clear": "Törlés",
   "rune.settings.shortcuts.leader.description": "Billentyűparancsok közvetlen továbbítása a terminálnak. OpenCode-billentyűparancs futtatásához nyomja le először a vezérbillentyűt, vagy nyomja le kétszer a terminálnak való elküldéshez.",
   "rune.settings.shortcuts.leader.off": "Kikapcsolva",

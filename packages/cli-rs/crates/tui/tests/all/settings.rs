@@ -256,11 +256,11 @@ fn experiments_toggle_and_new_designs_graduated() {
     assert!(!tui.settings.experiment("client-mcp"));
 }
 
-/// Toggling the Rich media entry writes the config unless `OPENCODE_FLAGS` decides the flag, which no setting
+/// Toggling the Rich media entry writes the config unless `DAK_FLAGS` decides the flag, which no setting
 /// overrides: then it says so and leaves the config alone, whatever the config held.
 #[test]
 fn opencode_flags_keeps_an_experiment_from_changing() {
-    // `OPENCODE_FLAGS`, and whether it decides `rich_media`.
+    // `DAK_FLAGS`, and whether it decides `rich_media`.
     let lists = [
         (None, false),
         (Some("rich_media"), true),
@@ -290,8 +290,8 @@ fn opencode_flags_keeps_an_experiment_from_changing() {
             h.app.type_text("Rich media");
             h.app.press("return");
             let after = h.tui.settings.info().experimental.and_then(|flags| flags.get("rich_media").copied());
-            let case = format!("OPENCODE_FLAGS={flags:?}, experimental.rich_media={configured:?}");
-            let warned = h.app.text().contains("OPENCODE_FLAGS sets Rich media");
+            let case = format!("DAK_FLAGS={flags:?}, experimental.rich_media={configured:?}");
+            let warned = h.app.text().contains("DAK_FLAGS sets Rich media");
             assert_eq!(warned, decides, "{case}:\n{}", h.app.text());
             if decides {
                 assert_eq!(after, before, "{case} wrote the config");
@@ -339,10 +339,10 @@ fn slash_and_palette_commands_open_settings_and_debug() {
 /// The terminal row names the program, its version and the multiplexer from the environment, so it runs in a child.
 #[test]
 fn the_debug_dialog_names_the_terminal_from_the_environment() {
-    if std::env::var_os("OPENCODE_RS_TERMINAL_CHILD").is_none() {
+    if std::env::var_os("DAK_RS_TERMINAL_CHILD").is_none() {
         let output = std::process::Command::new(std::env::current_exe().unwrap())
             .args(["--exact", "settings::the_debug_dialog_names_the_terminal_from_the_environment"])
-            .env("OPENCODE_RS_TERMINAL_CHILD", "1")
+            .env("DAK_RS_TERMINAL_CHILD", "1")
             .env("TERM_PROGRAM", "ghostty")
             .env("TERM_PROGRAM_VERSION", "1.2")
             .env("TMUX", "/tmp/tmux")

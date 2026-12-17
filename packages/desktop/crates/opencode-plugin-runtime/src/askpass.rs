@@ -213,8 +213,8 @@ fn listen(ctx: &mut HostCtx<'_>, b: &Bindings, vm: u64) -> JsResult<Val> {
         e.str("SSH_ASKPASS", &exe);
         e.str("SSH_ASKPASS_REQUIRE", "force");
         e.str("DISPLAY", &display);
-        e.str("OPENCODE_SSH_ASKPASS_PORT", &port_str);
-        e.str("OPENCODE_SSH_ASKPASS_TOKEN", &token);
+        e.str("DAK_SSH_ASKPASS_PORT", &port_str);
+        e.str("DAK_SSH_ASKPASS_TOKEN", &token);
     });
     let raw = (b.make_signal)(ctx, &format!("Askpass.{id}.Prompted"))?;
     let raw_cleared = (b.make_signal)(ctx, &format!("Askpass.{id}.Cleared"))?;

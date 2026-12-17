@@ -802,7 +802,7 @@ fn missing_env_auth_reports_typed_authentication_error_and_per_request_key_overr
     let client = offline_client();
     let model = moonshot::Moonshot::from_env()
         .auth(AuthSource::bearer_env([
-            "__OPENCODE_NONEXISTENT_TEST_KEY__",
+            "__DAK_NONEXISTENT_TEST_KEY__",
         ]))
         .model("kimi-k3");
 

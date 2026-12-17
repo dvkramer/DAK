@@ -1370,7 +1370,7 @@ pub(crate) mod script_loader_tests {
         install_script("hello", &dir);
         let target = dir.to_string_lossy().into_owned();
 
-        // Without with_script() (OPENCODE_PLUGIN_SCRIPT unset/off): skipped with SKIPPED_SCRIPT_OFF.
+        // Without with_script() (DAK_PLUGIN_SCRIPT unset/off): skipped with SKIPPED_SCRIPT_OFF.
         let (h1, r1) = (host(), Registry::define(Vec::new(), []));
         let loader_off = Loader::new(config.clone(), temp.path().to_path_buf(), Vec::new());
         loader_off.reconcile(&dynamic(&h1), &r1);

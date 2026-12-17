@@ -19,7 +19,7 @@ use d3d_lane::{SlotCredits, SlotReleaseMsg};
 use raster::RasterJob;
 use worker::{DocHandle, DocJob};
 
-const ENGINE_VERSION: &str = match option_env!("OPENCODE_OFFICE_ENGINE_VERSION") {
+const ENGINE_VERSION: &str = match option_env!("DAK_OFFICE_ENGINE_VERSION") {
     Some(v) => v,
     None => env!("CARGO_PKG_VERSION"),
 };

@@ -491,7 +491,7 @@ pub enum Error {
 }
 
 /// `Config.Service`: the `cli.json` of one config directory, with the overlay of
-/// `OPENCODE_CLI_CONFIG_CONTENT`.
+/// `DAK_CLI_CONFIG_CONTENT`.
 #[derive(Clone, Debug)]
 pub struct CliConfig {
     file: PathBuf,
@@ -504,7 +504,7 @@ pub struct CliConfig {
 impl CliConfig {
     /// The config of `paths`, with the overlay from the process environment.
     pub fn new(paths: &Paths) -> Self {
-        Self::with_content(paths, std::env::var("OPENCODE_CLI_CONFIG_CONTENT").ok().as_deref())
+        Self::with_content(paths, std::env::var("DAK_CLI_CONFIG_CONTENT").ok().as_deref())
     }
 
     /// The config of `paths`, with `content` as the overlay. An empty or invalid overlay is ignored.

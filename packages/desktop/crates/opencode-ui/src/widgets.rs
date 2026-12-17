@@ -92,7 +92,7 @@ pub fn status_row(p: &Pal, key: &str, label: &str) -> El {
 }
 
 /// `opencode-logo.tsx`: OpenCode's mark, which Desktop draws for the `opencode` provider.
-pub static OPENCODE_LOGO: Icon = Icon {
+pub static DAK_LOGO: Icon = Icon {
     name: "opencode-logo",
     view: 16.0,
     body: r#"<g transform="translate(1.2 1.2) scale(0.85)"><path opacity="0.2" d="M11.1999 12.8H4.79993V6.40002H11.1999V12.8Z" fill="currentColor"/><path d="M11.2 3.2H4.79998V12.8H11.2V3.2ZM14.4 16H1.59998V0H14.4V16Z" fill="currentColor"/></g>"#,
@@ -109,7 +109,7 @@ pub static DIALOG_CLOSE: Icon = Icon {
 /// id (less a `console-` prefix), else Desktop's custom provider mark.
 pub fn provider_mark(id: &str, color: Color) -> El {
     if id == "opencode" {
-        return icon(&OPENCODE_LOGO, 16.0).color(color);
+        return icon(&DAK_LOGO, 16.0).color(color);
     }
     if id == "google-ai-plan" {
         return icon(&crate::provider_mark::GOOGLE_AI_PLAN, 16.0).color(color);

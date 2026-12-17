@@ -96,10 +96,10 @@ export type AppScenario = {
     newSessionID?: string
     auto?: boolean
   }
-  // Environment variables the TUI reads at startup, such as `OPENCODE_ROUTE`.
+  // Environment variables the TUI reads at startup, such as `DAK_ROUTE`.
   env?: Record<string, string>
   routes?: Route[]
-  // Runs a fake IDE MCP server at OPENCODE_EDITOR_SSE_PORT (E.5); the recording keeps what the TUI sent it.
+  // Runs a fake IDE MCP server at DAK_EDITOR_SSE_PORT (E.5); the recording keeps what the TUI sent it.
   ide?: boolean
   // A Zed database built from this SQL in a temporary directory, with ZED_TERM=true and a temporary HOME (E.5).
   zed?: { sql: string }
@@ -114,7 +114,7 @@ export function defineApp(scenario: AppScenario) {
   // A plugin's commands register after the screen settles, and an Enter on a completion that has not listed the typed
   // command yet does nothing, in TS as in Rust (file-browser-flake). With a plugin loaded, a typed `/command` waits
   // for its row in the completion (a checkpoint) before Enter.
-  if (scenario.env?.OPENCODE_PARITY_PLUGIN)
+  if (scenario.env?.DAK_PARITY_PLUGIN)
     scenario.steps.forEach((step, index) => {
       const next = scenario.steps[index + 1]
       if ("type" in step && step.type.startsWith("/") && next && "keys" in next && next.keys[0] === "enter")

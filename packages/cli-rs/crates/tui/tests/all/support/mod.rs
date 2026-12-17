@@ -358,18 +358,18 @@ pub fn dark_app(width: u16, height: u16) -> TestApp {
 }
 
 pub fn ts_root() -> Option<PathBuf> {
-    let root = std::env::var_os("OPENCODE_TS_ROOT")
+    let root = std::env::var_os("DAK_TS_ROOT")
         .map(PathBuf::from)
         .unwrap_or_else(|| Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../.."));
     let present =
         root.join("node_modules").is_dir() && std::process::Command::new("bun").arg("--version").output().is_ok();
     if !present {
         assert!(
-            std::env::var_os("OPENCODE_RS_REQUIRE_TS").is_none(),
-            "OPENCODE_RS_REQUIRE_TS is set, but skipped: needs bun and {}/node_modules; set OPENCODE_TS_ROOT",
+            std::env::var_os("DAK_RS_REQUIRE_TS").is_none(),
+            "DAK_RS_REQUIRE_TS is set, but skipped: needs bun and {}/node_modules; set DAK_TS_ROOT",
             root.display()
         );
-        eprintln!("skipped: needs bun and {}/node_modules; set OPENCODE_TS_ROOT", root.display());
+        eprintln!("skipped: needs bun and {}/node_modules; set DAK_TS_ROOT", root.display());
     }
     present.then_some(root)
 }
@@ -475,8 +475,8 @@ pub fn ts_config(home: &Path, op: Value) -> Option<Value> {
             .arg(Path::new(env!("CARGO_MANIFEST_DIR")).join("../../parity/oracle/F.5-config.ts"))
             .arg(&root)
             .arg("config")
-            .env_remove("OPENCODE_CLI_CONFIG_CONTENT")
-            .env_remove("OPENCODE_CONFIG_DIR")
+            .env_remove("DAK_CLI_CONFIG_CONTENT")
+            .env_remove("DAK_CONFIG_DIR")
             .env("BUN_RUNTIME_TRANSPILER_CACHE_PATH", std::env::temp_dir().join("opencode-rs-f5-bun-cache"))
             .envs(xdg_env(home)),
         Some(&json!([op])),

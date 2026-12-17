@@ -15,7 +15,7 @@ use opencode_local::service_config::{Edit, ServiceConfig};
 use serde_json::Value;
 
 fn ts_root() -> PathBuf {
-    std::env::var_os("OPENCODE_TS_ROOT")
+    std::env::var_os("DAK_TS_ROOT")
         .map(PathBuf::from)
         .unwrap_or_else(|| Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../..").canonicalize().unwrap())
 }
@@ -27,8 +27,8 @@ fn script() -> PathBuf {
 fn bun(args: &[&str]) -> Option<Command> {
     if Command::new("bun").arg("--version").output().is_err() {
         assert!(
-            std::env::var_os("OPENCODE_RS_REQUIRE_TS").is_none(),
-            "OPENCODE_RS_REQUIRE_TS is set, but skipped: bun is not on PATH"
+            std::env::var_os("DAK_RS_REQUIRE_TS").is_none(),
+            "DAK_RS_REQUIRE_TS is set, but skipped: bun is not on PATH"
         );
         eprintln!("skipped: bun is not on PATH");
         return None;
@@ -42,11 +42,11 @@ fn with_modules() -> bool {
     let present = ts_root().join("node_modules").is_dir();
     if !present {
         assert!(
-            std::env::var_os("OPENCODE_RS_REQUIRE_TS").is_none(),
-            "OPENCODE_RS_REQUIRE_TS is set, but skipped: {} has no node_modules; set OPENCODE_TS_ROOT",
+            std::env::var_os("DAK_RS_REQUIRE_TS").is_none(),
+            "DAK_RS_REQUIRE_TS is set, but skipped: {} has no node_modules; set DAK_TS_ROOT",
             ts_root().display()
         );
-        eprintln!("skipped: {} has no node_modules; set OPENCODE_TS_ROOT", ts_root().display());
+        eprintln!("skipped: {} has no node_modules; set DAK_TS_ROOT", ts_root().display());
     }
     present
 }
@@ -183,7 +183,7 @@ impl Home {
     // Runs `config <args>` in TypeScript: `Ok` with the result, `Err` with the error message.
     fn ts(&self, args: &[&str]) -> Result<Value, String> {
         let mut command = bun(&[&["config"], args].concat()).unwrap();
-        command.env_remove("OPENCODE_CONFIG_DIR").env_remove("OPENCODE_PASSWORD");
+        command.env_remove("DAK_CONFIG_DIR").env_remove("DAK_PASSWORD");
         for name in ["HOME", "XDG_CONFIG_HOME", "XDG_STATE_HOME", "XDG_DATA_HOME", "XDG_CACHE_HOME"] {
             command.env(name, self.var(name).unwrap());
         }

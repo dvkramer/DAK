@@ -4,8 +4,8 @@ import path from "node:path"
 const require = createRequire(import.meta.url)
 const resolve = (name: string) => {
   const key = `@dak/ui/audio/${name}`
-  return process.env.OPENCODE_NODE_ASSETS_DIR
-    ? path.join(process.env.OPENCODE_NODE_ASSETS_DIR, key)
+  return process.env.DAK_NODE_ASSETS_DIR
+    ? path.join(process.env.DAK_NODE_ASSETS_DIR, key)
     : require.resolve(key)
 }
 

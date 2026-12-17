@@ -27,10 +27,10 @@ export async function resolveOpencodePty(target: Target): Promise<OpencodePtyAss
     .map((value) => (value === "glibc" ? "gnu" : value))
     .join("-")
   const name = `@opencode/pty-${suffix}`
-  const local = process.env.OPENCODE_PTY_BIN
+  const local = process.env.DAK_PTY_BIN
   if (local && (target.platform !== process.platform || target.arch !== process.arch))
-    throw new Error("OPENCODE_PTY_BIN can only be embedded in a build for the current platform and architecture")
-  const signedRoot = process.env.OPENCODE_SIGNED_HELPERS_DIR
+    throw new Error("DAK_PTY_BIN can only be embedded in a build for the current platform and architecture")
+  const signedRoot = process.env.DAK_SIGNED_HELPERS_DIR
   const signed =
     !local && signedRoot && target.platform === "win32"
       ? path.resolve(signedRoot, "opencode-pty", `win32-${target.arch}`, "opencode-pty.exe")

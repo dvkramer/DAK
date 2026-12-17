@@ -959,7 +959,7 @@
   "rune.settings.server.disabled.description": "Барои идоракунии танзимоти сервер сервери дурдаст илова кунед ё сервери маҳаллиро фаъол намоед.",
   "rune.settings.server.disabled.title": "Сервери маҳаллӣ ғайрифаъол аст",
   "rune.settings.servers.disabled": "Ғайрифаъол",
-  "rune.settings.servers.localForcedDisabled": "Барои ин сеанс тавассути --no-local-server ё OPENCODE_NO_LOCAL_SERVER ғайрифаъол шудааст",
+  "rune.settings.servers.localForcedDisabled": "Барои ин сеанс тавассути --no-local-server ё DAK_NO_LOCAL_SERVER ғайрифаъол шудааст",
   "rune.settings.shortcuts.leader.clear": "Тоза кардан",
   "rune.settings.shortcuts.leader.description": "Миёнабурҳоро мустақиман ба терминал фиристед. Барои иҷрои миёнабури OpenCode аввал тугмаи пешбарро пахш кунед ё барои фиристодан ба терминал онро ду бор пахш намоед.",
   "rune.settings.shortcuts.leader.off": "Хомӯш",

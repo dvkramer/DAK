@@ -6,10 +6,10 @@ import path from "node:path"
 const home = mkdtempSync(path.join(tmpdir(), "opencode-cloudflare-live-"))
 Object.assign(process.env, {
   HOME: home,
-  OPENCODE_TEST_HOME: home,
+  DAK_TEST_HOME: home,
   XDG_CONFIG_HOME: path.join(home, ".config"),
   XDG_DATA_HOME: path.join(home, ".local", "share"),
   XDG_CACHE_HOME: path.join(home, ".cache"),
   XDG_STATE_HOME: path.join(home, ".local", "state"),
-  OPENCODE_CONFIG_DIR: path.join(home, ".config", "opencode"),
+  DAK_CONFIG_DIR: path.join(home, ".config", "opencode"),
 })

@@ -4,7 +4,7 @@
 #   1. builds the instrumented binary for the named target (`--target <triple>` keeps build scripts
 #      and proc macros uninstrumented):
 #        - `-Layout dll` (default, shipped Windows layout): instruments ONLY `opencode-desktop-library`
-#          (`opencode-desktop.dll`, with `OPENCODE_RUNE_BUNDLE_ASSETS=1` and externalized `i18n/`),
+#          (`opencode-desktop.dll`, with `DAK_RUNE_BUNDLE_ASSETS=1` and externalized `i18n/`),
 #          builds `opencode-desktop-thin` (`opencode-desktop.exe`) uninstrumented, and stages them
 #          together in a fresh run folder;
 #        - `-Layout one-file`: retains the standalone `opencode-desktop.exe` training build;
@@ -94,7 +94,7 @@ function Invoke-Cargo([string[]] $Arguments) {
 # Build the instrumented app for the chosen layout. Clear any PGO-off/override env vars from the
 # caller's shell so the instrumented build is deterministic.
 $savedBuildEnv = @{}
-foreach ($k in @('OPENCODE_NO_PGO', 'OPENCODE_RUNE_PGO_USE', 'OPENCODE_RUNE_PGO_PROFILE', 'OPENCODE_RUNE_PGO_STAMP', 'OPENCODE_RUNE_BUNDLE_ASSETS')) {
+foreach ($k in @('DAK_NO_PGO', 'DAK_RUNE_PGO_USE', 'DAK_RUNE_PGO_PROFILE', 'DAK_RUNE_PGO_STAMP', 'DAK_RUNE_BUNDLE_ASSETS')) {
     $savedBuildEnv[$k] = [Environment]::GetEnvironmentVariable($k)
     [Environment]::SetEnvironmentVariable($k, $null)
 }
@@ -104,7 +104,7 @@ try {
     if ($Layout -eq 'dll') {
         # Match apps/installer/scripts/package.ps1: externalize non-English locales into i18n/ beside
         # opencode-desktop.exe so opencode-desktop.dll carries the exact shipped asset/codegen layout.
-        $env:OPENCODE_RUNE_BUNDLE_ASSETS = '1'
+        $env:DAK_RUNE_BUNDLE_ASSETS = '1'
         & (Join-Path $root 'apps/desktop/scripts/release.ps1') -Target $triple -Cargo $Cargo -Package opencode-desktop-library -Instrument
         if ($LASTEXITCODE -ne 0) { throw 'the instrumented DLL build failed' }
         # Build the thin loader WITHOUT instrumentation so only opencode-desktop.dll writes counts.
@@ -141,11 +141,11 @@ try {
 $trainEnv = @{
     LLVM_PROFILE_FILE                     = Join-Path $raw 'train-%m-%p.profraw'
     RUNE_DIRS_ROOT                        = $sealedRoot
-    OPENCODE_RUNE_HOME                    = $sealedRoot
-    OPENCODE_RUNE_OTEL                    = '0'
-    OPENCODE_RUNE_HOLD_UPDATER_DORMANT    = '1'
-    OPENCODE_RUNE_PGO_LAYOUT              = $Layout
-    OPENCODE_RUNE_PGO_INSTRUMENTED_BINARY = $instrumentedBinary
+    DAK_RUNE_HOME                    = $sealedRoot
+    DAK_RUNE_OTEL                    = '0'
+    DAK_RUNE_HOLD_UPDATER_DORMANT    = '1'
+    DAK_RUNE_PGO_LAYOUT              = $Layout
+    DAK_RUNE_PGO_INSTRUMENTED_BINARY = $instrumentedBinary
 }
 $savedTrainEnv = @{}
 foreach ($k in $trainEnv.Keys) {

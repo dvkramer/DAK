@@ -35,7 +35,7 @@ export default definePty({
   args: ["-s", "ses_b"],
   cols: 100,
   rows: 30,
-  env: { OPENCODE_CLI_CONFIG_CONTENT: config },
+  env: { DAK_CLI_CONFIG_CONTENT: config },
   server: {
     fallback: "tui",
     routes: [

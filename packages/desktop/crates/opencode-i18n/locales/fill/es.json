@@ -837,7 +837,7 @@
   "rune.settings.server.disabled.description": "Añade un servidor remoto o activa el servidor local para gestionar la configuración del servidor.",
   "rune.settings.server.disabled.title": "El servidor local está desactivado",
   "rune.settings.servers.disabled": "Desactivado",
-  "rune.settings.servers.localForcedDisabled": "Desactivado para esta sesión por --no-local-server o OPENCODE_NO_LOCAL_SERVER",
+  "rune.settings.servers.localForcedDisabled": "Desactivado para esta sesión por --no-local-server o DAK_NO_LOCAL_SERVER",
   "rune.settings.shortcuts.leader.clear": "Borrar",
   "rune.settings.shortcuts.leader.description": "Envía los atajos directamente al terminal. Pulsa primero la tecla líder para ejecutar un atajo de OpenCode, o púlsala dos veces para enviarla al terminal.",
   "rune.settings.shortcuts.leader.off": "Desactivada",

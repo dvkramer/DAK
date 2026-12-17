@@ -43,12 +43,12 @@ case "$channel" in
     default_legacy_trampoline=0
     ;;
 esac
-expected_name=${OPENCODE_RUNE_APP_NAME:-$default_name}
-expected_exe=${OPENCODE_RUNE_EXECUTABLE:-$default_exe}
-expected_id=${OPENCODE_RUNE_BUNDLE_ID:-$default_id}
-expected_scheme=${OPENCODE_RUNE_URL_SCHEME:-$default_scheme}
-expect_squirrel=${OPENCODE_RUNE_SQUIRREL_BRIDGE:-$default_squirrel}
-expect_legacy_trampoline=${OPENCODE_RUNE_LEGACY_MACOS_TRAMPOLINE:-$default_legacy_trampoline}
+expected_name=${DAK_RUNE_APP_NAME:-$default_name}
+expected_exe=${DAK_RUNE_EXECUTABLE:-$default_exe}
+expected_id=${DAK_RUNE_BUNDLE_ID:-$default_id}
+expected_scheme=${DAK_RUNE_URL_SCHEME:-$default_scheme}
+expect_squirrel=${DAK_RUNE_SQUIRREL_BRIDGE:-$default_squirrel}
+expect_legacy_trampoline=${DAK_RUNE_LEGACY_MACOS_TRAMPOLINE:-$default_legacy_trampoline}
 team_id=${SEER_TEAM_ID:?Set SEER_TEAM_ID to the Apple Developer signing team}
 plist="$bundle/Contents/Info.plist"
 
@@ -71,7 +71,7 @@ plist_value NSMicrophoneUsageDescription > /dev/null || fail "no microphone usag
 [ -n "$(plist_value NSLocalNetworkUsageDescription 2>/dev/null)" ] || fail "no local network usage description"
 plist_value CFBundleURLTypes:0:CFBundleURLSchemes 2>/dev/null | sed 's/^[[:space:]]*//;s/[[:space:]]*$//' | grep -Fxq "$expected_scheme" || fail "URL schemes do not include $expected_scheme"
 # Stable's Liquid Glass icon (build-app.sh), unless the build was given another icon.
-if [ "$channel" = stable ] && [ -z "${OPENCODE_RUNE_ICON:-}" ]; then
+if [ "$channel" = stable ] && [ -z "${DAK_RUNE_ICON:-}" ]; then
   [ -n "$(plist_value CFBundleIconName 2>/dev/null)" ] || fail "no icon name"
   [ -s "$bundle/Contents/Resources/Assets.car" ] || fail "Assets.car is missing or empty"
 fi

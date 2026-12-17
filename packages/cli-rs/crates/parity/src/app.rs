@@ -27,7 +27,7 @@ pub struct Recording {
     /// `cli.json` `Info`, with `animations: false`.
     pub config: Value,
     pub args: Args,
-    /// Environment variables the TUI reads at startup, such as `OPENCODE_ROUTE`.
+    /// Environment variables the TUI reads at startup, such as `DAK_ROUTE`.
     #[serde(default)]
     pub env: BTreeMap<String, String>,
     pub routes: Vec<RouteSpec>,

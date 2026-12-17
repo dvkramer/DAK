@@ -22,10 +22,10 @@
 # The order is an optimisation and never fails a build: with no list, no inspection tool, a linker
 # that is not lld (it alone takes an order), or a link that fails with the order, the exe is linked
 # exactly as it would be without this script, and the build log says so in one line.
-# OPENCODE_RUNE_LINK_ORDER=0 links without it. Beside the exe it writes <exe>.link-order.txt.
+# DAK_RUNE_LINK_ORDER=0 links without it. Beside the exe it writes <exe>.link-order.txt.
 set -uo pipefail
 
-cc_bin=${OPENCODE_RUNE_CC:-cc}
+cc_bin=${DAK_RUNE_CC:-cc}
 
 zig_cc=0
 case "$cc_bin" in
@@ -137,7 +137,7 @@ case "$(basename "${out:-none}")" in
   opencode-desktop | opencode_desktop-*) ;;
   *) run_link "$@" ;;
 esac
-[ "${OPENCODE_RUNE_LINK_ORDER:-1}" = 1 ] || run_link "$@"
+[ "${DAK_RUNE_LINK_ORDER:-1}" = 1 ] || run_link "$@"
 
 note() {
   echo "link order: $1" >&2
@@ -146,8 +146,8 @@ note() {
 rm -f "$out.link-order.txt"
 
 pgo_dir=$(CDPATH= cd -- "$(dirname "$0")" >/dev/null && pwd)/../pgo
-if [ -n "${OPENCODE_RUNE_ORDER_LIST:-}" ]; then
-  list=$OPENCODE_RUNE_ORDER_LIST
+if [ -n "${DAK_RUNE_ORDER_LIST:-}" ]; then
+  list=$DAK_RUNE_ORDER_LIST
 elif [ -s "$pgo_dir/startup-order-linux.txt" ]; then
   list=$pgo_dir/startup-order-linux.txt
 else

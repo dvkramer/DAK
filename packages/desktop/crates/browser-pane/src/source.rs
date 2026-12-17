@@ -28,29 +28,29 @@ const MAX_HISTORY_LOOKBACK: u64 = 16;
 const HISTORY_DEADLINE: Duration = Duration::from_secs(10);
 
 /// The index's URL: `https://`, `http://` (loopback only, unless the trust rule is a publisher or
-/// hashes), or `file:`. Set when the app is built (`OPENCODE_BROWSER_ENGINE_SOURCE`).
-pub const SOURCE: &str = match option_env!("OPENCODE_BROWSER_ENGINE_SOURCE") {
+/// hashes), or `file:`. Set when the app is built (`DAK_BROWSER_ENGINE_SOURCE`).
+pub const SOURCE: &str = match option_env!("DAK_BROWSER_ENGINE_SOURCE") {
     Some(s) => s,
     None => DEV_SOURCE,
 };
-/// Which engine archives install (`OPENCODE_BROWSER_ENGINE_TRUST`, set when the app is built):
+/// Which engine archives install (`DAK_BROWSER_ENGINE_TRUST`, set when the app is built):
 /// - `publisher:<name>`: every program and library in it is signed by `<name>`.
 /// - `sha256:<hex>[,<hex>...]`: the archive is one of these.
 /// - `local`: whatever a loopback or `file:` source lists, checked against size and SHA-256.
-pub const TRUST: &str = match option_env!("OPENCODE_BROWSER_ENGINE_TRUST") {
+pub const TRUST: &str = match option_env!("DAK_BROWSER_ENGINE_TRUST") {
     Some(t) => t,
     None => DEV_TRUST,
 };
 
-/// Optional separate trust rule for the CEF runtime archive (`OPENCODE_BROWSER_CEF_TRUST`).
+/// Optional separate trust rule for the CEF runtime archive (`DAK_BROWSER_CEF_TRUST`).
 /// When empty, `Publisher` and `Local` trust rules inherit `TRUST`; Linux `sha256:` builds
 /// pin the CEF archive's hash here explicitly so wrapper and CEF hashes stay distinct.
-pub const CEF_TRUST: &str = match option_env!("OPENCODE_BROWSER_CEF_TRUST") {
+pub const CEF_TRUST: &str = match option_env!("DAK_BROWSER_CEF_TRUST") {
     Some(t) => t,
     None => "",
 };
 
-const RELEASE_SOURCE: &str = match option_env!("OPENCODE_RUNE_BUILD_CHANNEL") {
+const RELEASE_SOURCE: &str = match option_env!("DAK_RUNE_BUILD_CHANNEL") {
     Some(ch) if matches!(ch.as_bytes(), b"stable" | b"latest") => {
         "https://opencode.ai/update/api/latest/browser-engine/opencode"
     }
@@ -73,7 +73,7 @@ const RELEASE_SOURCE: &str = match option_env!("OPENCODE_RUNE_BUILD_CHANNEL") {
         }
     }
     Some(_) => panic!(
-        "unknown OPENCODE_RUNE_BUILD_CHANNEL; expected 'dev', 'stable', 'latest', 'beta', or 'local'"
+        "unknown DAK_RUNE_BUILD_CHANNEL; expected 'dev', 'stable', 'latest', 'beta', or 'local'"
     ),
 };
 const _: &str = RELEASE_SOURCE;
@@ -93,12 +93,12 @@ const DEV_TRUST: &str = "publisher:Anomaly Innovations, Inc https://anoma.ly/";
 const DEV_SOURCE: &str = RELEASE_SOURCE;
 #[cfg(target_os = "macos")]
 const DEV_TRUST: &str = "publisher:5NZ4Q7NXJ4";
-/// Linux x86_64 archives are unsigned; release builds pin `OPENCODE_BROWSER_ENGINE_TRUST` to `sha256:<hex>`.
+/// Linux x86_64 archives are unsigned; release builds pin `DAK_BROWSER_ENGINE_TRUST` to `sha256:<hex>`.
 #[cfg(all(target_os = "linux", target_arch = "x86_64"))]
 const DEV_SOURCE: &str = RELEASE_SOURCE;
 #[cfg(all(target_os = "linux", target_arch = "x86_64"))]
 const DEV_TRUST: &str = "";
-/// Linux aarch64 archives are unsigned; release builds pin `OPENCODE_BROWSER_ENGINE_TRUST` to `sha256:<hex>`.
+/// Linux aarch64 archives are unsigned; release builds pin `DAK_BROWSER_ENGINE_TRUST` to `sha256:<hex>`.
 #[cfg(all(target_os = "linux", target_arch = "aarch64"))]
 const DEV_SOURCE: &str = RELEASE_SOURCE;
 #[cfg(all(target_os = "linux", target_arch = "aarch64"))]
@@ -159,20 +159,20 @@ pub(crate) struct Release {
 /// The engine source and trust rule in force: the build's, or in debug builds the env overrides.
 fn inputs() -> (String, String) {
     (
-        debug_env_string("OPENCODE_BROWSER_ENGINE_SOURCE").unwrap_or_else(|| SOURCE.to_owned()),
-        debug_env_string("OPENCODE_BROWSER_ENGINE_TRUST").unwrap_or_else(|| TRUST.to_owned()),
+        debug_env_string("DAK_BROWSER_ENGINE_SOURCE").unwrap_or_else(|| SOURCE.to_owned()),
+        debug_env_string("DAK_BROWSER_ENGINE_TRUST").unwrap_or_else(|| TRUST.to_owned()),
     )
 }
 
 /// The resolved trust rule for CEF runtime archives, if split CEF installs are configured.
 fn cef_trust() -> Option<Trust> {
-    let explicit = debug_env_string("OPENCODE_BROWSER_CEF_TRUST").unwrap_or_else(|| CEF_TRUST.to_owned());
+    let explicit = debug_env_string("DAK_BROWSER_CEF_TRUST").unwrap_or_else(|| CEF_TRUST.to_owned());
     if !explicit.trim().is_empty() {
         return Trust::parse(&explicit);
     }
     match Trust::parse(&inputs().1)? {
         t @ (Trust::Publisher(_) | Trust::Local) => Some(t),
-        // Linux SHA-256 builds must pin CEF explicitly via `OPENCODE_BROWSER_CEF_TRUST`.
+        // Linux SHA-256 builds must pin CEF explicitly via `DAK_BROWSER_CEF_TRUST`.
         Trust::Sha256(_) => None,
     }
 }

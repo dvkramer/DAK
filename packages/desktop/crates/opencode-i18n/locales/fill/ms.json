@@ -959,7 +959,7 @@
   "rune.settings.server.disabled.description": "Tambah pelayan jauh atau dayakan pelayan setempat untuk mengurus tetapan pelayan.",
   "rune.settings.server.disabled.title": "Pelayan setempat dinyahdayakan",
   "rune.settings.servers.disabled": "Dinyahdayakan",
-  "rune.settings.servers.localForcedDisabled": "Dinyahdayakan untuk sesi ini oleh --no-local-server atau OPENCODE_NO_LOCAL_SERVER",
+  "rune.settings.servers.localForcedDisabled": "Dinyahdayakan untuk sesi ini oleh --no-local-server atau DAK_NO_LOCAL_SERVER",
   "rune.settings.shortcuts.leader.clear": "Kosongkan",
   "rune.settings.shortcuts.leader.description": "Hantar pintasan terus ke terminal. Tekan kekunci pendahulu terlebih dahulu untuk menjalankan pintasan OpenCode, atau tekan dua kali untuk menghantarnya ke terminal.",
   "rune.settings.shortcuts.leader.off": "Mati",

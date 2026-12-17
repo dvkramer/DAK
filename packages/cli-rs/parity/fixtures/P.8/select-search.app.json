@@ -11,7 +11,7 @@
  },
  "args": {},
  "env": {
-  "OPENCODE_PARITY_PLUGIN": "npm"
+  "DAK_PARITY_PLUGIN": "npm"
  },
  "routes": [],
  "steps": [

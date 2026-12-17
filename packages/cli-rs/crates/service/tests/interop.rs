@@ -13,16 +13,16 @@ use opencode_service::ts_command::TsCommand;
 use rustix::process::{Pid, Signal, kill_process, test_kill_process};
 
 fn ts_root() -> Option<PathBuf> {
-    let root = std::env::var_os("OPENCODE_TS_ROOT")
+    let root = std::env::var_os("DAK_TS_ROOT")
         .map(PathBuf::from)
         .unwrap_or_else(|| Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../.."));
     let ready = root.join("node_modules").is_dir() && root.join("packages/cli/src/index.ts").is_file();
     if !ready {
         assert!(
-            std::env::var_os("OPENCODE_RS_REQUIRE_TS").is_none(),
-            "OPENCODE_RS_REQUIRE_TS is set, but skipped: no TypeScript checkout with node_modules; set OPENCODE_TS_ROOT"
+            std::env::var_os("DAK_RS_REQUIRE_TS").is_none(),
+            "DAK_RS_REQUIRE_TS is set, but skipped: no TypeScript checkout with node_modules; set DAK_TS_ROOT"
         );
-        eprintln!("skipped: no TypeScript checkout with node_modules; set OPENCODE_TS_ROOT");
+        eprintln!("skipped: no TypeScript checkout with node_modules; set DAK_TS_ROOT");
     }
     ready.then_some(root)
 }
@@ -44,12 +44,12 @@ impl Isolation {
             ("XDG_CONFIG_HOME", self.path("config")),
             ("XDG_DATA_HOME", self.path("data")),
             ("XDG_CACHE_HOME", self.path("cache")),
-            ("OPENCODE_CONFIG_DIR", self.path("config/opencode")),
+            ("DAK_CONFIG_DIR", self.path("config/opencode")),
         ]
         .map(|(name, value)| format!("{name}='{}'", value.display()))
         .join(" ");
         let script = format!(
-            "#!/bin/sh\ncd '{}/packages/cli' || exit 1\nexec env -i PATH=\"$PATH\" {vars} OPENCODE_DISABLE_MODELS_FETCH=1 bun run src/index.ts \"$@\"\n",
+            "#!/bin/sh\ncd '{}/packages/cli' || exit 1\nexec env -i PATH=\"$PATH\" {vars} DAK_DISABLE_MODELS_FETCH=1 bun run src/index.ts \"$@\"\n",
             ts_root.display()
         );
         let wrapper = self.path("opencode-ts");

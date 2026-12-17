@@ -9,7 +9,7 @@ use crate::plugin_host::icons::intern;
 use crate::plugin_host::{Life, Plugin, Tier, dormant, reload_plugin, toggle};
 use crate::view::UI_MED;
 
-const STABLE: bool = match option_env!("OPENCODE_RUNE_BUILD_CHANNEL") {
+const STABLE: bool = match option_env!("DAK_RUNE_BUILD_CHANNEL") {
     Some(channel) => matches!(channel.as_bytes(), b"stable"),
     None => false,
 };

@@ -959,7 +959,7 @@
   "rune.settings.server.disabled.description": "Ավելացրեք հեռակա սերվեր կամ միացրեք տեղական սերվերը՝ սերվերի կարգավորումները կառավարելու համար։",
   "rune.settings.server.disabled.title": "Տեղական սերվերն անջատված է",
   "rune.settings.servers.disabled": "Անջատված է",
-  "rune.settings.servers.localForcedDisabled": "Անջատված է այս նիստի համար --no-local-server կամ OPENCODE_NO_LOCAL_SERVER միջոցով",
+  "rune.settings.servers.localForcedDisabled": "Անջատված է այս նիստի համար --no-local-server կամ DAK_NO_LOCAL_SERVER միջոցով",
   "rune.settings.shortcuts.leader.clear": "Մաքրել",
   "rune.settings.shortcuts.leader.description": "Փոխանցել դյուրանցումներն ուղղակիորեն տերմինալին։ Նախ սեղմեք առաջնորդող ստեղնը՝ OpenCode դյուրանցումը գործարկելու համար, կամ սեղմեք այն երկու անգամ՝ տերմինալին ուղարկելու համար։",
   "rune.settings.shortcuts.leader.off": "Անջատված",

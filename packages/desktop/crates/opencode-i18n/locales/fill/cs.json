@@ -959,7 +959,7 @@
   "rune.settings.server.disabled.description": "Chcete-li spravovat nastavení serveru, přidejte vzdálený server nebo povolte místní server.",
   "rune.settings.server.disabled.title": "Místní server je zakázán",
   "rune.settings.servers.disabled": "Zakázáno",
-  "rune.settings.servers.localForcedDisabled": "Pro tuto relaci zakázáno volbou --no-local-server nebo proměnnou OPENCODE_NO_LOCAL_SERVER",
+  "rune.settings.servers.localForcedDisabled": "Pro tuto relaci zakázáno volbou --no-local-server nebo proměnnou DAK_NO_LOCAL_SERVER",
   "rune.settings.shortcuts.leader.clear": "Vymazat",
   "rune.settings.shortcuts.leader.description": "Klávesové zkratky se předávají přímo do terminálu. Chcete-li použít zkratku OpenCode, stiskněte nejdřív úvodní klávesu. Dvojím stisknutím ji odešlete do terminálu.",
   "rune.settings.shortcuts.leader.off": "Vypnuto",

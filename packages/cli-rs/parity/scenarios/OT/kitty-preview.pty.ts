@@ -23,7 +23,7 @@ export default definePty({
   args: [],
   cols: 120,
   rows: 40,
-  env: { OPENCODE_CLI_CONFIG_CONTENT: JSON.stringify(config) },
+  env: { DAK_CLI_CONFIG_CONTENT: JSON.stringify(config) },
   server: { fallback: "tui" },
   graphics: { cell: 20 },
   setup: async () => {

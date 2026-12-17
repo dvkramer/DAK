@@ -11,7 +11,7 @@ pub struct Release {
 }
 
 pub fn embedded() -> Vec<Highlight> {
-    option_env!("OPENCODE_RELEASE_HIGHLIGHTS").and_then(|text| serde_json::from_str(text).ok()).unwrap_or_default()
+    option_env!("DAK_RELEASE_HIGHLIGHTS").and_then(|text| serde_json::from_str(text).ok()).unwrap_or_default()
 }
 
 pub fn install(tui: &Rc<Tui>, continue_: bool) {
@@ -54,7 +54,7 @@ pub fn startup(tui: &Tui, release: &Release, continue_: bool) {
     if args.prompt.is_some() || continue_ || args.session.is_some() || args.new_session_id.is_some() {
         return;
     }
-    if ["OPENCODE_DRIVE", "OPENCODE_STORY", "OPENCODE_ROUTE"].iter().any(|name| std::env::var_os(name).is_some()) {
+    if ["DAK_DRIVE", "DAK_STORY", "DAK_ROUTE"].iter().any(|name| std::env::var_os(name).is_some()) {
         return;
     }
     let Some(storage) = tui.storage() else { return };

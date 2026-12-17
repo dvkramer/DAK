@@ -283,7 +283,7 @@ pub(super) fn debug_held(id: &str) -> bool {
     #[cfg(debug_assertions)]
     {
         id == "updater"
-            && std::env::var_os("OPENCODE_RUNE_HOLD_UPDATER_DORMANT").is_some()
+            && std::env::var_os("DAK_RUNE_HOLD_UPDATER_DORMANT").is_some()
             && std::env::var_os("RUNE_DIRS_ROOT").is_some()
     }
     #[cfg(not(debug_assertions))]

@@ -46,7 +46,7 @@ $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
 if ($Playground -and -not $PSBoundParameters.ContainsKey('Port')) { $Port = 8791 }
 if (-not $Out) { $Out = Join-Path $root ($(if ($Playground) { 'target/web-playground' } else { 'target/web' })) }
-$fastRelease = [bool]$FastRelease -or $env:OPENCODE_WEB_FAST -eq '1'
+$fastRelease = [bool]$FastRelease -or $env:DAK_WEB_FAST -eq '1'
 $splitEnabled = -not $Dev
 $buildProfile = if ($Dev) { 'debug' } else { 'release' }
 
@@ -119,20 +119,20 @@ if (-not $NoBuild) {
     $prevEncodedRustflags = $env:CARGO_ENCODED_RUSTFLAGS
     $prevRustflags = $env:RUSTFLAGS
     $prevWasmRustflags = $env:CARGO_TARGET_WASM32_UNKNOWN_UNKNOWN_RUSTFLAGS
-    $prevRuneVersion = $env:OPENCODE_RUNE_VERSION
-    $prevRuneChannel = $env:OPENCODE_RUNE_BUILD_CHANNEL
+    $prevRuneVersion = $env:DAK_RUNE_VERSION
+    $prevRuneChannel = $env:DAK_RUNE_BUILD_CHANNEL
     try {
       $env:RUSTFLAGS = $null
       $env:CARGO_TARGET_WASM32_UNKNOWN_UNKNOWN_RUSTFLAGS = $null
       $env:CARGO_ENCODED_RUSTFLAGS = ($flags.ToArray()) -join $sep
-      # Forward release-workflow OPENCODE_VERSION / OPENCODE_CHANNEL (from .github/workflows/release.yml)
-      # into OPENCODE_RUNE_* across the wasm32 workspace unless already overridden by the caller,
+      # Forward release-workflow DAK_VERSION / DAK_CHANNEL (from .github/workflows/release.yml)
+      # into DAK_RUNE_* across the wasm32 workspace unless already overridden by the caller,
       # matching desktop build jobs' channel mapping (`latest` -> `stable`, `pr`/other -> `dev`).
-      if ([string]::IsNullOrWhiteSpace($env:OPENCODE_RUNE_VERSION) -and -not [string]::IsNullOrWhiteSpace($env:OPENCODE_VERSION)) {
-        $env:OPENCODE_RUNE_VERSION = $env:OPENCODE_VERSION.Trim()
+      if ([string]::IsNullOrWhiteSpace($env:DAK_RUNE_VERSION) -and -not [string]::IsNullOrWhiteSpace($env:DAK_VERSION)) {
+        $env:DAK_RUNE_VERSION = $env:DAK_VERSION.Trim()
       }
-      if ([string]::IsNullOrWhiteSpace($env:OPENCODE_RUNE_BUILD_CHANNEL) -and -not [string]::IsNullOrWhiteSpace($env:OPENCODE_CHANNEL)) {
-        $env:OPENCODE_RUNE_BUILD_CHANNEL = switch ($env:OPENCODE_CHANNEL.Trim().ToLowerInvariant()) {
+      if ([string]::IsNullOrWhiteSpace($env:DAK_RUNE_BUILD_CHANNEL) -and -not [string]::IsNullOrWhiteSpace($env:DAK_CHANNEL)) {
+        $env:DAK_RUNE_BUILD_CHANNEL = switch ($env:DAK_CHANNEL.Trim().ToLowerInvariant()) {
           'latest' { 'stable' }
           'stable' { 'stable' }
           'beta' { 'beta' }
@@ -162,8 +162,8 @@ if (-not $NoBuild) {
       $env:CARGO_ENCODED_RUSTFLAGS = $prevEncodedRustflags
       $env:RUSTFLAGS = $prevRustflags
       $env:CARGO_TARGET_WASM32_UNKNOWN_UNKNOWN_RUSTFLAGS = $prevWasmRustflags
-      $env:OPENCODE_RUNE_VERSION = $prevRuneVersion
-      $env:OPENCODE_RUNE_BUILD_CHANNEL = $prevRuneChannel
+      $env:DAK_RUNE_VERSION = $prevRuneVersion
+      $env:DAK_RUNE_BUILD_CHANNEL = $prevRuneChannel
     }
   }
 
@@ -954,7 +954,7 @@ console.log('web plugin packs: verified ' + actualFiles.length + ' files against
   # A release ships every compressible emitted asset (Wasm, JS bundles + snippets, HTML, manifest,
   # locales, fonts, and dictionaries) Brotli-11 precompressed beside itself after final page
   # generation, as a static host serves them (`web-serve.ts` sends `.br` with `Vary: Accept-Encoding`).
-  # Fast-release builds (`-FastRelease` / `OPENCODE_WEB_FAST=1`) skip `.br` precompression while
+  # Fast-release builds (`-FastRelease` / `DAK_WEB_FAST=1`) skip `.br` precompression while
   # still reporting bundle sizes and validating the raw Wasm budget below.
   $emitBrotli = -not $Dev -and -not $fastRelease
   if ($emitBrotli) {

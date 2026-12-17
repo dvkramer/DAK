@@ -959,7 +959,7 @@
   "rune.settings.server.disabled.description": "برای مدیریت تنظیمات سرور، یک سرور راه دور اضافه کنید یا سرور محلی را فعال کنید.",
   "rune.settings.server.disabled.title": "سرور محلی غیرفعال است",
   "rune.settings.servers.disabled": "غیرفعال",
-  "rune.settings.servers.localForcedDisabled": "برای این جلسه توسط --no-local-server یا OPENCODE_NO_LOCAL_SERVER غیرفعال شده است",
+  "rune.settings.servers.localForcedDisabled": "برای این جلسه توسط --no-local-server یا DAK_NO_LOCAL_SERVER غیرفعال شده است",
   "rune.settings.shortcuts.leader.clear": "پاک کردن",
   "rune.settings.shortcuts.leader.description": "ارسال مستقیم میانبرها به ترمینال. برای اجرای میانبر OpenCode ابتدا کلید پیشرو را بفشارید، یا با دو بار فشردن، آن را به ترمینال بفرستید.",
   "rune.settings.shortcuts.leader.off": "خاموش",

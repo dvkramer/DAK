@@ -2,7 +2,7 @@
 #
 # These scripts run in sign and publish jobs that hold secrets. They must never execute repository code
 # or artifact contents: artifacts are data, and every value that names a destination comes from the
-# environment the workflow sets (OPENCODE_VERSION, OPENCODE_CHANNEL, OPENCODE_DRY_RUN, ...).
+# environment the workflow sets (DAK_VERSION, DAK_CHANNEL, DAK_DRY_RUN, ...).
 
 set -euo pipefail
 # Without this, set -e does not apply inside $(...), so a failing command in a function called as
@@ -20,7 +20,7 @@ die() {
 }
 
 dry_run() {
-  [ "${OPENCODE_DRY_RUN:-false}" = true ]
+  [ "${DAK_DRY_RUN:-false}" = true ]
 }
 
 stage_account() {
@@ -55,7 +55,7 @@ fetch_url() {
       [ "$rc" = 0 ] || die "Could not fetch $url"
       printf '%s' "$status"; return 0
     fi
-    delay=${OPENCODE_FEED_RETRY_DELAY:-$((attempt * 2))}
+    delay=${DAK_FEED_RETRY_DELAY:-$((attempt * 2))}
     [ "$delay" = 0 ] || sleep "$delay"
   done
 }
@@ -68,10 +68,10 @@ read_desktop_feed() {
   local url=$1 out=$2 expected_ch=$3 target_ver=$4 status
   status=$(fetch_url "$url" "$out")
   if [ "$status" = 404 ]; then
-    if [ "${OPENCODE_ALLOW_EMPTY_DESKTOP_FEED:-false}" = true ] || dry_run; then
+    if [ "${DAK_ALLOW_EMPTY_DESKTOP_FEED:-false}" = true ] || dry_run; then
       printf 'empty'; return 0
     fi
-    die "Live desktop feed $url returned HTTP 404 (may be rollout-hidden; set OPENCODE_ALLOW_EMPTY_DESKTOP_FEED=true only for first-ever channel bootstrap)"
+    die "Live desktop feed $url returned HTTP 404 (may be rollout-hidden; set DAK_ALLOW_EMPTY_DESKTOP_FEED=true only for first-ever channel bootstrap)"
   fi
   [ "$status" = 200 ] || die "Live desktop feed $url returned HTTP $status"
   jq -e --arg ch "$expected_ch" '
@@ -155,11 +155,11 @@ upload_files() {
       esac
       [ "$file_size" -gt 0 ] || die "Empty release file: $name"
       if dry_run; then
-        echo "dry-run upload: bin/$OPENCODE_VERSION/$name" >&2
+        echo "dry-run upload: bin/$DAK_VERSION/$name" >&2
       else
         upload_file "$file" "$name" "$type" "$file_size" "$file_sha" || die "Upload failed: $name"
       fi
-      jq -n --arg name "$name" --arg url "https://opencode.ai/files/bin/$OPENCODE_VERSION/$name" \
+      jq -n --arg name "$name" --arg url "https://opencode.ai/files/bin/$DAK_VERSION/$name" \
         --arg sha256 "$file_sha" --argjson size "$file_size" \
         '{($name): {url: $url, sha256: $sha256, size: $size}}' > "$tmp_dir/$idx.json" || die "Failed to write manifest entry for $name"
     ) &
@@ -196,7 +196,7 @@ check_uploaded_object() {
 # HTTP 412 / PreconditionFailed succeeds idempotently only when HEAD proves both ContentLength and Metadata.sha256
 # match the local file; any content mismatch or missing sha256 metadata fails immediately without retrying.
 upload_file() {
-  local key="bin/$OPENCODE_VERSION/$2" endpoint="https://$CLOUDFLARE_ACCOUNT_ID.r2.cloudflarestorage.com"
+  local key="bin/$DAK_VERSION/$2" endpoint="https://$CLOUDFLARE_ACCOUNT_ID.r2.cloudflarestorage.com"
   local want_size=${4:-} want_sha=${5:-} sha_out attempt head_attempt err rc head_rc uploaded=false
   if [ -z "$want_size" ]; then
     want_size=$(size "$1") || return 1
@@ -289,10 +289,10 @@ publish_update() {
   local body_file status token attempt
   body_file=$(mktemp)
   if [[ "$3" == @* ]]; then
-    jq -n --arg channel "$OPENCODE_CHANNEL" --arg version "$OPENCODE_VERSION" --arg name "$1" --arg distribution "$2" \
+    jq -n --arg channel "$DAK_CHANNEL" --arg version "$DAK_VERSION" --arg name "$1" --arg distribution "$2" \
       --slurpfile metadata "${3#@}" '{channel: $channel, name: $name, distribution: $distribution, version: $version, metadata: $metadata[0]}' > "$body_file"
   else
-    printf '%s' "$3" | jq --arg channel "$OPENCODE_CHANNEL" --arg version "$OPENCODE_VERSION" --arg name "$1" --arg distribution "$2" \
+    printf '%s' "$3" | jq --arg channel "$DAK_CHANNEL" --arg version "$DAK_VERSION" --arg name "$1" --arg distribution "$2" \
       '{channel: $channel, name: $name, distribution: $distribution, version: $version, metadata: .}' > "$body_file"
   fi
   jq . "$body_file"

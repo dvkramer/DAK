@@ -15,7 +15,7 @@ pub const DLL: &str = "opencode-desktop.dll";
 pub const PUBLISHER: &str = "OpenCode";
 pub const HOMEPAGE: &str = "https://opencode.ai";
 /// The official scheme and channel app IDs from `packages/desktop/electron-builder.config.ts`.
-pub const OPENCODE_SCHEME: &str = "opencode";
+pub const DAK_SCHEME: &str = "opencode";
 pub const STABLE_ID: &str = "ai.opencode.desktop";
 pub const DEV_ID: &str = "ai.opencode.desktop.dev";
 pub const LOCAL_ID: &str = "ai.opencode.desktop.local";
@@ -64,7 +64,7 @@ fn default_linux_id(channel: Option<&str>) -> &'static str {
 
 fn default_scheme(channel: Option<&str>) -> &'static str {
     match channel {
-        Some("stable" | "dev") => OPENCODE_SCHEME,
+        Some("stable" | "dev") => DAK_SCHEME,
         Some("beta") => "opencode-rune-beta",
         _ => "opencode-local",
     }
@@ -161,7 +161,7 @@ impl Product {
     /// Converts this OpenCode channel identity into a generic `rune_update::win_install::ProductSpec`.
     #[cfg(feature = "runtime")]
     pub fn to_spec(&self) -> ProductSpec {
-        let build_channel = option_env!("OPENCODE_RUNE_BUILD_CHANNEL")
+        let build_channel = option_env!("DAK_RUNE_BUILD_CHANNEL")
             .filter(|s| !s.is_empty())
             .unwrap_or("local");
         let feed_channel = if build_channel == "stable" {

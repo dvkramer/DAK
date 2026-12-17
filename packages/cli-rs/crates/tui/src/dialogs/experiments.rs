@@ -76,9 +76,9 @@ fn toggle(tui: &Tui, saving: &Rc<Cell<bool>>, id: &'static str) {
     if saving.get() {
         return;
     }
-    // No setting overrides `OPENCODE_FLAGS`, so a write would change nothing the entry shows.
+    // No setting overrides `DAK_FLAGS`, so a write would change nothing the entry shows.
     if experiment.flag.is_some_and(|flag| flag_state(tui, flag).1 == Source::Env) {
-        let message = format!("OPENCODE_FLAGS sets {}, so this setting cannot change it", experiment.title);
+        let message = format!("DAK_FLAGS sets {}, so this setting cannot change it", experiment.title);
         tui.toasts.show(ToastOptions::new(Variant::Warning, message));
         return;
     }

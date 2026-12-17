@@ -26,7 +26,7 @@ Schema, `crates/plugin-abi/schema/v2.json`. A *carrier* runs a plugin against it
   into contract trees. [`F16-v2-compat-layer.md`](../parity/deviations/F16-v2-compat-layer.md) lists what does not
   map.
 - **The JS host and script plugins are cargo features**, `ts` and `script` (of `opencode-cli`, `opencode-tui` and
-  `opencode-plugin`), both on by default. `OPENCODE_PLUGIN_JS=0` and `OPENCODE_PLUGIN_SCRIPT=0` turn them off at
+  `opencode-plugin`), both on by default. `DAK_PLUGIN_JS=0` and `DAK_PLUGIN_SCRIPT=0` turn them off at
   run time. `--no-plugins` loads no external plugin at all for one run ([Failures](#failures)). A
   plugin whose carrier is missing or off is listed as skipped.
 - **Native plugin libraries do not load.** A `plugin.so` (`plugin.dylib`, `plugin.dll`) or a configured library is
@@ -308,7 +308,7 @@ which a test holds to the VM's globals).
 | Command | What it does |
 | --- | --- |
 | `opencode-native plugin types [dir]` | Prints `opencode-plugin.d.ts`, or writes both `.d.ts` files into `dir` |
-| `opencode-native plugin check <dir>` | Validates manifest/sources, runs `tsc` (`PATH` or `OPENCODE_TSC`), and compiles the plugin |
+| `opencode-native plugin check <dir>` | Validates manifest/sources, runs `tsc` (`PATH` or `DAK_TSC`), and compiles the plugin |
 | `bun run check:plugin-types` | In-repo: type-checks every script plugin and verifies `script/script-expect/*.ts` refusals |
 
 `plugin check` runs `tsc` with these options (use the same in a plugin's `tsconfig.json` for editor checks):
@@ -483,7 +483,7 @@ On every carrier, a tree may make the host build at most 20,000 nodes and 3,000 
 of content a plugin (`crates/plugin/src/limits.rs`); the node past a limit shows a placeholder, and the rest draws. Storage is 128 keys a
 plugin and 256 KiB a value. At most 1,024 effects run in one frame for all plugins (`FRAME_EFFECTS`).
 
-The time limits are `Limits` in `crates/plugin/src/contain/mod.rs`, and `OPENCODE_PLUGIN_LIMITS` overrides them, as
+The time limits are `Limits` in `crates/plugin/src/contain/mod.rs`, and `DAK_PLUGIN_LIMITS` overrides them, as
 in `frame=2ms,overrun=250ms`. A script plugin has nothing to take away: its language has no file
 system, network, process or `eval`, and `import` reaches only the plugin's own files and `opencode:plugin`. The host's
 functions reach the plugin only through `opencode:plugin`, which takes them before any of the plugin's modules runs.
@@ -491,7 +491,7 @@ functions reach the plugin only through `opencode:plugin`, which takes them befo
 ### What stops a script plugin
 
 The CPU slice (`command hello.greet: used over 100 ms of CPU: stopped by the script budget`, naming the registration
-that ran and moved by `OPENCODE_PLUGIN_LIMITS=overrun=…`), the 32 MiB live-value heap cap (`out of memory: an
+that ran and moved by `DAK_PLUGIN_LIMITS=overrun=…`), the 32 MiB live-value heap cap (`out of memory: an
 allocation went past its 32 MiB script heap cap`), and host-side crossing refusals (`the plugin's value is refused:
 …`) are uncatchable: `try` cannot swallow them, no effects apply after them, and the plugin fails.
 
@@ -518,7 +518,7 @@ allocation went past its 32 MiB script heap cap`), and host-side crossing refusa
 In the places the TypeScript client looks, in this order:
 
 1. Each subdirectory, or link to one, of the `plugins` directories: the global one (`~/.config/opencode/plugins`, or
-   `$OPENCODE_CONFIG_DIR/plugins`), then each `.opencode/plugins` from the project root (the nearest directory with
+   `$DAK_CONFIG_DIR/plugins`), then each `.opencode/plugins` from the project root (the nearest directory with
    `.git` or `.hg`) down to the working directory.
 2. The TUI parts of the server's active plugins (`GET /api/plugin` with `features.tui`). One whose package or path
    does not resolve is left out.
@@ -548,7 +548,7 @@ it in its place until it is unloaded. A toggle in `/plugins` lasts until the TUI
 
 The JS host is one Bun process for all TypeScript plugins, started when the first one needs it. Bun is the first of:
 
-1. `OPENCODE_BUN`, an absolute path;
+1. `DAK_BUN`, an absolute path;
 2. the `opencode` binary of a local server (a background service or standalone server, not `--server`), run as the
    Bun it embeds (`BUN_BE_BUN=1`), when that Bun is 1.4.0 or newer. The client finds that binary from the server's
    process on Linux and Windows;
@@ -563,7 +563,7 @@ says why.
 Bun runs in a private directory with `--no-env-file`, `--no-install`, its own `bunfig.toml`, and an allowlisted
 environment, so nothing of the project loads as it starts and nothing is installed. A plugin that imports a package
 its directory does not hold fails to load. The log has each failure with the stack the plugin threw, and its
-`console` output as `js host: …` lines. `OPENCODE_JS_HOST_TRACE=<file>` appends every frame the JS host reads and
+`console` output as `js host: …` lines. `DAK_JS_HOST_TRACE=<file>` appends every frame the JS host reads and
 writes. [The JS host](plugin-abi.md#the-js-host) has the protocol.
 
 ### Approval of a project's plugins
@@ -591,7 +591,7 @@ The global directory and `cli.json` need no approval, because a project cannot w
 ### Reload
 
 The TUI watches the `plugins` directories, each plugin directory and the directory of each configured path, and
-loads a new build 100 ms after the last change (`OPENCODE_FILEWATCHER_DISABLE` turns this off). The new build starts
+loads a new build 100 ms after the last change (`DAK_FILEWATCHER_DISABLE` turns this off). The new build starts
 before the running one stops. If it fails to load or set up, the running version stays and `/plugins` says
 `… (previous version still active)`. A plugin keeps its place among the claims across a reload and a toggle.
 
@@ -615,5 +615,5 @@ the thread's CPU clock, so a fault in it is a panic, which fails the plugin as a
 
 If a plugin keeps the client from starting, `opencode-native --no-plugins` starts the TUI with no external plugin
 for that run: no script, TypeScript or local plugin, and the built-ins as always. It is not in the TypeScript CLI
-([`D01-no-plugins.md`](../parity/deviations/D01-no-plugins.md)). `OPENCODE_PLUGIN_SCRIPT=0` and
-`OPENCODE_PLUGIN_JS=0` turn off one carrier for as long as they are set.
+([`D01-no-plugins.md`](../parity/deviations/D01-no-plugins.md)). `DAK_PLUGIN_SCRIPT=0` and
+`DAK_PLUGIN_JS=0` turn off one carrier for as long as they are set.

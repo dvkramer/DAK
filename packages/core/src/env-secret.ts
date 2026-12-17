@@ -43,10 +43,10 @@ const RESERVED_NAMES = new Set([
   "DYLD_LIBRARY_PATH",
   "NODE_OPTIONS",
   "BUN_OPTIONS",
-  "OPENCODE_SESSION_ID",
-  "OPENCODE_PASSWORD",
-  "OPENCODE_FLAGS",
-  "OPENCODE_CONFIG",
+  "DAK_SESSION_ID",
+  "DAK_PASSWORD",
+  "DAK_FLAGS",
+  "DAK_CONFIG",
 ])
 
 export class InvalidError extends Schema.TaggedError<InvalidError>()("EnvSecret.InvalidError", {

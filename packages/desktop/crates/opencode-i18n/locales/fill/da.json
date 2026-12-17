@@ -959,7 +959,7 @@
   "rune.settings.server.disabled.description": "Tilføj en fjernserver, eller aktivér den lokale server for at administrere serverindstillinger.",
   "rune.settings.server.disabled.title": "Lokal server er deaktiveret",
   "rune.settings.servers.disabled": "Deaktiveret",
-  "rune.settings.servers.localForcedDisabled": "Deaktiveret for denne session af --no-local-server eller OPENCODE_NO_LOCAL_SERVER",
+  "rune.settings.servers.localForcedDisabled": "Deaktiveret for denne session af --no-local-server eller DAK_NO_LOCAL_SERVER",
   "rune.settings.shortcuts.leader.clear": "Ryd",
   "rune.settings.shortcuts.leader.description": "Send genveje direkte til terminalen. Tryk først på ledertasten for at køre en OpenCode-genvej, eller tryk to gange på den for at sende den til terminalen.",
   "rune.settings.shortcuts.leader.off": "Fra",

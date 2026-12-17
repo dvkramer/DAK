@@ -959,7 +959,7 @@
   "rune.settings.server.disabled.description": "Lisää etäpalvelin tai ota paikallinen palvelin käyttöön, jotta voit hallita palvelinasetuksia.",
   "rune.settings.server.disabled.title": "Paikallinen palvelin ei ole käytössä",
   "rune.settings.servers.disabled": "Ei käytössä",
-  "rune.settings.servers.localForcedDisabled": "Ei käytössä tässä istunnossa valitsimen --no-local-server tai ympäristömuuttujan OPENCODE_NO_LOCAL_SERVER vuoksi",
+  "rune.settings.servers.localForcedDisabled": "Ei käytössä tässä istunnossa valitsimen --no-local-server tai ympäristömuuttujan DAK_NO_LOCAL_SERVER vuoksi",
   "rune.settings.shortcuts.leader.clear": "Tyhjennä",
   "rune.settings.shortcuts.leader.description": "Välitä pikanäppäimet suoraan päätteeseen. Käytä OpenCoden pikanäppäintä painamalla ensin etunäppäintä. Lähetä etunäppäin päätteeseen painamalla sitä kahdesti.",
   "rune.settings.shortcuts.leader.off": "Pois käytöstä",

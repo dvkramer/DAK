@@ -401,7 +401,7 @@ impl TabPasskeyGate {
             return Vec::new();
         }
         let method = if cfg!(debug_assertions)
-            && std::env::var_os("OPENCODE_BROWSER_FAULT_WEBAUTHN_ENABLE").as_deref() == Some(std::ffi::OsStr::new("1"))
+            && std::env::var_os("DAK_BROWSER_FAULT_WEBAUTHN_ENABLE").as_deref() == Some(std::ffi::OsStr::new("1"))
         {
             "WebAuthn.enableFault"
         } else {

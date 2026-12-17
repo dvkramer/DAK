@@ -344,7 +344,7 @@ wrap_app! {
             // macOS uses real Keychain encryption under `"OpenCode Browser Safe Storage"` (CEF PR #4247)
             // on valid Developer ID builds from Anomaly's team whose keychain is unlocked
             // (`mac_app::decide_cookie_key`), while keeping `--use-mock-keychain` for every other
-            // signature, `OPENCODE_BROWSER_MOCK_KEYCHAIN=1` runs and a locked or missing keychain,
+            // signature, `DAK_BROWSER_MOCK_KEYCHAIN=1` runs and a locked or missing keychain,
             // so no run ever prompts; `Profile::open` keeps mock-key runs out of a Keychain profile.
             // Linux stays on `--password-store=basic` because Secret Service / KWallet can prompt
             // or stall when a keyring is locked or absent on desktop/headless Linux.

@@ -664,7 +664,7 @@ No frame waits for the JS host.
 
 The script carrier (`crates/plugin/src/script`) runs each activation in its own psychoscript VM on the UI thread
 ([Script plugins](plugins.md#script-plugins)). Cargo feature `script` (on by default) gates it and
-`OPENCODE_PLUGIN_SCRIPT=0` disables it at run time; `source.rs`, `bindings.rs` and `client.rs` hold manifests,
+`DAK_PLUGIN_SCRIPT=0` disables it at run time; `source.rs`, `bindings.rs` and `client.rs` hold manifests,
 read/effect tables and the typed client.
 
 - **One run per activation (`vm.rs`).** Because psychoscript has no host-to-JS call, the entry module runs `setup`

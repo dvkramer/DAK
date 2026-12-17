@@ -256,7 +256,7 @@ pub fn manager() -> Result<ExtensionManager, String> {
 pub fn platform_dirs() -> PlatformDirs {
     #[allow(clippy::disallowed_methods)]
     let env_path = |key: &str| std::env::var_os(key).filter(|v| !v.is_empty()).map(PathBuf::from);
-    if let Some(root) = env_path("OPENCODE_BROWSER_IMPORT_ROOT") {
+    if let Some(root) = env_path("DAK_BROWSER_IMPORT_ROOT") {
         return PlatformDirs {
             home: Some(root.clone()),
             local_app_data: Some(root.clone()),

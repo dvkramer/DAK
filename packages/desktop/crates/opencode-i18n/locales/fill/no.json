@@ -959,7 +959,7 @@
   "rune.settings.server.disabled.description": "Legg til en ekstern server eller aktiver den lokale serveren for å administrere serverinnstillingene.",
   "rune.settings.server.disabled.title": "Lokal server er deaktivert",
   "rune.settings.servers.disabled": "Deaktivert",
-  "rune.settings.servers.localForcedDisabled": "Deaktivert for denne sesjonen av --no-local-server eller OPENCODE_NO_LOCAL_SERVER",
+  "rune.settings.servers.localForcedDisabled": "Deaktivert for denne sesjonen av --no-local-server eller DAK_NO_LOCAL_SERVER",
   "rune.settings.shortcuts.leader.clear": "Fjern",
   "rune.settings.shortcuts.leader.description": "Send tastatursnarveier direkte til terminalen. Trykk på prefikstasten først for å bruke en OpenCode-snarvei, eller trykk to ganger for å sende selve tasten til terminalen.",
   "rune.settings.shortcuts.leader.off": "Av",

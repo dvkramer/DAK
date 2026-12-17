@@ -216,7 +216,7 @@ fn build_meta(app: &App, slot: &WindowPerf) -> ExportMeta {
         running_plugin_count,
         server_count,
         app_commit: crate::updater::build_commit(),
-        rune_commit: option_env!("OPENCODE_RUNE_PIN_COMMIT").filter(|s| !s.is_empty()),
+        rune_commit: option_env!("DAK_RUNE_PIN_COMMIT").filter(|s| !s.is_empty()),
         window_focused: Some(app.window.focused),
         ..ExportMeta::default()
     }

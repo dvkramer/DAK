@@ -21,7 +21,7 @@ impl crate::BrowserHost {
         Ok(self.send_request(|request_id| HostMsg::DropFiles { tab_id, request_id, x, y, files }))
     }
 
-    /// The engine's profile folder holding `opencode-page-uploads/` (`OPENCODE_BROWSER_PROFILE`,
+    /// The engine's profile folder holding `opencode-page-uploads/` (`DAK_BROWSER_PROFILE`,
     /// else the configured profile, else this app's `browser-profile-<tag>`).
     pub fn uploads_profile_dir(&self) -> Option<PathBuf> {
         #[cfg(feature = "engine")]

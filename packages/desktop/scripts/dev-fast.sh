@@ -2,13 +2,13 @@
 # Fast edit-compile-run loop for OpenCode (Rune) on macOS/Linux.
 # Uses the `dev-fast` profile (`debug = 0` on workspace crates, 64 codegen units, `rune` at `-O2`),
 # skips optional stories and the office feature crate via `--no-default-features --features knobs`,
-# externalizes non-English locales via `OPENCODE_RUNE_BUNDLE_I18N=1` (~8 MiB less `.rodata` per
+# externalizes non-English locales via `DAK_RUNE_BUNDLE_I18N=1` (~8 MiB less `.rodata` per
 # relink while keeping all 63 locales available at runtime), and enables plugin hot reload.
 #
 # Usage:
 #   scripts/dev-fast.sh [app args...]
-#   OPENCODE_DEV_OFFICE=1 scripts/dev-fast.sh [app args...]
-#   OPENCODE_DEV_SCCACHE=1 scripts/dev-fast.sh [app args...]
+#   DAK_DEV_OFFICE=1 scripts/dev-fast.sh [app args...]
+#   DAK_DEV_SCCACHE=1 scripts/dev-fast.sh [app args...]
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd -P)"
@@ -16,16 +16,16 @@ cd "$ROOT"
 
 # Keep English embedded and load the other locales on demand from `target/dev-fast/i18n/`
 # without enabling `apps/desktop`'s macOS font-bundle `cfg(bundle_assets)`.
-export OPENCODE_RUNE_BUNDLE_I18N="${OPENCODE_RUNE_BUNDLE_I18N:-1}"
+export DAK_RUNE_BUNDLE_I18N="${DAK_RUNE_BUNDLE_I18N:-1}"
 
 FEATURES="knobs"
-if [ "${OPENCODE_DEV_OFFICE:-0}" = "1" ]; then
+if [ "${DAK_DEV_OFFICE:-0}" = "1" ]; then
   FEATURES="knobs,office"
 fi
 
 CARGO_ARGS=(run --profile dev-fast -p opencode-desktop --no-default-features --features "$FEATURES")
 
-if [ "${OPENCODE_DEV_SCCACHE:-0}" = "1" ]; then
+if [ "${DAK_DEV_SCCACHE:-0}" = "1" ]; then
   CARGO_HOME_DIR="${CARGO_HOME:-$HOME/.cargo}"
   CARGO_CFG=""
   if [ -f "$CARGO_HOME_DIR/config" ]; then
@@ -111,7 +111,7 @@ if has_vb: print("VERBATIM\t" + vb)
   fi
 
   if [ "$CFG_UNPARSEABLE" = "1" ]; then
-    echo "dev-fast: user Cargo config cannot be safely merged (unsupported/forced [env] entry or missing bun/python3 >= 3.11); skipping OPENCODE_DEV_SCCACHE injection to preserve settings." >&2
+    echo "dev-fast: user Cargo config cannot be safely merged (unsupported/forced [env] entry or missing bun/python3 >= 3.11); skipping DAK_DEV_SCCACHE injection to preserve settings." >&2
   elif [ "$EXPLICIT_EMPTY_BASEDIRS" = "1" ]; then
     echo "dev-fast: SCCACHE_BASEDIRS is explicitly empty; skipping basedir and --remap-path-prefix injection." >&2
   else

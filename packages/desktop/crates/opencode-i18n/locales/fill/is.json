@@ -958,7 +958,7 @@
   "rune.settings.server.disabled.description": "Bættu við fjartengdum netþjóni eða virkjaðu staðbundna netþjóninn til að breyta netþjónsstillingum.",
   "rune.settings.server.disabled.title": "Staðbundinn netþjónn er óvirkur",
   "rune.settings.servers.disabled": "Óvirkt",
-  "rune.settings.servers.localForcedDisabled": "Óvirkt í þessari setu vegna --no-local-server eða OPENCODE_NO_LOCAL_SERVER",
+  "rune.settings.servers.localForcedDisabled": "Óvirkt í þessari setu vegna --no-local-server eða DAK_NO_LOCAL_SERVER",
   "rune.settings.shortcuts.leader.clear": "Hreinsa",
   "rune.settings.shortcuts.leader.description": "Sendir flýtivísa beint í skjáherminn. Ýttu fyrst á forskeytislykilinn til að nota flýtivísi í OpenCode. Ýttu tvisvar á hann til að senda lykilinn sjálfan í skjáherminn.",
   "rune.settings.shortcuts.leader.off": "Slökkt",

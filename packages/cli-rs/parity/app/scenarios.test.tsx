@@ -56,8 +56,8 @@ async function record(name: string, file: string) {
   await using zed = scenario.zed ? await zedDatabase(scenario.zed.sql) : undefined
   const env = {
     ...scenario.env,
-    ...(ide ? { OPENCODE_EDITOR_SSE_PORT: String(ide.port) } : {}),
-    ...(zed ? { ZED_TERM: "true", OPENCODE_ZED_DB: zed.db, HOME: zed.home } : {}),
+    ...(ide ? { DAK_EDITOR_SSE_PORT: String(ide.port) } : {}),
+    ...(zed ? { ZED_TERM: "true", DAK_ZED_DB: zed.db, HOME: zed.home } : {}),
   }
   const saved = Object.fromEntries(Object.keys(env).map((key) => [key, process.env[key]]))
   Object.assign(process.env, env)

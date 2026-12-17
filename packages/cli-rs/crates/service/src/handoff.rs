@@ -1,5 +1,5 @@
 //! Before restart, persistent terminals are published in `<registration>.pty-handoff` for adoption with
-//! `OPENCODE_PTY_HANDOFF`. A failed handoff does not prevent shutdown.
+//! `DAK_PTY_HANDOFF`. A failed handoff does not prevent shutdown.
 
 use opencode_api::transport::Transport;
 use opencode_local::registration::Registration;
@@ -63,7 +63,7 @@ pub async fn prepare(transport: Arc<dyn Transport>, file: &Path, info: &Registra
     }
 }
 
-/// `OPENCODE_PTY_HANDOFF` for a new service: the published handoff when it is current and belongs
+/// `DAK_PTY_HANDOFF` for a new service: the published handoff when it is current and belongs
 /// to the registered service (or none is registered), else unset.
 pub fn environment(file: &Path) -> (String, Option<String>) {
     let current: Option<Value> = std::fs::read_to_string(file).ok().and_then(|text| serde_json::from_str(&text).ok());
@@ -73,7 +73,7 @@ pub fn environment(file: &Path) -> (String, Option<String>) {
         .map(|record| record.handoff)
         .filter(|handoff| !handoff.is_null())
         .map(|handoff| handoff.to_string());
-    ("OPENCODE_PTY_HANDOFF".to_owned(), handoff)
+    ("DAK_PTY_HANDOFF".to_owned(), handoff)
 }
 
 /// Clears a sidecar that belongs to another service than `info`, once `info` is in use.
@@ -204,7 +204,7 @@ mod tests {
         assert!(server.requests()[0].1.is_some(), "Basic auth sent");
         // The old service is still registered: the handoff is for its successor.
         let (name, value) = environment(&file);
-        assert_eq!(name, "OPENCODE_PTY_HANDOFF");
+        assert_eq!(name, "DAK_PTY_HANDOFF");
         let value: Value = serde_json::from_str(&value.unwrap()).unwrap();
         assert_eq!(value["ticket"], "t");
         assert_eq!(value["instanceID"], "i");

@@ -959,7 +959,7 @@
   "rune.settings.server.disabled.description": "सर्भर सेटिङहरू व्यवस्थापन गर्न रिमोट सर्भर थप्नुहोस् वा स्थानीय सर्भर सक्षम गर्नुहोस्।",
   "rune.settings.server.disabled.title": "स्थानीय सर्भर असक्षम छ",
   "rune.settings.servers.disabled": "असक्षम",
-  "rune.settings.servers.localForcedDisabled": "--no-local-server वा OPENCODE_NO_LOCAL_SERVER द्वारा यो सत्रका लागि असक्षम गरिएको छ",
+  "rune.settings.servers.localForcedDisabled": "--no-local-server वा DAK_NO_LOCAL_SERVER द्वारा यो सत्रका लागि असक्षम गरिएको छ",
   "rune.settings.shortcuts.leader.clear": "खाली गर्नुहोस्",
   "rune.settings.shortcuts.leader.description": "सर्टकटहरू सिधै टर्मिनलमा पठाउनुहोस्। OpenCode सर्टकट चलाउन पहिले लिडर कुञ्जी थिच्नुहोस्, वा टर्मिनलमा पठाउन यसलाई दुई पटक थिच्नुहोस्।",
   "rune.settings.shortcuts.leader.off": "बन्द",

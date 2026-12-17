@@ -5,5 +5,5 @@ import { defineCli } from "../../cli/run"
 
 export default defineCli({
   args: ["debug", "paths"],
-  env: { OPENCODE_DISABLE_CHANNEL_DB: "1" },
+  env: { DAK_DISABLE_CHANNEL_DB: "1" },
 })

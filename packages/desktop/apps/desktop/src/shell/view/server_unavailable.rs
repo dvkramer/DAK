@@ -151,7 +151,7 @@ enum Recovery {
     ReconnectLocal,
     /// Wake reconnects and nudge health directly for `server`.
     Reconnect(ServerKey),
-    /// An explicit `--server` / `OPENCODE_SERVER_URL` or unlisted server not in `servers.json`: nudge health and open Settings › Servers so the user can inspect or add it.
+    /// An explicit `--server` / `DAK_SERVER_URL` or unlisted server not in `servers.json`: nudge health and open Settings › Servers so the user can inspect or add it.
     OpenServerSettings(ServerKey),
 }
 

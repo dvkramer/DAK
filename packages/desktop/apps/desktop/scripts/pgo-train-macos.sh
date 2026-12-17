@@ -1,28 +1,28 @@
 #!/usr/bin/env bash
 # Trains a macOS profile (`apps/desktop/pgo/<triple>-<profile>.{profdata,txt}`) and optionally
 # the link order (`apps/desktop/pgo/startup-order.txt`) on a Mac, from an instrumented training
-# `.app` built with the matching target and Cargo profile (`OPENCODE_RUNE_PROFILE`, e.g.
+# `.app` built with the matching target and Cargo profile (`DAK_RUNE_PROFILE`, e.g.
 # `release-thin` or `release`). No build on the Mac; about four minutes.
 #
-#   OPENCODE_RUNE_PROFILE=release-thin apps/desktop/scripts/pgo-train-macos.sh <the training .app> [<server URL>]
+#   DAK_RUNE_PROFILE=release-thin apps/desktop/scripts/pgo-train-macos.sh <the training .app> [<server URL>]
 #
-# The app is built with `OPENCODE_RUNE_PGO_TRAIN=1` (or the PR artifact of a draft pull request
+# The app is built with `DAK_RUNE_PGO_TRAIN=1` (or the PR artifact of a draft pull request
 # from a branch with "order-train" in its name, plus "thin-build" for `release-thin`), unzipped.
 # Run this from a checkout of that commit: the fixture and the input scripts are read from this
 # tree, and the stamp names its commit. Never install that build.
 #
 # Environment:
-#   OPENCODE_RUNE_PROFILE             Cargo profile of the training app (default: "release"; set
+#   DAK_RUNE_PROFILE             Cargo profile of the training app (default: "release"; set
 #                                     "release-thin" to train the dev channel's thin-LTO build)
-#   OPENCODE_RUNE_TARGET              optional target triple (default: detected from the exe via lipo)
-#   OPENCODE_RUNE_PGO_OUT             optional output stem (without .profdata) to stage a candidate
+#   DAK_RUNE_TARGET              optional target triple (default: detected from the exe via lipo)
+#   DAK_RUNE_PGO_OUT             optional output stem (without .profdata) to stage a candidate
 #                                     profile outside apps/desktop/pgo/ for A/B comparison
-#   OPENCODE_RUNE_UPDATE_ORDER        1 updates apps/desktop/pgo/startup-order.txt (default: 1 when
-#                                     writing into apps/desktop/pgo/, 0 when OPENCODE_RUNE_PGO_OUT is set)
-#   OPENCODE_RUNE_PGO_COVERAGE_REPORT optional JSON path for scripts/pgo-rekey.mjs coverage diagnostics
-#   OPENCODE_RUNE_TRAIN_LAUNCH        optional launcher replacing `open`:
+#   DAK_RUNE_UPDATE_ORDER        1 updates apps/desktop/pgo/startup-order.txt (default: 1 when
+#                                     writing into apps/desktop/pgo/, 0 when DAK_RUNE_PGO_OUT is set)
+#   DAK_RUNE_PGO_COVERAGE_REPORT optional JSON path for scripts/pgo-rekey.mjs coverage diagnostics
+#   DAK_RUNE_TRAIN_LAUNCH        optional launcher replacing `open`:
 #                                       <command> <app> <K=V> ... -- <app arguments>
-#   OPENCODE_RUNE_TRAIN_RAW           keeps the raw .profraw files in this folder (default: temp dir)
+#   DAK_RUNE_TRAIN_RAW           keeps the raw .profraw files in this folder (default: temp dir)
 #   LLVM_PROFDATA                     explicit llvm-profdata path (must match rustc's LLVM; Xcode's cannot read raw profiles)
 #
 # What it runs, each part a process of its own in a scratch root (your own profile, settings and
@@ -35,7 +35,7 @@
 #                  select all, delete, the model picker opened and filtered, the pointer over the
 #                  sidebar. Nothing is sent.
 #     With a server URL these open an OpenCode server's sessions (--server; its password in
-#     OPENCODE_SERVER_PASSWORD); without one, the fixture's session scene.
+#     DAK_SERVER_PASSWORD); without one, the fixture's session scene.
 #   headless (14 processes, no window), on the fixture, in English and German: Home, a session
 #     typed in (undo-redo.json) and scrolled (scroll.json), the demo (an agent turn streams),
 #     the queue, Settings, tab badges.
@@ -51,15 +51,15 @@ EXE="$APP/Contents/MacOS/$EXE_NAME"
 cd "$ROOT"
 [ -x "$EXE" ] || { echo "no exe at $EXE" >&2; exit 1; }
 
-PROFILE=${OPENCODE_RUNE_PROFILE:-release}
-if [ -n "${OPENCODE_RUNE_TARGET:-}" ]; then
-  target_triple=$OPENCODE_RUNE_TARGET
+PROFILE=${DAK_RUNE_PROFILE:-release}
+if [ -n "${DAK_RUNE_TARGET:-}" ]; then
+  target_triple=$DAK_RUNE_TARGET
 elif command -v lipo >/dev/null 2>&1; then
   exe_arch=$(lipo -archs "$EXE")
   case "$exe_arch" in
     arm64) target_triple=aarch64-apple-darwin ;;
     x86_64) target_triple=x86_64-apple-darwin ;;
-    *) echo "unsupported arch '$exe_arch' in $EXE (set OPENCODE_RUNE_TARGET)" >&2; exit 1 ;;
+    *) echo "unsupported arch '$exe_arch' in $EXE (set DAK_RUNE_TARGET)" >&2; exit 1 ;;
   esac
 else
   target_triple=$(rustc -vV | sed -n 's/^host: //p')
@@ -71,7 +71,7 @@ codesign --verify --deep --strict "$APP" || { echo "$APP does not pass codesign 
 
 work=$(mktemp -d -t pgo-train)
 trap 'rm -rf "$work"' EXIT
-raw=${OPENCODE_RUNE_TRAIN_RAW:-$work/raw}
+raw=${DAK_RUNE_TRAIN_RAW:-$work/raw}
 rm -rf "$raw"
 mkdir -p "$raw"
 scripts=$ROOT/apps/desktop/scripts
@@ -80,11 +80,11 @@ scripts=$ROOT/apps/desktop/scripts
 sealed() {
   local r=$1
   mkdir -p "$r/home" "$r/tmp" "$r/xdg/config/opencode" "$r/xdg/state" "$r/xdg/data" "$r/xdg/cache"
-  SEAL=(RUNE_DIRS_ROOT="$r" OPENCODE_RUNE_HOME="$r" HOME="$r/home" TMPDIR="$r/tmp" XDG_CONFIG_HOME="$r/xdg/config"
+  SEAL=(RUNE_DIRS_ROOT="$r" DAK_RUNE_HOME="$r" HOME="$r/home" TMPDIR="$r/tmp" XDG_CONFIG_HOME="$r/xdg/config"
     XDG_STATE_HOME="$r/xdg/state" XDG_DATA_HOME="$r/xdg/data" XDG_CACHE_HOME="$r/xdg/cache"
-    OPENCODE_CONFIG_DIR="$r/xdg/config/opencode" OPENCODE_RUNE_OTEL=0 OPENCODE_BROWSER_MOCK_KEYCHAIN=1
-    OPENCODE_RUNE_HOLD_UPDATER_DORMANT=1 PATH=/usr/bin:/bin:/usr/sbin:/sbin)
-  [ -z "${OPENCODE_SERVER_PASSWORD:-}" ] || SEAL+=(OPENCODE_SERVER_PASSWORD="$OPENCODE_SERVER_PASSWORD")
+    DAK_CONFIG_DIR="$r/xdg/config/opencode" DAK_RUNE_OTEL=0 DAK_BROWSER_MOCK_KEYCHAIN=1
+    DAK_RUNE_HOLD_UPDATER_DORMANT=1 PATH=/usr/bin:/bin:/usr/sbin:/sbin)
+  [ -z "${DAK_SERVER_PASSWORD:-}" ] || SEAL+=(DAK_SERVER_PASSWORD="$DAK_SERVER_PASSWORD")
 }
 
 # window <name> <ms until the app quits by itself> [app arguments]: one windowed part.
@@ -100,8 +100,8 @@ window() {
   else
     args=(--fixture "$ROOT/apps/desktop/assets/fixture.json" --scene session "${args[@]}")
   fi
-  if [ -n "${OPENCODE_RUNE_TRAIN_LAUNCH:-}" ]; then
-    $OPENCODE_RUNE_TRAIN_LAUNCH "$APP" "${env[@]}" -- "${args[@]}"
+  if [ -n "${DAK_RUNE_TRAIN_LAUNCH:-}" ]; then
+    $DAK_RUNE_TRAIN_LAUNCH "$APP" "${env[@]}" -- "${args[@]}"
   else
     local flags=()
     for e in "${env[@]}"; do flags+=(--env "$e"); done
@@ -153,12 +153,12 @@ done
 
 where="on the fixture"
 [ -z "$SERVER" ] || where="against a server"
-if [ -n "${OPENCODE_RUNE_PGO_OUT:-}" ]; then
-  out="${OPENCODE_RUNE_PGO_OUT%.profdata}"
-  update_order=${OPENCODE_RUNE_UPDATE_ORDER:-0}
+if [ -n "${DAK_RUNE_PGO_OUT:-}" ]; then
+  out="${DAK_RUNE_PGO_OUT%.profdata}"
+  update_order=${DAK_RUNE_UPDATE_ORDER:-0}
 else
   out="$ROOT/apps/desktop/pgo/$target_triple-$PROFILE"
-  update_order=${OPENCODE_RUNE_UPDATE_ORDER:-1}
+  update_order=${DAK_RUNE_UPDATE_ORDER:-1}
 fi
 mkdir -p "$(dirname "$out")"
 
@@ -179,7 +179,7 @@ elif command -v node >/dev/null 2>&1; then
   js_bin=node
 fi
 if [ -n "$js_bin" ] && [ -f "$ROOT/scripts/pgo-rekey.mjs" ]; then
-  report_path=${OPENCODE_RUNE_PGO_COVERAGE_REPORT:-$work/coverage.json}
+  report_path=${DAK_RUNE_PGO_COVERAGE_REPORT:-$work/coverage.json}
   mkdir -p "$(dirname "$report_path")"
   if LLVM_PROFDATA="$profdata" "$js_bin" "$ROOT/scripts/pgo-rekey.mjs" \
       --counts "$out.profdata" --names "$EXE" --out "$work/verify-rekey.profdata" \
@@ -216,7 +216,7 @@ rune_rev=$(sed -n 's/^rune = .*rev = "\([0-9a-f]*\)".*/\1/p' "$ROOT/Cargo.toml" 
 cat "$out.txt" >&2
 
 # The link order, from the launches alone (skipped by default when staging a candidate via
-# OPENCODE_RUNE_PGO_OUT so thin-vs-thin A/B holds startup-order.txt constant).
+# DAK_RUNE_PGO_OUT so thin-vs-thin A/B holds startup-order.txt constant).
 if [ "$update_order" = 1 ]; then
-  OPENCODE_RUNE_TRAINED_AT=$(git -C "$ROOT" rev-parse HEAD) LLVM_PROFDATA=$profdata "$scripts/startup-order.sh" "$raw"/first-*.profraw "$raw"/again-*.profraw
+  DAK_RUNE_TRAINED_AT=$(git -C "$ROOT" rev-parse HEAD) LLVM_PROFDATA=$profdata "$scripts/startup-order.sh" "$raw"/first-*.profraw "$raw"/again-*.profraw
 fi

@@ -131,7 +131,7 @@ fn typecheck(root: &Path, entry: &Path) -> error::Result<()> {
     });
     std::fs::write(&config, serde_json::to_vec_pretty(&tsconfig)?)?;
 
-    let tsc = std::env::var_os("OPENCODE_TSC")
+    let tsc = std::env::var_os("DAK_TSC")
         .filter(|value| !value.is_empty())
         .map(PathBuf::from)
         .or_else(tsc_on_path)
@@ -140,7 +140,7 @@ fn typecheck(root: &Path, entry: &Path) -> error::Result<()> {
         std::process::Command::new(&tsc).current_dir(root).arg("-p").arg(&config).output().map_err(|error| {
             if error.kind() == ErrorKind::NotFound {
                 return error::Error::msg(format!(
-                    "could not run `{}`: install TypeScript (`tsc`) on PATH or set OPENCODE_TSC",
+                    "could not run `{}`: install TypeScript (`tsc`) on PATH or set DAK_TSC",
                     tsc.display()
                 ));
             }
@@ -240,7 +240,7 @@ fn add() -> error::Result<()> {
 }
 
 /// What `plugin add` says of the TUI package `added` when `opencode-native` will not load it: this build has no JS host
-/// (ts-feature), or `OPENCODE_PLUGIN_JS` turns it off. With the JS host on it says nothing more, as TS.
+/// (ts-feature), or `DAK_PLUGIN_JS` turns it off. With the JS host on it says nothing more, as TS.
 fn not_loaded(added: &str) -> Option<String> {
     #[cfg(not(feature = "ts"))]
     return Some(format!(
@@ -248,9 +248,9 @@ fn not_loaded(added: &str) -> Option<String> {
          without the ts feature). The TypeScript client (opencode) loads it as it is."
     ));
     #[cfg(feature = "ts")]
-    return opencode_plugin::pipe::turned_off(std::env::var_os("OPENCODE_PLUGIN_JS").as_deref()).then(|| {
+    return opencode_plugin::pipe::turned_off(std::env::var_os("DAK_PLUGIN_JS").as_deref()).then(|| {
         format!(
-            "opencode-native loads TUI plugin \"{added}\" on its JS host, which OPENCODE_PLUGIN_JS turns off: unset it \
+            "opencode-native loads TUI plugin \"{added}\" on its JS host, which DAK_PLUGIN_JS turns off: unset it \
              to load it. The TypeScript client (opencode) loads it as it is."
         )
     });

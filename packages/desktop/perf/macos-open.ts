@@ -6,23 +6,23 @@
 //     --primary metric.first_frame --metrics metric.input_ready,metric.content_live,metric.main,metric.resumed,metric.window
 //
 //   bun perf/macos-open.ts <.app> [small|first|cold] [child]
-//     small  a later launch: the profile this build made (two untimed launches, kept in OPENCODE_LAUNCH_SCRATCH)
+//     small  a later launch: the profile this build made (two untimed launches, kept in DAK_LAUNCH_SCRATCH)
 //     first  no profile: the first launch ever
 //     cold   small, from a copy of the bundle at a new path: Launch Services has never seen it and its code
 //            signature is checked again (the copy shares the original's blocks, so its pages may be in memory)
 //     child  the bundle's exe started as a child process instead of through `open`
 // A path with no spaces, or quote it for strobe's command line. The fixture server must already answer at
-// OPENCODE_LAUNCH_SERVER_SMALL (default http://127.0.0.1:5871): a run that left one behind would be refused.
-// OPENCODE_LAUNCH_PATH is the PATH the app gets (default /usr/bin:/bin:/usr/sbin:/sbin: no OpenCode CLI on it).
+// DAK_LAUNCH_SERVER_SMALL (default http://127.0.0.1:5871): a run that left one behind would be refused.
+// DAK_LAUNCH_PATH is the PATH the app gets (default /usr/bin:/bin:/usr/sbin:/sbin: no OpenCode CLI on it).
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs"
 import { homedir, tmpdir } from "node:os"
 import { join } from "node:path"
 
 const [bundleArg, profile = "small", how = "open"] = process.argv.slice(2)
 if (!bundleArg) throw new Error("usage: bun perf/macos-open.ts <.app> [small|first|cold] [child]")
-const SERVER = process.env.OPENCODE_LAUNCH_SERVER_SMALL ?? "http://127.0.0.1:5871"
-const SESSION = process.env.OPENCODE_LAUNCH_SESSION ?? "ses_e37949d95ffeScaleMain00000"
-const SCRATCH = process.env.OPENCODE_LAUNCH_SCRATCH ?? join(tmpdir(), "opencode-rune-launch-bench")
+const SERVER = process.env.DAK_LAUNCH_SERVER_SMALL ?? "http://127.0.0.1:5871"
+const SESSION = process.env.DAK_LAUNCH_SESSION ?? "ses_e37949d95ffeScaleMain00000"
+const SCRATCH = process.env.DAK_LAUNCH_SCRATCH ?? join(tmpdir(), "opencode-rune-launch-bench")
 mkdirSync(SCRATCH, { recursive: true })
 
 if (!(await fetch(`${SERVER}/api/info`, { signal: AbortSignal.timeout(1000) }).then((r) => r.ok).catch(() => false))) throw new Error(`no OpenCode server answers at ${SERVER}: start the fixture first (perf/README.md)`)
@@ -31,10 +31,10 @@ if (!(await fetch(`${SERVER}/api/info`, { signal: AbortSignal.timeout(1000) }).t
 function seal(root: string) {
   for (const d of ["home/Documents", "tmp", "xdg/config/opencode", "xdg/state", "xdg/data", "xdg/cache"]) mkdirSync(join(root, d), { recursive: true })
   return {
-    RUNE_DIRS_ROOT: root, OPENCODE_RUNE_HOME: root, HOME: join(root, "home"), OPENCODE_SERVER_PASSWORD: "parity-harness", OPENCODE_RUNE_OTEL: "0",
+    RUNE_DIRS_ROOT: root, DAK_RUNE_HOME: root, HOME: join(root, "home"), DAK_SERVER_PASSWORD: "parity-harness", DAK_RUNE_OTEL: "0",
     TMPDIR: join(root, "tmp"), XDG_CONFIG_HOME: join(root, "xdg", "config"), XDG_STATE_HOME: join(root, "xdg", "state"), XDG_DATA_HOME: join(root, "xdg", "data"), XDG_CACHE_HOME: join(root, "xdg", "cache"),
-    OPENCODE_BROWSER_MOCK_KEYCHAIN: "1", OPENCODE_CONFIG_DIR: join(root, "xdg", "config", "opencode"),
-    PATH: process.env.OPENCODE_LAUNCH_PATH ?? "/usr/bin:/bin:/usr/sbin:/sbin",
+    DAK_BROWSER_MOCK_KEYCHAIN: "1", DAK_CONFIG_DIR: join(root, "xdg", "config", "opencode"),
+    PATH: process.env.DAK_LAUNCH_PATH ?? "/usr/bin:/bin:/usr/sbin:/sbin",
     // Arms of one build: `RUNE_WINDOW_AFTER_LAUNCH=1 bun perf/macos-open.ts …` reaches the app.
     ...Object.fromEntries(Object.entries(process.env).filter(([k]) => k.startsWith("RUNE_WINDOW_") || k.startsWith("MOTION_STANDIN_"))),
   } as Record<string, string>

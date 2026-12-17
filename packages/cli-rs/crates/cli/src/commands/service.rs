@@ -79,7 +79,7 @@ impl Local {
 
     pub fn new(paths: Paths, env: Env) -> Self {
         let channel = Channels::from_vars(|name| match name {
-            "OPENCODE_CHANNEL" => env.channel.clone().map(Into::into),
+            "DAK_CHANNEL" => env.channel.clone().map(Into::into),
             _ => None,
         })
         .channel;

@@ -959,7 +959,7 @@
   "rune.settings.server.disabled.description": "ဆာဗာဆက်တင်များကို စီမံခန့်ခွဲရန် အဝေးဆာဗာတစ်ခု ထည့်သွင်းပါ သို့မဟုတ် စက်တွင်းဆာဗာကို ဖွင့်ပါ။",
   "rune.settings.server.disabled.title": "စက်တွင်းဆာဗာကို ပိတ်ထားသည်",
   "rune.settings.servers.disabled": "ပိတ်ထားသည်",
-  "rune.settings.servers.localForcedDisabled": "--no-local-server သို့မဟုတ် OPENCODE_NO_LOCAL_SERVER ကြောင့် ဤဆက်ရှင်အတွက် ပိတ်ထားသည်",
+  "rune.settings.servers.localForcedDisabled": "--no-local-server သို့မဟုတ် DAK_NO_LOCAL_SERVER ကြောင့် ဤဆက်ရှင်အတွက် ပိတ်ထားသည်",
   "rune.settings.shortcuts.leader.clear": "ရှင်းလင်းရန်",
   "rune.settings.shortcuts.leader.description": "ဖြတ်လမ်းများကို တာမီနယ်သို့ တိုက်ရိုက်ပို့ရန်။ OpenCode ဖြတ်လမ်းကို သုံးရန် ဦးဆောင်ခလုတ်ကို အရင်နှိပ်ပါ၊ သို့မဟုတ် တာမီနယ်သို့ ပို့ရန် နှစ်ကြိမ်နှိပ်ပါ။",
   "rune.settings.shortcuts.leader.off": "ပိတ်ထားသည်",

@@ -1,6 +1,6 @@
 # T14a: the Rust drive endpoint has no renderables
 
-TypeScript: the `OPENCODE_DRIVE` endpoint (`packages/simulation/src/frontend/server.ts`) offers every capability in
+TypeScript: the `DAK_DRIVE` endpoint (`packages/simulation/src/frontend/server.ts`) offers every capability in
 `Frontend.Capabilities`. Action results and `ui.state` list the renderables (`Frontend.State.elements`, with renderable
 numbers), `ui.snapshot`, `ui.focus` and `ui.click` work, and a recording holds the bytes the renderer wrote.
 

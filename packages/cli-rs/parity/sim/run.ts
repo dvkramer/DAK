@@ -27,7 +27,7 @@ const WAIT = 30_000
 const password = "sim-parity"
 const CLOCK = path.join(import.meta.dir, "clock.ts")
 // The instant at which a side's simulated clock starts, shared by its server and client through the side's real
-// start (`OPENCODE_DRIVE_SINCE`), so their message IDs sort on one timeline. A scenario's date must not depend on when
+// start (`DAK_DRIVE_SINCE`), so their message IDs sort on one timeline. A scenario's date must not depend on when
 // the run happens: the server derives its `core/date` instruction from it, and a run that crosses midnight would
 // change that instruction between the two sides' servers, which start seconds apart, so only one screen would show
 // the "Instructions updated" row (H.2/session-open, 20261127-234831). 06:00 UTC is at least six hours from local
@@ -79,7 +79,7 @@ stopAll()
 process.exit(failed ? 1 : 0)
 
 async function runScenario(name: string, scenario: SimScenario) {
-  const box = await sandbox({ OPENCODE_PASSWORD: password })
+  const box = await sandbox({ DAK_PASSWORD: password })
   const labels = sides[0] === sides[1] ? [sides[0], `${sides[1]}2`] : sides
   const results = []
   for (const [index, side] of sides.entries()) results.push(await runSide(box, side, labels[index], scenario))
@@ -196,8 +196,8 @@ async function runSide(box: Sandbox, side: Side, label: string, scenario: SimSce
   // The fixed clock every side's processes share: Rust reads the variables itself, and each TS process gets the
   // preload that reads them.
   const clock: Record<string, string> = {
-    OPENCODE_DRIVE_NOW: String(scenario.now ?? DEFAULT_NOW),
-    OPENCODE_DRIVE_SINCE: String(Date.now()),
+    DAK_DRIVE_NOW: String(scenario.now ?? DEFAULT_NOW),
+    DAK_DRIVE_SINCE: String(Date.now()),
   }
   const start = (side: Side, args: string[]) => {
     const cmd = command(side, args)
@@ -221,11 +221,11 @@ async function runSide(box: Sandbox, side: Side, label: string, scenario: SimSce
   try {
     const server = spawn(start("ts", ["serve", "--port", "0"]), box, log("server.stderr"), log("server.stdout"), {
       ...clock,
-      OPENCODE_SIMULATE: "1",
-      OPENCODE_DRIVE: "server",
+      DAK_SIMULATE: "1",
+      DAK_DRIVE: "server",
       DRIVE_REGISTRY_DIR: registry,
-      OPENCODE_DB: ":memory:",
-      OPENCODE_CONFIG_DIR: configDir,
+      DAK_DB: ":memory:",
+      DAK_CONFIG_DIR: configDir,
     })
     stopped.push(() => server.kill(9))
     const serverUrl = await waitFor(
@@ -280,9 +280,9 @@ async function runSide(box: Sandbox, side: Side, label: string, scenario: SimSce
       log("client.stdout"),
       {
         ...clock,
-        OPENCODE_DRIVE: side,
+        DAK_DRIVE: side,
         DRIVE_REGISTRY_DIR: registry,
-        OPENCODE_DRIVE_RENDERER: "headless",
+        DAK_DRIVE_RENDERER: "headless",
         TERM: "xterm-256color",
       },
     )

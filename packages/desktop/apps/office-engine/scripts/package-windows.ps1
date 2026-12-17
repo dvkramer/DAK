@@ -43,14 +43,14 @@ if (-not $ArchiveOnly) {
     Write-Host "Building opencode-office-engine $Version ($Triple)"
     $cargoArgs = @('build', '--release', '--locked', '--manifest-path', (Join-Path $Engine 'Cargo.toml'), '--target', $Triple, '--target-dir', $TargetDir)
     $oldFlags = $env:RUSTFLAGS
-    $oldVer = $env:OPENCODE_OFFICE_ENGINE_VERSION
+    $oldVer = $env:DAK_OFFICE_ENGINE_VERSION
     $env:RUSTFLAGS = '-C target-feature=+crt-static -C link-arg=/NODEFAULTLIB:libucrt.lib -C link-arg=/DEFAULTLIB:ucrt.lib'
-    $env:OPENCODE_OFFICE_ENGINE_VERSION = $Version
+    $env:DAK_OFFICE_ENGINE_VERSION = $Version
     try {
       if ($Cargo -like '*.ps1') { & pwsh -NoProfile $Cargo @cargoArgs } else { & $Cargo @cargoArgs }
     } finally {
       $env:RUSTFLAGS = $oldFlags
-      $env:OPENCODE_OFFICE_ENGINE_VERSION = $oldVer
+      $env:DAK_OFFICE_ENGINE_VERSION = $oldVer
     }
     if ($LASTEXITCODE -ne 0) { throw 'cargo build failed' }
   }

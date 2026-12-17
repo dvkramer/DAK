@@ -939,7 +939,7 @@ mod tests {
     }
 
     /// Drops the static hidden `*.task.answer.*` / `*.task.closed` prelude commands from bundled fixture traces so
-    /// fixtures stay compact; external port traces (`OPENCODE_PORTS_DIR`) keep the full `Trace::normalized()` output.
+    /// fixtures stay compact; external port traces (`DAK_PORTS_DIR`) keep the full `Trace::normalized()` output.
     fn without_task_commands(mut value: Value) -> Value {
         if let Some(commands) = value["manifest"]["commands"].as_array_mut() {
             commands.retain(|cmd| {
@@ -1027,7 +1027,7 @@ mod tests {
 
     fn discover_ports(root: &Path, only: Option<&str>) -> Result<Vec<(String, PathBuf)>, String> {
         if !root.is_dir() {
-            return Err(format!("OPENCODE_PORTS_DIR {} is not a directory", root.display()));
+            return Err(format!("DAK_PORTS_DIR {} is not a directory", root.display()));
         }
         let filter: Option<HashSet<&str>> =
             only.map(|list| list.split(',').map(str::trim).filter(|name| !name.is_empty()).collect());
@@ -1102,12 +1102,12 @@ mod tests {
 
     #[test]
     fn ports_twins_produce_equal_traces() {
-        let Some(root) = std::env::var_os("OPENCODE_PORTS_DIR").filter(|value| !value.is_empty()).map(PathBuf::from)
+        let Some(root) = std::env::var_os("DAK_PORTS_DIR").filter(|value| !value.is_empty()).map(PathBuf::from)
         else {
-            eprintln!("skipped: OPENCODE_PORTS_DIR is not set");
+            eprintln!("skipped: DAK_PORTS_DIR is not set");
             return;
         };
-        let only = std::env::var("OPENCODE_PORTS_ONLY").ok().filter(|value| !value.is_empty());
+        let only = std::env::var("DAK_PORTS_ONLY").ok().filter(|value| !value.is_empty());
         let checked = run_ports_dir(&root, only.as_deref()).unwrap_or_else(|err| panic!("{err}"));
         eprintln!("ports-twin: {checked} plugin(s) passed");
     }

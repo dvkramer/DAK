@@ -5,7 +5,7 @@ import path from "node:path"
 const cli = path.resolve(import.meta.dir, "../../../../cli")
 
 export const env = {
-  OPENCODE_TS_BIN: path.join(import.meta.dir, "bin/opencode"),
+  DAK_TS_BIN: path.join(import.meta.dir, "bin/opencode"),
   D1_CLI: cli,
   D1_PRELOAD: Bun.resolveSync("@opentui/solid/preload", cli),
 }

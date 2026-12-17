@@ -48,7 +48,7 @@ revision=$(sed -n 's/^pub const OFFICE_ENGINE_REVISION: u32 = \([0-9][0-9]*\);$/
 version="$bo_ver.$revision"
 release_version="$bo_ver-$revision"
 
-OPENCODE_OFFICE_ENGINE_VERSION="$version" cargo build --release --locked --manifest-path "$engine/Cargo.toml"
+DAK_OFFICE_ENGINE_VERSION="$version" cargo build --release --locked --manifest-path "$engine/Cargo.toml"
 bin="$engine/target/release/opencode-office-engine"
 [ -x "$bin" ] || { echo "Missing built binary $bin" >&2; exit 1; }
 
@@ -60,7 +60,7 @@ check_elf_glibc() {
   local elf=$1
   local max_glibc=$2
   command -v readelf >/dev/null 2>&1 || {
-    echo "package-linux: readelf not found (install binutils) while OPENCODE_RUNE_MAX_GLIBC=$max_glibc is set" >&2
+    echo "package-linux: readelf not found (install binutils) while DAK_RUNE_MAX_GLIBC=$max_glibc is set" >&2
     return 1
   }
   local elf_info
@@ -93,8 +93,8 @@ install -Dm755 "$bin" "$bundle/opencode-office-engine"
 if command -v strip >/dev/null 2>&1; then
   strip --strip-unneeded "$bundle/opencode-office-engine"
 fi
-if [ -n "${OPENCODE_RUNE_MAX_GLIBC:-}" ]; then
-  check_elf_glibc "$bundle/opencode-office-engine" "$OPENCODE_RUNE_MAX_GLIBC"
+if [ -n "${DAK_RUNE_MAX_GLIBC:-}" ]; then
+  check_elf_glibc "$bundle/opencode-office-engine" "$DAK_RUNE_MAX_GLIBC"
 fi
 "$bundle/opencode-office-engine" --self-check
 

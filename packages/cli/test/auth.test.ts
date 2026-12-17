@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test"
 import path from "node:path"
 import { Global } from "@dak/util/global"
-import { OPENCODE_VERSION } from "../src/version"
+import { DAK_VERSION } from "../src/version"
 import { renderHelp } from "./fixture/help"
 import type { FormFields } from "@dak/client"
 
@@ -369,7 +369,7 @@ function authServer(fetch: (request: Request, url: URL) => Response | Promise<Re
 }
 
 function status() {
-  return Response.json({ version: OPENCODE_VERSION, pid: process.pid, urls: [], paths: { tmp: "/tmp/opencode" } })
+  return Response.json({ version: DAK_VERSION, pid: process.pid, urls: [], paths: { tmp: "/tmp/opencode" } })
 }
 
 function located<T>(data: T) {

@@ -1288,7 +1288,7 @@
   "rune.settings.server.disabled.description": "서버 설정을 관리하려면 원격 서버를 추가하거나 로컬 서버를 활성화하세요.",
   "rune.settings.server.disabled.title": "로컬 서버가 비활성화됨",
   "rune.settings.servers.disabled": "비활성화됨",
-  "rune.settings.servers.localForcedDisabled": "--no-local-server 또는 OPENCODE_NO_LOCAL_SERVER로 인해 이 세션에서 비활성화됨",
+  "rune.settings.servers.localForcedDisabled": "--no-local-server 또는 DAK_NO_LOCAL_SERVER로 인해 이 세션에서 비활성화됨",
   "rune.settings.shortcuts.leader.clear": "지우기",
   "rune.settings.shortcuts.leader.description": "단축키를 터미널로 직접 전달합니다. OpenCode 단축키를 실행하려면 리더 키를 먼저 누르고, 터미널로 보내려면 두 번 누르세요.",
   "rune.settings.shortcuts.leader.off": "끄기",

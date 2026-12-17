@@ -959,7 +959,7 @@
   "rune.settings.server.disabled.description": "සේවාදායක සැකසීම් කළමනාකරණය කිරීමට දුරස්ථ සේවාදායකයක් එක් කරන්න හෝ දේශීය සේවාදායකය සක්‍රීය කරන්න.",
   "rune.settings.server.disabled.title": "දේශීය සේවාදායකය අක්‍රීය කර ඇත",
   "rune.settings.servers.disabled": "අක්‍රීයයි",
-  "rune.settings.servers.localForcedDisabled": "--no-local-server හෝ OPENCODE_NO_LOCAL_SERVER මගින් මෙම සැසිය සඳහා අක්‍රීය කර ඇත",
+  "rune.settings.servers.localForcedDisabled": "--no-local-server හෝ DAK_NO_LOCAL_SERVER මගින් මෙම සැසිය සඳහා අක්‍රීය කර ඇත",
   "rune.settings.shortcuts.leader.clear": "හිස් කරන්න",
   "rune.settings.shortcuts.leader.description": "කෙටිමං කෙලින්ම පර්යන්තයට යවන්න. OpenCode කෙටිමඟක් ධාවනය කිරීමට පළමුව නායක යතුර ඔබන්න, නැතහොත් එය පර්යන්තයට යැවීමට දෙවරක් ඔබන්න.",
   "rune.settings.shortcuts.leader.off": "අක්‍රීයයි",

@@ -83,7 +83,7 @@ const description = (shell?: string, codeMode = false, codeModeTimeout = false, 
           "Background commands return immediately, and you will be notified when they complete.",
         ]),
     ...(persistent ? [ShellPersistent.wording.cleanup] : []),
-    "The current session ID is available in the OPENCODE_SESSION_ID environment variable.",
+    "The current session ID is available in the DAK_SESSION_ID environment variable.",
   ].join(" ")
 
 const withPersistent = <Fields extends Schema.Struct.Fields>(base: Schema.Struct<Fields>) =>
@@ -673,7 +673,7 @@ export const Plugin = {
                   invocation.env.AGENT = "1"
                   invocation.env.OPENCODE = "1"
                   invocation.env.AI_AGENT ||= "opencode"
-                  invocation.env.OPENCODE_SESSION_ID = context.sessionID
+                  invocation.env.DAK_SESSION_ID = context.sessionID
                   // Appended, so an rg already on the user's PATH still wins, as it does for the search tools.
                   if (rg) {
                     const key = Object.keys(invocation.env).find((name) => name.toUpperCase() === "PATH") ?? "PATH"

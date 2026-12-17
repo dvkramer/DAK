@@ -1298,7 +1298,7 @@
   "rune.settings.server.disabled.description": "יש להוסיף שרת מרוחק או להפעיל את השרת המקומי כדי לנהל את הגדרות השרת.",
   "rune.settings.server.disabled.title": "השרת המקומי מושבת",
   "rune.settings.servers.disabled": "מושבת",
-  "rune.settings.servers.localForcedDisabled": "מושבת בהפעלה זו באמצעות --no-local-server או OPENCODE_NO_LOCAL_SERVER",
+  "rune.settings.servers.localForcedDisabled": "מושבת בהפעלה זו באמצעות --no-local-server או DAK_NO_LOCAL_SERVER",
   "rune.settings.shortcuts.leader.clear": "ניקוי",
   "rune.settings.shortcuts.leader.description": "העברת קיצורי מקשים ישירות למסוף. יש ללחוץ תחילה על המקש המוביל כדי להפעיל קיצור מקשים של OpenCode, או ללחוץ עליו פעמיים כדי לשלוח אותו למסוף.",
   "rune.settings.shortcuts.leader.off": "כבוי",

@@ -91,7 +91,7 @@ pub struct Tui {
     /// The channel feature flags resolve with: the TUI storage channel, or `test` without roots, as TypeScript's test
     /// fixtures name it.
     flag_channel: String,
-    /// `OPENCODE_FLAGS` when the TUI started.
+    /// `DAK_FLAGS` when the TUI started.
     flag_overrides: Option<String>,
     /// Inbox items with a pending action in flight ([`crate::routes::session::queued::mutate`]).
     pub(crate) pending_actions: RefCell<std::collections::HashSet<String>>,
@@ -135,7 +135,7 @@ struct StoreMail;
 struct StatusChanged(events::State);
 
 impl Tui {
-    /// `useRichMedia`: the `rich_media` feature flag, resolved from this TUI's config, channel and `OPENCODE_FLAGS`.
+    /// `useRichMedia`: the `rich_media` feature flag, resolved from this TUI's config, channel and `DAK_FLAGS`.
     pub fn rich_media(&self) -> bool {
         crate::media::rich_media(&self.settings.config().info, self.flag_channel(), self.flag_overrides())
     }
@@ -145,7 +145,7 @@ impl Tui {
         &self.flag_channel
     }
 
-    /// `OPENCODE_FLAGS`, read once at startup (`Args::flags`).
+    /// `DAK_FLAGS`, read once at startup (`Args::flags`).
     pub fn flag_overrides(&self) -> Option<&str> {
         self.flag_overrides.as_deref()
     }

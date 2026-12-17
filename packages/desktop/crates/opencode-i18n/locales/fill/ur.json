@@ -959,7 +959,7 @@
   "rune.settings.server.disabled.description": "سرور کی ترتیبات کا نظم کرنے کے لیے ریموٹ سرور شامل کریں یا مقامی سرور فعال کریں۔",
   "rune.settings.server.disabled.title": "مقامی سرور غیر فعال ہے",
   "rune.settings.servers.disabled": "غیر فعال",
-  "rune.settings.servers.localForcedDisabled": "اس سیشن کے لیے --no-local-server یا OPENCODE_NO_LOCAL_SERVER کے ذریعے غیر فعال",
+  "rune.settings.servers.localForcedDisabled": "اس سیشن کے لیے --no-local-server یا DAK_NO_LOCAL_SERVER کے ذریعے غیر فعال",
   "rune.settings.shortcuts.leader.clear": "صاف کریں",
   "rune.settings.shortcuts.leader.description": "شارٹ کٹس براہِ راست ٹرمینل کو بھیجیں۔ OpenCode شارٹ کٹ چلانے کے لیے پہلے لیڈر کلید دبائیں، یا اسے ٹرمینل کو بھیجنے کے لیے دو بار دبائیں۔",
   "rune.settings.shortcuts.leader.off": "بند",

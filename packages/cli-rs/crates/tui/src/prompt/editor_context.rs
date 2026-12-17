@@ -33,12 +33,12 @@ impl Source {
         let var = |name: &str| std::env::var(name).ok().filter(|value| !value.is_empty());
         let home = Some(opencode_local::paths::home()).filter(|home| !home.is_empty()).map(PathBuf::from);
         let port = var("CLAUDE_CODE_SSE_PORT")
-            .or_else(|| var("OPENCODE_EDITOR_SSE_PORT"))
+            .or_else(|| var("DAK_EDITOR_SSE_PORT"))
             .and_then(|value| parse_port(&value));
         let zed_terminal = var("ZED_TERM").as_deref() == Some("true")
             || var("TERM_PROGRAM").is_some_and(|value| value.to_lowercase() == "zed");
         let local_app_data = if cfg!(windows) { var("LOCALAPPDATA") } else { None };
-        let zed_db = zed_db_candidates(var("OPENCODE_ZED_DB"), home.as_deref(), local_app_data);
+        let zed_db = zed_db_candidates(var("DAK_ZED_DB"), home.as_deref(), local_app_data);
         Self { port, home, zed_terminal, zed_db }
     }
 }

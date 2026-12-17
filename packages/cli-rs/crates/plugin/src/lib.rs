@@ -63,7 +63,7 @@ use opentui::keymap::{Condition, Disposer};
 use opentui::prelude::*;
 use opentui::widget::CodeBlock;
 
-/// Whether a switch such as `OPENCODE_PLUGIN_JS` or `OPENCODE_PLUGIN_SCRIPT`, as `value`,
+/// Whether a switch such as `DAK_PLUGIN_JS` or `DAK_PLUGIN_SCRIPT`, as `value`,
 /// turns its plugins off: `0`, `false` or `off`, in any case. Unset, empty or anything else leaves them on.
 pub fn turned_off(value: Option<&std::ffi::OsStr>) -> bool {
     value.and_then(|value| value.to_str()).is_some_and(|value| {
@@ -2516,7 +2516,7 @@ pub const SKIPPED: &str = "TypeScript TUI plugins do not run in opencode-native 
 /// Why a TypeScript plugin directory the JS host found no TUI module in is not loaded, before what its resolution
 /// said.
 pub const NO_TUI_MODULE: &str = "it has no TUI module";
-pub const SKIPPED_JS_OFF: &str = "TypeScript TUI plugins run on the JS host, which OPENCODE_PLUGIN_JS turns off: unset it to turn the JS host back on";
+pub const SKIPPED_JS_OFF: &str = "TypeScript TUI plugins run on the JS host, which DAK_PLUGIN_JS turns off: unset it to turn the JS host back on";
 /// Why a TypeScript plugin is not loaded in a build without the `ts` feature, which has no JS host at all (ts-feature).
 pub const SKIPPED_NO_TS: &str =
     "this build of opencode-native has no TypeScript plugin support (built without the ts feature)";
@@ -2526,9 +2526,9 @@ pub const SKIPPED_NO_LUAU: &str =
 /// Why a script plugin is not loaded in a build without the `script` feature.
 pub const SKIPPED_NO_SCRIPT: &str =
     "this build of opencode-native has no script plugin support (built without the script feature)";
-/// Why a script plugin is not loaded when `OPENCODE_PLUGIN_SCRIPT` turns script plugins off.
+/// Why a script plugin is not loaded when `DAK_PLUGIN_SCRIPT` turns script plugins off.
 pub const SKIPPED_SCRIPT_OFF: &str =
-    "script plugins are turned off by OPENCODE_PLUGIN_SCRIPT: unset it to turn them back on";
+    "script plugins are turned off by DAK_PLUGIN_SCRIPT: unset it to turn them back on";
 /// Why a TypeScript plugin is not loaded when no JS host runs: [`SKIPPED_JS_OFF`], or [`SKIPPED_NO_TS`] in a build without
 /// the `ts` feature, which has none to turn on.
 pub const SKIPPED_OFF: &str = if cfg!(feature = "ts") { SKIPPED_JS_OFF } else { SKIPPED_NO_TS };
@@ -2538,7 +2538,7 @@ pub const SKIPPED_NATIVE: &str = "opencode-native does not load native plugin li
 pub const SKIPPED_NO_PLUGINS: &str = "opencode-native started with --no-plugins, which loads no external plugin";
 /// Why a TypeScript plugin is not loaded when no Bun runs the JS host: neither the local server's opencode binary nor
 /// `bun` on the path.
-pub const SKIPPED_NO_BUN: &str = "TypeScript TUI plugins run on the JS host, which needs Bun: neither the server's opencode nor bun on the path runs it; install Bun 1.4 or newer, or set OPENCODE_BUN to its absolute path";
+pub const SKIPPED_NO_BUN: &str = "TypeScript TUI plugins run on the JS host, which needs Bun: neither the server's opencode nor bun on the path runs it; install Bun 1.4 or newer, or set DAK_BUN to its absolute path";
 
 struct Plugin {
     definition: Definition,

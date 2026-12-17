@@ -959,7 +959,7 @@
   "rune.settings.server.disabled.description": "Thêm máy chủ từ xa hoặc bật máy chủ cục bộ để quản lý cài đặt máy chủ.",
   "rune.settings.server.disabled.title": "Máy chủ cục bộ đã bị tắt",
   "rune.settings.servers.disabled": "Đã tắt",
-  "rune.settings.servers.localForcedDisabled": "Đã tắt cho phiên này bởi --no-local-server hoặc OPENCODE_NO_LOCAL_SERVER",
+  "rune.settings.servers.localForcedDisabled": "Đã tắt cho phiên này bởi --no-local-server hoặc DAK_NO_LOCAL_SERVER",
   "rune.settings.shortcuts.leader.clear": "Xóa",
   "rune.settings.shortcuts.leader.description": "Chuyển trực tiếp phím tắt đến terminal. Nhấn phím dẫn đầu trước để chạy phím tắt OpenCode, hoặc nhấn hai lần để gửi phím đó đến terminal.",
   "rune.settings.shortcuts.leader.off": "Tắt",

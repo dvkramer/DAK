@@ -17,7 +17,7 @@ session there.
 
 ## Server
 
-The client runs the server from `OPENCODE_TS_BIN`, else the `opencode` beside its own executable, else `opencode` on
+The client runs the server from `DAK_TS_BIN`, else the `opencode` beside its own executable, else `opencode` on
 `PATH`. It shares sessions, the background service, and `cli.json` with the TypeScript client.
 
 ## Editor

@@ -1,4 +1,4 @@
-//! Resolves the server binary from `OPENCODE_TS_BIN`, the bundled `opencode` beside the client, or `PATH`, in that
+//! Resolves the server binary from `DAK_TS_BIN`, the bundled `opencode` beside the client, or `PATH`, in that
 //! order.
 
 use std::ffi::OsString;
@@ -13,13 +13,13 @@ pub struct TsCommand {
 
 impl TsCommand {
     /// The variable that names the TypeScript binary.
-    pub const VAR: &str = "OPENCODE_TS_BIN";
+    pub const VAR: &str = "DAK_TS_BIN";
 
     pub fn from_env() -> Self {
         Self::from_vars(|name| std::env::var_os(name))
     }
 
-    /// `OPENCODE_TS_BIN` (one executable path; an empty value counts as unset), else the `opencode`
+    /// `DAK_TS_BIN` (one executable path; an empty value counts as unset), else the `opencode`
     /// installed beside this executable ([`opencode_util::bundle::server`]), else `opencode`, found on
     /// `PATH` when it runs. On Windows `opencode` is looked up here, through `PATHEXT`, because
     /// `Command` finds only `opencode.exe` and npm installs an `opencode.cmd` shim.
@@ -154,7 +154,7 @@ mod tests {
     #[test]
     fn the_variable_wins_and_empty_means_unset() {
         let from = |value: Option<&str>| {
-            TsCommand::from_vars(|name| (name == "OPENCODE_TS_BIN").then_some(value).flatten().map(OsString::from))
+            TsCommand::from_vars(|name| (name == "DAK_TS_BIN").then_some(value).flatten().map(OsString::from))
         };
         assert_eq!(from(None).program, "opencode");
         assert_eq!(from(Some("")).program, "opencode");

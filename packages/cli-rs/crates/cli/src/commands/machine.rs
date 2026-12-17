@@ -413,7 +413,7 @@ fn api_message(api: &ApiError, name: Option<&str>) -> String {
     let Some(declared) = api.declared() else { return api.error_message() };
     let quote = |text: &str| serde_json::to_string(text).unwrap_or_default();
     if declared.is::<ForbiddenError>() {
-        return "Machines are experimental and disabled on this server. Turn them on with OPENCODE_FLAGS=machines or experimental.machines: true in your config.".into();
+        return "Machines are experimental and disabled on this server. Turn them on with DAK_FLAGS=machines or experimental.machines: true in your config.".into();
     }
     if declared.decode::<InvalidRequestError>().is_ok_and(|invalid| invalid.kind.as_deref() == Some("invalid_name")) {
         let label = name.map_or_else(|| "That name".to_string(), quote);
@@ -618,7 +618,7 @@ mod tests {
     fn errors_say_what_to_do() {
         let declared = |status, body| error::Error::new(ApiError::Declared(Box::new(DeclaredError::new(status, body))));
         let forbidden = declared(403, json!({ "_tag": "ForbiddenError", "message": "disabled" }));
-        assert!(message(&forbidden, None).contains("OPENCODE_FLAGS=machines or experimental.machines: true"));
+        assert!(message(&forbidden, None).contains("DAK_FLAGS=machines or experimental.machines: true"));
         let invalid = declared(400, json!({ "_tag": "InvalidRequestError", "kind": "invalid_name", "message": "bad" }));
         assert!(message(&invalid, Some("Bad")).starts_with("\"Bad\" is not a valid machine name."));
         assert!(message(&invalid, None).contains("That name is not a valid machine name. Use lowercase letters, digits, and hyphens, starting with a letter, 2 to 63 characters"));

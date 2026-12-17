@@ -1,6 +1,6 @@
 //! OpenCode Drive's simulation frontend endpoint for a Rune app.
 //!
-//! With `OPENCODE_DRIVE` set, OpenCode's frontends serve the simulation protocol
+//! With `DAK_DRIVE` set, OpenCode's frontends serve the simulation protocol
 //! (`packages/protocol/src/simulation.ts` and its surface modules in `anomalyco/opencode`) on the drive manifest's UI
 //! endpoint, so OpenCode Drive can type, press, click and read them. This crate does that for any
 //! [`rune::Runtime`]: it runs the runtime headless on the wall clock, feeds requests into Rune's

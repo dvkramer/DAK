@@ -539,7 +539,7 @@ pub(super) fn debug_bar_shown() -> bool {
         return true;
     }
     #[cfg(not(target_arch = "wasm32"))]
-    if std::env::var_os("OPENCODE_DESKTOP_MEMORY_LOG").is_some_and(|v| !v.is_empty()) {
+    if std::env::var_os("DAK_DESKTOP_MEMORY_LOG").is_some_and(|v| !v.is_empty()) {
         return true;
     }
     let ns = opencode_storage::plugin_namespace("debug");

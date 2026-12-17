@@ -55,7 +55,7 @@ fn release_id() -> &'static str {
 }
 
 fn pr_id() -> String {
-    let pr = option_env!("OPENCODE_RUNE_BUNDLE_ID").and_then(|id| {
+    let pr = option_env!("DAK_RUNE_BUNDLE_ID").and_then(|id| {
         id.strip_prefix("ai.opencode.desktop.pr.")
             .or_else(|| id.strip_prefix("anomaly.opencode-rune.pr."))
     });
@@ -63,7 +63,7 @@ fn pr_id() -> String {
         Some(n) if !n.is_empty() && n.chars().all(|c| c.is_ascii_digit()) => format!("{APP_ID}.pr-{n}"),
         // Stable and beta are apps of their own beside dev's (`win_install::side_by_side`), each
         // with its own `userData` as OpenCode Desktop's channels have; dev keeps `rune-opencode`.
-        _ => match option_env!("OPENCODE_RUNE_BUILD_CHANNEL") {
+        _ => match option_env!("DAK_RUNE_BUILD_CHANNEL") {
             Some(c @ ("stable" | "beta")) => format!("{APP_ID}.{c}"),
             _ => APP_ID.to_owned(),
         },
@@ -117,7 +117,7 @@ pub fn updates() -> Option<PathBuf> {
     let app = app()?;
     #[cfg(target_os = "macos")]
     let cache = {
-        let bundle = match option_env!("OPENCODE_RUNE_BUILD_CHANNEL") {
+        let bundle = match option_env!("DAK_RUNE_BUILD_CHANNEL") {
             Some("beta") => "anomaly.opencode-rune.beta",
             _ => opencode_feature_updater::mac::TEAM_BUNDLE_ID,
         };
@@ -140,7 +140,7 @@ pub fn official() -> Vec<PathBuf> {
     let names: &[&str] = if app.is_rooted() || cfg!(debug_assertions) {
         &["ai.opencode.desktop.dev", "ai.opencode.desktop"]
     } else {
-        match option_env!("OPENCODE_RUNE_BUILD_CHANNEL") {
+        match option_env!("DAK_RUNE_BUILD_CHANNEL") {
             Some("stable") => &["ai.opencode.desktop"],
             Some("beta") => &["ai.opencode.desktop.beta"],
             _ => &["ai.opencode.desktop.dev", "ai.opencode.desktop"],

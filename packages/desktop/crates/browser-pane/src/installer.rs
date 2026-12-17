@@ -373,14 +373,14 @@ pub struct Installed {
     pub bin: PathBuf,
 }
 
-/// The engine to start: `OPENCODE_BROWSER_ENGINE_BIN` or `OPENCODE_BROWSER_ENGINE_APP` in debug
+/// The engine to start: `DAK_BROWSER_ENGINE_BIN` or `DAK_BROWSER_ENGINE_APP` in debug
 /// builds, and otherwise the newest complete, trusted installed version this build accepts.
 #[cfg(feature = "engine")]
 pub fn installed() -> Option<Installed> {
-    if let Some(bin) = dev_override("OPENCODE_BROWSER_ENGINE_BIN").map(PathBuf::from).filter(|p| p.is_file()) {
+    if let Some(bin) = dev_override("DAK_BROWSER_ENGINE_BIN").map(PathBuf::from).filter(|p| p.is_file()) {
         return Some(Installed { version: None, bin });
     }
-    if let Some(bin) = dev_override("OPENCODE_BROWSER_ENGINE_APP").map(|app| PathBuf::from(app).join(ENGINE_BIN_REL)).filter(|p| p.is_file()) {
+    if let Some(bin) = dev_override("DAK_BROWSER_ENGINE_APP").map(|app| PathBuf::from(app).join(ENGINE_BIN_REL)).filter(|p| p.is_file()) {
         return Some(Installed { version: None, bin });
     }
     let root = try_engines_root()?;
@@ -612,7 +612,7 @@ pub(crate) fn sweep_partials(root: &Path) {
 
 #[cfg(feature = "engine")]
 pub fn try_socket_path() -> Result<PathBuf, &'static str> {
-    if let Some(custom) = dev_override("OPENCODE_BROWSER_SOCKET") {
+    if let Some(custom) = dev_override("DAK_BROWSER_SOCKET") {
         return custom_socket(Path::new(&custom));
     }
     #[cfg(target_os = "linux")]
@@ -637,7 +637,7 @@ pub(crate) fn socket_path_or_fault(override_path: Option<&Path>) -> Result<PathB
     {
         let path = match override_path {
             Some(p) => p.to_owned(),
-            None => match dev_override("OPENCODE_BROWSER_SOCKET") {
+            None => match dev_override("DAK_BROWSER_SOCKET") {
                 Some(custom) => PathBuf::from(custom),
                 None => default_linux_socket_path().map_err(Fault::Dirs)?,
             },

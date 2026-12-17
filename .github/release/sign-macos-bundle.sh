@@ -48,9 +48,9 @@ fi
 if [ "${1:-}" = --sign-desktop-all ]; then
   in_root=${2:?} out_arm64=${3:?} out_x64=${4:?} cli_dir=${5:?}
   command -v zstd > /dev/null || die "zstd is required on PATH"
-  bash "$0" --sign-desktop arm64 "$in_root/build-desktop-macos-arm64" "$out_arm64" "$cli_dir/opencode-cli-darwin-arm64-$OPENCODE_VERSION.tgz" &
+  bash "$0" --sign-desktop arm64 "$in_root/build-desktop-macos-arm64" "$out_arm64" "$cli_dir/opencode-cli-darwin-arm64-$DAK_VERSION.tgz" &
   pid_arm64=$!
-  bash "$0" --sign-desktop x64 "$in_root/build-desktop-macos-x64" "$out_x64" "$cli_dir/opencode-cli-darwin-x64-baseline-$OPENCODE_VERSION.tgz" &
+  bash "$0" --sign-desktop x64 "$in_root/build-desktop-macos-x64" "$out_x64" "$cli_dir/opencode-cli-darwin-x64-baseline-$DAK_VERSION.tgz" &
   pid_x64=$!
   rc=0; wait "$pid_arm64" || rc=$?; wait "$pid_x64" || rc=$?; exit "$rc"
 fi
@@ -58,7 +58,7 @@ fi
 if [ "${1:-}" = --sign-desktop ]; then
   arch=${2:?} in=${3:?} out=${4:?} cli_tgz=${5:?}
   mkdir -p "$out"
-  if [ "${OPENCODE_CHANNEL:-dev}" = latest ]; then
+  if [ "${DAK_CHANNEL:-dev}" = latest ]; then
     app_name="OpenCode" bundle_id="ai.opencode.desktop"
     desktop_macho_allowlist=$(printf '%s\n' \
       "Contents/MacOS/$app_name" \
@@ -76,7 +76,7 @@ if [ "${1:-}" = --sign-desktop ]; then
   fi
   command -v zstd > /dev/null || die "zstd is required on PATH"
   bash "$0" --input "$in/unsigned-desktop-macos-$arch.zip" --bundle "$app_name.app" \
-    --arch "$arch" --bundle-id "$bundle_id" --executable "$app_name" --version "$OPENCODE_VERSION" \
+    --arch "$arch" --bundle-id "$bundle_id" --executable "$app_name" --version "$DAK_VERSION" \
     --entitlements "$release_dir/entitlements/desktop.plist" \
     --cli-entitlements "$release_dir/entitlements/desktop-cli.plist" \
     --macho-allowlist "$desktop_macho_allowlist" \
@@ -216,7 +216,7 @@ if [ -n "$inject_cli_tgz" ]; then
   chmod 755 "$cli_dest"
   file -b "$cli_dest" | grep -q 'Mach-O' || die "Injected CLI is not a Mach-O binary"
   [ "$(lipo -archs "$cli_dest")" = "$expected_cpu" ] || die "Injected CLI arch mismatch (expected $expected_cpu)"
-  printf '%s\n' "$OPENCODE_VERSION" > "$target/Contents/Resources/opencode-cli.version"
+  printf '%s\n' "$DAK_VERSION" > "$target/Contents/Resources/opencode-cli.version"
 fi
 
 if [ "$bundle" = "OpenCode Browser Engine.app" ]; then
@@ -369,7 +369,7 @@ mkdir -p "$(dirname "$out")"; rm -f "$out"
 
 if [ -n "$tar_zst_out" ]; then
   mkdir -p "$(dirname "$tar_zst_out")"; rm -f "$tar_zst_out"
-  zstd_level=$([ "${OPENCODE_CHANNEL:-dev}" = latest ] && echo 19 || echo 3)
+  zstd_level=$([ "${DAK_CHANNEL:-dev}" = latest ] && echo 19 || echo 3)
   COPYFILE_DISABLE=1 /usr/bin/tar --format paxr --no-xattrs --no-mac-metadata -C "$work/in" -cf - "$bundle" | zstd -T0 -"$zstd_level" -q -o "$tar_zst_out"
 fi
 

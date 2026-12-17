@@ -145,7 +145,7 @@ mod tests {
             "{error}"
         );
         assert!(
-            error.to_string().ends_with("Install opencode or set OPENCODE_TS_BIN to the TypeScript opencode binary.")
+            error.to_string().ends_with("Install opencode or set DAK_TS_BIN to the TypeScript opencode binary.")
         );
         let error = exec(&TsCommand::new("/nonexistent/opencode"), []);
         assert!(error.to_string().starts_with("Failed to start"));

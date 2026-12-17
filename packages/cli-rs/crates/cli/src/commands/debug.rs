@@ -240,9 +240,9 @@ fn paths(args: &PathsArgs) -> error::Result<()> {
 }
 
 fn database(data: &Path) -> String {
-    let filename = std::env::var("OPENCODE_DB").unwrap_or_else(|_| {
+    let filename = std::env::var("DAK_DB").unwrap_or_else(|_| {
         let channel = Channels::from_env().channel;
-        let disabled = matches!(std::env::var("OPENCODE_DISABLE_CHANNEL_DB").as_deref(), Ok("1" | "true"));
+        let disabled = matches!(std::env::var("DAK_DISABLE_CHANNEL_DB").as_deref(), Ok("1" | "true"));
         if disabled || matches!(channel.as_str(), "latest" | "dev" | "beta" | "next" | "prod") {
             return "opencode.db".to_owned();
         }

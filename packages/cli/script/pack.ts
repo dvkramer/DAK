@@ -32,7 +32,7 @@ if (!nodeOnly) {
   })
 }
 if (nodeOnly || existsSync(path.join(root, "node"))) {
-  const writeWrapper = !nodeOnly || !process.env.OPENCODE_TARGET || process.env.OPENCODE_TARGET === "linux-x64"
+  const writeWrapper = !nodeOnly || !process.env.DAK_TARGET || process.env.DAK_TARGET === "linux-x64"
   await packDistribution({
     root: path.join(root, "node"),
     name: "@dak/cli-node",

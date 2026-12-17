@@ -132,7 +132,7 @@ check_elf_glibc() {
   local max_glibc=$2
   local forbid_libstdcxx=${3:-1}
   command -v readelf >/dev/null 2>&1 || {
-    echo "package-linux: readelf not found (install binutils) while OPENCODE_RUNE_MAX_GLIBC=$max_glibc is set" >&2
+    echo "package-linux: readelf not found (install binutils) while DAK_RUNE_MAX_GLIBC=$max_glibc is set" >&2
     return 1
   }
   local elf_info
@@ -178,10 +178,10 @@ if [ -n "$combine_cef" ]; then
     echo "package-linux: combined archive missing required binaries under $app" >&2
     exit 1
   }
-  if [ -n "${OPENCODE_RUNE_MAX_GLIBC:-}" ]; then
-    check_elf_glibc "$app/libcef.so" "$OPENCODE_RUNE_MAX_GLIBC" 0
-    check_elf_glibc "$app/opencode-browser-engine" "$OPENCODE_RUNE_MAX_GLIBC"
-    check_elf_glibc "$app/opencode-browser-engine-helper" "$OPENCODE_RUNE_MAX_GLIBC"
+  if [ -n "${DAK_RUNE_MAX_GLIBC:-}" ]; then
+    check_elf_glibc "$app/libcef.so" "$DAK_RUNE_MAX_GLIBC" 0
+    check_elf_glibc "$app/opencode-browser-engine" "$DAK_RUNE_MAX_GLIBC"
+    check_elf_glibc "$app/opencode-browser-engine-helper" "$DAK_RUNE_MAX_GLIBC"
   fi
   name="OpenCode-Browser-Engine-$cef_build.$revision-$target_key.tar.zst"
   tar --format=ustar --sort=name --mtime=@0 --owner=0 --group=0 -C "$work" -cf - "$bundle" | zstd -T2 -10 -o "$work/$name"
@@ -264,9 +264,9 @@ mkdir -p "$app"
 
 if [ "$component" != "cef" ]; then
   install -m755 "$bin/opencode-browser-engine" "$bin/opencode-browser-engine-helper" "$app/"
-  if [ -n "${OPENCODE_RUNE_MAX_GLIBC:-}" ]; then
-    check_elf_glibc "$app/opencode-browser-engine" "$OPENCODE_RUNE_MAX_GLIBC"
-    check_elf_glibc "$app/opencode-browser-engine-helper" "$OPENCODE_RUNE_MAX_GLIBC"
+  if [ -n "${DAK_RUNE_MAX_GLIBC:-}" ]; then
+    check_elf_glibc "$app/opencode-browser-engine" "$DAK_RUNE_MAX_GLIBC"
+    check_elf_glibc "$app/opencode-browser-engine-helper" "$DAK_RUNE_MAX_GLIBC"
   fi
 fi
 
@@ -274,8 +274,8 @@ if [ "$component" != "wrapper" ]; then
   mkdir -p "$app/locales"
   # The distribution carries debug symbols in libcef.so. Only its dynamic symbols ship.
   strip --strip-unneeded -o "$app/libcef.so" "$cef/libcef.so"
-  if [ -n "${OPENCODE_RUNE_MAX_GLIBC:-}" ]; then
-    check_elf_glibc "$app/libcef.so" "$OPENCODE_RUNE_MAX_GLIBC" 0
+  if [ -n "${DAK_RUNE_MAX_GLIBC:-}" ]; then
+    check_elf_glibc "$app/libcef.so" "$DAK_RUNE_MAX_GLIBC" 0
   fi
   install -m644 "$cef"/{chrome_100_percent.pak,chrome_200_percent.pak,icudtl.dat,resources.pak,v8_context_snapshot.bin,CREDITS.html} "$app/"
   install -m644 "$cef/libvulkan.so.1" "$app/"

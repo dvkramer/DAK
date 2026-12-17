@@ -38,7 +38,7 @@ new `tests/*.rs`.
 
 The `parity:*` commands run the TypeScript client from source, so run `bun install` at the repository root first;
 without it a run fails with `Cannot find module '@opentui/solid/preload'`. Each builds the debug binary unless
-`OPENCODE_RS_BIN` names one.
+`DAK_RS_BIN` names one.
 
 ```sh
 bun run parity:cli [--sides ts,rs] [parity/scenarios/<group>/<name>.cli.ts ...]
@@ -49,7 +49,7 @@ bun run parity:acp [suite ...]
 
 Without files a runner runs every scenario of its kind. `--sides ts,ts` runs the TypeScript client twice, which
 shows whether a scenario is deterministic. Rust tests that run TypeScript helpers skip without Bun or `node_modules`;
-`OPENCODE_RS_REQUIRE_TS=1` makes them fail instead.
+`DAK_RS_REQUIRE_TS=1` makes them fail instead.
 
 | Command | Checks |
 | --- | --- |
@@ -189,7 +189,7 @@ To add a scenario:
 ## P-CLI and P-PTY: one command
 
 Both runners start the TypeScript CLI from source and `opencode-native` with the same arguments, each in a fresh
-home with its own XDG roots and `TMPDIR`, without the caller's `OPENCODE_*` variables, and against its own fake
+home with its own XDG roots and `TMPDIR`, without the caller's `DAK_*` variables, and against its own fake
 server: `--server <url>` is appended, or replaces a `$SERVER` argument. Neither touches the user's service. Records
 go to `$TMPDIR/opencode-parity/{cli,pty}/<name>.<n>-<side>.json`. P-CLI compares the exit code, stdout, stderr and
 requests:
@@ -236,7 +236,7 @@ Both sides' output is normalized first: the server URL, sandbox root, prefixed I
 
 ## P-TUI: the simulated server
 
-P-TUI drives the TypeScript TUI and `opencode-native` through the same steps over their `OPENCODE_DRIVE` UI
+P-TUI drives the TypeScript TUI and `opencode-native` through the same steps over their `DAK_DRIVE` UI
 endpoints, against the TypeScript server in simulation mode, and compares the screens at each checkpoint (with
 P-APP's masks and deviations) and the writes. Each side runs alone, in its own sandbox (an empty environment, a fresh
 home and `tmp`, the same working directory path), so the clients never share a server or database. Per side, the
@@ -313,12 +313,12 @@ The five in-repo script plugins are:
 
 ### Ports outside the repository
 
-Set `OPENCODE_PORTS_DIR` to run every `<name>/` holding `script/`, `twin.json` and `twin.trace.json` (filter with
-`OPENCODE_PORTS_ONLY=<name>[,<name>...]`; skips when unset):
+Set `DAK_PORTS_DIR` to run every `<name>/` holding `script/`, `twin.json` and `twin.trace.json` (filter with
+`DAK_PORTS_ONLY=<name>[,<name>...]`; skips when unset):
 
 ```sh
-OPENCODE_PORTS_DIR=/path/to/plugins bun run cargo test -p opencode-plugin --lib twin::tests::ports_twins_produce_equal_traces -- --nocapture
-OPENCODE_PORTS_DIR=/path/to/plugins bun run cargo test -p opencode-tui --test all plugin_twins::ports_twins_match_in_the_tui -- --nocapture
+DAK_PORTS_DIR=/path/to/plugins bun run cargo test -p opencode-plugin --lib twin::tests::ports_twins_produce_equal_traces -- --nocapture
+DAK_PORTS_DIR=/path/to/plugins bun run cargo test -p opencode-tui --test all plugin_twins::ports_twins_match_in_the_tui -- --nocapture
 ```
 
 `twin.json` defines either a single run (`options`, `answers`, `steps`, `allow`) or named `cases`

@@ -23,15 +23,15 @@ const env: Record<string, string | undefined> = {
   ...process.env,
   HOME: root,
   USERPROFILE: root,
-  OPENCODE_DB: path.join(root, "opencode.db"),
-  OPENCODE_TEST_HOME: root,
+  DAK_DB: path.join(root, "opencode.db"),
+  DAK_TEST_HOME: root,
   XDG_CACHE_HOME: path.join(root, "cache"),
   XDG_CONFIG_HOME: path.join(root, "config"),
   XDG_DATA_HOME: path.join(root, "data"),
   XDG_STATE_HOME: path.join(root, "state"),
 }
-// Smoke tests must verify the binary's embedded web archive, never a staged OPENCODE_WEB_DIR on disk.
-delete env.OPENCODE_WEB_DIR
+// Smoke tests must verify the binary's embedded web archive, never a staged DAK_WEB_DIR on disk.
+delete env.DAK_WEB_DIR
 const processes: Array<ReturnType<typeof Bun.spawn>> = []
 const errors: Array<Promise<string>> = []
 let failure: unknown

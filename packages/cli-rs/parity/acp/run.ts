@@ -4,7 +4,7 @@
 //   bun run parity/acp/run.ts [suite ...]
 //
 // A suite is a `*.subprocess.test.ts` file name, with or without the suffix; without names it runs them
-// all. Both sides run through `record.sh` (OPENCODE_ACP_TEST_BIN), which records `in.ndjson` (client to
+// all. Both sides run through `record.sh` (DAK_ACP_TEST_BIN), which records `in.ndjson` (client to
 // agent) and `out.ndjson` (agent to client) per agent process under
 // `$TMPDIR/opencode-parity/acp/<suite>-<side>/`. The n-th process of one side is compared with the n-th
 // of the other, each direction on its own, so the interleaving of the two directions does not matter.
@@ -65,13 +65,13 @@ async function runSuite(suite: string, side: Side) {
     cwd: cli,
     env: {
       ...process.env,
-      OPENCODE_ACP_TEST_BIN: path.join(import.meta.dir, "record.sh"),
+      DAK_ACP_TEST_BIN: path.join(import.meta.dir, "record.sh"),
       ACP_RECORD_DIR: dir,
       ACP_RECORD_TARGET:
         side === "ts"
           ? `${process.execPath} run src/index.ts`
-          : (process.env.OPENCODE_RS_BIN ?? path.join(rs, "target/debug/opencode-native")),
-      ...(side === "rs" ? { OPENCODE_TS_BIN: path.join(import.meta.dir, "opencode-ts") } : {}),
+          : (process.env.DAK_RS_BIN ?? path.join(rs, "target/debug/opencode-native")),
+      ...(side === "rs" ? { DAK_TS_BIN: path.join(import.meta.dir, "opencode-ts") } : {}),
     },
     stdout: "pipe",
     stderr: "pipe",

@@ -959,7 +959,7 @@
   "rune.settings.server.disabled.description": "Voeg een externe server toe of schakel de lokale server in om serverinstellingen te beheren.",
   "rune.settings.server.disabled.title": "Lokale server is uitgeschakeld",
   "rune.settings.servers.disabled": "Uitgeschakeld",
-  "rune.settings.servers.localForcedDisabled": "Uitgeschakeld voor deze sessie door --no-local-server of OPENCODE_NO_LOCAL_SERVER",
+  "rune.settings.servers.localForcedDisabled": "Uitgeschakeld voor deze sessie door --no-local-server of DAK_NO_LOCAL_SERVER",
   "rune.settings.shortcuts.leader.clear": "Wissen",
   "rune.settings.shortcuts.leader.description": "Stuur sneltoetsen rechtstreeks naar de terminal. Druk eerst op de leadertoets om een OpenCode-sneltoets uit te voeren, of druk er twee keer op om de toets naar de terminal te sturen.",
   "rune.settings.shortcuts.leader.off": "Uit",

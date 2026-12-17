@@ -320,18 +320,18 @@ pub(super) fn run_os_tts(text: &str, voice: Option<&str>, rate: Option<f64>, can
         "-WindowStyle",
         "Hidden",
         "-Command",
-        "[Console]::InputEncoding = [System.Text.Encoding]::UTF8;          Add-Type -AssemblyName System.Speech;          $s = New-Object System.Speech.Synthesis.SpeechSynthesizer;          if ($env:OPENCODE_TTS_VOICE) { try { $s.SelectVoice($env:OPENCODE_TTS_VOICE) } catch {} };          if ($env:OPENCODE_TTS_RATE) { $s.Rate = [int]$env:OPENCODE_TTS_RATE };          $t = [Console]::In.ReadToEnd();          if ($t) { $s.Speak($t) }",
+        "[Console]::InputEncoding = [System.Text.Encoding]::UTF8;          Add-Type -AssemblyName System.Speech;          $s = New-Object System.Speech.Synthesis.SpeechSynthesizer;          if ($env:DAK_TTS_VOICE) { try { $s.SelectVoice($env:DAK_TTS_VOICE) } catch {} };          if ($env:DAK_TTS_RATE) { $s.Rate = [int]$env:DAK_TTS_RATE };          $t = [Console]::In.ReadToEnd();          if ($t) { $s.Speak($t) }",
     ]);
     if let Some(v) = voice {
-        cmd.env("OPENCODE_TTS_VOICE", v);
+        cmd.env("DAK_TTS_VOICE", v);
     } else {
-        cmd.env_remove("OPENCODE_TTS_VOICE");
+        cmd.env_remove("DAK_TTS_VOICE");
     }
     if let Some(r) = rate.filter(|r| r.is_finite() && *r > 0.0) {
         let win_rate = ((r - 1.0) * 10.0).clamp(-10.0, 10.0).round() as i32;
-        cmd.env("OPENCODE_TTS_RATE", win_rate.to_string());
+        cmd.env("DAK_TTS_RATE", win_rate.to_string());
     } else {
-        cmd.env_remove("OPENCODE_TTS_RATE");
+        cmd.env_remove("DAK_TTS_RATE");
     }
     spawn_with_stdin(cmd, text, cancel)
 }

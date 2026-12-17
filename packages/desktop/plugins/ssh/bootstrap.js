@@ -129,7 +129,7 @@ module.exports = function createBootstrap(deps) {
         let platform = null;
         if (probe.ok) {
             for (const line of probe.stdout.split(/[\r\n]+/)) {
-                const m = line.match(/^OPENCODE_REMOTE_TARGET=(.*)$/);
+                const m = line.match(/^DAK_REMOTE_TARGET=(.*)$/);
                 if (m) {
                     platform = m[1];
                 }

@@ -10177,7 +10177,7 @@ interface AppService {
     readonly Platform: Platform;
     /** The commit this build was made from, when the build knows it. */
     readonly Commit?: string;
-    /** The changes a local or beta build carries (Desktop's `OPENCODE_BETA_NOTES`): `{ sha, commits, notes }`, each note `{ type, summary, sha, pr?, author? }`, newest first; `null | undefined` in other builds. */
+    /** The changes a local or beta build carries (Desktop's `DAK_BETA_NOTES`): `{ sha, commits, notes }`, each note `{ type, summary, sha, pr?, author? }`, newest first; `null | undefined` in other builds. */
     readonly BetaNotes?: any;
     /** The interface language, such as `"en"`. */
     Locale(): string;

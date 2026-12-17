@@ -2813,7 +2813,7 @@
       { "name": "Channel", "kind": "field", "type": "Channel", "doc": "Its release channel." },
       { "name": "Platform", "kind": "field", "type": "Platform", "doc": "The operating system." },
       { "name": "Commit", "kind": "field", "type": "string?", "doc": "The commit this build was made from, when the build knows it." },
-      { "name": "BetaNotes", "kind": "field", "type": "any?", "doc": "The changes a local or beta build carries (Desktop's `OPENCODE_BETA_NOTES`): `{ sha, commits, notes }`, each note `{ type, summary, sha, pr?, author? }`, newest first; `null | undefined` in other builds." },
+      { "name": "BetaNotes", "kind": "field", "type": "any?", "doc": "The changes a local or beta build carries (Desktop's `DAK_BETA_NOTES`): `{ sha, commits, notes }`, each note `{ type, summary, sha, pr?, author? }`, newest first; `null | undefined` in other builds." },
       { "name": "Locale", "kind": "method", "sig": "() -> string", "doc": "The interface language, such as `\"en\"`." },
       { "name": "Arg", "kind": "method", "sig": "(name: string) -> string?", "doc": "The value of command-line option `--name`." },
       { "name": "LogsDir", "kind": "method", "sig": "() -> string?", "doc": "The folder the app writes its logs to." },

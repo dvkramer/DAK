@@ -725,15 +725,15 @@ mod tests {
         }
     }
 
-    /// The simulation clock reads `OPENCODE_DRIVE_NOW` once per process; set it in a child.
+    /// The simulation clock reads `DAK_DRIVE_NOW` once per process; set it in a child.
     #[test]
     fn screens_read_the_sim_clock() {
         const FIXED: f64 = 1_600_000_000_000.0;
-        if std::env::var_os("OPENCODE_RS_CLOCK_CHILD").is_none() {
+        if std::env::var_os("DAK_RS_CLOCK_CHILD").is_none() {
             let output = std::process::Command::new(std::env::current_exe().unwrap())
                 .args(["--exact", "routes::session::messages::errors::tests::screens_read_the_sim_clock"])
-                .env("OPENCODE_RS_CLOCK_CHILD", "1")
-                .env("OPENCODE_DRIVE_NOW", (FIXED as i64).to_string())
+                .env("DAK_RS_CLOCK_CHILD", "1")
+                .env("DAK_DRIVE_NOW", (FIXED as i64).to_string())
                 .env("TZ", "UTC")
                 .output()
                 .unwrap();

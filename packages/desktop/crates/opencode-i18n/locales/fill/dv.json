@@ -1060,7 +1060,7 @@
   "rune.settings.server.disabled.title": "ލޯކަލް ސަރވަރ ވަނީ ޑިސޭބަލްކުރެވިފައި",
   "rune.settings.server.local": "ލޯކަލް ސަރވަރ",
   "rune.settings.servers.disabled": "ޑިސޭބަލްކުރެވިފައި",
-  "rune.settings.servers.localForcedDisabled": "--no-local-server ނުވަތަ OPENCODE_NO_LOCAL_SERVER މެދުވެރިކޮށް މި ސެޝަނަށް ވަނީ ޑިސޭބަލްކުރެވިފައި",
+  "rune.settings.servers.localForcedDisabled": "--no-local-server ނުވަތަ DAK_NO_LOCAL_SERVER މެދުވެރިކޮށް މި ސެޝަނަށް ވަނީ ޑިސޭބަލްކުރެވިފައި",
   "rune.settings.shortcuts.leader.clear": "ފޮހެލާ",
   "rune.settings.shortcuts.leader.description": "ޝޯޓްކަޓްތައް ސީދާ ޓާމިނަލަށް ފޮނުވާ. OpenCode ޝޯޓްކަޓެއް ހިންގުމަށް ފުރަތަމަ ލީޑަރ ކީއަށް ފިތާލައްވާ, ނުވަތަ ޓާމިނަލަށް ފޮނުވުމަށް އެއަށް ދެފަހަރު ފިތާލައްވާ.",
   "rune.settings.shortcuts.leader.off": "އޮފް",

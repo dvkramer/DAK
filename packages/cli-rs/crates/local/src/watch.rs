@@ -38,10 +38,10 @@ impl Drop for Watch {
     }
 }
 
-/// Whether `OPENCODE_FILEWATCHER_DISABLE`, else `OPENCODE_DISABLE_FILEWATCHER`, is `1` or `true`.
+/// Whether `DAK_FILEWATCHER_DISABLE`, else `DAK_DISABLE_FILEWATCHER`, is `1` or `true`.
 pub fn disabled(var: impl Fn(&str) -> Option<String>) -> bool {
-    var("OPENCODE_FILEWATCHER_DISABLE")
-        .or_else(|| var("OPENCODE_DISABLE_FILEWATCHER"))
+    var("DAK_FILEWATCHER_DISABLE")
+        .or_else(|| var("DAK_DISABLE_FILEWATCHER"))
         .is_some_and(|value| value == "1" || value.to_lowercase() == "true")
 }
 
@@ -581,9 +581,9 @@ mod tests {
         let env = |pairs: &'static [(&'static str, &'static str)]| {
             move |name: &str| pairs.iter().find(|(key, _)| *key == name).map(|(_, value)| value.to_string())
         };
-        assert!(disabled(env(&[("OPENCODE_FILEWATCHER_DISABLE", "1")])));
-        assert!(disabled(env(&[("OPENCODE_DISABLE_FILEWATCHER", "TRUE")])));
-        assert!(!disabled(env(&[("OPENCODE_FILEWATCHER_DISABLE", "0"), ("OPENCODE_DISABLE_FILEWATCHER", "1")])));
+        assert!(disabled(env(&[("DAK_FILEWATCHER_DISABLE", "1")])));
+        assert!(disabled(env(&[("DAK_DISABLE_FILEWATCHER", "TRUE")])));
+        assert!(!disabled(env(&[("DAK_FILEWATCHER_DISABLE", "0"), ("DAK_DISABLE_FILEWATCHER", "1")])));
         assert!(!disabled(env(&[])));
     }
 

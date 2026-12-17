@@ -1,7 +1,7 @@
 //! Desktop host adapter for `opencode-feature-updater` (`features/updater`).
 //!
 //! Keeps `build_channel`, `build_version`, and `build_commit` (including the `.rdata`
-//! `OPENCODE_RUNE_BUILD_STAMP` provenance record) inside `apps/desktop` so release
+//! `DAK_RUNE_BUILD_STAMP` provenance record) inside `apps/desktop` so release
 //! verification reads the desktop crate's own build environment. On `wasm32`, the native
 //! self-updater crate is omitted and the plugin `Updater` service reports no updater.
 
@@ -559,15 +559,15 @@ pub mod apply {
 }
 
 pub fn build_channel() -> &'static str {
-    match option_env!("OPENCODE_RUNE_BUILD_CHANNEL") {
+    match option_env!("DAK_RUNE_BUILD_CHANNEL") {
         Some(ch) if !ch.is_empty() => ch,
         _ => "local",
     }
 }
 
-/// This build's version: `OPENCODE_RUNE_VERSION` when the build set it, else the crate's.
+/// This build's version: `DAK_RUNE_VERSION` when the build set it, else the crate's.
 pub fn build_version() -> &'static str {
-    match option_env!("OPENCODE_RUNE_VERSION") {
+    match option_env!("DAK_RUNE_VERSION") {
         Some(v) if !v.is_empty() => v,
         _ => env!("CARGO_PKG_VERSION"),
     }
@@ -576,8 +576,8 @@ pub fn build_version() -> &'static str {
 /// The commit this build was made from (`build.rs`), when known. Kept in `.rdata` as
 /// `{"sha":"<commit>"}` for binary provenance checks.
 pub fn build_commit() -> Option<&'static str> {
-    std::hint::black_box(option_env!("OPENCODE_RUNE_BUILD_STAMP"));
-    option_env!("OPENCODE_RUNE_COMMIT").filter(|c| !c.is_empty())
+    std::hint::black_box(option_env!("DAK_RUNE_BUILD_STAMP"));
+    option_env!("DAK_RUNE_COMMIT").filter(|c| !c.is_empty())
 }
 
 #[cfg(not(target_arch = "wasm32"))]

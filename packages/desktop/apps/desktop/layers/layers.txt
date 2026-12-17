@@ -1,4 +1,4 @@
-# The macOS app's code as several libraries (apps/desktop/scripts/layers.py; build-app.sh, OPENCODE_RUNE_LAYERS).
+# The macOS app's code as several libraries (apps/desktop/scripts/layers.py; build-app.sh, DAK_RUNE_LAYERS).
 #
 # One line per library, lowest first: `name: crate crate ...`. A library holds the named crates and
 # everything they need that no lower library holds; each library links the ones below it, so a

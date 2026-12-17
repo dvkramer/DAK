@@ -471,7 +471,7 @@ export function context(base: Base, carrier: Carrier) {
     },
     location: {
       // The JS process starts outside the project; report the client's working directory.
-      default: () => toRef(info()?.location) ?? { directory: process.env.OPENCODE_DIRECTORY ?? process.cwd() },
+      default: () => toRef(info()?.location) ?? { directory: process.env.DAK_DIRECTORY ?? process.cwd() },
       sync: async () => {},
       invalidate() {},
       vcs: {

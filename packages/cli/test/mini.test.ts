@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test"
 import { renderHelp } from "./fixture/help"
 import { ClientError, OpenCode } from "@dak/client/promise"
-import { OPENCODE_VERSION } from "../src/version"
+import { DAK_VERSION } from "../src/version"
 import path from "node:path"
 import { createMiniConnection, mergeInput as mergeInteractiveInput, resolveMiniTarget } from "../src/mini"
 import { mergeInput as mergeNonInteractiveInput, parseRunModel } from "../src/run/run"
@@ -33,7 +33,7 @@ describe.concurrent("mini command", () => {
       port: 0,
       fetch() {
         return Response.json({
-          version: OPENCODE_VERSION,
+          version: DAK_VERSION,
           pid: process.pid,
           urls: [],
           paths: { tmp: "/tmp/opencode" },
@@ -45,7 +45,7 @@ describe.concurrent("mini command", () => {
       fetch(request) {
         authorization.push(request.headers.get("authorization"))
         return Response.json({
-          version: OPENCODE_VERSION,
+          version: DAK_VERSION,
           pid: process.pid,
           urls: [],
           paths: { tmp: "/tmp/opencode" },
@@ -160,7 +160,7 @@ describe.concurrent("mini command", () => {
         requests.push(url.pathname)
         if (url.pathname === "/api/info")
           return Response.json({
-            version: OPENCODE_VERSION,
+            version: DAK_VERSION,
             pid: process.pid,
             urls: [],
             paths: { tmp: "/tmp/opencode" },

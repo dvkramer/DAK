@@ -765,7 +765,7 @@ fn errors(shared: &Shared, stderr: std::process::ChildStderr) {
 /// What marks, on standard output, whose code the JS host runs from then on: the plugin's ID as JSON, or `null`, up to
 /// a NUL (`host.ts` `own`). What a plugin writes with `fs.writeSync(1, …)` while its code runs comes after its mark, as
 /// writes to one descriptor from one thread keep their order.
-const OWNER: &[u8] = b"\0OPENCODE_JS_HOST_OWNER ";
+const OWNER: &[u8] = b"\0DAK_JS_HOST_OWNER ";
 
 /// The most records of standard output logged in a second, the most bytes logged for one JS host, and the most of a
 /// record's bytes shown.
@@ -1156,10 +1156,10 @@ mod stray_tests {
             assert_eq!(total(&found, "plugin bg-sync"), 18, "{cut}: {found:?}");
             assert_eq!(total(&found, "a plugin"), 6, "{cut}: {found:?}");
             assert_eq!(total(&found, "plugin other"), 1, "{cut}: {found:?}");
-            assert!(found.iter().all(|record| !record.contains("OPENCODE_JS_HOST_OWNER")), "{cut}: {found:?}");
+            assert!(found.iter().all(|record| !record.contains("DAK_JS_HOST_OWNER")), "{cut}: {found:?}");
         }
         // The start of a mark that never comes is the plugin's own.
-        let found = records(&[b"a\0OPENCODE_JS".to_vec()]);
+        let found = records(&[b"a\0DAK_JS".to_vec()]);
         assert_eq!(total(&found, "a plugin"), 13, "{found:?}");
     }
 

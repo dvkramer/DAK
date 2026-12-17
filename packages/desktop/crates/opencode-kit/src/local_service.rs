@@ -1,11 +1,11 @@
-//! Discovers the local OpenCode background service when `OPENCODE_SERVER_PASSWORD` is unset, where
+//! Discovers the local OpenCode background service when `DAK_SERVER_PASSWORD` is unset, where
 //! OpenCode's own clients look (`@dak/client` `service-probe.ts`, Desktop's
 //! `background-service.ts`): the service's registration `<state>/opencode/service.json` (`url`,
 //! `password`), with `<state>` = `XDG_STATE_HOME`, else `<home>/.local/state` on every platform
 //! and `<home>` = `USERPROFILE` on Windows; `service-local.json` there for Desktop's local channel
-//! (`OPENCODE_DESKTOP_SERVER_CHANNEL=local`). The CLI's own config (`hostname`, `port`,
-//! `password` in `OPENCODE_CONFIG_DIR`, else `<config>/opencode/service.json`) comes after, for a
-//! service that hasn't registered. Packages can set `OPENCODE_RUNE_SERVICE_FILE` at build time to
+//! (`DAK_DESKTOP_SERVER_CHANNEL=local`). The CLI's own config (`hostname`, `port`,
+//! `password` in `DAK_CONFIG_DIR`, else `<config>/opencode/service.json`) comes after, for a
+//! service that hasn't registered. Packages can set `DAK_RUNE_SERVICE_FILE` at build time to
 //! match a bundled CLI that uses a different filename for both registration and config.
 
 use std::ffi::OsString;
@@ -60,14 +60,14 @@ pub fn parse_service_json(text: &str) -> Option<LocalService> {
     Some(LocalService { base: format!("http://{host}:{port}"), port, password })
 }
 
-const SERVICE_FILE: &str = match option_env!("OPENCODE_RUNE_SERVICE_FILE") {
+const SERVICE_FILE: &str = match option_env!("DAK_RUNE_SERVICE_FILE") {
     Some(name) => name,
     None => "service.json",
 };
 
 /// The registration written by the bundled CLI, unless Desktop explicitly uses the local channel.
 pub fn registration_filename(var: impl Fn(&str) -> Option<OsString>) -> &'static str {
-    if var("OPENCODE_DESKTOP_SERVER_CHANNEL").is_some_and(|c| c == "local") {
+    if var("DAK_DESKTOP_SERVER_CHANNEL").is_some_and(|c| c == "local") {
         return "service-local.json";
     }
     SERVICE_FILE
@@ -80,7 +80,7 @@ fn candidate_paths(var: impl Fn(&str) -> Option<OsString>) -> Vec<PathBuf> {
     let xdg = |k: &str, fallback: &[&str]| set(k).or_else(|| Some(fallback.iter().fold(home.clone()?, |p, part| p.join(part))));
     [
         xdg("XDG_STATE_HOME", &[".local", "state"]).map(|d| d.join("opencode").join(registration_filename(&var))),
-        set("OPENCODE_CONFIG_DIR").map(|d| d.join(SERVICE_FILE)),
+        set("DAK_CONFIG_DIR").map(|d| d.join(SERVICE_FILE)),
         xdg("XDG_CONFIG_HOME", &[".config"]).map(|d| d.join("opencode").join(SERVICE_FILE)),
     ]
     .into_iter()
@@ -207,7 +207,7 @@ fn discover_with_service(default: &Server, explicit_env_url: bool, svc: Option<L
 }
 
 /// The background service `service.json` registers, as a server to talk to, with nothing asked
-/// of it: none when `OPENCODE_SERVER_URL` names the server, or no registration is there. A
+/// of it: none when `DAK_SERVER_URL` names the server, or no registration is there. A
 /// launch reads from it at once; whether it is OpenCode's is what its answers say, and one
 /// that fails them is looked for again the long way ([`discover_local_server`]).
 #[cfg(not(target_arch = "wasm32"))]
@@ -220,7 +220,7 @@ pub fn registered(default: &Server) -> Option<Server> {
 
 /// Resolves the app's own local OpenCode server when `--server` was not passed: prefers a
 /// registered background service in `service.json` when it answers `/api/info`, falls back to
-/// `http://127.0.0.1:4096` (with `OPENCODE_SERVER_PASSWORD` if set) only when no registration
+/// `http://127.0.0.1:4096` (with `DAK_SERVER_PASSWORD` if set) only when no registration
 /// answers, and re-reads `service.json` even if an earlier probe moved to another port.
 pub fn discover_local_server(default: &Server) -> Server {
     discover_local_reach(default, None).0
@@ -246,13 +246,13 @@ pub fn discover_local_reach(default: &Server, registered_up: Option<bool>) -> (S
     }
 }
 
-/// Whether a non-empty `OPENCODE_SERVER_URL` names the server, read once at launch: every launch
+/// Whether a non-empty `DAK_SERVER_URL` names the server, read once at launch: every launch
 /// and health discovery pass asks. A value that isn't Unicode names none (as `env::var` read it).
 #[cfg(not(target_arch = "wasm32"))]
 fn explicit_env_url() -> bool {
     static EXPLICIT: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
     *EXPLICIT.get_or_init(|| {
-        std::env::var_os("OPENCODE_SERVER_URL")
+        std::env::var_os("DAK_SERVER_URL")
             .is_some_and(|v| v.to_str().is_some_and(|v| !v.trim().is_empty()))
     })
 }

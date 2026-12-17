@@ -34,9 +34,9 @@ fn helper(port: u16, confirm: bool) -> std::process::Output {
         // Any log file would land here, never in the user's directories.
         .env("HOME", home.path())
         .env("XDG_DATA_HOME", home.path().join("data"))
-        .env("OPENCODE_SSH_ASKPASS_PORT", port.to_string())
-        .env("OPENCODE_SSH_ASKPASS_TOKEN", "fixture")
-        .env("OPENCODE_PRINT_LOGS", "1")
+        .env("DAK_SSH_ASKPASS_PORT", port.to_string())
+        .env("DAK_SSH_ASKPASS_TOKEN", "fixture")
+        .env("DAK_PRINT_LOGS", "1")
         .env_remove("SSH_ASKPASS_PROMPT")
         .stdin(Stdio::null());
     if confirm {

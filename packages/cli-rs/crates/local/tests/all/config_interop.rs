@@ -1,5 +1,5 @@
 //! Compares config edits and shared file contents with the TypeScript client in temporary directories. Set
-//! `OPENCODE_RS_REQUIRE_TS` to fail rather than skip when dependencies are missing.
+//! `DAK_RS_REQUIRE_TS` to fail rather than skip when dependencies are missing.
 
 use std::fs;
 use std::io::Write;
@@ -23,7 +23,7 @@ use crate::support;
 
 fn command(args: &[&str], home: Option<&Path>) -> Command {
     let mut command = support::bun("F.5-config.ts", args);
-    command.env_remove("OPENCODE_CLI_CONFIG_CONTENT").env_remove("OPENCODE_CONFIG_DIR");
+    command.env_remove("DAK_CLI_CONFIG_CONTENT").env_remove("DAK_CONFIG_DIR");
     if let Some(home) = home {
         for (name, value) in env(home) {
             command.env(name, value);
@@ -382,7 +382,7 @@ fn jsonl_parsers_match_typescript() {
 }
 
 /// The TUI resolves every feature flag as TypeScript's `flagState` does, its value and what decided it, for every
-/// combination of channel, `OPENCODE_FLAGS` entry and `experimental` setting.
+/// combination of channel, `DAK_FLAGS` entry and `experimental` setting.
 #[test]
 fn flag_resolution_matches_typescript() {
     if !available() {
@@ -663,7 +663,7 @@ fn cli_config_files_match_typescript() {
 fn ts_op(home: &Path, overlay: Option<&str>, op: &Value) -> Value {
     let mut command = command(&["config"], Some(home));
     if let Some(overlay) = overlay {
-        command.env("OPENCODE_CLI_CONFIG_CONTENT", overlay);
+        command.env("DAK_CLI_CONFIG_CONTENT", overlay);
     }
     let mut child = command.spawn().unwrap();
     child.stdin.take().unwrap().write_all(json!([op]).to_string().as_bytes()).unwrap();

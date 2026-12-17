@@ -1293,7 +1293,7 @@
   "rune.settings.server.disabled.description": "Füge einen Remote-Server hinzu oder aktiviere den lokalen Server, um die Servereinstellungen zu verwalten.",
   "rune.settings.server.disabled.title": "Lokaler Server ist deaktiviert",
   "rune.settings.servers.disabled": "Deaktiviert",
-  "rune.settings.servers.localForcedDisabled": "Für diese Sitzung durch --no-local-server oder OPENCODE_NO_LOCAL_SERVER deaktiviert",
+  "rune.settings.servers.localForcedDisabled": "Für diese Sitzung durch --no-local-server oder DAK_NO_LOCAL_SERVER deaktiviert",
   "rune.settings.shortcuts.leader.clear": "Löschen",
   "rune.settings.shortcuts.leader.description": "Tastenkürzel direkt an das Terminal weitergeben. Drücke zuerst die Leader-Taste, um ein OpenCode-Tastenkürzel auszuführen, oder drücke sie zweimal, um sie an das Terminal zu senden.",
   "rune.settings.shortcuts.leader.off": "Aus",

@@ -1089,7 +1089,7 @@
   "rune.settings.server.disabled.title": "ཉེ་གནས་སར་བར་ལྕོགས་མིན་བཟོ་ཡོདཔ",
   "rune.settings.server.local": "ཉེ་གནས་སར་བར",
   "rune.settings.servers.disabled": "ལྕོགས་མིན་བཟོ་ཡོདཔ",
-  "rune.settings.servers.localForcedDisabled": "--no-local-server ཡང་ན་ OPENCODE_NO_LOCAL_SERVER གིས་ལཱ་ཡུན་འདིའི་དོན་ལུ་ལྕོགས་མིན་བཟོ་ཡོདཔ",
+  "rune.settings.servers.localForcedDisabled": "--no-local-server ཡང་ན་ DAK_NO_LOCAL_SERVER གིས་ལཱ་ཡུན་འདིའི་དོན་ལུ་ལྕོགས་མིན་བཟོ་ཡོདཔ",
   "rune.settings.shortcuts.leader.clear": "བསལ",
   "rune.settings.shortcuts.leader.description": "མགྱོགས་ཐབས་ཚུ་ཐད་ཀར་དུ་ཊར་མི་ནཱལ་ལུ་གཏང་། OpenCode མགྱོགས་ཐབས་གཡོག་བཀོལ་ནིའི་དོན་ལུ་དང་པ་འགོ་འཁྲིད་ལྡེ་མིག་ཨེབ་ ཡང་ན་ཊར་མི་ནཱལ་ལུ་གཏང་ནིའི་དོན་ལུ་ཚར་གཉིས་ཨེབ།",
   "rune.settings.shortcuts.leader.off": "བསད་ཡོདཔ",

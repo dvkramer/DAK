@@ -39,8 +39,8 @@ fn scenarios() {
     let mut failed = Vec::new();
     for recording in &recordings {
         // An npm scenario runs its packages on the JS host, so without bun it is skipped, as the JS host's own rows are
-        // (`OPENCODE_RS_REQUIRE_TS=1` makes a missing bun fail instead).
-        let npm = recording.env.get("OPENCODE_PARITY_PLUGIN").is_some_and(|plugin| plugin == "npm");
+        // (`DAK_RS_REQUIRE_TS=1` makes a missing bun fail instead).
+        let npm = recording.env.get("DAK_PARITY_PLUGIN").is_some_and(|plugin| plugin == "npm");
         #[cfg(feature = "ts")]
         if npm && crate::plugin_pipe::bun().is_none() {
             eprintln!("skip {} (no bun)", recording.scenario);
@@ -66,7 +66,7 @@ fn run(recording: &Recording) -> (bool, String) {
     let memory = Memory::new(routes(recording));
     let app = TestApp::new(recording.width, recording.height);
     #[cfg(feature = "ts")]
-    let npm = recording.env.get("OPENCODE_PARITY_PLUGIN").is_some_and(|plugin| plugin == "npm");
+    let npm = recording.env.get("DAK_PARITY_PLUGIN").is_some_and(|plugin| plugin == "npm");
     #[cfg(feature = "ts")]
     let config_text = match npm {
         true => npm_config(&recording.config),
@@ -87,7 +87,7 @@ fn run(recording: &Recording) -> (bool, String) {
                 Some(id) if !args.fork => Route::Session { id: id.clone() },
                 _ => recording
                     .env
-                    .get("OPENCODE_ROUTE")
+                    .get("DAK_ROUTE")
                     .and_then(|value| opencode_tui::features::startup::env_route(value))
                     .unwrap_or(Route::Home),
             },
@@ -119,7 +119,7 @@ fn run(recording: &Recording) -> (bool, String) {
     pad();
     let still = std::time::Instant::now();
     tui.plugins.monitor().set_clock(move || still);
-    match recording.env.get("OPENCODE_PARITY_PLUGIN").map(String::as_str) {
+    match recording.env.get("DAK_PARITY_PLUGIN").map(String::as_str) {
         Some("slot") => opencode_tui::plugins::host::add(&tui, slot_plugin().into()),
         Some("app") => opencode_tui::plugins::host::add(&tui, app_plugin().into()),
         Some("p0a") => opencode_tui::plugins::host::add(&tui, p0a_plugin().into()),
@@ -130,7 +130,7 @@ fn run(recording: &Recording) -> (bool, String) {
     }
     #[cfg(feature = "ts")]
     let _plugins = npm.then(|| {
-        let bun = crate::plugin_pipe::bun().expect("an npm scenario needs bun (OPENCODE_BUN or bun on the path)");
+        let bun = crate::plugin_pipe::bun().expect("an npm scenario needs bun (DAK_BUN or bun on the path)");
         let config = opencode_plugin::pipe::Config {
             version: "test".to_owned(),
             channel: "test".to_owned(),

@@ -28,22 +28,22 @@ const MAX_HISTORY_LOOKBACK: u64 = 16;
 const HISTORY_DEADLINE: Duration = Duration::from_secs(10);
 
 /// The index's URL: `https://`, `http://` (loopback only, unless the trust rule is a publisher or
-/// hashes), or `file:`. Set when the app is built (`OPENCODE_OFFICE_ENGINE_SOURCE`).
-pub const SOURCE: &str = match option_env!("OPENCODE_OFFICE_ENGINE_SOURCE") {
+/// hashes), or `file:`. Set when the app is built (`DAK_OFFICE_ENGINE_SOURCE`).
+pub const SOURCE: &str = match option_env!("DAK_OFFICE_ENGINE_SOURCE") {
     Some(s) => s,
     None => DEV_SOURCE,
 };
 
-/// Which archives install (`OPENCODE_OFFICE_ENGINE_TRUST`, set when the app is built):
+/// Which archives install (`DAK_OFFICE_ENGINE_TRUST`, set when the app is built):
 /// - `publisher:<name>`: every program and library in it is signed by `<name>`.
 /// - `sha256:<hex>[,<hex>...]`: the archive is one of these.
 /// - `local`: whatever a loopback or `file:` source lists, checked against size and SHA-256.
-pub const TRUST: &str = match option_env!("OPENCODE_OFFICE_ENGINE_TRUST") {
+pub const TRUST: &str = match option_env!("DAK_OFFICE_ENGINE_TRUST") {
     Some(t) => t,
     None => DEV_TRUST,
 };
 
-const RELEASE_SOURCE: &str = match option_env!("OPENCODE_RUNE_BUILD_CHANNEL") {
+const RELEASE_SOURCE: &str = match option_env!("DAK_RUNE_BUILD_CHANNEL") {
     Some(ch) if matches!(ch.as_bytes(), b"stable" | b"latest") => {
         "https://opencode.ai/update/api/latest/office-engine/opencode"
     }
@@ -66,7 +66,7 @@ const RELEASE_SOURCE: &str = match option_env!("OPENCODE_RUNE_BUILD_CHANNEL") {
         }
     }
     Some(_) => panic!(
-        "unknown OPENCODE_RUNE_BUILD_CHANNEL; expected 'dev', 'stable', 'latest', 'beta', or 'local'"
+        "unknown DAK_RUNE_BUILD_CHANNEL; expected 'dev', 'stable', 'latest', 'beta', or 'local'"
     ),
 };
 const _: &str = RELEASE_SOURCE;
@@ -134,8 +134,8 @@ fn inputs() -> (String, String) {
     #[cfg(target_arch = "wasm32")]
     let runtime = |_: &str| None::<String>;
     (
-        runtime("OPENCODE_OFFICE_ENGINE_SOURCE").unwrap_or_else(|| SOURCE.to_owned()),
-        runtime("OPENCODE_OFFICE_ENGINE_TRUST").unwrap_or_else(|| TRUST.to_owned()),
+        runtime("DAK_OFFICE_ENGINE_SOURCE").unwrap_or_else(|| SOURCE.to_owned()),
+        runtime("DAK_OFFICE_ENGINE_TRUST").unwrap_or_else(|| TRUST.to_owned()),
     )
 }
 

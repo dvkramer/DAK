@@ -5,7 +5,7 @@
 
 macos=$1 archives=$2 tap=$3
 sum() { sha256 "$1" | cut -c1-64; }
-base="https://opencode.ai/files/bin/$OPENCODE_VERSION"
+base="https://opencode.ai/files/bin/$DAK_VERSION"
 cat > "$tap/opencode-v2.rb" <<FORMULA
 # typed: false
 # frozen_string_literal: true
@@ -13,7 +13,7 @@ cat > "$tap/opencode-v2.rb" <<FORMULA
 class OpencodeV2 < Formula
   desc "OpenCode V2 - the AI coding agent for the terminal"
   homepage "https://github.com/anomalyco/opencode"
-  version "$OPENCODE_VERSION"
+  version "$DAK_VERSION"
   license "MIT"
 
   depends_on "ripgrep"

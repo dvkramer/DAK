@@ -6,7 +6,7 @@ use opencode_util::time;
 use crate::prelude::*;
 
 /// Builds without an embedded version report `local`.
-pub const VERSION: &str = match option_env!("OPENCODE_VERSION") {
+pub const VERSION: &str = match option_env!("DAK_VERSION") {
     Some(version) => version,
     None => "local",
 };

@@ -178,8 +178,8 @@ fn allowlisted_env() -> Value {
         ("RUNE_GPU_BACKEND", "runeGpuBackend", &["metal", "wgpu", "vulkan", "dx12", "gl", "auto", "default"]),
         ("WGPU_BACKEND", "wgpuBackend", &["vulkan", "vk", "metal", "dx12", "gl", "gles", "opengl", "browser-webgpu", "primary", "all"]),
         ("WGPU_POWER_PREF", "wgpuPowerPref", &["low", "low_power", "low-power", "high", "high_performance", "high-performance", "none"]),
-        ("OPENCODE_CLIENT", "opencodeClient", &["desktop", "web", "cli", "tui", "app"]),
-        ("OPENCODE_BROWSER_TUNNEL_TRANSPORT", "tunnelTransport", &["ws", "legacy", "auto", "tunnel.ws.v1"]),
+        ("DAK_CLIENT", "opencodeClient", &["desktop", "web", "cli", "tui", "app"]),
+        ("DAK_BROWSER_TUNNEL_TRANSPORT", "tunnelTransport", &["ws", "legacy", "auto", "tunnel.ws.v1"]),
         ("XDG_SESSION_TYPE", "displayServer", &["wayland", "x11", "tty", "mir", "unspecified"]),
     ];
     for &(env_key, json_key, allowed) in ENUMS {
@@ -188,9 +188,9 @@ fn allowlisted_env() -> Value {
         }
     }
     for &(env_key, json_key) in &[
-        ("OPENCODE_NO_LOCAL_SERVER", "noLocalServer"),
-        ("OPENCODE_MOTION_LOG", "motionLog"),
-        ("OPENCODE_BROWSER_DISABLE_DMABUF", "disableDmabuf"),
+        ("DAK_NO_LOCAL_SERVER", "noLocalServer"),
+        ("DAK_MOTION_LOG", "motionLog"),
+        ("DAK_BROWSER_DISABLE_DMABUF", "disableDmabuf"),
     ] {
         if let Some(v) = env_bool(env_key) {
             flags.insert(json_key.into(), json!(v));
@@ -544,7 +544,7 @@ fn build_browser_json(app: &App) -> Value {
             "waking": waking,
         },
         "gpuFlags": {
-            "disableDmabuf": env_bool("OPENCODE_BROWSER_DISABLE_DMABUF").unwrap_or(false),
+            "disableDmabuf": env_bool("DAK_BROWSER_DISABLE_DMABUF").unwrap_or(false),
             "gpuReady": rune::gpu_ready_instant().is_some(),
         },
     })

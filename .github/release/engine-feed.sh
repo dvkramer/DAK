@@ -7,13 +7,13 @@
 #   engine-feed.sh --revoke <browser|office> <version> [version...]
 . "$(dirname "$0")/lib.sh"
 
-case "${OPENCODE_CHANNEL:-dev}" in
+case "${DAK_CHANNEL:-dev}" in
   latest) readonly ENGINE_CHANNEL="latest" ;;
   dev|pr) readonly ENGINE_CHANNEL="dev" ;;
-  *) die "Unsupported sidecar engine channel '${OPENCODE_CHANNEL:-}'" ;;
+  *) die "Unsupported sidecar engine channel '${DAK_CHANNEL:-}'" ;;
 esac
-readonly BROWSER_INDEX_URL="${OPENCODE_BROWSER_ENGINE_INDEX_URL:-https://opencode.ai/update/api/${ENGINE_CHANNEL}/browser-engine/opencode}"
-readonly OFFICE_INDEX_URL="${OPENCODE_OFFICE_ENGINE_INDEX_URL:-https://opencode.ai/update/api/${ENGINE_CHANNEL}/office-engine/opencode}"
+readonly BROWSER_INDEX_URL="${DAK_BROWSER_ENGINE_INDEX_URL:-https://opencode.ai/update/api/${ENGINE_CHANNEL}/browser-engine/opencode}"
+readonly OFFICE_INDEX_URL="${DAK_OFFICE_ENGINE_INDEX_URL:-https://opencode.ai/update/api/${ENGINE_CHANNEL}/office-engine/opencode}"
 readonly ARCH_TARGETS=(windows-x64 windows-arm64 macos-arm64 macos-x64 linux-x64 linux-arm64)
 readonly ARCH_JSON=$(printf '%s\n' "${ARCH_TARGETS[@]}" | jq -R . | jq -cs .)
 
@@ -309,7 +309,7 @@ cmd_publish() {
 
   # Use a channel- and run-scoped immutable R2 path prefix so channels and re-runs never collide.
   r2_prefix="$ENGINE_CHANNEL-$release_ver${GITHUB_RUN_ID:+-$GITHUB_RUN_ID${GITHUB_RUN_ATTEMPT:+-$GITHUB_RUN_ATTEMPT}}"
-  files=$(OPENCODE_VERSION="$r2_prefix" upload_files "${archives[@]}")
+  files=$(DAK_VERSION="$r2_prefix" upload_files "${archives[@]}")
   targets=$(printf '%s\n' "${map_pairs[@]}" | jq -Rn --argjson files "$files" '
     [inputs | select(length > 0) | split("=") | {(.[0]): ($files[.[1]] // error("missing uploaded file " + .[1]))}] | add
   ')
@@ -355,7 +355,7 @@ cmd_publish() {
   metadata=$(jq -n --arg notes_url "https://github.com/anomalyco/opencode" \
     --argjson targets "$targets" --argjson history "$history" --argjson revoked "$revoked" \
     '{notes_url: $notes_url, targets: $targets, history: $history, revoked_versions: $revoked}')
-  OPENCODE_CHANNEL="$ENGINE_CHANNEL" OPENCODE_VERSION="$release_ver" publish_update "$artifact_name" opencode "$metadata"
+  DAK_CHANNEL="$ENGINE_CHANNEL" DAK_VERSION="$release_ver" publish_update "$artifact_name" opencode "$metadata"
 }
 
 cmd_resolve_linux_pins() {
@@ -541,7 +541,7 @@ cmd_revoke() {
 
   target_ver=$(jq -er '.version' <<< "$payload" | tr -d '\r')
   metadata=$(jq -c '.metadata' <<< "$payload")
-  OPENCODE_CHANNEL="$ENGINE_CHANNEL" OPENCODE_VERSION="$target_ver" publish_update "$artifact_name" opencode "$metadata"
+  DAK_CHANNEL="$ENGINE_CHANNEL" DAK_VERSION="$target_ver" publish_update "$artifact_name" opencode "$metadata"
 
 }
 

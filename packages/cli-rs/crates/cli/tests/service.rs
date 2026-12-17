@@ -40,8 +40,8 @@ impl Sandbox {
     fn new() -> Option<Self> {
         if Command::new("bun").arg("--version").output().is_err() {
             assert!(
-                std::env::var_os("OPENCODE_RS_REQUIRE_TS").is_none(),
-                "OPENCODE_RS_REQUIRE_TS is set, but skipped: bun is not on PATH"
+                std::env::var_os("DAK_RS_REQUIRE_TS").is_none(),
+                "DAK_RS_REQUIRE_TS is set, but skipped: bun is not on PATH"
             );
             eprintln!("skipped: bun is not on PATH");
             return None;
@@ -94,10 +94,10 @@ esac
             .env("XDG_CONFIG_HOME", self.path("config"))
             .env("XDG_DATA_HOME", self.path("data"))
             .env("XDG_CACHE_HOME", self.path("cache"))
-            .env("OPENCODE_CONFIG_DIR", self.path("config/opencode"))
-            .env("OPENCODE_CHANNEL", "local")
-            .env("OPENCODE_CLI_NAME", "opencode")
-            .env("OPENCODE_TS_BIN", self.path("opencode-ts"))
+            .env("DAK_CONFIG_DIR", self.path("config/opencode"))
+            .env("DAK_CHANNEL", "local")
+            .env("DAK_CLI_NAME", "opencode")
+            .env("DAK_TS_BIN", self.path("opencode-ts"))
             .current_dir(self.path("work"));
         for (name, value) in env {
             command.env(name, value);
@@ -348,19 +348,19 @@ fn pair_prints_links_and_the_ssh_hint() {
 
 // Interop with the real TS CLI from source, in the same sandbox: a service TS started is seen, stopped, and
 // restarted by Rust, and the other way round. The TS CLI runs under `env -i` with only the sandbox's variables,
-// on a free port from its service config. Needs a TS checkout with `node_modules` (`OPENCODE_TS_ROOT`, else this
+// on a free port from its service config. Needs a TS checkout with `node_modules` (`DAK_TS_ROOT`, else this
 // repository); without one the test passes with a note.
 #[test]
 fn interop_with_a_typescript_service() {
-    let root = std::env::var_os("OPENCODE_TS_ROOT")
+    let root = std::env::var_os("DAK_TS_ROOT")
         .map(PathBuf::from)
         .unwrap_or_else(|| PathBuf::from(concat!(env!("CARGO_MANIFEST_DIR"), "/../../../..")));
     if !root.join("node_modules").is_dir() || !root.join("packages/cli/src/index.ts").is_file() {
         assert!(
-            std::env::var_os("OPENCODE_RS_REQUIRE_TS").is_none(),
-            "OPENCODE_RS_REQUIRE_TS is set, but skipped: no TypeScript checkout with node_modules; set OPENCODE_TS_ROOT"
+            std::env::var_os("DAK_RS_REQUIRE_TS").is_none(),
+            "DAK_RS_REQUIRE_TS is set, but skipped: no TypeScript checkout with node_modules; set DAK_TS_ROOT"
         );
-        eprintln!("skipped: no TypeScript checkout with node_modules; set OPENCODE_TS_ROOT");
+        eprintln!("skipped: no TypeScript checkout with node_modules; set DAK_TS_ROOT");
         return;
     }
     let Some(sandbox) = Sandbox::new() else { return };
@@ -370,7 +370,7 @@ fn interop_with_a_typescript_service() {
         ("XDG_CONFIG_HOME", "config"),
         ("XDG_DATA_HOME", "data"),
         ("XDG_CACHE_HOME", "cache"),
-        ("OPENCODE_CONFIG_DIR", "config/opencode"),
+        ("DAK_CONFIG_DIR", "config/opencode"),
     ]
     .map(|(name, dir)| format!("{name}='{}'", sandbox.path(dir).display()))
     .join(" ");
@@ -378,7 +378,7 @@ fn interop_with_a_typescript_service() {
     write_script(
         &wrapper,
         &format!(
-            "#!/bin/sh\ncd '{}/packages/cli' || exit 1\nexec env -i PATH=\"$PATH\" {vars} OPENCODE_DISABLE_MODELS_FETCH=1 OPENCODE_DISABLE_AUTOUPDATE=1 bun run --silent src/index.ts \"$@\"\n",
+            "#!/bin/sh\ncd '{}/packages/cli' || exit 1\nexec env -i PATH=\"$PATH\" {vars} DAK_DISABLE_MODELS_FETCH=1 DAK_DISABLE_AUTOUPDATE=1 bun run --silent src/index.ts \"$@\"\n",
             root.display()
         ),
     );
@@ -391,7 +391,7 @@ fn interop_with_a_typescript_service() {
     };
     let ts_bin = wrapper.to_str().unwrap();
     let rs = |args: &[&str]| {
-        let output = sandbox.run(args, &[("OPENCODE_TS_BIN", ts_bin)]);
+        let output = sandbox.run(args, &[("DAK_TS_BIN", ts_bin)]);
         assert!(output.status.success(), "rs {args:?}: {}", text(&output.stderr));
         text(&output.stdout)
     };

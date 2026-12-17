@@ -1,5 +1,5 @@
 //! Discovery and live reloading of user and project custom `desktop-theme.json` files on native
-//! Desktop (`~/.config/opencode/themes/*.json` or `$OPENCODE_CONFIG_DIR/themes/*.json`, plus
+//! Desktop (`~/.config/opencode/themes/*.json` or `$DAK_CONFIG_DIR/themes/*.json`, plus
 //! `<active_project>/.opencode/themes/*.json`, with project themes overriding user themes by id).
 //!
 //! Because `opencode_ui::themes` holds one process-wide catalog and `warm_launch_theme` runs
@@ -340,9 +340,9 @@ mod native {
     }
 
     /// Resolves the global OpenCode themes folder matching CLI config discovery
-    /// (`OPENCODE_CONFIG_DIR/themes`, else `<XDG_CONFIG_HOME || <home>/.config>/opencode/themes`).
+    /// (`DAK_CONFIG_DIR/themes`, else `<XDG_CONFIG_HOME || <home>/.config>/opencode/themes`).
     fn user_themes_dir() -> Option<PathBuf> {
-        if let Some(custom) = std::env::var_os("OPENCODE_CONFIG_DIR").filter(|v| !v.is_empty()) {
+        if let Some(custom) = std::env::var_os("DAK_CONFIG_DIR").filter(|v| !v.is_empty()) {
             return Some(PathBuf::from(custom).join("themes"));
         }
         let base = std::env::var_os("XDG_CONFIG_HOME")

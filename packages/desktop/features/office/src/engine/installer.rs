@@ -171,11 +171,11 @@ pub struct Installed {
     pub bin: PathBuf,
 }
 
-/// Finds the office engine to start: debug `OPENCODE_OFFICE_ENGINE_BIN` override first, then
+/// Finds the office engine to start: debug `DAK_OFFICE_ENGINE_BIN` override first, then
 /// the newest complete trusted version in `<state>/office-engine/` matching `OFFICE_ENGINE_REVISION`.
 #[cfg(not(target_arch = "wasm32"))]
 pub fn installed() -> Option<Installed> {
-    if let Some(bin) = dev_override("OPENCODE_OFFICE_ENGINE_BIN").map(PathBuf::from).filter(|p| p.is_file()) {
+    if let Some(bin) = dev_override("DAK_OFFICE_ENGINE_BIN").map(PathBuf::from).filter(|p| p.is_file()) {
         return Some(Installed { version: None, bin });
     }
     let root = try_engines_root()?;

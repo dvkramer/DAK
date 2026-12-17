@@ -959,7 +959,7 @@
   "rune.settings.server.disabled.description": "Tambahkan server jarak jauh atau aktifkan server lokal untuk mengelola pengaturan server.",
   "rune.settings.server.disabled.title": "Server lokal dinonaktifkan",
   "rune.settings.servers.disabled": "Dinonaktifkan",
-  "rune.settings.servers.localForcedDisabled": "Dinonaktifkan untuk sesi ini oleh --no-local-server atau OPENCODE_NO_LOCAL_SERVER",
+  "rune.settings.servers.localForcedDisabled": "Dinonaktifkan untuk sesi ini oleh --no-local-server atau DAK_NO_LOCAL_SERVER",
   "rune.settings.shortcuts.leader.clear": "Hapus",
   "rune.settings.shortcuts.leader.description": "Teruskan pintasan langsung ke terminal. Tekan tombol pemandu terlebih dahulu untuk menjalankan pintasan OpenCode, atau tekan dua kali untuk mengirimkannya ke terminal.",
   "rune.settings.shortcuts.leader.off": "Nonaktif",

@@ -17,7 +17,7 @@ A directory with a `plugin.toml` whose entry is a `.js` file is a script plugin 
 plugins"; `crates/plugin/src/script`). It runs inside the client, on the UI thread, in a VM of its own for each
 activation. Script plugins replaced the former Luau carrier.
 
-- **On by default.** A script plugin loads unless `OPENCODE_PLUGIN_SCRIPT=0`. When turned off it is listed
+- **On by default.** A script plugin loads unless `DAK_PLUGIN_SCRIPT=0`. When turned off it is listed
   `Skipped`. A legacy directory whose only entry is `init.luau` is listed `Skipped` with a notice to port it to a
   script plugin. A build without the cargo feature
   `script` says "this build of opencode-native has no script plugin support (built without the script feature)".

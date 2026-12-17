@@ -47,9 +47,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   '';
 
   env.MODELS_DEV_API_JSON = "${models-dev}/dist/_api.json";
-  env.OPENCODE_DISABLE_MODELS_FETCH = true;
-  env.OPENCODE_VERSION = finalAttrs.version;
-  env.OPENCODE_CHANNEL = "prod";
+  env.DAK_DISABLE_MODELS_FETCH = true;
+  env.DAK_VERSION = finalAttrs.version;
+  env.DAK_CHANNEL = "prod";
   env.NODE_OPTIONS = "--max-old-space-size=4096";
 
   buildPhase = ''
@@ -99,7 +99,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
       --fish opencode.fish \
       --zsh _opencode
 
-    # OPENCODE_CLI_NAME is a build-time define, so the opencode2 copies are
+    # DAK_CLI_NAME is a build-time define, so the opencode2 copies are
     # renamed rather than regenerated. --replace-fail is a global literal
     # substitution, so any lowercase opencode that later appears in a
     # description or help text ships as opencode2 in the opencode2 copy.
@@ -118,7 +118,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     writableTmpDirAsHomeHook
   ];
   doInstallCheck = true;
-  versionCheckKeepEnvironment = [ "HOME" "OPENCODE_DISABLE_MODELS_FETCH" ];
+  versionCheckKeepEnvironment = [ "HOME" "DAK_DISABLE_MODELS_FETCH" ];
   versionCheckProgramArg = "--version";
 
   passthru = {

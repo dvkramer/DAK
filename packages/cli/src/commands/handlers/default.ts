@@ -10,7 +10,7 @@ import { ServiceConfig } from "../../services/service-config"
 import { Updater } from "../../services/updater"
 import { UpdatePreflight } from "../../services/update-preflight"
 import { Npm } from "@dak/util/npm"
-import { OPENCODE_ARTIFACT, OPENCODE_CHANNEL, OPENCODE_HIGHLIGHTS, OPENCODE_VERSION } from "../../version"
+import { DAK_ARTIFACT, DAK_CHANNEL, DAK_HIGHLIGHTS, DAK_VERSION } from "../../version"
 import { Env } from "../../env"
 import { Service } from "@dak/client/effect/service"
 import { OpenCode } from "@dak/client/promise"
@@ -107,14 +107,14 @@ export default Runtime.handler(Commands, (input) =>
     const runFork = Effect.runForkWith(context)
     const runPromise = Effect.runPromiseWith(context)
     const service = server.service
-    const channel = process.env.OPENCODE_TUI_CHANNEL ?? OPENCODE_CHANNEL
+    const channel = process.env.DAK_TUI_CHANNEL ?? DAK_CHANNEL
     const { run } = yield* Effect.promise(() => import("@dak/tui"))
     yield* run({
       app: {
-        name: process.env.OPENCODE_CLIENT ?? OPENCODE_ARTIFACT,
-        version: OPENCODE_VERSION,
+        name: process.env.DAK_CLIENT ?? DAK_ARTIFACT,
+        version: DAK_VERSION,
         channel,
-        highlights: OPENCODE_HIGHLIGHTS,
+        highlights: DAK_HIGHLIGHTS,
       },
       server: {
         endpoint: server.endpoint,

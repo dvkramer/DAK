@@ -959,7 +959,7 @@
   "rune.settings.server.disabled.description": "Adaugă un server la distanță sau activează serverul local pentru a gestiona setările serverului.",
   "rune.settings.server.disabled.title": "Serverul local este dezactivat",
   "rune.settings.servers.disabled": "Dezactivat",
-  "rune.settings.servers.localForcedDisabled": "Dezactivat pentru această sesiune prin --no-local-server sau OPENCODE_NO_LOCAL_SERVER",
+  "rune.settings.servers.localForcedDisabled": "Dezactivat pentru această sesiune prin --no-local-server sau DAK_NO_LOCAL_SERVER",
   "rune.settings.shortcuts.leader.clear": "Șterge",
   "rune.settings.shortcuts.leader.description": "Trimite scurtăturile direct către terminal. Apasă mai întâi tasta leader pentru a rula o scurtătură OpenCode sau apas-o de două ori pentru a o trimite către terminal.",
   "rune.settings.shortcuts.leader.off": "Dezactivat",

@@ -1,4 +1,4 @@
-//! Looks first in `OPENCODE_CHANNEL`, then the client's default channel, then other registrations. Among scanned
+//! Looks first in `DAK_CHANNEL`, then the client's default channel, then other registrations. Among scanned
 //! services, prefer one owned by the resolved `opencode` binary; otherwise prefer the newest. Discovery never
 //! modifies a registration or stops a service.
 
@@ -36,7 +36,7 @@ pub struct Missing {
     pub pending: Option<PathBuf>,
 }
 
-/// Discovers a ready, compatible service. `env_channel` is `OPENCODE_CHANNEL`. Among the scanned
+/// Discovers a ready, compatible service. `env_channel` is `DAK_CHANNEL`. Among the scanned
 /// registrations it prefers the service of the TypeScript binary [`TsCommand::from_env`] resolves.
 pub async fn discover(transport: &dyn Transport, paths: &Paths, env_channel: Option<&str>) -> Result<Found, Missing> {
     discover_with(transport, paths, env_channel, &Owner::new(TsCommand::from_env())).await
@@ -225,7 +225,7 @@ impl Missing {
     }
 }
 
-/// The registration files of `OPENCODE_CHANNEL` and of the default channel, without duplicates.
+/// The registration files of `DAK_CHANNEL` and of the default channel, without duplicates.
 pub fn preferred(paths: &Paths, env_channel: Option<&str>) -> Vec<PathBuf> {
     let mut files: Vec<PathBuf> = env_channel
         .filter(|channel| !channel.is_empty())

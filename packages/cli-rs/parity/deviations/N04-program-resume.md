@@ -25,7 +25,7 @@ clears the record; a signal or a closed terminal keeps it. Nothing is reported w
 or from a TUI that `--wizard` started, as it runs the client again without the token.
 
 Accepted limit: the resumed command runs in a new shell, so a target chosen by an inline
-`OPENCODE_CHANNEL`, `OPENCODE_TS_BIN` or XDG override (`OPENCODE_CHANNEL=x opencode-native`) comes back against the
+`DAK_CHANNEL`, `DAK_TS_BIN` or XDG override (`DAK_CHANNEL=x opencode-native`) comes back against the
 default target, where the unknown `--session` id starts a new session. Values set in the shell's startup files come
 back.
 

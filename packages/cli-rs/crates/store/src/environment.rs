@@ -5,7 +5,7 @@ use opencode_api::client::Client;
 use opencode_api::generated::{SessionEnvironmentInput, SessionID};
 
 /// Variables that never leave the client: the server password, under both names.
-const PRIVATE: [&str; 2] = ["OPENCODE_PASSWORD", "OPENCODE_SERVER_PASSWORD"];
+const PRIVATE: [&str; 2] = ["DAK_PASSWORD", "DAK_SERVER_PASSWORD"];
 
 /// `Env.session()`: the process environment without the password variables. Variables whose
 /// name or value is not UTF-8 are skipped, as Node's `process.env` cannot hold them either.
@@ -33,10 +33,10 @@ mod tests {
     fn drops_the_password_variables() {
         let variables = super::filter([
             ("PATH".to_owned(), "/bin".to_owned()),
-            ("OPENCODE_PASSWORD".to_owned(), "secret".to_owned()),
-            ("OPENCODE_SERVER_PASSWORD".to_owned(), "legacy".to_owned()),
-            ("OPENCODE_PASSWORD_HINT".to_owned(), "kept".to_owned()),
+            ("DAK_PASSWORD".to_owned(), "secret".to_owned()),
+            ("DAK_SERVER_PASSWORD".to_owned(), "legacy".to_owned()),
+            ("DAK_PASSWORD_HINT".to_owned(), "kept".to_owned()),
         ]);
-        assert_eq!(variables.keys().collect::<Vec<_>>(), ["PATH", "OPENCODE_PASSWORD_HINT"]);
+        assert_eq!(variables.keys().collect::<Vec<_>>(), ["PATH", "DAK_PASSWORD_HINT"]);
     }
 }

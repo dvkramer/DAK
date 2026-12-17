@@ -1,4 +1,4 @@
-//! Always-cheap relaxed atomic write-budget counters and opt-in `OPENCODE_TRACE_WRITES` stderr
+//! Always-cheap relaxed atomic write-budget counters and opt-in `DAK_TRACE_WRITES` stderr
 //! reporting. When the env var is unset, disabled (`0`/`false`), tracing allocates nothing,
 //! formats nothing, issues zero OS I/O counter syscalls, and never arms an idle timer.
 
@@ -222,7 +222,7 @@ struct TraceState {
 }
 
 /// Owned by the single `opencode-storage` writer thread to track WAL deltas and emit periodic
-/// stderr lines when `OPENCODE_TRACE_WRITES` is enabled (`1`, `true`, or `<interval_secs>`).
+/// stderr lines when `DAK_TRACE_WRITES` is enabled (`1`, `true`, or `<interval_secs>`).
 pub(super) struct Tracer {
     last_wal_bytes: u64,
     trace: Option<TraceState>,
@@ -335,7 +335,7 @@ impl std::fmt::Display for OsTail {
 }
 
 fn parse_interval() -> Option<Duration> {
-    let raw = std::env::var_os("OPENCODE_TRACE_WRITES")?;
+    let raw = std::env::var_os("DAK_TRACE_WRITES")?;
     let s = raw.to_string_lossy();
     let trimmed = s.trim();
     if trimmed.is_empty() || trimmed == "0" || trimmed.eq_ignore_ascii_case("false") {

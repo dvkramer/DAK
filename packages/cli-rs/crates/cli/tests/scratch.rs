@@ -22,7 +22,7 @@ fn a_command_runs_with_an_argument_that_is_not_utf8() {
     let output = scratch(Command::new(env!("CARGO_BIN_EXE_opencode-native")).args(["auth", "login"]), home.path())
         .arg(OsStr::from_bytes(b"a\xff"))
         .args(["--server", "http://127.0.0.1:1"])
-        .env("OPENCODE_TS_BIN", "/bin/false")
+        .env("DAK_TS_BIN", "/bin/false")
         .env_remove("NO_COLOR")
         .env_remove("FORCE_COLOR")
         .output()
@@ -42,7 +42,7 @@ fn the_root_command_ignores_a_stale_pwd() {
     )
     .current_dir(home.path())
     .env("PWD", home.path().join("missing"))
-    .env("OPENCODE_TS_BIN", "/bin/false")
+    .env("DAK_TS_BIN", "/bin/false")
     .output()
     .unwrap();
     let stderr = String::from_utf8_lossy(&output.stderr);
@@ -61,7 +61,7 @@ fn the_root_command_shows_help_for_a_missing_directory() {
             home.path(),
         )
         .current_dir(home.path())
-        .env("OPENCODE_TS_BIN", "/bin/false")
+        .env("DAK_TS_BIN", "/bin/false")
         .env("NO_COLOR", "1")
         .output()
         .unwrap();
@@ -80,7 +80,7 @@ fn the_log_file_follows_the_run_time_channel() {
         let home = opencode_util::temp::tempdir().unwrap();
         let mut command = Command::new(env!("CARGO_BIN_EXE_opencode-native"));
         command.args(["debug", "paths"]).env_clear().env("PATH", std::env::var_os("PATH").unwrap_or_default());
-        let output = scratch(&mut command, home.path()).env("OPENCODE_CHANNEL", channel).output().unwrap();
+        let output = scratch(&mut command, home.path()).env("DAK_CHANNEL", channel).output().unwrap();
         assert!(output.status.success(), "{}", String::from_utf8_lossy(&output.stderr));
         let log = home.path().join("data/opencode/log").join(file);
         let text = std::fs::read_to_string(&log).unwrap_or_else(|error| panic!("{}: {error}", log.display()));

@@ -959,7 +959,7 @@
   "rune.settings.server.disabled.description": "បន្ថែមម៉ាស៊ីនមេពីចម្ងាយ ឬបើកម៉ាស៊ីនមេក្នុងម៉ាស៊ីន ដើម្បីគ្រប់គ្រងការកំណត់ម៉ាស៊ីនមេ។",
   "rune.settings.server.disabled.title": "ម៉ាស៊ីនមេក្នុងម៉ាស៊ីនត្រូវបានបិទ",
   "rune.settings.servers.disabled": "បានបិទ",
-  "rune.settings.servers.localForcedDisabled": "ត្រូវបានបិទសម្រាប់វគ្គនេះដោយ --no-local-server ឬ OPENCODE_NO_LOCAL_SERVER",
+  "rune.settings.servers.localForcedDisabled": "ត្រូវបានបិទសម្រាប់វគ្គនេះដោយ --no-local-server ឬ DAK_NO_LOCAL_SERVER",
   "rune.settings.shortcuts.leader.clear": "សម្អាត",
   "rune.settings.shortcuts.leader.description": "បញ្ជូនផ្លូវកាត់ដោយផ្ទាល់ទៅកាន់ស្ថានីយ។ ចុចគ្រាប់ចុចនាំមុខជាមុនសិនដើម្បីដំណើរការផ្លូវកាត់ OpenCode ឬចុចវាពីរដងដើម្បីបញ្ជូនវាទៅស្ថានីយ។",
   "rune.settings.shortcuts.leader.off": "បិទ",

@@ -4,7 +4,7 @@ import { NodeServices } from "@effect/platform-node"
 import { Service } from "@dak/client/effect/service"
 import { LayerNode } from "@dak/util/effect/layer-node"
 import { Global } from "@dak/util/global"
-import { OPENCODE_ARTIFACT, OPENCODE_CHANNEL, OPENCODE_VERSION } from "./version"
+import { DAK_ARTIFACT, DAK_CHANNEL, DAK_VERSION } from "./version"
 import { AppProcess } from "@dak/util/process"
 import { randomBytes, randomUUID } from "node:crypto"
 import { Effect, Option, Redacted, Schema } from "effect"
@@ -36,7 +36,7 @@ export const run = Effect.fnUntraced(function* (options: Options) {
       LayerNode.compile(LayerNode.group([Global.node, AppProcess.node]), {
         replacements: [
           Global.node.replace(
-            Global.layerWith(process.env.OPENCODE_CONFIG_DIR ? { config: process.env.OPENCODE_CONFIG_DIR } : {}),
+            Global.layerWith(process.env.DAK_CONFIG_DIR ? { config: process.env.DAK_CONFIG_DIR } : {}),
           ),
         ],
       }),
@@ -46,8 +46,8 @@ export const run = Effect.fnUntraced(function* (options: Options) {
 })
 
 const processEffect = Effect.fnUntraced(function* (options: Options) {
-  const inherited = process.env.OPENCODE_PTY_HANDOFF
-  delete process.env.OPENCODE_PTY_HANDOFF
+  const inherited = process.env.DAK_PTY_HANDOFF
+  delete process.env.DAK_PTY_HANDOFF
   const handoff =
     inherited === undefined
       ? undefined
@@ -86,8 +86,8 @@ const processEffect = Effect.fnUntraced(function* (options: Options) {
       const environmentPassword = yield* Env.password
       // Keep the lease credential out of the environment inherited by tools.
       if (options.mode === "stdio") {
-        delete process.env.OPENCODE_PASSWORD
-        delete process.env.OPENCODE_SERVER_PASSWORD
+        delete process.env.DAK_PASSWORD
+        delete process.env.DAK_SERVER_PASSWORD
       }
       const password =
         options.mode === "service"
@@ -102,52 +102,52 @@ const processEffect = Effect.fnUntraced(function* (options: Options) {
       const launch = start(
         {
           app: {
-            name: process.env.OPENCODE_CLIENT ?? OPENCODE_ARTIFACT,
-            version: OPENCODE_VERSION,
-            channel: OPENCODE_CHANNEL,
+            name: process.env.DAK_CLIENT ?? DAK_ARTIFACT,
+            version: DAK_VERSION,
+            channel: DAK_CHANNEL,
           },
           hostname,
           port,
           cors: options.cors ?? config.cors,
           password,
           pty: { handoff },
-          simulation: truthy(process.env.OPENCODE_SIMULATE),
+          simulation: truthy(process.env.DAK_SIMULATE),
           database: {
             path: databasePath(global.data),
           },
           models: {
-            url: process.env.OPENCODE_MODELS_URL,
-            file: process.env.OPENCODE_MODELS_PATH,
-            fetch: !truthy(process.env.OPENCODE_DISABLE_MODELS_FETCH),
+            url: process.env.DAK_MODELS_URL,
+            file: process.env.DAK_MODELS_PATH,
+            fetch: !truthy(process.env.DAK_DISABLE_MODELS_FETCH),
           },
           config: {
-            directory: process.env.OPENCODE_CONFIG_DIR,
+            directory: process.env.DAK_CONFIG_DIR,
             project: !truthy(
-              process.env.OPENCODE_CONFIG_PROJECT_DISABLE ?? process.env.OPENCODE_DISABLE_PROJECT_CONFIG,
+              process.env.DAK_CONFIG_PROJECT_DISABLE ?? process.env.DAK_DISABLE_PROJECT_CONFIG,
             ),
             // Config reads .claude only for skills; CLAUDE.md is gated under instructions.
             claude: !(
-              truthy(process.env.OPENCODE_DISABLE_CLAUDE_CODE) ||
-              truthy(process.env.OPENCODE_DISABLE_CLAUDE_CODE_SKILLS)
+              truthy(process.env.DAK_DISABLE_CLAUDE_CODE) ||
+              truthy(process.env.DAK_DISABLE_CLAUDE_CODE_SKILLS)
             ),
-            file: process.env.OPENCODE_CONFIG,
-            content: process.env.OPENCODE_CONFIG_CONTENT,
+            file: process.env.DAK_CONFIG,
+            content: process.env.DAK_CONFIG_CONTENT,
           },
           instructions: {
             claude: !(
-              truthy(process.env.OPENCODE_DISABLE_CLAUDE_CODE) ||
-              truthy(process.env.OPENCODE_DISABLE_CLAUDE_CODE_PROMPT)
+              truthy(process.env.DAK_DISABLE_CLAUDE_CODE) ||
+              truthy(process.env.DAK_DISABLE_CLAUDE_CODE_PROMPT)
             ),
           },
           windows: {
-            gitbash: process.env.OPENCODE_GIT_BASH_PATH,
+            gitbash: process.env.DAK_GIT_BASH_PATH,
           },
           fs: {
-            filewatcher: !truthy(process.env.OPENCODE_FILEWATCHER_DISABLE ?? process.env.OPENCODE_DISABLE_FILEWATCHER),
+            filewatcher: !truthy(process.env.DAK_FILEWATCHER_DISABLE ?? process.env.DAK_DISABLE_FILEWATCHER),
             fff:
-              process.env.OPENCODE_DISABLE_FFF === undefined
+              process.env.DAK_DISABLE_FFF === undefined
                 ? process.platform !== "win32"
-                : !truthy(process.env.OPENCODE_DISABLE_FFF),
+                : !truthy(process.env.DAK_DISABLE_FFF),
           },
         },
         registrationFile === undefined
@@ -156,8 +156,8 @@ const processEffect = Effect.fnUntraced(function* (options: Options) {
               onListen: (address, shutdown) =>
                 Effect.gen(function* () {
                   if (!config.password) yield* ServiceConfig.password(password)
-                  const registrationInterval = process.env.OPENCODE_TEST_HOME
-                    ? Number(process.env.OPENCODE_SERVICE_REGISTRATION_INTERVAL_MS)
+                  const registrationInterval = process.env.DAK_TEST_HOME
+                    ? Number(process.env.DAK_SERVICE_REGISTRATION_INTERVAL_MS)
                     : Number.NaN
                   return yield* ServiceRegistration.register({
                     address,
@@ -179,8 +179,8 @@ const processEffect = Effect.fnUntraced(function* (options: Options) {
         Effect.catch((error) => {
           if (findIncumbent === undefined || !addressInUse(error)) return Effect.fail(error)
           return Effect.gen(function* () {
-            const bindTimeout = process.env.OPENCODE_TEST_HOME
-              ? Number(process.env.OPENCODE_SERVICE_BIND_TIMEOUT_MS)
+            const bindTimeout = process.env.DAK_TEST_HOME
+              ? Number(process.env.DAK_SERVICE_BIND_TIMEOUT_MS)
               : Number.NaN
             const deadline = Date.now() + (Number.isFinite(bindTimeout) && bindTimeout > 0 ? bindTimeout : 15_000)
             while (Date.now() < deadline) {

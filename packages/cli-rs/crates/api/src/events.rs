@@ -725,12 +725,12 @@ mod tests {
         assert_eq!(batches.recv().await.unwrap(), vec![ev(CONNECTED, 0)]);
     }
 
-    /// Opt-in live check (`OPENCODE_LIVE=1`): subscribes to the running service's event stream through
+    /// Opt-in live check (`DAK_LIVE=1`): subscribes to the running service's event stream through
     /// the SSE reader and the connection loop, and prints the first event types. The URL and password
     /// come from `opencode service status` and `opencode service get password`, as `script/live.sh` does.
     #[tokio::test]
     async fn live_event_stream() {
-        if std::env::var("OPENCODE_LIVE").as_deref() != Ok("1") {
+        if std::env::var("DAK_LIVE").as_deref() != Ok("1") {
             return;
         }
         let command = |args: &[&str]| {

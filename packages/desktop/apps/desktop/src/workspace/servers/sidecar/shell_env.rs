@@ -93,9 +93,9 @@ fn apply_unix_shell_env(env: &mut BTreeMap<String, String>, shell_env: &BTreeMap
 }
 
 fn apply_service_overrides(env: &mut BTreeMap<String, String>, isolated: bool) {
-    env.insert("OPENCODE_EXPERIMENTAL_ICON_DISCOVERY".into(), "true".into());
-    env.insert("OPENCODE_EXPERIMENTAL_FILEWATCHER".into(), "true".into());
-    env.insert("OPENCODE_CLIENT".into(), "desktop".into());
+    env.insert("DAK_EXPERIMENTAL_ICON_DISCOVERY".into(), "true".into());
+    env.insert("DAK_EXPERIMENTAL_FILEWATCHER".into(), "true".into());
+    env.insert("DAK_CLIENT".into(), "desktop".into());
 
     if isolated && let Some(data) = crate::dirs::data() {
         env.insert("XDG_STATE_HOME".into(), data.to_string_lossy().into_owned());
@@ -149,9 +149,9 @@ fn apply_loopback_no_proxy(env: &mut BTreeMap<String, String>) {
 }
 
 /// Resolves the CLI's config directory (`packages/desktop/src/main/service/service-options.ts:50-52`,
-/// `opencode#70010`): `OPENCODE_CONFIG_DIR`, else `<XDG_CONFIG_HOME || <home>/.config>/opencode`.
+/// `opencode#70010`): `DAK_CONFIG_DIR`, else `<XDG_CONFIG_HOME || <home>/.config>/opencode`.
 fn config_dir_with(var: impl Fn(&str) -> Option<OsString>) -> Option<PathBuf> {
-    if let Some(custom) = var("OPENCODE_CONFIG_DIR").filter(|v| !v.is_empty()) {
+    if let Some(custom) = var("DAK_CONFIG_DIR").filter(|v| !v.is_empty()) {
         return Some(PathBuf::from(custom));
     }
     let base = var("XDG_CONFIG_HOME")
@@ -224,15 +224,15 @@ fn is_nushell(shell: &str) -> bool {
 }
 
 #[cfg(unix)]
-const SHELL_ENV_START: &[u8] = b"\0__OPENCODE_SHELL_ENV_START__\0";
+const SHELL_ENV_START: &[u8] = b"\0__DAK_SHELL_ENV_START__\0";
 #[cfg(unix)]
-const SHELL_ENV_END: &[u8] = b"\0__OPENCODE_SHELL_ENV_END__\0";
+const SHELL_ENV_END: &[u8] = b"\0__DAK_SHELL_ENV_END__\0";
 
 // Format-split so `BASH_EXECUTION_STRING` under `set -a` never contains the literal assembled sentinel.
 #[cfg(unix)]
-const POSIX_PROBE_CMD: &str = "printf '\\000__OPENCODE_%s__\\000' SHELL_ENV_START && env -0 && printf '\\000__OPENCODE_%s__\\000' SHELL_ENV_END";
+const POSIX_PROBE_CMD: &str = "printf '\\000__DAK_%s__\\000' SHELL_ENV_START && env -0 && printf '\\000__DAK_%s__\\000' SHELL_ENV_END";
 #[cfg(unix)]
-const POSIX_PROBE_CMD_ABS: &str = "printf '\\000__OPENCODE_%s__\\000' SHELL_ENV_START && /usr/bin/env -0 && printf '\\000__OPENCODE_%s__\\000' SHELL_ENV_END";
+const POSIX_PROBE_CMD_ABS: &str = "printf '\\000__DAK_%s__\\000' SHELL_ENV_START && /usr/bin/env -0 && printf '\\000__DAK_%s__\\000' SHELL_ENV_END";
 
 #[cfg(unix)]
 fn find_subslice(haystack: &[u8], needle: &[u8]) -> Option<usize> {
@@ -357,7 +357,7 @@ fn load_nushell_env(shell: String) -> Option<BTreeMap<String, String>> {
     let printf = if Path::new("/usr/bin/printf").is_file() { "/usr/bin/printf" } else { "^printf" };
     let env_bin = if has_usr_bin_env { "/usr/bin/env" } else { "^env" };
     let nu_cmd = format!(
-        "{printf} '\\000__OPENCODE_%s__\\000' SHELL_ENV_START; {env_bin} -0; let c = $env.LAST_EXIT_CODE; if $c == 0 {{ {printf} '\\000__OPENCODE_%s__\\000' SHELL_ENV_END }}; exit $c"
+        "{printf} '\\000__DAK_%s__\\000' SHELL_ENV_START; {env_bin} -0; let c = $env.LAST_EXIT_CODE; if $c == 0 {{ {printf} '\\000__DAK_%s__\\000' SHELL_ENV_END }}; exit $c"
     );
     let nu_probe = match probe_shell(&shell, &["-i", "-l", "-c", &nu_cmd]) {
         Probe::Unavailable => probe_shell(&shell, &["-l", "-c", &nu_cmd]),

@@ -4,7 +4,7 @@ TypeScript: `opencode upgrade` (alias `update`) updates the TypeScript CLI it is
 or `--method`.
 
 Rust: `opencode-native upgrade [<version>]` replaces its own folder with a `cli-rs-v` release from GitHub
-(`crates/cli/src/commands/upgrade.rs`). It never delegates: an `opencode` on `PATH` or named by `OPENCODE_TS_BIN` is a
+(`crates/cli/src/commands/upgrade.rs`). It never delegates: an `opencode` on `PATH` or named by `DAK_TS_BIN` is a
 separate TypeScript install, and `upgrade` never runs it.
 
 - Its flags parse as in TS, with TS's errors (P-CLI `D.1/upgrade-bad-method`). A valid `--method` fails: a release
@@ -35,6 +35,6 @@ After an upgrade the background service may still run the older `opencode`. The 
 open keeps the folder it started from, so it too starts the new `opencode`, never one on `PATH`.
 
 Reason: the user decided (native-upgrade, after U8 of dx-fresh) that `opencode-native upgrade` must not upgrade
-something else. Delegating to an `opencode` on `PATH` or in `OPENCODE_TS_BIN` would update a separate install, and the
+something else. Delegating to an `opencode` on `PATH` or in `DAK_TS_BIN` would update a separate install, and the
 bundled `opencode`'s updater neither recognises a folder unpacked from a release archive nor knows its releases. So
 opencode-native updates the folder itself, from the releases that tested the two programs together.

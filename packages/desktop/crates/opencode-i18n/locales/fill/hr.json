@@ -958,7 +958,7 @@
   "rune.settings.server.disabled.description": "Dodajte udaljeni poslužitelj ili omogućite lokalni poslužitelj za upravljanje postavkama poslužitelja.",
   "rune.settings.server.disabled.title": "Lokalni poslužitelj je onemogućen",
   "rune.settings.servers.disabled": "Onemogućeno",
-  "rune.settings.servers.localForcedDisabled": "Onemogućeno za ovu sesiju pomoću --no-local-server ili OPENCODE_NO_LOCAL_SERVER",
+  "rune.settings.servers.localForcedDisabled": "Onemogućeno za ovu sesiju pomoću --no-local-server ili DAK_NO_LOCAL_SERVER",
   "rune.settings.shortcuts.leader.clear": "Očisti",
   "rune.settings.shortcuts.leader.description": "Prosljeđuje prečace izravno u terminal. Najprije pritisnite vodeću tipku kako biste pokrenuli prečac za OpenCode ili je pritisnite dvaput kako biste je poslali u terminal.",
   "rune.settings.shortcuts.leader.off": "Isključeno",

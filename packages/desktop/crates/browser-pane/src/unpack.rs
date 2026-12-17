@@ -59,14 +59,14 @@ mod fault {
 
     pub(super) fn memory() -> Result<(), super::UnpackError> {
         let on = *NO_MEMORY.get_or_init(|| {
-            std::env::var_os("OPENCODE_BROWSER_FAULT_NO_MEMORY").is_some_and(|v| v == "1")
+            std::env::var_os("DAK_BROWSER_FAULT_NO_MEMORY").is_some_and(|v| v == "1")
         });
         if on && !MEMORY.swap(true, Ordering::Relaxed) { Err(super::UnpackError::Memory) } else { Ok(()) }
     }
 
     pub(super) fn write() -> std::io::Result<()> {
         let fail_at = *DISK_FULL.get_or_init(|| {
-            std::env::var_os("OPENCODE_BROWSER_FAULT_DISK_FULL").and_then(|n| n.to_str()?.parse::<u64>().ok())
+            std::env::var_os("DAK_BROWSER_FAULT_DISK_FULL").and_then(|n| n.to_str()?.parse::<u64>().ok())
         });
         let Some(fail_at) = fail_at else {
             return Ok(());

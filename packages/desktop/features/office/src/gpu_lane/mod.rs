@@ -178,7 +178,7 @@ pub(crate) fn host_adapter_luid() -> Option<AdapterLuid> {
 #[cfg(any(target_os = "windows", target_os = "macos"))]
 #[allow(clippy::disallowed_methods)]
 fn gpu_lane_enabled() -> bool {
-    !std::env::var("OPENCODE_OFFICE_GPU_LANE")
+    !std::env::var("DAK_OFFICE_GPU_LANE")
         .is_ok_and(|v| v == "0" || v.eq_ignore_ascii_case("false"))
 }
 

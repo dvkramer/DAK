@@ -103,7 +103,7 @@ static TOGETHER_CASSETTE: LazyLock<Cassette> = LazyLock::new(|| {
         .expect("togetherai cassette")
         .cassette
 });
-static OPENCODE_MESSAGES_CASSETTE: LazyLock<Cassette> = LazyLock::new(|| {
+static DAK_MESSAGES_CASSETTE: LazyLock<Cassette> = LazyLock::new(|| {
     load_cassette("opencode/answers-over-messages")
         .expect("opencode messages cassette")
         .cassette
@@ -534,7 +534,7 @@ mod replay_e2e {
 
     #[divan::bench]
     fn anthropic_messages_cassette_64b_chunks(bencher: divan::Bencher) {
-        let cassette = &*OPENCODE_MESSAGES_CASSETTE;
+        let cassette = &*DAK_MESSAGES_CASSETTE;
         let model = opencode::OpenCode::from_env()
             .api_key("fixture")
             .model_with("claude-haiku-5-5", ModelDefinition::api("messages"))

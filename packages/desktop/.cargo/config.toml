@@ -24,7 +24,7 @@ linker = "rust-lld"
 # explicit `-fuse-ld=` or `--ld-path=` flag is passed, the wrapper also auto-detects a fast linker
 # (`ld.lld`, `ld.mold`, or `wild`) from `$PATH` and falls back cleanly to the default `cc` linker.
 # A path with a slash is taken from the folder that holds `.cargo`. Both x86_64 and aarch64 route
-# through this wrapper: release builds delegate to zig-cc's bundled lld via OPENCODE_RUNE_CC
+# through this wrapper: release builds delegate to zig-cc's bundled lld via DAK_RUNE_CC
 # (packing `.text.link_order` before `.text`).
 [target.x86_64-unknown-linux-gnu]
 linker = "apps/desktop/scripts/link-order-linux.sh"

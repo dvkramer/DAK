@@ -3,18 +3,18 @@
 # non-revoked releases from opencode.ai/update. Runs in an unprivileged job (no secrets / id-token).
 . "$(dirname "$0")/lib.sh"
 
-: "${OPENCODE_VERSION:?OPENCODE_VERSION required}"
-: "${OPENCODE_CHANNEL:?OPENCODE_CHANNEL required}"
+: "${DAK_VERSION:?DAK_VERSION required}"
+: "${DAK_CHANNEL:?DAK_CHANNEL required}"
 
-case "$OPENCODE_CHANNEL" in
+case "$DAK_CHANNEL" in
   latest) wire_channel=latest ;;
   dev|pr) wire_channel=dev ;;
-  *) die "Unsupported OPENCODE_CHANNEL '$OPENCODE_CHANNEL'" ;;
+  *) die "Unsupported DAK_CHANNEL '$DAK_CHANNEL'" ;;
 esac
 
 update_base="https://opencode.ai/update"
-if dry_run && [[ "${OPENCODE_UPDATE_BASE_URL:-}" =~ ^http://127\.0\.0\.1:[0-9]+$ ]]; then
-  update_base="$OPENCODE_UPDATE_BASE_URL"
+if dry_run && [[ "${DAK_UPDATE_BASE_URL:-}" =~ ^http://127\.0\.0\.1:[0-9]+$ ]]; then
+  update_base="$DAK_UPDATE_BASE_URL"
 fi
 feed_url="$update_base/api/$wire_channel/desktop/opencode"
 work=$(mktemp -d)
@@ -30,7 +30,7 @@ merge_entries() {
 trap merge_entries EXIT
 
 if [ "${1:-}" = --preflight ]; then
-  feed_kind=$(read_desktop_feed "$feed_url" "$work/feed.json" "$wire_channel" "$OPENCODE_VERSION")
+  feed_kind=$(read_desktop_feed "$feed_url" "$work/feed.json" "$wire_channel" "$DAK_VERSION")
   echo "ok - pre-publish desktop feed verified (kind=$feed_kind)" >&2
   exit 0
 fi
@@ -91,7 +91,7 @@ verify_tree() {
 }
 
 feed_json="$work/feed.json"
-feed_kind=$(read_desktop_feed "$feed_url" "$feed_json" "$wire_channel" "$OPENCODE_VERSION")
+feed_kind=$(read_desktop_feed "$feed_url" "$feed_json" "$wire_channel" "$DAK_VERSION")
 if [ "$feed_kind" != rune ]; then
   echo "deltas: no prior Rune targets on $feed_url (feed=$feed_kind); skipping delta generation" >&2
   exit 0
@@ -104,7 +104,7 @@ run_bounded() {
   if command -v timeout > /dev/null 2>&1; then timeout "$sec" "$@"; else "$@"; fi
 }
 
-priors=$(jq -c --arg cur "$OPENCODE_VERSION" --argjson k "$history_k" '
+priors=$(jq -c --arg cur "$DAK_VERSION" --argjson k "$history_k" '
   ([(.metadata.revoked_versions // []), (.metadata.revokedVersions // []), (.revoked_versions // []), (.revokedVersions // [])] | add) as $rev
   | ([{version: .version, targets: .metadata.targets}]
      + ((.metadata.history // []) | if type == "array" then map(select(type == "object" and (.version | type == "string") and (.targets | type == "object"))) else [] end))
@@ -174,18 +174,18 @@ process_target() {
     rm -rf "$patch" "$verify_dir"
     if ! RAYON_NUM_THREADS=3 run_bounded "$step_cap" "$delta_bin" diff "$old_root" "$new_root" "$patch" \
         --format ocpatch-v1 --from-sha256 "$from_sha" --to-sha256 "$to_sha" --level 19 --zstd-threads 3 --partitions 1; then
-      echo "::warning::deltas: diff failed/timed out for $key ($from_ver -> $OPENCODE_VERSION); skipping" >&2; rm -rf "$patch" "$tdir/old"; continue
+      echo "::warning::deltas: diff failed/timed out for $key ($from_ver -> $DAK_VERSION); skipping" >&2; rm -rf "$patch" "$tdir/old"; continue
     fi
     psize=$(size "$patch")
     psha=$(sha256 "$patch" | cut -c1-64)
     if [ "$psize" -le 0 ] || [ $((psize * 100)) -ge $((to_size * max_percent)) ] || [ "$psha" = "$to_sha" ] || [ "$psha" = "$from_sha" ]; then
-      echo "deltas: discarding $key ($from_ver -> $OPENCODE_VERSION): size=$psize/$to_size" >&2; rm -f "$patch"; continue
+      echo "deltas: discarding $key ($from_ver -> $DAK_VERSION): size=$psize/$to_size" >&2; rm -f "$patch"; continue
     fi
     rem=$((deadline - $(date +%s)))
     step_cap=$((rem < 120 ? (rem > 10 ? rem : 10) : 120))
     if ! run_bounded "$step_cap" "$delta_bin" apply "$old_root" "$patch" "$verify_dir" --expect-from-sha256 "$from_sha" --expect-to-sha256 "$to_sha" \
         || ! verify_tree "$new_root" "$verify_dir"; then
-      echo "::warning::deltas: self-verify failed for $key ($from_ver -> $OPENCODE_VERSION); discarding" >&2; rm -rf "$patch" "$verify_dir"; continue
+      echo "::warning::deltas: self-verify failed for $key ($from_ver -> $DAK_VERSION); discarding" >&2; rm -rf "$patch" "$verify_dir"; continue
     fi
     rm -rf "$verify_dir" "$tdir/old"
 

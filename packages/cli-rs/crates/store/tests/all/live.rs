@@ -1,4 +1,4 @@
-//! Opt-in live test (`OPENCODE_LIVE=1`): the store connects to the running service's event stream,
+//! Opt-in live test (`DAK_LIVE=1`): the store connects to the running service's event stream,
 //! rehydrates session status on `server.connected`, reads sessions and one transcript, and prints
 //! the counts. The URL and password come from `opencode service status` and
 //! `opencode service get password`, as `script/live.sh` does. Reads only.
@@ -18,7 +18,7 @@ fn command(args: &[&str]) -> String {
 
 #[tokio::test(flavor = "local")]
 async fn live_store_rehydrates_and_reads() {
-    if std::env::var("OPENCODE_LIVE").as_deref() != Ok("1") {
+    if std::env::var("DAK_LIVE").as_deref() != Ok("1") {
         return;
     }
     let server = command(&["service", "status"]);

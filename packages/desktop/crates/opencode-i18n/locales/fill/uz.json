@@ -959,7 +959,7 @@
   "rune.settings.server.disabled.description": "Server sozlamalarini boshqarish uchun masofaviy server qoʻshing yoki mahalliy serverni yoqing.",
   "rune.settings.server.disabled.title": "Mahalliy server oʻchirilgan",
   "rune.settings.servers.disabled": "Oʻchirilgan",
-  "rune.settings.servers.localForcedDisabled": "Ushbu seans uchun --no-local-server yoki OPENCODE_NO_LOCAL_SERVER orqali oʻchirilgan",
+  "rune.settings.servers.localForcedDisabled": "Ushbu seans uchun --no-local-server yoki DAK_NO_LOCAL_SERVER orqali oʻchirilgan",
   "rune.settings.shortcuts.leader.clear": "Tozalash",
   "rune.settings.shortcuts.leader.description": "Tezkor tugmalarni toʻgʻridan-toʻgʻri terminalga uzatish. OpenCode tezkor tugmasini ishga tushirish uchun avval yetakchi tugmani bosing yoki uni terminalga yuborish uchun ikki marta bosing.",
   "rune.settings.shortcuts.leader.off": "Oʻchirilgan",

@@ -4,16 +4,16 @@ set -euo pipefail
 bin=$(realpath "${1:?usage: package-linux.sh binary output-directory}")
 mkdir -p "${2:?missing output directory}"
 out=$(realpath "$2")
-version=${OPENCODE_RUNE_VERSION:?}
-expected="opencode-rune $version (${OPENCODE_RUNE_BUILD_CHANNEL:?})"
+version=${DAK_RUNE_VERSION:?}
+expected="opencode-rune $version (${DAK_RUNE_BUILD_CHANNEL:?})"
 [[ $("$bin" --version) == "$expected" ]] || { echo "Expected $expected" >&2; exit 1; }
 
 # Match official OpenCode channel identities, icons, and window classes
 # (packages/desktop/src/main/identity.ts; apps/desktop/src/workspace/lifecycle/launch/boot.rs).
-case $OPENCODE_RUNE_BUILD_CHANNEL in
+case $DAK_RUNE_BUILD_CHANNEL in
   stable)
-    app_name=${OPENCODE_RUNE_APP_NAME:-OpenCode}
-    wm_class=${OPENCODE_RUNE_BUNDLE_ID:-ai.opencode.desktop}
+    app_name=${DAK_RUNE_APP_NAME:-OpenCode}
+    wm_class=${DAK_RUNE_BUNDLE_ID:-ai.opencode.desktop}
     icon_assets=$(dirname "$0")/../assets/icon-prod
     slug=opencode
     deb_replaces=$'Replaces: opencode\n'
@@ -21,8 +21,8 @@ case $OPENCODE_RUNE_BUILD_CHANNEL in
     compat_relaunch_link=opt/OpenCode/ai.opencode
     ;;
   dev)
-    app_name=${OPENCODE_RUNE_APP_NAME:-OpenCode Dev}
-    wm_class=${OPENCODE_RUNE_BUNDLE_ID:-ai.opencode.desktop.dev}
+    app_name=${DAK_RUNE_APP_NAME:-OpenCode Dev}
+    wm_class=${DAK_RUNE_BUNDLE_ID:-ai.opencode.desktop.dev}
     icon_assets=$(dirname "$0")/../assets/icon-dev
     slug=opencode-dev
     deb_replaces=$'Replaces: opencode-dev\n'
@@ -30,8 +30,8 @@ case $OPENCODE_RUNE_BUILD_CHANNEL in
     compat_relaunch_link="opt/OpenCode Dev/ai.opencode.desktop.dev"
     ;;
   beta)
-    app_name=${OPENCODE_RUNE_APP_NAME:-OpenCode (Rune) Beta}
-    wm_class=${OPENCODE_RUNE_BUNDLE_ID:-opencode-rune}
+    app_name=${DAK_RUNE_APP_NAME:-OpenCode (Rune) Beta}
+    wm_class=${DAK_RUNE_BUNDLE_ID:-opencode-rune}
     icon_assets=$(dirname "$0")/../assets/icon
     slug=opencode-rune
     deb_replaces=
@@ -39,8 +39,8 @@ case $OPENCODE_RUNE_BUILD_CHANNEL in
     compat_relaunch_link=
     ;;
   *)
-    app_name=${OPENCODE_RUNE_APP_NAME:-OpenCode Dev}
-    wm_class=${OPENCODE_RUNE_BUNDLE_ID:-ai.opencode.desktop.local}
+    app_name=${DAK_RUNE_APP_NAME:-OpenCode Dev}
+    wm_class=${DAK_RUNE_BUNDLE_ID:-ai.opencode.desktop.local}
     icon_assets=$(dirname "$0")/../assets/icon-dev
     slug=opencode-dev-local
     deb_replaces=
@@ -71,9 +71,9 @@ doc=share/doc/$slug
 # the build was given, else the channel's. The desktop file claims it, so `xdg-open` and a
 # browser hand its links to the app (the OpenCode Console's return after a sign-in is one);
 # a running app gets them from the new process (`rune::single_instance`).
-scheme=${OPENCODE_RUNE_URL_SCHEME:-}
+scheme=${DAK_RUNE_URL_SCHEME:-}
 if [[ -z $scheme ]]; then
-  case $OPENCODE_RUNE_BUILD_CHANNEL in
+  case $DAK_RUNE_BUILD_CHANNEL in
     stable|dev) scheme=opencode ;;
     beta) scheme=opencode-rune-beta ;;
     *) scheme=opencode-local ;;
@@ -83,7 +83,7 @@ scheme=${scheme,,}
 install -Dm755 "$bin" "$root/usr/bin/$slug"
 # Strip the executable, removing ~45 MB of .symtab/.strtab while keeping .eh_frame for panic
 # unwinding. RPM disables __strip globally so bundled opencode-cli's EOF Bun payload stays intact.
-if [ "${OPENCODE_RUNE_KEEP_SYMBOLS:-0}" != "1" ]; then
+if [ "${DAK_RUNE_KEEP_SYMBOLS:-0}" != "1" ]; then
   if command -v strip >/dev/null 2>&1; then
     strip --strip-unneeded "$root/usr/bin/$slug"
     "$root/usr/bin/$slug" --unwind-check >/dev/null
@@ -95,7 +95,7 @@ check_elf_glibc() {
   local elf=$1
   local max_glibc=$2
   command -v readelf >/dev/null 2>&1 || {
-    echo "package-linux: readelf not found (install binutils) while OPENCODE_RUNE_MAX_GLIBC=$max_glibc is set" >&2
+    echo "package-linux: readelf not found (install binutils) while DAK_RUNE_MAX_GLIBC=$max_glibc is set" >&2
     return 1
   }
   local elf_info
@@ -124,8 +124,8 @@ check_elf_glibc() {
   echo "package-linux: $elf glibc ok (max GLIBC_${max_found:-none} <= GLIBC_$max_glibc, no libstdc++.so.6)" >&2
 }
 
-if [ -n "${OPENCODE_RUNE_MAX_GLIBC:-}" ]; then
-  check_elf_glibc "$root/usr/bin/$slug" "$OPENCODE_RUNE_MAX_GLIBC"
+if [ -n "${DAK_RUNE_MAX_GLIBC:-}" ]; then
+  check_elf_glibc "$root/usr/bin/$slug" "$DAK_RUNE_MAX_GLIBC"
 fi
 office_out=$("$root/usr/bin/$slug" --office-check 2>&1) || {
   echo "package-linux: staged --office-check failed: $office_out" >&2
@@ -133,13 +133,13 @@ office_out=$("$root/usr/bin/$slug" --office-check 2>&1) || {
 }
 echo "package-linux: $office_out" >&2
 cli_rpm_files=""
-if [ "${OPENCODE_RUNE_BUNDLE_CLI:-1}" != "0" ]; then
+if [ "${DAK_RUNE_BUNDLE_CLI:-1}" != "0" ]; then
   bash "$repo_root/scripts/guardrails/run-js.sh" "$repo_root/scripts/fetch-cli.mjs" \
-    --target "linux-$arch" --dest "$root/usr/share/$slug" --channel "$OPENCODE_RUNE_BUILD_CHANNEL"
+    --target "linux-$arch" --dest "$root/usr/share/$slug" --channel "$DAK_RUNE_BUILD_CHANNEL"
   if [ -f "$root/usr/share/$slug/opencode-cli" ]; then
     chmod 0755 "$root/usr/share/$slug/opencode-cli"
-    if [ -n "${OPENCODE_RUNE_MAX_GLIBC:-}" ]; then
-      check_elf_glibc "$root/usr/share/$slug/opencode-cli" "$OPENCODE_RUNE_MAX_GLIBC"
+    if [ -n "${DAK_RUNE_MAX_GLIBC:-}" ]; then
+      check_elf_glibc "$root/usr/share/$slug/opencode-cli" "$DAK_RUNE_MAX_GLIBC"
     fi
   fi
   if [ -f "$root/usr/share/$slug/opencode-cli.version" ]; then
@@ -198,7 +198,7 @@ chmod 0644 "$root/usr/$desktop"
 compat_desktop=share/applications/opencode-desktop.desktop
 compat_rpm_install=""
 compat_rpm_files=""
-if [[ $OPENCODE_RUNE_BUILD_CHANNEL == stable ]]; then
+if [[ $DAK_RUNE_BUILD_CHANNEL == stable ]]; then
   cat > "$root/usr/$compat_desktop" <<EOF
 [Desktop Entry]
 Type=Application
@@ -236,7 +236,7 @@ find "$root/usr" -type d -exec chmod 0755 {} +
 # REST API asset endpoint (curl's built-in --retry ignores non-standard status codes like HTTP 618).
 fetch_appimage_runtime() {
   local dest=$1
-  local cache_file=${OPENCODE_RUNE_APPIMAGE_RUNTIME:-"${XDG_CACHE_HOME:-$HOME/.cache}/opencode-rune/appimage-runtime/20251108/runtime-$machine"}
+  local cache_file=${DAK_RUNE_APPIMAGE_RUNTIME:-"${XDG_CACHE_HOME:-$HOME/.cache}/opencode-rune/appimage-runtime/20251108/runtime-$machine"}
   if [[ -f "$cache_file" ]] && echo "$runtime_sha  $cache_file" | sha256sum --check --status 2>/dev/null; then
     cp "$cache_file" "$dest"
     return 0
@@ -298,10 +298,10 @@ fetch_appimage_runtime() {
 
 fetch_appimage_runtime "$work/runtime"
 echo "$runtime_sha  $work/runtime" | sha256sum --check --status
-# Legacy opencode-rune AppImage zsync embed, opt-in via OPENCODE_RUNE_APPIMAGE_ZSYNC=1 so
+# Legacy opencode-rune AppImage zsync embed, opt-in via DAK_RUNE_APPIMAGE_ZSYNC=1 so
 # unified opencode.ai/update builds do not embed anomalyco/opencode-rune GitHub Release zsync URLs.
 appimage_update_info=""
-if [[ $OPENCODE_RUNE_BUILD_CHANNEL == dev && ${OPENCODE_RUNE_APPIMAGE_ZSYNC:-0} == 1 ]]; then
+if [[ $DAK_RUNE_BUILD_CHANNEL == dev && ${DAK_RUNE_APPIMAGE_ZSYNC:-0} == 1 ]]; then
   command -v python3 >/dev/null 2>&1 || { echo "package-linux: python3 not found" >&2; exit 1; }
   appimage_update_info="gh-releases-zsync|anomalyco|opencode-rune|latest|OpenCode-Rune-*-linux-$arch.AppImage.zsync"
   python3 "$script_dir/make-zsync.py" embed-update-info "$work/runtime" "$appimage_update_info"
@@ -334,7 +334,7 @@ ln -s "usr/$desktop" "$work/AppDir/$wm_class.desktop"
     printf 'usr/share/%s/opencode-cli -32000\n' "$slug"
   fi
 } > "$work/squashfs.sort"
-if [[ $OPENCODE_RUNE_BUILD_CHANNEL == stable ]]; then
+if [[ $DAK_RUNE_BUILD_CHANNEL == stable ]]; then
   zstd_level=19
   deb_xz_flags=(-Zxz)
 else
@@ -371,11 +371,11 @@ if command -v zstd >/dev/null 2>&1; then
   for size in 16 22 24 32 48 64 128 256 512; do
     grep -Eq "^-rw-r--r-- 0/0 .* $icon_dir/${size}x${size}/apps/$slug\.png\$" <<< "$tar_listing"
   done
-  if [ "${OPENCODE_RUNE_BUNDLE_CLI:-1}" != "0" ] && [ -f "$root/usr/share/$slug/opencode-cli" ]; then
+  if [ "${DAK_RUNE_BUNDLE_CLI:-1}" != "0" ] && [ -f "$root/usr/share/$slug/opencode-cli" ]; then
     grep -Eq "^-rwxr-xr-x 0/0 .* share/$slug/opencode-cli\$" <<< "$tar_listing"
   fi
-elif [ "${OPENCODE_LINUX_REQUIRE_ZST:-0}" = "1" ]; then
-  echo "package-linux: zstd not found; required because OPENCODE_LINUX_REQUIRE_ZST=1" >&2
+elif [ "${DAK_LINUX_REQUIRE_ZST:-0}" = "1" ]; then
+  echo "package-linux: zstd not found; required because DAK_LINUX_REQUIRE_ZST=1" >&2
   exit 1
 else
   echo "warning: zstd CLI not found; skipping $stem.tar.zst" >&2
@@ -385,7 +385,7 @@ fi
 pkg_version=${version/-/\~}
 pkg_version=${pkg_version//-/.}
 rpm_obsoletes=
-case $OPENCODE_RUNE_BUILD_CHANNEL in
+case $DAK_RUNE_BUILD_CHANNEL in
   stable) rpm_obsoletes=$'Obsoletes: opencode < '$pkg_version$'\n' ;;
   dev) rpm_obsoletes=$'Obsoletes: opencode-dev < '$pkg_version$'\n' ;;
 esac
@@ -455,7 +455,7 @@ if [ "\$1" = "0" ] && [ -f /etc/apparmor.d/opencode-rune-browser-engine ] && [ !
 fi
 EOF
 # The same for an opencode-rune package from before the shared profile: its %postun removes the file.
-if [[ $OPENCODE_RUNE_BUILD_CHANNEL == stable || $OPENCODE_RUNE_BUILD_CHANNEL == dev ]]; then
+if [[ $DAK_RUNE_BUILD_CHANNEL == stable || $DAK_RUNE_BUILD_CHANNEL == dev ]]; then
   cat >> "$work/app.spec" <<EOF
 
 %triggerpostun -- opencode-rune
@@ -479,7 +479,7 @@ rpm -qp --list "$stem.rpm" | grep -Fx "/usr/bin/$slug"
 for size in 16 22 24 32 48 64 128 256 512; do
   rpm -qp --list "$stem.rpm" | grep -Fx "/usr/$icon_dir/${size}x${size}/apps/$slug.png"
 done
-if [[ $OPENCODE_RUNE_BUILD_CHANNEL == stable ]]; then
+if [[ $DAK_RUNE_BUILD_CHANNEL == stable ]]; then
   rpm -qp --list "$stem.rpm" | grep -Fx "/usr/$compat_desktop"
 fi
 if [[ -n $compat_relaunch_link ]]; then
@@ -527,7 +527,7 @@ fi
 EOF
 # An opencode-rune from before the two shared the profile removes it in its postrm; this package is
 # told of that change in its folder and restores the file.
-if [[ $OPENCODE_RUNE_BUILD_CHANNEL == stable || $OPENCODE_RUNE_BUILD_CHANNEL == dev ]]; then
+if [[ $DAK_RUNE_BUILD_CHANNEL == stable || $DAK_RUNE_BUILD_CHANNEL == dev ]]; then
   echo "interest-noawait /usr/share/opencode-rune" > "$root/DEBIAN/triggers"
   chmod 0644 "$root/DEBIAN/triggers"
 fi
@@ -579,7 +579,7 @@ grep -Fxq "MimeType=x-scheme-handler/$scheme;" "$work/installed/usr/$desktop"
 for size in 16 22 24 32 48 64 128 256 512; do
   [[ -f "$work/installed/usr/$icon_dir/${size}x${size}/apps/$slug.png" ]]
 done
-if [[ $OPENCODE_RUNE_BUILD_CHANNEL == stable ]]; then
+if [[ $DAK_RUNE_BUILD_CHANNEL == stable ]]; then
   grep -Fxq "NoDisplay=true" "$work/installed/usr/$compat_desktop"
   if grep -q "^MimeType=" "$work/installed/usr/$compat_desktop"; then echo "The hidden desktop file must not claim the scheme" >&2; exit 1; fi
   if grep -q "^StartupWMClass=" "$work/installed/usr/$compat_desktop"; then echo "The hidden desktop file must not claim StartupWMClass" >&2; exit 1; fi

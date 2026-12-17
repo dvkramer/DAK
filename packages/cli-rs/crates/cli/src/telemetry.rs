@@ -47,9 +47,9 @@ impl Options {
         let run = run_id();
         let channel = opencode_local::channel::Channels::from_env().channel;
         Self {
-            level: min_level(flag, var("OPENCODE_LOG_LEVEL").as_deref()),
+            level: min_level(flag, var("DAK_LOG_LEVEL").as_deref()),
             dir: opencode_local::paths::Paths::from_env().ok().map(|paths| paths.log),
-            print: var("OPENCODE_PRINT_LOGS").as_deref() == Some("1"),
+            print: var("DAK_PRINT_LOGS").as_deref() == Some("1"),
             endpoint: var("OTEL_EXPORTER_OTLP_ENDPOINT").filter(|value| !value.is_empty()),
             headers: var("OTEL_EXPORTER_OTLP_HEADERS").filter(|value| !value.is_empty()),
             resource: resource(&crate::env::client(), crate::help::VERSION, &channel, run, |name| var(name)),
@@ -97,7 +97,7 @@ pub fn flush() {
     }
 }
 
-/// `--log-level` overrides `OPENCODE_LOG_LEVEL`. The default is info.
+/// `--log-level` overrides `DAK_LOG_LEVEL`. The default is info.
 pub fn min_level(flag: Option<LogLevel>, env: Option<&str>) -> LevelFilter {
     if let Some(flag) = flag {
         return match flag {

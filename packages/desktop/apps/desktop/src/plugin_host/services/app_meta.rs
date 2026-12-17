@@ -506,7 +506,7 @@ fn merge_into(out: &mut BTreeMap<String, Value>, id: &str, val: &Value) {
 #[cfg(not(target_arch = "wasm32"))]
 fn load_all_local_options() -> BTreeMap<String, Value> {
     let mut dirs = Vec::new();
-    if let Some(cfg_dir) = std::env::var_os("OPENCODE_CONFIG_DIR").filter(|v| !v.is_empty()) {
+    if let Some(cfg_dir) = std::env::var_os("DAK_CONFIG_DIR").filter(|v| !v.is_empty()) {
         dirs.push(PathBuf::from(cfg_dir));
     }
     let home = crate::dirs::home();

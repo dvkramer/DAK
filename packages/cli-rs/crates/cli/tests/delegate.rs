@@ -10,7 +10,7 @@ use opencode_service::ts_command::write_script;
 const FAKE: &str = r#"#!/bin/sh
 printf '%s\n' "$@" > "$DELEGATE_DIR/args"
 echo "$$" > "$DELEGATE_DIR/pid"
-echo "print-logs=$OPENCODE_PRINT_LOGS token=$OSC7577_TOKEN" > "$DELEGATE_DIR/env"
+echo "print-logs=$DAK_PRINT_LOGS token=$OSC7577_TOKEN" > "$DELEGATE_DIR/env"
 cat
 echo "to stderr" >&2
 exit "${DELEGATE_EXIT:-0}"
@@ -31,11 +31,11 @@ impl Fake {
     fn run(&self, args: &[&str], stdin: &str, exit: u8) -> (Output, u32) {
         let mut child = Command::new(env!("CARGO_BIN_EXE_opencode-native"))
             .args(args)
-            .env("OPENCODE_TS_BIN", self.dir.path().join("opencode"))
+            .env("DAK_TS_BIN", self.dir.path().join("opencode"))
             .env("XDG_DATA_HOME", self.dir.path())
             .env("DELEGATE_DIR", self.dir.path())
             .env("DELEGATE_EXIT", exit.to_string())
-            .env_remove("OPENCODE_PRINT_LOGS")
+            .env_remove("DAK_PRINT_LOGS")
             .env("OSC7577_TOKEN", "dummy-token-replace-me")
             .stdin(Stdio::piped())
             .stdout(Stdio::piped())
@@ -98,8 +98,8 @@ fn adding_a_tui_package_says_how_opencode_native_loads_it() {
         r#"#!/bin/sh
 [ "$3" = "fail" ] && exit 4
 [ "$3" = "same" ] && exit 0
-printf '{ "plugins": ["old-tui@1.0.0", "%s"] }\n' "$3" > "$OPENCODE_CONFIG_DIR/cli.json"
-echo "TUI plugin \"$3\" installed and added to $OPENCODE_CONFIG_DIR/cli.json"
+printf '{ "plugins": ["old-tui@1.0.0", "%s"] }\n' "$3" > "$DAK_CONFIG_DIR/cli.json"
+echo "TUI plugin \"$3\" installed and added to $DAK_CONFIG_DIR/cli.json"
 "#,
     );
     let run = |package: &str, js: Option<&str>| {
@@ -107,12 +107,12 @@ echo "TUI plugin \"$3\" installed and added to $OPENCODE_CONFIG_DIR/cli.json"
         let mut command = Command::new(env!("CARGO_BIN_EXE_opencode-native"));
         command
             .args(["plugin", "add", package])
-            .env("OPENCODE_TS_BIN", &bin)
-            .env("OPENCODE_CONFIG_DIR", &config)
+            .env("DAK_TS_BIN", &bin)
+            .env("DAK_CONFIG_DIR", &config)
             .env("XDG_DATA_HOME", dir.path())
-            .env_remove("OPENCODE_PLUGIN_JS");
+            .env_remove("DAK_PLUGIN_JS");
         if let Some(js) = js {
-            command.env("OPENCODE_PLUGIN_JS", js);
+            command.env("DAK_PLUGIN_JS", js);
         }
         command.output().unwrap()
     };
@@ -145,7 +145,7 @@ echo "TUI plugin \"$3\" installed and added to $OPENCODE_CONFIG_DIR/cli.json"
         assert!(
             warning.starts_with(
                 "opencode-native loads TUI plugin \"opencode-pulse-ticker@0.2.1\" on its JS host, which \
-                 OPENCODE_PLUGIN_JS turns off: unset it"
+                 DAK_PLUGIN_JS turns off: unset it"
             ),
             "{stdout}"
         );
@@ -175,7 +175,7 @@ fn usage_errors_and_bare_plugin_never_start_the_binary() {
     assert!(!Path::new(&fake.dir.path().join("args")).exists());
 }
 
-// Expected (D01-upgrade): `upgrade` runs no `opencode`, beside it, on `PATH` or in `OPENCODE_TS_BIN`, and exits 1
+// Expected (D01-upgrade): `upgrade` runs no `opencode`, beside it, on `PATH` or in `DAK_TS_BIN`, and exits 1
 // here: it refuses `--method`, and this source build says to rebuild it. Its flags keep their errors.
 #[test]
 fn upgrade_runs_no_opencode() {
@@ -195,9 +195,9 @@ fn upgrade_runs_no_opencode() {
             .env("XDG_DATA_HOME", separate.dir.path())
             .env("DELEGATE_DIR", install.path())
             .env("PATH", if path { std::env::join_paths([separate.dir.path()]).unwrap() } else { "".into() })
-            .env_remove("OPENCODE_TS_BIN");
+            .env_remove("DAK_TS_BIN");
         if ts_bin {
-            command.env("OPENCODE_TS_BIN", separate.dir.path().join("opencode"));
+            command.env("DAK_TS_BIN", separate.dir.path().join("opencode"));
         }
         let output = command.output().unwrap();
         let ran = ["bundled", "args"].map(|name| install.path().join(name).exists());
@@ -211,7 +211,7 @@ fn upgrade_runs_no_opencode() {
         // Bundled, with a separate install in both lookups too.
         (&client, &["upgrade", "v1.2.3", "-m", "npm"], true, true, method),
         (&client, &["update", "--method=brew"], true, true, method),
-        // `PATH` alone and `OPENCODE_TS_BIN` alone, with nothing beside the binary.
+        // `PATH` alone and `DAK_TS_BIN` alone, with nothing beside the binary.
         (Path::new(env!("CARGO_BIN_EXE_opencode-native")), &["upgrade"], false, true, source),
         (Path::new(env!("CARGO_BIN_EXE_opencode-native")), &["upgrade"], true, false, source),
     ];
@@ -221,7 +221,7 @@ fn upgrade_runs_no_opencode() {
         assert_eq!(
             String::from_utf8_lossy(&output.stderr),
             expected,
-            "{args:?}, OPENCODE_TS_BIN {ts_bin}, PATH {path}"
+            "{args:?}, DAK_TS_BIN {ts_bin}, PATH {path}"
         );
         assert!(output.stdout.is_empty(), "{output:?}");
     }
@@ -259,7 +259,7 @@ fn a_missing_binary_says_how_to_fix_it() {
     let data = opencode_util::temp::tempdir().unwrap();
     let output = Command::new(env!("CARGO_BIN_EXE_opencode-native"))
         .args(["uninstall", "--dry-run"])
-        .env("OPENCODE_TS_BIN", "/nonexistent/opencode")
+        .env("DAK_TS_BIN", "/nonexistent/opencode")
         .env("XDG_DATA_HOME", data.path())
         .output()
         .unwrap();
@@ -267,7 +267,7 @@ fn a_missing_binary_says_how_to_fix_it() {
     let stderr = String::from_utf8_lossy(&output.stderr);
     assert!(
         stderr.contains("Failed to start /nonexistent/opencode: No such file or directory")
-            && stderr.contains("set OPENCODE_TS_BIN"),
+            && stderr.contains("set DAK_TS_BIN"),
         "{stderr}"
     );
 }
@@ -285,7 +285,7 @@ fn an_interrupt_waits_for_the_remote_access_command() {
     );
     let mut child = Command::new(env!("CARGO_BIN_EXE_opencode-native"))
         .args(["service", "set", "remote", "true"])
-        .env("OPENCODE_TS_BIN", &bin)
+        .env("DAK_TS_BIN", &bin)
         .env("HOME", dir.path())
         .env("XDG_CONFIG_HOME", dir.path().join("config"))
         .env("XDG_DATA_HOME", dir.path().join("data"))

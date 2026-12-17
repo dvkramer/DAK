@@ -959,7 +959,7 @@
   "rune.settings.server.disabled.description": "Προσθέστε έναν απομακρυσμένο διακομιστή ή ενεργοποιήστε τον τοπικό διακομιστή για να διαχειριστείτε τις ρυθμίσεις διακομιστή.",
   "rune.settings.server.disabled.title": "Ο τοπικός διακομιστής είναι απενεργοποιημένος",
   "rune.settings.servers.disabled": "Απενεργοποιημένο",
-  "rune.settings.servers.localForcedDisabled": "Απενεργοποιημένο για αυτή τη συνεδρία μέσω --no-local-server ή OPENCODE_NO_LOCAL_SERVER",
+  "rune.settings.servers.localForcedDisabled": "Απενεργοποιημένο για αυτή τη συνεδρία μέσω --no-local-server ή DAK_NO_LOCAL_SERVER",
   "rune.settings.shortcuts.leader.clear": "Εκκαθάριση",
   "rune.settings.shortcuts.leader.description": "Μεταβίβαση συντομεύσεων απευθείας στο τερματικό. Πατήστε πρώτα το πλήκτρο-οδηγό για να εκτελέσετε μια συντόμευση του OpenCode ή πατήστε το δύο φορές για να το στείλετε στο τερματικό.",
   "rune.settings.shortcuts.leader.off": "Ανενεργό",

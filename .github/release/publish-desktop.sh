@@ -4,26 +4,26 @@
 # adjusts staging/rollout percentage (--set-staging), or revokes bad desktop version(s) (--revoke).
 . "$(dirname "$0")/lib.sh"
 
-case "${OPENCODE_CHANNEL:-}" in
+case "${DAK_CHANNEL:-}" in
   latest) wire_channel=latest ;;
   dev|pr) wire_channel=dev ;;
-  *) die "Unsupported OPENCODE_CHANNEL '${OPENCODE_CHANNEL:-}'" ;;
+  *) die "Unsupported DAK_CHANNEL '${DAK_CHANNEL:-}'" ;;
 esac
 
 update_base="https://opencode.ai/update"
-if dry_run && [[ "${OPENCODE_UPDATE_BASE_URL:-}" =~ ^http://127\.0\.0\.1:[0-9]+$ ]]; then
-  update_base="$OPENCODE_UPDATE_BASE_URL"
+if dry_run && [[ "${DAK_UPDATE_BASE_URL:-}" =~ ^http://127\.0\.0\.1:[0-9]+$ ]]; then
+  update_base="$DAK_UPDATE_BASE_URL"
 fi
 feed_url="$update_base/api/$wire_channel/desktop/opencode"
-rollout_percent=${OPENCODE_STAGING_PERCENTAGE:-100}
+rollout_percent=${DAK_STAGING_PERCENTAGE:-100}
 [[ "$rollout_percent" =~ ^([0-9]|[1-9][0-9]|100)$ ]] ||
-  die "Invalid OPENCODE_STAGING_PERCENTAGE '$rollout_percent' (expected integer 0..100)"
+  die "Invalid DAK_STAGING_PERCENTAGE '$rollout_percent' (expected integer 0..100)"
 
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 
 cmd_set_staging() {
-  [ "$OPENCODE_CHANNEL" = latest ] || die "--set-staging is only allowed on OPENCODE_CHANNEL=latest"
+  [ "$DAK_CHANNEL" = latest ] || die "--set-staging is only allowed on DAK_CHANNEL=latest"
   local live="$work/live.json" status live_ver updated
   status=$(fetch_url "$feed_url" "$live")
   [ "$status" = 200 ] || die "Could not fetch live latest desktop feed (HTTP $status)"
@@ -38,10 +38,10 @@ cmd_set_staging() {
   jq -e '.active == true' "$live" > /dev/null 2>&1 ||
     die "Live latest desktop feed $feed_url is missing authoritative .active == true state; refusing set-staging"
   live_ver=$(jq -r '.version // empty' "$live" | tr -d '\r')
-  [ "$live_ver" = "$OPENCODE_VERSION" ] ||
-    die "Live latest desktop version is '$live_ver' (expected '$OPENCODE_VERSION'); refusing set-staging"
-  if jq -e --arg v "$OPENCODE_VERSION" '[(.metadata.revoked_versions // []), (.metadata.revokedVersions // []), (.revoked_versions // []), (.revokedVersions // [])] | add | index($v) != null' "$live" > /dev/null 2>&1; then
-    die "Refusing set-staging for revoked desktop version $OPENCODE_VERSION"
+  [ "$live_ver" = "$DAK_VERSION" ] ||
+    die "Live latest desktop version is '$live_ver' (expected '$DAK_VERSION'); refusing set-staging"
+  if jq -e --arg v "$DAK_VERSION" '[(.metadata.revoked_versions // []), (.metadata.revokedVersions // []), (.revoked_versions // []), (.revokedVersions // [])] | add | index($v) != null' "$live" > /dev/null 2>&1; then
+    die "Refusing set-staging for revoked desktop version $DAK_VERSION"
   fi
   jq -e '.metadata | type == "object" and (.targets | type == "object") and (.files | type == "object") and (.manifests | type == "object")' "$live" > /dev/null ||
     die "Live latest desktop metadata is missing targets/files/manifests"
@@ -163,14 +163,14 @@ cmd_revoke() {
   fi
   target_ver=$(jq -er '.version' "$work/payload.json" | tr -d '\r')
   jq -c '.metadata' "$work/payload.json" > "$work/metadata.json"
-  OPENCODE_CHANNEL="$wire_channel" OPENCODE_VERSION="$target_ver" publish_update desktop opencode "@$work/metadata.json"
+  DAK_CHANNEL="$wire_channel" DAK_VERSION="$target_ver" publish_update desktop opencode "@$work/metadata.json"
 }
 
 feed_manifest() {
   local pct=$1 date_str=$2
   shift 2
   for file in "$@"; do
-    jq -n --arg url "https://opencode.ai/files/bin/$OPENCODE_VERSION/$(basename "$file")" \
+    jq -n --arg url "https://opencode.ai/files/bin/$DAK_VERSION/$(basename "$file")" \
       --arg sha512 "$(openssl dgst -sha512 -binary "$file" | base64 | tr -d '\r\n')" \
       --argjson size "$(size "$file")" '{url: $url, sha512: $sha512, size: $size}'
   done | jq -s --arg date "$date_str" --argjson pct "$pct" \
@@ -217,12 +217,12 @@ cmd_publish() {
   local live="$work/live.json" feed_kind
   printf '[]\n' > "$work/history.json"
   printf '[]\n' > "$work/revoked.json"
-  feed_kind=$(read_desktop_feed "$feed_url" "$live" "$wire_channel" "$OPENCODE_VERSION")
+  feed_kind=$(read_desktop_feed "$feed_url" "$live" "$wire_channel" "$DAK_VERSION")
   if [ "$feed_kind" != empty ]; then
     jq -c '[(.metadata.revoked_versions // []), (.metadata.revokedVersions // []), (.revoked_versions // []), (.revokedVersions // [])] | add | unique' "$live" > "$work/revoked.json"
   fi
   if [ "$feed_kind" = rune ]; then
-    jq -c --arg cur "$OPENCODE_VERSION" '
+    jq -c --arg cur "$DAK_VERSION" '
       ([{version: .version, targets: .metadata.targets, files: .metadata.files, manifests: .metadata.manifests, notes_url: .metadata.notes_url}]
        + ((.metadata.history // []) | if type == "array" then map(select(type == "object" and (.version | type == "string") and (.targets | type == "object"))) else [] end))
       | reduce .[] as $e ({seen: [$cur], out: []};
@@ -337,7 +337,7 @@ cmd_publish() {
       }
       fs.writeFileSync(outPath, JSON.stringify({ map: out, files }));
 NODE_EOF
-    "$js" "$work/verify-deltas.cjs" "$patches_json" "$in_dir/desktop-deltas" "$OPENCODE_VERSION" "$verified_json" \
+    "$js" "$work/verify-deltas.cjs" "$patches_json" "$in_dir/desktop-deltas" "$DAK_VERSION" "$verified_json" \
       "macos-arm64-zst=$mac_arm64_zst" "macos-x64-zst=$mac_x64_zst" \
       "windows-x64-zst=$win_x64_zst" "windows-arm64-zst=$win_arm64_zst" \
       "linux-x64-zst=$lin_x64_zst" "linux-arm64-zst=$lin_arm64_zst" || die "Delta patch verification failed"
@@ -405,7 +405,7 @@ NODE_EOF
     '{"desktop.yml": $win, "desktop-mac.yml": $mac, "desktop-linux.yml": $lin, "desktop-linux-arm64.yml": $larm}' > "$work/manifests.json"
 
   notes_url="https://github.com/anomalyco/opencode"
-  [ "$OPENCODE_CHANNEL" != latest ] || notes_url="https://github.com/anomalyco/opencode/releases/tag/v$OPENCODE_VERSION"
+  [ "$DAK_CHANNEL" != latest ] || notes_url="https://github.com/anomalyco/opencode/releases/tag/v$DAK_VERSION"
   jq -n --arg notes_url "$notes_url" --argjson rollout_percent "$rollout_percent" \
     --slurpfile revoked "$work/revoked.json" --slurpfile targets "$work/targets.json" --slurpfile history "$work/history.json" \
     --slurpfile files "$work/files.json" --slurpfile manifests "$work/manifests.json" \

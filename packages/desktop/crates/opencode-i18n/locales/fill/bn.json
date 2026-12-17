@@ -959,7 +959,7 @@
   "rune.settings.server.disabled.description": "সার্ভার সেটিংস পরিচালনা করতে একটি রিমোট সার্ভার যোগ করুন বা লোকাল সার্ভার সক্রিয় করুন।",
   "rune.settings.server.disabled.title": "লোকাল সার্ভার নিষ্ক্রিয় আছে",
   "rune.settings.servers.disabled": "নিষ্ক্রিয়",
-  "rune.settings.servers.localForcedDisabled": "--no-local-server বা OPENCODE_NO_LOCAL_SERVER দ্বারা এই সেশনের জন্য নিষ্ক্রিয় করা হয়েছে",
+  "rune.settings.servers.localForcedDisabled": "--no-local-server বা DAK_NO_LOCAL_SERVER দ্বারা এই সেশনের জন্য নিষ্ক্রিয় করা হয়েছে",
   "rune.settings.shortcuts.leader.clear": "মুছুন",
   "rune.settings.shortcuts.leader.description": "শর্টকাট সরাসরি টার্মিনালে পাঠান। OpenCode শর্টকাট চালাতে প্রথমে লিডার কী চাপুন, অথবা টার্মিনালে পাঠাতে এটি দুবার চাপুন।",
   "rune.settings.shortcuts.leader.off": "বন্ধ",

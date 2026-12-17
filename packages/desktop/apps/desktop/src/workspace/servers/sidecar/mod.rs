@@ -89,7 +89,7 @@ fn wake_all() {
 }
 
 /// Whether this process manages its own local OpenCode background service (windowed runs with no
-/// explicit --server, OPENCODE_SERVER_URL, --no-local-server / disabled local server, --fixture,
+/// explicit --server, DAK_SERVER_URL, --no-local-server / disabled local server, --fixture,
 /// or --demo).
 pub fn managed() -> bool {
     static ENV_ALLOWED: OnceLock<bool> = OnceLock::new();
@@ -686,15 +686,15 @@ fn probe_initial() -> Option<ConnectedService> {
 fn server_flags() -> (bool, bool) {
     let packaged = !cfg!(debug_assertions);
     let flag = |k: &str| std::env::var_os(k).is_some_and(|v| v == "1");
-    let reuse = !packaged && flag("OPENCODE_DESKTOP_REUSE_SERVER");
-    let isolated = !packaged && !reuse && flag("OPENCODE_DESKTOP_ISOLATED_SERVER");
+    let reuse = !packaged && flag("DAK_DESKTOP_REUSE_SERVER");
+    let isolated = !packaged && !reuse && flag("DAK_DESKTOP_ISOLATED_SERVER");
     (reuse, isolated)
 }
 
 fn registration_file(reuse: bool, isolated: bool, env: Option<&BTreeMap<String, String>>) -> Option<PathBuf> {
     let var = |k: &str| shell_env::lookup_env(env, k);
     if reuse {
-        if let Some(custom) = var("OPENCODE_DESKTOP_REUSE_SERVICE_FILE").filter(|v| !v.is_empty()) {
+        if let Some(custom) = var("DAK_DESKTOP_REUSE_SERVICE_FILE").filter(|v| !v.is_empty()) {
             return Some(PathBuf::from(custom));
         }
         return service::state_dir_with(var).map(|d| d.join("opencode").join("service.json"));

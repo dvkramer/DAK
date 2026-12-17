@@ -33,7 +33,7 @@ staging_percentage=${raw_staging:-100}
 [[ "$staging_percentage" =~ ^([0-9]|[1-9][0-9]|100)$ ]] ||
   die "Invalid staging_percentage: $staging_percentage (expected integer 0..100)"
 raw_notes=${INPUT_RELEASE_NOTES:-}
-npm_registry=${OPENCODE_NPM_REGISTRY_URL:-https://registry.npmjs.org}
+npm_registry=${DAK_NPM_REGISTRY_URL:-https://registry.npmjs.org}
 
 # Staging dial: dispatch on dev with version + staging_percentage and empty bump/release_notes.
 # Validates only dispatch intent, releaser permissions, and value formats here; live feed verification runs under the publish lock.

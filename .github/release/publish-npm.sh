@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# publish-npm.sh <build-npm dir> <signed dir>...: publishes every release tarball to npm with OPENCODE_NPM_TAG.
+# publish-npm.sh <build-npm dir> <signed dir>...: publishes every release tarball to npm with DAK_NPM_TAG.
 # Names, the version and the package set come from this script, never from the tarballs: each tarball's
 # package.json is read as data and must match. macOS and Windows CLI packages must come from a signed dir.
 . "$(dirname "$0")/lib.sh"
@@ -10,7 +10,7 @@ targets="linux-arm64 linux-x64 linux-x64-baseline linux-arm64-musl linux-x64-mus
 expected="@dak/cli"
 for target in $targets; do expected="$expected @dak/cli-$target"; done
 for lib in schema codemode theme ai util protocol client plugin plugin-browser core simulation server sdk ui; do expected="$expected @dak/$lib"; done
-if [ "$OPENCODE_CHANNEL" != latest ]; then
+if [ "$DAK_CHANNEL" != latest ]; then
   expected="$expected @dak/cli-node"
   for target in linux-arm64 linux-x64 darwin-arm64 windows-arm64 windows-x64; do expected="$expected @dak/cli-node-$target"; done
 fi
@@ -65,7 +65,7 @@ for file in ${files[@]+"${files[@]}"}; do
   case "$name:$file" in
     @dak/cli-darwin-*:"$npm_dir"/* | @dak/cli-windows-*:"$npm_dir"/*) die "$name is not signed" ;;
   esac
-  [ "$version" = "$OPENCODE_VERSION" ] || die "$name has version $version, expected $OPENCODE_VERSION"
+  [ "$version" = "$DAK_VERSION" ] || die "$name has version $version, expected $DAK_VERSION"
   [ "$config" = false ] || die "$name sets publishConfig beyond access"
   [ "$install" = false ] || [ "$name" = @dak/cli ] || [ "$name" = @dak/cli-node ] || die "$name has an install script"
   printf '%s\t%s\n' "$name" "$file" >> "$list"
@@ -95,7 +95,7 @@ cat "$packages" "$wrappers"
 printf 'registry=https://registry.npmjs.org/\n' > "$RUNNER_TEMP/npmrc"
 export NPM_CONFIG_USERCONFIG="$RUNNER_TEMP/npmrc"
 cd "$(mktemp -d)"
-flags=(--tag "$OPENCODE_NPM_TAG" --access public --ignore-scripts)
+flags=(--tag "$DAK_NPM_TAG" --access public --ignore-scripts)
 if dry_run; then flags+=(--dry-run); else flags+=(--provenance); fi
 
 publish_one() {
@@ -106,18 +106,18 @@ publish_one() {
     trap 'rm -rf "$work"' EXIT
     cd "$work"
     for attempt in 1 2 3; do
-      if ! dry_run && npm view --prefer-online "$name@$OPENCODE_VERSION" version > /dev/null 2>&1; then
-        remote_integrity=$(npm view --prefer-online "$name@$OPENCODE_VERSION" dist.integrity 2>/dev/null | tr -d ' \t\r\n')
+      if ! dry_run && npm view --prefer-online "$name@$DAK_VERSION" version > /dev/null 2>&1; then
+        remote_integrity=$(npm view --prefer-online "$name@$DAK_VERSION" dist.integrity 2>/dev/null | tr -d ' \t\r\n')
         [ "$remote_integrity" = "$local_integrity" ] ||
-          die "$name@$OPENCODE_VERSION already published with mismatched integrity (remote=${remote_integrity:-missing}, local=$local_integrity)"
-        echo "already published $name@$OPENCODE_VERSION (integrity verified)"
+          die "$name@$DAK_VERSION already published with mismatched integrity (remote=${remote_integrity:-missing}, local=$local_integrity)"
+        echo "already published $name@$DAK_VERSION (integrity verified)"
         exit 0
       fi
       if npm publish "$file" --cache "$work/cache" ${flags[@]+"${flags[@]}"}; then
         exit 0
       fi
       [ "$attempt" -lt 3 ] || exit 1
-      echo "::warning::npm publish attempt $attempt failed for $name@$OPENCODE_VERSION; retrying" >&2
+      echo "::warning::npm publish attempt $attempt failed for $name@$DAK_VERSION; retrying" >&2
       sleep $((attempt * 5))
     done
   )
@@ -161,7 +161,7 @@ wait_for_registry() {
     for idx in "${!pending[@]}"; do
       name=${pending[$idx]}
       (
-        if [ "$(npm view --prefer-online "$name@$OPENCODE_VERSION" version 2>/dev/null | tr -d ' \t\r\n')" = "$OPENCODE_VERSION" ]; then
+        if [ "$(npm view --prefer-online "$name@$DAK_VERSION" version 2>/dev/null | tr -d ' \t\r\n')" = "$DAK_VERSION" ]; then
           : > "$ok_dir/$idx"
         fi
       ) &
@@ -183,9 +183,9 @@ wait_for_registry() {
       return 0
     fi
     if [ "$attempt" = 240 ]; then
-      die "${pending[0]}@$OPENCODE_VERSION did not appear in the registry (${#pending[@]} remaining)"
+      die "${pending[0]}@$DAK_VERSION did not appear in the registry (${#pending[@]} remaining)"
     fi
-    echo "waiting for ${#pending[@]} package(s): ${pending[0]}@$OPENCODE_VERSION"
+    echo "waiting for ${#pending[@]} package(s): ${pending[0]}@$DAK_VERSION"
     sleep 15
   done
 }

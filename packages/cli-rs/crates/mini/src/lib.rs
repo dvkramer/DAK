@@ -49,7 +49,7 @@ pub struct Input {
     pub paths: opencode_local::paths::Paths,
     pub version: String,
     pub trace: Option<signals::Trace>,
-    /// When the command started, for `OPENCODE_SHOW_TTFD`.
+    /// When the command started, for `DAK_SHOW_TTFD`.
     pub start: Instant,
 }
 

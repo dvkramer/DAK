@@ -209,14 +209,14 @@ pub struct KeyDecision {
 static COOKIE_KEY: std::sync::OnceLock<CookieKey> = std::sync::OnceLock::new();
 
 /// Decides this run's key once, in the browser process, before CEF starts (`Profile::open`). Only
-/// a Developer ID build without `OPENCODE_BROWSER_MOCK_KEYCHAIN=1` whose default keychain is
+/// a Developer ID build without `DAK_BROWSER_MOCK_KEYCHAIN=1` whose default keychain is
 /// unlocked, readable and writable uses the Keychain. A locked keychain would make Chromium show
 /// macOS's unlock dialog and hold every cookie until it is answered, and a missing one (or no
 /// login session) fails the read outright, so such a run uses the mock key; `Profile::open` then
 /// gives it a throwaway profile (READER-9 #378 should-fix 2).
 pub fn decide_cookie_key() -> KeyDecision {
-    let signed = is_developer_id_signed() || debug_override("OPENCODE_BROWSER_FAULT_SIGNED").is_some();
-    let mock = std::env::var_os("OPENCODE_BROWSER_MOCK_KEYCHAIN").as_deref() == Some(std::ffi::OsStr::new("1"));
+    let signed = is_developer_id_signed() || debug_override("DAK_BROWSER_FAULT_SIGNED").is_some();
+    let mock = std::env::var_os("DAK_BROWSER_MOCK_KEYCHAIN").as_deref() == Some(std::ffi::OsStr::new("1"));
     let key = if signed && !mock && keychain_ready() { CookieKey::Keychain } else { CookieKey::Mock };
     let _ = COOKIE_KEY.set(key);
     KeyDecision { key, signed }
@@ -228,8 +228,8 @@ pub fn cookie_key() -> CookieKey {
 }
 
 /// Debug builds only: lets a proof stand in for a Developer ID signature
-/// (`OPENCODE_BROWSER_FAULT_SIGNED=1`) or for the default keychain
-/// (`OPENCODE_BROWSER_FAULT_KEYCHAIN=<throwaway keychain path>`). Release builds never read them.
+/// (`DAK_BROWSER_FAULT_SIGNED=1`) or for the default keychain
+/// (`DAK_BROWSER_FAULT_KEYCHAIN=<throwaway keychain path>`). Release builds never read them.
 fn debug_override(name: &str) -> Option<std::ffi::OsString> {
     if cfg!(debug_assertions) { std::env::var_os(name).filter(|v| !v.is_empty()) } else { None }
 }
@@ -243,7 +243,7 @@ fn keychain_ready() -> bool {
     const READY: u32 = K_SEC_UNLOCK_STATE_STATUS | K_SEC_READ_PERM_STATUS | K_SEC_WRITE_PERM_STATUS;
     unsafe {
         let mut keychain: *const c_void = std::ptr::null();
-        let opened = match debug_override("OPENCODE_BROWSER_FAULT_KEYCHAIN")
+        let opened = match debug_override("DAK_BROWSER_FAULT_KEYCHAIN")
             .and_then(|p| std::ffi::CString::new(p.into_encoded_bytes()).ok())
         {
             Some(path) => SecKeychainOpen(path.as_ptr(), &mut keychain),

@@ -959,7 +959,7 @@
   "rune.settings.server.disabled.description": "Sunucu ayarlarını yönetmek için bir uzak sunucu ekleyin veya yerel sunucuyu etkinleştirin.",
   "rune.settings.server.disabled.title": "Yerel sunucu devre dışı",
   "rune.settings.servers.disabled": "Devre dışı",
-  "rune.settings.servers.localForcedDisabled": "Bu oturum için --no-local-server veya OPENCODE_NO_LOCAL_SERVER ile devre dışı bırakıldı",
+  "rune.settings.servers.localForcedDisabled": "Bu oturum için --no-local-server veya DAK_NO_LOCAL_SERVER ile devre dışı bırakıldı",
   "rune.settings.shortcuts.leader.clear": "Temizle",
   "rune.settings.shortcuts.leader.description": "Kısayolları doğrudan terminale ilet. Bir OpenCode kısayolu çalıştırmak için önce lider tuşuna basın veya terminale göndermek için iki kez basın.",
   "rune.settings.shortcuts.leader.off": "Kapalı",

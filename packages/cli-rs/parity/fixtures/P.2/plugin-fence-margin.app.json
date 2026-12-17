@@ -13,7 +13,7 @@
   "sessionID": "ses_f"
  },
  "env": {
-  "OPENCODE_PARITY_PLUGIN": "fence-margin"
+  "DAK_PARITY_PLUGIN": "fence-margin"
  },
  "routes": [
   {"path":"/api/session/ses_f","json":{"data":{"id":"ses_f","title":"Show the fences","projectID":"proj_test","cost":0,"tokens":{"input":0,"output":0,"reasoning":0,"cache":{"read":0,"write":0}},"time":{"created":2,"updated":2},"location":{"directory":"/tmp/opencode/packages/tui"}}}},

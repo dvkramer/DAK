@@ -959,7 +959,7 @@
   "rune.settings.server.disabled.description": "Dodaj serwer zdalny lub włącz serwer lokalny, aby zarządzać ustawieniami serwera.",
   "rune.settings.server.disabled.title": "Serwer lokalny jest wyłączony",
   "rune.settings.servers.disabled": "Wyłączone",
-  "rune.settings.servers.localForcedDisabled": "Wyłączone w tej sesji przez --no-local-server lub OPENCODE_NO_LOCAL_SERVER",
+  "rune.settings.servers.localForcedDisabled": "Wyłączone w tej sesji przez --no-local-server lub DAK_NO_LOCAL_SERVER",
   "rune.settings.shortcuts.leader.clear": "Wyczyść",
   "rune.settings.shortcuts.leader.description": "Przekazuj skróty klawiszowe bezpośrednio do terminala. Aby użyć skrótu OpenCode, najpierw naciśnij klawisz poprzedzający. Naciśnij ten klawisz dwa razy, aby wysłać go do terminala.",
   "rune.settings.shortcuts.leader.off": "Wył.",

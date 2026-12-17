@@ -81,7 +81,7 @@ function write(bytes: Buffer, fd = 0) {
 
 // Mark the current plugin on stdout so direct descriptor writes can be attributed. A null mark denotes unowned
 // output.
-const OWNER = "\0OPENCODE_JS_HOST_OWNER "
+const OWNER = "\0DAK_JS_HOST_OWNER "
 let owner: string | undefined
 function own(id: string | undefined) {
   if (id === owner) return
@@ -100,7 +100,7 @@ async function owning<T>(id: string | undefined, run: () => T | Promise<T>): Pro
   }
 }
 
-const TRACE = process.env.OPENCODE_JS_HOST_TRACE
+const TRACE = process.env.DAK_JS_HOST_TRACE
 function trace(line: string) {
   if (TRACE) require("node:fs").appendFileSync(TRACE, line.slice(0, 2000) + "\n")
 }
@@ -696,7 +696,7 @@ function context(plugin: Plugin) {
   const base = {
     id: plugin.id,
     options: plugin.options ?? {},
-    app: { version: process.env.OPENCODE_VERSION ?? "", channel: process.env.OPENCODE_CHANNEL ?? "" },
+    app: { version: process.env.DAK_VERSION ?? "", channel: process.env.DAK_CHANNEL ?? "" },
     get themeMode() {
       return themeMode
     },

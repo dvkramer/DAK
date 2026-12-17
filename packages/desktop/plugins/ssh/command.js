@@ -378,8 +378,8 @@ function trim(s) {
 
 function stripRegistrations(text) {
     return text
-        .replace(/OPENCODE_SSH_REGISTRATION_BEGIN[\s\S]*?OPENCODE_SSH_REGISTRATION_END/g, "")
-        .replace(/OPENCODE_SSH_REGISTRATION_BEGIN[\s\S]*$/, "");
+        .replace(/DAK_SSH_REGISTRATION_BEGIN[\s\S]*?DAK_SSH_REGISTRATION_END/g, "")
+        .replace(/DAK_SSH_REGISTRATION_BEGIN[\s\S]*$/, "");
 }
 
 // What a failed command said, without the service's private registration.
@@ -422,9 +422,9 @@ const DUMP_REGISTRATIONS =
     '  if [ -n "$pid" ]; then\n' +
     '    if kill -0 "$pid" 2>/dev/null; then alive=1; else alive=0; fi\n' +
     "  fi\n" +
-    "  printf 'OPENCODE_SSH_REGISTRATION_BEGIN alive=%s\\n' \"$alive\"\n" +
+    "  printf 'DAK_SSH_REGISTRATION_BEGIN alive=%s\\n' \"$alive\"\n" +
     '  cat "$file"\n' +
-    "  printf '\\nOPENCODE_SSH_REGISTRATION_END\\n'\n" +
+    "  printf '\\nDAK_SSH_REGISTRATION_END\\n'\n" +
     "done\n";
 
 const REGISTRATION =
@@ -433,7 +433,7 @@ const REGISTRATION =
     '  status=$("$cli" service status 2>/dev/null || true)\n' +
     "fi\n" +
     'if [ -n "$status" ]; then\n' +
-    "  printf 'OPENCODE_SSH_STATUS=%s\\n' \"$status\"\n" +
+    "  printf 'DAK_SSH_STATUS=%s\\n' \"$status\"\n" +
     "fi\n" +
     DUMP_REGISTRATIONS;
 
@@ -449,7 +449,7 @@ command.discoverScript = function discoverScript() {
         '    if [ -x "$binary" ]; then cli="$binary"; fi\n' +
         "  done\n" +
         "fi\n" +
-        'if [ -n "$cli" ]; then printf \'OPENCODE_SSH_CLI=%s\\n\' "$cli"; fi\n' +
+        'if [ -n "$cli" ]; then printf \'DAK_SSH_CLI=%s\\n\' "$cli"; fi\n' +
         REGISTRATION
     );
 };
@@ -457,7 +457,7 @@ command.discoverScript = function discoverScript() {
 command.parseCli = function parseCli(output) {
     let cli = null;
     for (const line of output.split(/[\r\n]+/)) {
-        const m = line.match(/^OPENCODE_SSH_CLI=(.+)$/);
+        const m = line.match(/^DAK_SSH_CLI=(.+)$/);
         if (m) {
             const p = trim(m[1]);
             if (p.length > 0 && !/[\r\n\0]/.test(p)) {
@@ -489,7 +489,7 @@ command.versionScript = function versionScript(cmd) {
 };
 
 command.PROBE_SCRIPT =
-    'set -eu\nos=$(uname -s | tr \'[:upper:]\' \'[:lower:]\')\narch=$(uname -m)\ncase "$os" in linux|darwin) ;; *) exit 2 ;; esac\ncase "$arch" in x86_64|amd64) arch=x64 ;; aarch64|arm64) arch=arm64 ;; *) exit 2 ;; esac\ntarget="$os-$arch"\nif [ "$arch" = x64 ]; then target="$target-baseline"; fi\nif [ "$os" = linux ]; then\n  if [ -f /etc/alpine-release ] || (ldd --version 2>&1 | grep -qi musl); then target="$target-musl"; fi\nfi\nprintf \'OPENCODE_REMOTE_TARGET=%s\\n\' "$target"\n';
+    'set -eu\nos=$(uname -s | tr \'[:upper:]\' \'[:lower:]\')\narch=$(uname -m)\ncase "$os" in linux|darwin) ;; *) exit 2 ;; esac\ncase "$arch" in x86_64|amd64) arch=x64 ;; aarch64|arm64) arch=arm64 ;; *) exit 2 ;; esac\ntarget="$os-$arch"\nif [ "$arch" = x64 ]; then target="$target-baseline"; fi\nif [ "$os" = linux ]; then\n  if [ -f /etc/alpine-release ] || (ldd --version 2>&1 | grep -qi musl); then target="$target-musl"; fi\nfi\nprintf \'DAK_REMOTE_TARGET=%s\\n\' "$target"\n';
 
 const ARCHIVES = Object.freeze({
     "linux-x64-baseline": true,
@@ -552,13 +552,13 @@ function sameRemoteUrl(a, b) {
 }
 
 // The service's registration from `service*.json`: prefers a normalized URL match with
-// `OPENCODE_SSH_STATUS`, connects to a valid loopback `OPENCODE_SSH_STATUS` URL directly rather
+// `DAK_SSH_STATUS`, connects to a valid loopback `DAK_SSH_STATUS` URL directly rather
 // than hijacking an unrelated `service*.json`, falls back to a live registration only when no
 // loopback status URL was reported, and skips confirmed-dead PIDs.
 command.parseRegistration = function parseRegistration(output) {
     let status = null;
     for (const line of output.split(/[\r\n]+/)) {
-        const m = line.match(/^OPENCODE_SSH_STATUS=(.*)$/);
+        const m = line.match(/^DAK_SSH_STATUS=(.*)$/);
         if (m) {
             const s = trim(m[1]);
             if (s.length > 0) {
@@ -569,7 +569,7 @@ command.parseRegistration = function parseRegistration(output) {
     const statusStopped = status !== null && status.toLowerCase() === "stopped";
     const statusUrl = status !== null && !statusStopped ? status : null;
     const candidates = [];
-    const re = /OPENCODE_SSH_REGISTRATION_BEGIN(?: alive=(1|0|unknown))?[\r\n]+([\s\S]*?)OPENCODE_SSH_REGISTRATION_END/g;
+    const re = /DAK_SSH_REGISTRATION_BEGIN(?: alive=(1|0|unknown))?[\r\n]+([\s\S]*?)DAK_SSH_REGISTRATION_END/g;
     let match = re.exec(output);
     while (match !== null) {
         const alive = match[1] || "unknown";

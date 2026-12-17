@@ -1,6 +1,6 @@
 //! Where Chromium keeps cookies, logins and site data.
 //!
-//! The engine that holds the lock on its profile (`OPENCODE_BROWSER_PROFILE`, which the app always
+//! The engine that holds the lock on its profile (`DAK_BROWSER_PROFILE`, which the app always
 //! passes; else `co.anomaly.opencode/browser-profile` in Application Support on macOS,
 //! `%LOCALAPPDATA%` on Windows) keeps it across launches, so sign-ins stick. CEF allows one process
 //! per profile, so a second engine running at the same time gets a throwaway profile beside it
@@ -26,7 +26,7 @@ pub struct Profile {
 
 impl Profile {
     pub fn open() -> Self {
-        let lasting_root = std::env::var_os("OPENCODE_BROWSER_PROFILE")
+        let lasting_root = std::env::var_os("DAK_BROWSER_PROFILE")
             .map(PathBuf::from)
             .unwrap_or_else(|| state_dir().join("browser-profile"));
         let isolated_downloads_base = isolated_downloads_dir(&lasting_root);
@@ -90,7 +90,7 @@ fn state_dir() -> PathBuf {
 /// unreadable (READER-9 #378 should-fix 3). The key that encrypts the profile's cookies is recorded
 /// beside them in `opencode-cookie-key`, written only by a run that may use the profile:
 /// - A Developer ID build on the mock key (its keychain is locked or missing, or
-///   `OPENCODE_BROWSER_MOCK_KEYCHAIN=1`) never uses the lasting profile, whatever it holds, so it
+///   `DAK_BROWSER_MOCK_KEYCHAIN=1`) never uses the lasting profile, whatever it holds, so it
 ///   neither writes mock-key cookies into a Keychain profile nor records `mock` on a fresh one.
 /// - A run whose key differs from the recorded one never uses it.
 /// - A profile with cookies and no record is taken as written with the Keychain, as every
@@ -100,7 +100,7 @@ fn state_dir() -> PathBuf {
 fn lasting_key_check(root: &Path, decision: &crate::mac_app::KeyDecision) -> Result<(), String> {
     use crate::mac_app::CookieKey;
     if decision.signed && decision.key == CookieKey::Mock {
-        return Err("a Developer ID build without its Keychain (locked or missing keychain, or OPENCODE_BROWSER_MOCK_KEYCHAIN=1) never writes into the lasting profile".into());
+        return Err("a Developer ID build without its Keychain (locked or missing keychain, or DAK_BROWSER_MOCK_KEYCHAIN=1) never writes into the lasting profile".into());
     }
     let marker = root.join("opencode-cookie-key");
     let recorded = std::fs::read_to_string(&marker).ok().and_then(|s| CookieKey::parse(s.trim()));

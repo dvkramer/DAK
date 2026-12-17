@@ -16,7 +16,7 @@ export default definePty({
   cols: 100,
   rows: 30,
   ...home,
-  env: { OPENCODE_CLI_CONFIG_CONTENT: config },
+  env: { DAK_CLI_CONFIG_CONTENT: config },
   steps: [
     { until: { screen: "█▀▀█" }, settle: 500, timeout: 30_000 },
     {

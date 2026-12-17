@@ -23,7 +23,7 @@ fn cli() -> Command {
     // then finds no `node`.
     let dirs = std::env::split_paths(&path).filter(|dir| !dir.starts_with(client.parent().unwrap()));
     let mut command = Command::new(client);
-    command.env_remove("OPENCODE_TSC").env("PATH", std::env::join_paths(bins.into_iter().chain(dirs)).unwrap());
+    command.env_remove("DAK_TSC").env("PATH", std::env::join_paths(bins.into_iter().chain(dirs)).unwrap());
     command
 }
 
@@ -190,7 +190,7 @@ fn plugin_check_reports_missing_tsc() {
     let missing_tsc = if cfg!(windows) { r"C:\nonexistent\tsc" } else { "/nonexistent/tsc" };
     let output = Command::new(env!("CARGO_BIN_EXE_opencode-native"))
         .args(["plugin", "check", hello.to_str().unwrap()])
-        .env("OPENCODE_TSC", missing_tsc)
+        .env("DAK_TSC", missing_tsc)
         .output()
         .unwrap();
     assert!(!output.status.success());

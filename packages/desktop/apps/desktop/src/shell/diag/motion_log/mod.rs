@@ -464,7 +464,7 @@ impl Worker {
 }
 
 /// Whether this run keeps the motion log: always in a debug build; in a release build only when
-/// started with `--motion-log` or with `OPENCODE_MOTION_LOG=1` set (a user reporting a glitch;
+/// started with `--motion-log` or with `DAK_MOTION_LOG=1` set (a user reporting a glitch;
 /// Export logs packs `motion.jsonl`).
 /// Off, it costs nothing: no buffer, no thread, no work per frame.
 pub fn wanted() -> bool {
@@ -475,7 +475,7 @@ pub fn wanted() -> bool {
     #[cfg(not(target_arch = "wasm32"))]
     {
         static WANTED: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
-        *WANTED.get_or_init(|| cfg!(debug_assertions) || rune::extra_args().iter().any(|a| a == "--motion-log") || std::env::var_os("OPENCODE_MOTION_LOG").is_some_and(|v| v == "1"))
+        *WANTED.get_or_init(|| cfg!(debug_assertions) || rune::extra_args().iter().any(|a| a == "--motion-log") || std::env::var_os("DAK_MOTION_LOG").is_some_and(|v| v == "1"))
     }
 }
 

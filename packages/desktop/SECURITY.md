@@ -28,7 +28,7 @@ If you need true isolation, run OpenCode inside a Docker container or VM.
 ### Server Mode
 
 OpenCode (Rune) connects to an OpenCode server and never starts a server on its
-own. Server mode is opt-in only. When enabled, set `OPENCODE_SERVER_PASSWORD`
+own. Server mode is opt-in only. When enabled, set `DAK_SERVER_PASSWORD`
 to require HTTP Basic Auth. Without this, the server runs unauthenticated (with
 a warning). It is the end user's responsibility to secure the server (including
 any CORS origins configured for `apps/web`) - any functionality it provides is

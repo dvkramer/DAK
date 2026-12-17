@@ -959,7 +959,7 @@
   "rune.settings.server.disabled.description": "سرور سیٹنگاں مینیج کرن لئی کوئی ریموٹ سرور شامل کرو یا لوکل سرور فعال کرو۔",
   "rune.settings.server.disabled.title": "لوکل سرور غیر فعال اے",
   "rune.settings.servers.disabled": "غیر فعال",
-  "rune.settings.servers.localForcedDisabled": "ایس سیشن لئی --no-local-server یا OPENCODE_NO_LOCAL_SERVER راہیں غیر فعال کیتا گیا",
+  "rune.settings.servers.localForcedDisabled": "ایس سیشن لئی --no-local-server یا DAK_NO_LOCAL_SERVER راہیں غیر فعال کیتا گیا",
   "rune.settings.shortcuts.leader.clear": "صاف کرو",
   "rune.settings.shortcuts.leader.description": "شارٹ کٹس سدھے ٹرمینل نوں بھیجو۔ OpenCode شارٹ کٹ چلاؤن لئی پہلاں لیڈر کی دباؤ، یا ایہنوں ٹرمینل نوں بھیجن لئی دو واری دباؤ۔",
   "rune.settings.shortcuts.leader.off": "بند",

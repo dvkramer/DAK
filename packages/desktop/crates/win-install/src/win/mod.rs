@@ -11,7 +11,7 @@ use rune_update::win_install as ru;
 use windows_registry::CURRENT_USER;
 
 use crate::product::LEGACY_RUNE_ID;
-use crate::{DEV_ID, DLL, EXE, LOCAL_ID, OPENCODE_SCHEME, Product, STABLE_ID};
+use crate::{DEV_ID, DLL, EXE, LOCAL_ID, DAK_SCHEME, Product, STABLE_ID};
 
 mod electron;
 mod location;
@@ -30,10 +30,10 @@ pub use tx_win::is_dir_hold_error;
 
 fn default_receipt_spec() -> ru::ProductSpec {
     Product::from_build(
-        option_env!("OPENCODE_RUNE_WINDOW_TITLE"),
-        option_env!("OPENCODE_RUNE_BUNDLE_ID"),
-        option_env!("OPENCODE_RUNE_BUILD_CHANNEL"),
-        option_env!("OPENCODE_RUNE_URL_SCHEME"),
+        option_env!("DAK_RUNE_WINDOW_TITLE"),
+        option_env!("DAK_RUNE_BUNDLE_ID"),
+        option_env!("DAK_RUNE_BUILD_CHANNEL"),
+        option_env!("DAK_RUNE_URL_SCHEME"),
         "",
     )
     .to_spec()
@@ -172,7 +172,7 @@ fn legacy_rune_product(version: &str) -> Product {
 }
 
 fn hand_back_legacy_scheme(p: &Product) -> Option<String> {
-    if p.scheme().eq_ignore_ascii_case(OPENCODE_SCHEME) {
+    if p.scheme().eq_ignore_ascii_case(DAK_SCHEME) {
         return None;
     }
     hand_back_opencode()
@@ -298,7 +298,7 @@ pub fn repair_scheme(p: &Product, root: &Path) -> Option<String> {
 pub fn unregister(p: &Product, root: &Path) -> Vec<String> {
     let mut done = ru::unregister(&p.to_spec(), root);
     let scheme_path = format!(r"Software\Classes\{}", p.scheme());
-    if p.scheme().eq_ignore_ascii_case(OPENCODE_SCHEME)
+    if p.scheme().eq_ignore_ascii_case(DAK_SCHEME)
         && done.iter().any(|line| line.contains(&scheme_path))
     {
         done.extend(restore_opencode_if_missing());
@@ -324,22 +324,22 @@ fn live_registered_exe(id: &str) -> Option<PathBuf> {
 }
 
 fn write_opencode_fallback() -> Option<(PathBuf, bool)> {
-    let path = format!(r"Software\Classes\{OPENCODE_SCHEME}");
+    let path = format!(r"Software\Classes\{DAK_SCHEME}");
     if let Some(exe) = live_registered_exe(STABLE_ID) {
         let ok =
-            ru::registry::write_scheme(OPENCODE_SCHEME, crate::default_name(Some("stable")), &exe)
+            ru::registry::write_scheme(DAK_SCHEME, crate::default_name(Some("stable")), &exe)
                 .is_ok();
         return Some((exe, ok));
     }
     if let Some(exe) = live_registered_exe(DEV_ID) {
         let ok =
-            ru::registry::write_scheme(OPENCODE_SCHEME, crate::default_name(Some("dev")), &exe)
+            ru::registry::write_scheme(DAK_SCHEME, crate::default_name(Some("dev")), &exe)
                 .is_ok();
         return Some((exe, ok));
     }
     let official = opencode_desktop()?;
     let key = CURRENT_USER.create(&path).ok()?;
-    let ok = key.set_string("", format!("URL:{OPENCODE_SCHEME}")).is_ok()
+    let ok = key.set_string("", format!("URL:{DAK_SCHEME}")).is_ok()
         && key.set_string("URL Protocol", "").is_ok()
         && key
             .create(r"shell\open\command")
@@ -349,10 +349,10 @@ fn write_opencode_fallback() -> Option<(PathBuf, bool)> {
 }
 
 fn restore_opencode_if_missing() -> Option<String> {
-    if ru::registry::scheme_command(OPENCODE_SCHEME).is_some() {
+    if ru::registry::scheme_command(DAK_SCHEME).is_some() {
         return None;
     }
-    let path = format!(r"Software\Classes\{OPENCODE_SCHEME}");
+    let path = format!(r"Software\Classes\{DAK_SCHEME}");
     let (target, written) = write_opencode_fallback()?;
     Some(if written {
         format!("handed HKCU\\{path} back to {}", target.display())
@@ -362,7 +362,7 @@ fn restore_opencode_if_missing() -> Option<String> {
 }
 
 fn hand_back_opencode() -> Option<String> {
-    let path = format!(r"Software\Classes\{OPENCODE_SCHEME}");
+    let path = format!(r"Software\Classes\{DAK_SCHEME}");
     let command = CURRENT_USER
         .open(format!(r"{path}\shell\open\command"))
         .ok()?

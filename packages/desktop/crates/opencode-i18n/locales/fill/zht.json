@@ -1288,7 +1288,7 @@
   "rune.settings.server.disabled.description": "新增遠端伺服器或啟用本機伺服器以管理伺服器設定。",
   "rune.settings.server.disabled.title": "本機伺服器已停用",
   "rune.settings.servers.disabled": "已停用",
-  "rune.settings.servers.localForcedDisabled": "此工作階段已由 --no-local-server 或 OPENCODE_NO_LOCAL_SERVER 停用",
+  "rune.settings.servers.localForcedDisabled": "此工作階段已由 --no-local-server 或 DAK_NO_LOCAL_SERVER 停用",
   "rune.settings.shortcuts.leader.clear": "清除",
   "rune.settings.shortcuts.leader.description": "將快速鍵直接傳遞給終端機。先按下前導鍵以執行 OpenCode 快速鍵，或按兩次以將其傳送至終端機。",
   "rune.settings.shortcuts.leader.off": "關閉",

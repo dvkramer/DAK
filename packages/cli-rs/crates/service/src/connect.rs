@@ -42,13 +42,13 @@ pub struct Options {
 /// The environment `resolve` reads.
 #[derive(Clone, Default, PartialEq, Eq)]
 pub struct Env {
-    /// Falls back to `OPENCODE_SERVER_PASSWORD` when `OPENCODE_PASSWORD` is unset.
+    /// Falls back to `DAK_SERVER_PASSWORD` when `DAK_PASSWORD` is unset.
     pub password: Option<String>,
-    /// `OPENCODE_CHANNEL`.
+    /// `DAK_CHANNEL`.
     pub channel: Option<String>,
-    /// `OPENCODE_PRINT_LOGS=1`, which `--print-logs` sets.
+    /// `DAK_PRINT_LOGS=1`, which `--print-logs` sets.
     pub print_logs: bool,
-    /// `OPENCODE_TS_BIN`, the TypeScript binary that serves.
+    /// `DAK_TS_BIN`, the TypeScript binary that serves.
     pub ts_bin: Option<String>,
 }
 
@@ -71,9 +71,9 @@ impl Env {
     pub fn from_vars(var: impl Fn(&str) -> Option<String>) -> Self {
         // Effect's `Config.Redacted` takes an empty value as set, so an empty password is sent.
         Self {
-            password: var("OPENCODE_PASSWORD").or_else(|| var("OPENCODE_SERVER_PASSWORD")),
-            channel: var("OPENCODE_CHANNEL").filter(|channel| !channel.is_empty()),
-            print_logs: var("OPENCODE_PRINT_LOGS").as_deref() == Some("1"),
+            password: var("DAK_PASSWORD").or_else(|| var("DAK_SERVER_PASSWORD")),
+            channel: var("DAK_CHANNEL").filter(|channel| !channel.is_empty()),
+            print_logs: var("DAK_PRINT_LOGS").as_deref() == Some("1"),
             ts_bin: var(TsCommand::VAR),
         }
     }
@@ -82,7 +82,7 @@ impl Env {
         self.ts_with(|name| std::env::var_os(name), cfg!(windows), opencode_util::bundle::server())
     }
 
-    /// `ts_bin` stands in for `OPENCODE_TS_BIN`; `PATH` and `PATHEXT` come from `var`; `bundled` is the binary
+    /// `ts_bin` stands in for `DAK_TS_BIN`; `PATH` and `PATHEXT` come from `var`; `bundled` is the binary
     /// beside this executable.
     fn ts_with(
         &self,
@@ -180,7 +180,7 @@ pub async fn resolve(
         return start_standalone(env).await;
     }
     let channels = Channels::from_vars(|name| match name {
-        "OPENCODE_CHANNEL" => env.channel.clone().map(Into::into),
+        "DAK_CHANNEL" => env.channel.clone().map(Into::into),
         _ => None,
     });
     let config = ServiceConfig::new(paths, &channels.channel).read().map_err(Error::config)?;
@@ -242,7 +242,7 @@ pub async fn reconnect(transport: Arc<dyn Transport>, paths: &Paths, env: &Env) 
         Ok(found) => Ok(found),
         Err(missing) => {
             let channel = Channels::from_vars(|name| match name {
-                "OPENCODE_CHANNEL" => env.channel.clone().map(Into::into),
+                "DAK_CHANNEL" => env.channel.clone().map(Into::into),
                 _ => None,
             })
             .channel;
@@ -344,7 +344,7 @@ fn connect_error(endpoint: &Endpoint, error: &ApiError) -> Error {
     let url = &endpoint.url;
     if error.reason() == "UnauthorizedError" {
         return Error::new(match endpoint.auth {
-            None => format!("Server at {url} requires a password; set OPENCODE_PASSWORD"),
+            None => format!("Server at {url} requires a password; set DAK_PASSWORD"),
             Some(_) => format!("Server at {url} rejected the password"),
         });
     }
@@ -420,7 +420,7 @@ mod tests {
 
     #[tokio::test]
     async fn server_flag_connects_with_the_password_and_warns_on_a_mismatch() {
-        let env = Env::from_vars(|name| (name == "OPENCODE_SERVER_PASSWORD").then(|| "pw".to_owned()));
+        let env = Env::from_vars(|name| (name == "DAK_SERVER_PASSWORD").then(|| "pw".to_owned()));
         let replacing = Options { replace: true, ..options(Some(URL)) };
         let (result, server) = run(Server::default().reply(INFO, Reply::json(200, HEALTH)), env, replacing).await;
         let connection = result.unwrap();
@@ -444,8 +444,8 @@ mod tests {
         let unauthorized =
             || Server::default().reply(INFO, Reply::json(401, r#"{"_tag":"UnauthorizedError","message":"no"}"#));
         let (result, _) = run(unauthorized(), Env::default(), options(Some(URL))).await;
-        assert_eq!(message(result), "Server at http://127.0.0.1:4096 requires a password; set OPENCODE_PASSWORD");
-        let env = Env::from_vars(|name| (name == "OPENCODE_PASSWORD").then(|| "pw".to_owned()));
+        assert_eq!(message(result), "Server at http://127.0.0.1:4096 requires a password; set DAK_PASSWORD");
+        let env = Env::from_vars(|name| (name == "DAK_PASSWORD").then(|| "pw".to_owned()));
         let (result, _) = run(unauthorized(), env, options(Some(URL))).await;
         assert_eq!(message(result), "Server at http://127.0.0.1:4096 rejected the password");
         let (result, _) = run(Server::default(), Env::default(), options(Some(URL))).await;
@@ -515,11 +515,11 @@ mod tests {
         let (result, _) = run(Server::default(), missing_ts(), options(None)).await;
         let text = message(result);
         assert!(text.starts_with("Failed to start server: /nonexistent/opencode-ts: "), "{text}");
-        assert!(text.contains("OPENCODE_TS_BIN"), "{text}");
+        assert!(text.contains("DAK_TS_BIN"), "{text}");
     }
 
     // The Windows runner after `npm install -g`: its prefix holds the sh shim `opencode` and `opencode.cmd`, which
-    // runs the package's `.exe`. Without `OPENCODE_TS_BIN` the service and standalone server start that `.exe`, or
+    // runs the package's `.exe`. Without `DAK_TS_BIN` the service and standalone server start that `.exe`, or
     // the `.cmd` when it names none.
     #[test]
     fn without_the_variable_windows_finds_the_npm_shim_on_path() {

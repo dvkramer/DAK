@@ -8,14 +8,14 @@ include!("web_plugins.rs");
 fn main() {
     println!("cargo:rerun-if-changed=host_chunks.rs");
     println!("cargo:rerun-if-changed=web_plugins.rs");
-    println!("cargo:rerun-if-env-changed=OPENCODE_RUNE_BUILD_CHANNEL");
-    println!("cargo:rerun-if-env-changed=OPENCODE_RUNE_PACKAGED");
-    println!("cargo:rerun-if-env-changed=OPENCODE_RUNE_WINDOW_TITLE");
-    println!("cargo:rerun-if-env-changed=OPENCODE_RUNE_VERSION");
-    println!("cargo:rerun-if-env-changed=OPENCODE_RUNE_BUNDLE_ID");
-    println!("cargo:rerun-if-env-changed=OPENCODE_RUNE_URL_SCHEME");
+    println!("cargo:rerun-if-env-changed=DAK_RUNE_BUILD_CHANNEL");
+    println!("cargo:rerun-if-env-changed=DAK_RUNE_PACKAGED");
+    println!("cargo:rerun-if-env-changed=DAK_RUNE_WINDOW_TITLE");
+    println!("cargo:rerun-if-env-changed=DAK_RUNE_VERSION");
+    println!("cargo:rerun-if-env-changed=DAK_RUNE_BUNDLE_ID");
+    println!("cargo:rerun-if-env-changed=DAK_RUNE_URL_SCHEME");
     println!("cargo:rerun-if-env-changed=CI");
-    println!("cargo:rerun-if-env-changed=OPENCODE_RUNE_TRACK_GIT_HEAD");
+    println!("cargo:rerun-if-env-changed=DAK_RUNE_TRACK_GIT_HEAD");
     #[allow(clippy::disallowed_methods)]
     let env = |name: &str| std::env::var(name).ok().filter(|v| !v.is_empty());
     // A build recording the profile-guided optimisation profile (`apps/desktop/scripts/pgo.ps1`) writes it
@@ -24,24 +24,24 @@ fn main() {
     println!("cargo:rustc-check-cfg=cfg(disk_builtins)");
     println!("cargo:rustc-check-cfg=cfg(rune_wasm_split)");
     // A packaged macOS app carries its fonts and sounds as files in its bundle (`system::bundle`):
-    // `build-app.sh` sets the variable and copies the files. On Windows, `OPENCODE_RUNE_BUNDLE_ASSETS=1`
+    // `build-app.sh` sets the variable and copies the files. On Windows, `DAK_RUNE_BUNDLE_ASSETS=1`
     // only externalizes non-English locales in `crates/opencode-i18n` (`i18n/` beside the exe); fonts
     // stay demand-paged inside `opencode-desktop.dll` so Windows neither grows private heap RAM nor
     // holds open file-mapping locks during updates.
     println!("cargo:rustc-check-cfg=cfg(bundle_assets)");
-    println!("cargo:rerun-if-env-changed=OPENCODE_RUNE_BUNDLE_ASSETS");
-    if env("OPENCODE_RUNE_BUNDLE_ASSETS").as_deref() == Some("1") && env("CARGO_CFG_TARGET_OS").as_deref() == Some("macos") {
+    println!("cargo:rerun-if-env-changed=DAK_RUNE_BUNDLE_ASSETS");
+    if env("DAK_RUNE_BUNDLE_ASSETS").as_deref() == Some("1") && env("CARGO_CFG_TARGET_OS").as_deref() == Some("macos") {
         println!("cargo:rustc-cfg=bundle_assets");
     }
     // A macOS build with its code as several libraries beside a small exe (`build-app.sh`,
-    // `OPENCODE_RUNE_LAYERS`; `scripts/layers.py` writes the library crates `main.rs` then names).
+    // `DAK_RUNE_LAYERS`; `scripts/layers.py` writes the library crates `main.rs` then names).
     println!("cargo:rustc-check-cfg=cfg(code_layers)");
-    println!("cargo:rerun-if-env-changed=OPENCODE_RUNE_LAYERS");
-    if env("OPENCODE_RUNE_LAYERS").as_deref() == Some("1") && env("CARGO_CFG_TARGET_OS").as_deref() == Some("macos") {
+    println!("cargo:rerun-if-env-changed=DAK_RUNE_LAYERS");
+    if env("DAK_RUNE_LAYERS").as_deref() == Some("1") && env("CARGO_CFG_TARGET_OS").as_deref() == Some("macos") {
         println!("cargo:rustc-cfg=code_layers");
     }
     println!("cargo:rerun-if-env-changed=CARGO_ENCODED_RUSTFLAGS");
-    println!("cargo:rerun-if-env-changed=OPENCODE_RUNE_EMBED_PLUGINS");
+    println!("cargo:rerun-if-env-changed=DAK_RUNE_EMBED_PLUGINS");
     if env("CARGO_ENCODED_RUSTFLAGS").is_some_and(|flags| flags.split('\x1f').any(|f| f.contains("profile-generate"))) {
         println!("cargo:rustc-cfg=pgo_generate");
     }
@@ -49,14 +49,14 @@ fn main() {
     let out_dir = env("OUT_DIR").unwrap_or_default();
     let manifest_path = std::path::Path::new(&manifest_dir);
     let out_path = std::path::Path::new(&out_dir);
-    let packaged = env("OPENCODE_RUNE_BUILD_CHANNEL").is_some_and(|c| c != "local")
-        || env("OPENCODE_RUNE_PACKAGED").as_deref() == Some("1");
+    let packaged = env("DAK_RUNE_BUILD_CHANNEL").is_some_and(|c| c != "local")
+        || env("DAK_RUNE_PACKAGED").as_deref() == Some("1");
     let ci_or_explicit_opt_in = env("CI").is_some_and(|v| v != "0" && !v.eq_ignore_ascii_case("false"))
-        || env("OPENCODE_RUNE_TRACK_GIT_HEAD").as_deref() == Some("1");
+        || env("DAK_RUNE_TRACK_GIT_HEAD").as_deref() == Some("1");
     let release_profile = std::env::var_os("CARGO_CFG_DEBUG_ASSERTIONS").is_none();
     let wasm = env("CARGO_CFG_TARGET_ARCH").as_deref() == Some("wasm32");
     let office = std::env::var_os("CARGO_FEATURE_OFFICE").is_some();
-    let force_embed = env("OPENCODE_RUNE_EMBED_PLUGINS").as_deref() == Some("1");
+    let force_embed = env("DAK_RUNE_EMBED_PLUGINS").as_deref() == Some("1");
     let rune_pin = embed_rune_pin_commit(manifest_path);
     if packaged || release_profile || wasm || force_embed {
         embed_js_plugins(manifest_path, out_path, wasm, office, rune_pin.as_deref());
@@ -73,7 +73,7 @@ fn main() {
     // it), and no console host starts with it (about 17,000 µs per launch on a Windows dev box). A local
     // `--release` build is one too, so what it measures is what ships. Debug builds keep their
     // console for logs.
-    if env("OPENCODE_RUNE_BUILD_CHANNEL").is_some_and(|c| c != "local") || env("PROFILE").as_deref() == Some("release") {
+    if env("DAK_RUNE_BUILD_CHANNEL").is_some_and(|c| c != "local") || env("PROFILE").as_deref() == Some("release") {
         println!("cargo:rustc-link-arg-bin=opencode-desktop=/SUBSYSTEM:WINDOWS");
         println!("cargo:rustc-link-arg-bin=opencode-desktop=/ENTRY:mainCRTStartup");
     }
@@ -94,10 +94,10 @@ fn main() {
         println!("cargo:rustc-link-arg-bin=opencode-desktop=/STACK:8388608");
     }
     // The exe's icon (Explorer, the taskbar, Alt+Tab, a pinned shortcut), version and manifest.
-    let title = env("OPENCODE_RUNE_WINDOW_TITLE").unwrap_or_else(|| win_install::default_name(env("OPENCODE_RUNE_BUILD_CHANNEL").as_deref()).into());
-    let version = env("OPENCODE_RUNE_VERSION").or_else(|| env("CARGO_PKG_VERSION")).unwrap_or_default();
+    let title = env("DAK_RUNE_WINDOW_TITLE").unwrap_or_else(|| win_install::default_name(env("DAK_RUNE_BUILD_CHANNEL").as_deref()).into());
+    let version = env("DAK_RUNE_VERSION").or_else(|| env("CARGO_PKG_VERSION")).unwrap_or_default();
     let dir = std::path::PathBuf::from(env("CARGO_MANIFEST_DIR").unwrap_or_default());
-    let icon = dir.join(if env("OPENCODE_RUNE_BUILD_CHANNEL").as_deref() == Some("stable") { "assets/icon-prod/icon.ico" } else { "assets/icon-dev/icon.ico" });
+    let icon = dir.join(if env("DAK_RUNE_BUILD_CHANNEL").as_deref() == Some("stable") { "assets/icon-prod/icon.ico" } else { "assets/icon-dev/icon.ico" });
     let manifest = dir.join("assets/windows/app.manifest");
     let resources = win_install::resources::Resources::new(&icon, &manifest, win_install::EXE, &version).names(&title, &title, win_install::PUBLISHER);
     if let Err(e) = win_install::resources::embed(&resources) {
@@ -695,16 +695,16 @@ fn catalog_table(locales: &[(String, Vec<u8>)]) -> Vec<u8> {
     words.iter().flat_map(|w| w.to_le_bytes()).chain(strings).collect()
 }
 
-/// The build's commit (`OPENCODE_RUNE_COMMIT`) and `.rdata` provenance stamp
-/// (`OPENCODE_RUNE_BUILD_STAMP`). Always honors an explicit `OPENCODE_RUNE_COMMIT` override.
+/// The build's commit (`DAK_RUNE_COMMIT`) and `.rdata` provenance stamp
+/// (`DAK_RUNE_BUILD_STAMP`). Always honors an explicit `DAK_RUNE_COMMIT` override.
 /// Resolves `git rev-parse HEAD` and watches `.git/HEAD` + `.git/logs/HEAD` only when
-/// `track_git_head` is set (packaged builds, CI, or `OPENCODE_RUNE_TRACK_GIT_HEAD=1`); untracked
+/// `track_git_head` is set (packaged builds, CI, or `DAK_RUNE_TRACK_GIT_HEAD=1`); untracked
 /// local builds emit no commit SHA so they neither recompile `opencode-desktop` on every commit,
 /// rebase, or checkout nor embed a stale SHA across commits.
 fn embed_build_commit(manifest_dir: &std::path::Path, track_git_head: bool) {
-    println!("cargo:rerun-if-env-changed=OPENCODE_RUNE_COMMIT");
+    println!("cargo:rerun-if-env-changed=DAK_RUNE_COMMIT");
     #[allow(clippy::disallowed_methods)]
-    let env_sha = std::env::var("OPENCODE_RUNE_COMMIT").ok().map(|s| s.trim().to_owned()).filter(|s| !s.is_empty());
+    let env_sha = std::env::var("DAK_RUNE_COMMIT").ok().map(|s| s.trim().to_owned()).filter(|s| !s.is_empty());
     let sha = if let Some(sha) = env_sha {
         Some(sha)
     } else if track_git_head {
@@ -727,12 +727,12 @@ fn embed_build_commit(manifest_dir: &std::path::Path, track_git_head: bool) {
         None
     };
     if let Some(sha) = sha {
-        println!("cargo:rustc-env=OPENCODE_RUNE_COMMIT={sha}");
-        println!("cargo:rustc-env=OPENCODE_RUNE_BUILD_STAMP={{\"sha\":\"{sha}\"}}");
+        println!("cargo:rustc-env=DAK_RUNE_COMMIT={sha}");
+        println!("cargo:rustc-env=DAK_RUNE_BUILD_STAMP={{\"sha\":\"{sha}\"}}");
     }
 }
 
-/// The pinned `anomalyco/rune` short revision (`OPENCODE_RUNE_PIN_COMMIT`), parsed from the
+/// The pinned `anomalyco/rune` short revision (`DAK_RUNE_PIN_COMMIT`), parsed from the
 /// workspace `Cargo.toml` via `toml_edit::Document::parse` (zero `serde_json` conversion) so
 /// exported `rune.perf.v1` traces stay in sync with the pinned Rune commit and `.psbc` cache keys
 /// invalidate on pin bumps.
@@ -751,7 +751,7 @@ fn embed_rune_pin_commit(manifest_dir: &std::path::Path) -> Option<String> {
         .trim();
     if rev.len() >= 7 && rev.bytes().all(|b| b.is_ascii_hexdigit()) {
         let short = &rev[..rev.len().min(10)];
-        println!("cargo:rustc-env=OPENCODE_RUNE_PIN_COMMIT={short}");
+        println!("cargo:rustc-env=DAK_RUNE_PIN_COMMIT={short}");
         Some(rev.to_owned())
     } else {
         None
