@@ -1,8 +1,8 @@
 export * as SessionModelTransport from "./model-transport.js"
 
-import { WebSocket } from "@opencode/ai/effect"
+import { WebSocket } from "@dak/ai/effect"
 import { Context, Effect, Layer, Metric } from "effect"
-import { makeGlobalNode } from "@opencode/util/effect/app-node"
+import { makeGlobalNode } from "@dak/util/effect/app-node"
 import { SessionSchema } from "./schema.js"
 import { webSocketConstructor } from "../effect/app-node-platform.js"
 
@@ -31,7 +31,7 @@ export interface Interceptor {
 }
 
 /** The interceptor of the call in progress. The pool's hooks run in the call's fiber, so they read it from there. */
-const CurrentInterceptor = Context.Reference<Interceptor | undefined>("@opencode/SessionModelTransport/Interceptor", {
+const CurrentInterceptor = Context.Reference<Interceptor | undefined>("@dak/SessionModelTransport/Interceptor", {
   defaultValue: () => undefined,
 })
 
@@ -42,7 +42,7 @@ export interface Interface {
   readonly closeAll: Effect.Effect<void>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/SessionModelTransport") {}
+export class Service extends Context.Service<Service, Interface>()("@dak/SessionModelTransport") {}
 
 export const layer = Layer.effect(
   Service,

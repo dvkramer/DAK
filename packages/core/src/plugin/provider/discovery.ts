@@ -1,7 +1,7 @@
-import { AI } from "@opencode/ai/effect"
-import { define } from "@opencode/plugin/effect/plugin"
-import type { ConfigProvider } from "@opencode/schema/config/provider"
-import { Money } from "@opencode/schema/money"
+import { AI } from "@dak/ai/effect"
+import { define } from "@dak/plugin/effect/plugin"
+import type { ConfigProvider } from "@dak/schema/config/provider"
+import { Money } from "@dak/schema/money"
 import { Effect, FiberHandle, Option, Result, Schema, Stream } from "effect"
 import { HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http"
 import { isDeepStrictEqual } from "node:util"
@@ -22,7 +22,7 @@ import { catalogModel, chatAuth, fingerprint } from "./gateway.js"
 
 // These discover their models in their own plugins.
 const owned = new Set(["bifrost", "kong", "litellm", "portkey"])
-const openaiCompatible = "@opencode/ai/providers/openai-compatible"
+const openaiCompatible = "@dak/ai/providers/openai-compatible"
 // LiteLLM omits `mode` for deployments it has no metadata for, and serves "responses" models through chat completions.
 const chatModes = new Set(["chat", "responses"])
 const maxPages = 50

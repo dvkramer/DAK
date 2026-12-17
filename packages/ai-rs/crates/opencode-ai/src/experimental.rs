@@ -1,6 +1,6 @@
 //! Experimental APIs that may change without compatibility guarantees.
 //!
-//! Mirrors `@opencode/ai/experimental`. Run extraction requests with [`crate::Client::extract`]
+//! Mirrors `@dak/ai/experimental`. Run extraction requests with [`crate::Client::extract`]
 //! or [`crate::ai::extract`].
 
 pub use crate::media::extraction::{

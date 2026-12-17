@@ -3,8 +3,8 @@
 // New terminal (Ctrl+Alt+T), the + menu's Terminal row, and the narrow window's Terminal view.
 // The shells, their screens and their keys are the host's terminal engine's (`Terminal`).
 
-const plugin = require("@opencode/plugin");
-const ui = require("@opencode/ui");
+const plugin = require("@dak/plugin");
+const ui = require("@dak/ui");
 
 // Default titles, including those of releases that created them in the interface language
 // (title.ts): "Terminal 2" reads as the language's own.

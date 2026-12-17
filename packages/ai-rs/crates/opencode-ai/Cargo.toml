@@ -1,6 +1,6 @@
 [package]
 name = "opencode-ai"
-description = "Schema-first multi-provider AI SDK for Rust (Rust port of @opencode/ai)"
+description = "Schema-first multi-provider AI SDK for Rust (Rust port of @dak/ai)"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

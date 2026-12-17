@@ -1,7 +1,7 @@
-import { Message } from "@opencode/ai/effect"
-import type { IntegrationOAuthMethodRegistration } from "@opencode/plugin/effect/integration"
-import { define } from "@opencode/plugin/effect/plugin"
-import type { SessionRequest } from "@opencode/plugin/effect/session"
+import { Message } from "@dak/ai/effect"
+import type { IntegrationOAuthMethodRegistration } from "@dak/plugin/effect/integration"
+import { define } from "@dak/plugin/effect/plugin"
+import type { SessionRequest } from "@dak/plugin/effect/session"
 import { Clock, Context, Deferred, Effect, Exit, Option, Schema, Semaphore, Stream } from "effect"
 import type { Server } from "node:http"
 import { App } from "../../app.js"
@@ -28,7 +28,7 @@ const callbackFallbackPort = 1457
 const callbackBindAttempts = 10
 const callbackBindRetryDelay = 200
 
-export const CallbackBindRetryDelay = Context.Reference<number>("@opencode/OpenAI/CallbackBindRetryDelay", {
+export const CallbackBindRetryDelay = Context.Reference<number>("@dak/OpenAI/CallbackBindRetryDelay", {
   defaultValue: () => callbackBindRetryDelay,
 })
 const pollingSafetyMargin = 3000

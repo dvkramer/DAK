@@ -1,6 +1,6 @@
 {
   "$schema": "https://json.schemastore.org/package.json",
-  "name": "@opencode/plugin-browser",
+  "name": "@dak/plugin-browser",
   "version": "2.6.1",
   "description": "OpenCode's desktop browser plugin",
   "type": "module",
@@ -33,9 +33,9 @@
     "test": "bun test"
   },
   "dependencies": {
-    "@opencode/plugin": "workspace:*",
-    "@opencode/schema": "workspace:*",
-    "@opencode/util": "workspace:*",
+    "@dak/plugin": "workspace:*",
+    "@dak/schema": "workspace:*",
+    "@dak/util": "workspace:*",
     "effect": "catalog:"
   },
   "devDependencies": {

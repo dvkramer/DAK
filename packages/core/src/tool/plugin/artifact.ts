@@ -1,9 +1,9 @@
 export * as ArtifactTools from "./artifact.js"
 
-import { ToolFailure } from "@opencode/ai/effect"
-import type { Context } from "@opencode/plugin/effect/plugin"
-import { optional } from "@opencode/schema/schema"
-import { FSUtil } from "@opencode/util/fs-util"
+import { ToolFailure } from "@dak/ai/effect"
+import type { Context } from "@dak/plugin/effect/plugin"
+import { optional } from "@dak/schema/schema"
+import { FSUtil } from "@dak/util/fs-util"
 import path from "path"
 import { Effect, Schema, Stream } from "effect"
 import { Artifact } from "../../artifact.js"

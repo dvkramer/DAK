@@ -1,4 +1,4 @@
-import type { Plugin } from "@opencode/plugin/tui"
+import type { Plugin } from "@dak/plugin/tui"
 import { TextAttributes, type ScrollBoxRenderable } from "@opentui/core"
 import { useTerminalDimensions } from "../../../util/terminal-dimensions"
 import { batch, createEffect, createMemo, createSignal, For, Show } from "solid-js"

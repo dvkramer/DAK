@@ -1,26 +1,26 @@
 import { describe, expect } from "bun:test"
 import { and, asc, eq } from "drizzle-orm"
 import { Effect, Schema } from "effect"
-import { Database } from "@opencode/core/database/database"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { LayerNode } from "@opencode/util/effect/layer-node"
-import { Bus } from "@opencode/core/bus"
-import { Event } from "@opencode/schema/event"
-import { EventTable } from "@opencode/core/event/sql"
-import { InstructionDiscovery } from "@opencode/core/instruction-discovery"
-import { Instructions } from "@opencode/core/instructions/index"
-import { Project } from "@opencode/core/project"
-import { ProjectTable } from "@opencode/core/project/sql"
-import { AbsolutePath } from "@opencode/core/schema"
-import { InstructionState } from "@opencode/core/session/instruction-state"
-import { SessionProjector } from "@opencode/core/session/projector"
-import { SessionSchema } from "@opencode/core/session/schema"
+import { Database } from "@dak/core/database/database"
+import { AppNodeBuilder } from "@dak/core/effect/app-node-builder"
+import { LayerNode } from "@dak/util/effect/layer-node"
+import { Bus } from "@dak/core/bus"
+import { Event } from "@dak/schema/event"
+import { EventTable } from "@dak/core/event/sql"
+import { InstructionDiscovery } from "@dak/core/instruction-discovery"
+import { Instructions } from "@dak/core/instructions/index"
+import { Project } from "@dak/core/project"
+import { ProjectTable } from "@dak/core/project/sql"
+import { AbsolutePath } from "@dak/core/schema"
+import { InstructionState } from "@dak/core/session/instruction-state"
+import { SessionProjector } from "@dak/core/session/projector"
+import { SessionSchema } from "@dak/core/session/schema"
 import {
   InstructionBlobTable,
   InstructionStateTable,
   SessionMessageTable,
   SessionTable,
-} from "@opencode/core/session/sql"
+} from "@dak/core/session/sql"
 import { testEffect } from "./lib/effect"
 
 const it = testEffect(

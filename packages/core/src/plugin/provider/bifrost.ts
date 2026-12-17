@@ -1,7 +1,7 @@
-import type { ProviderEditor } from "@opencode/plugin/effect/provider"
-import { define } from "@opencode/plugin/effect/plugin"
-import { Form } from "@opencode/schema/form"
-import { Money } from "@opencode/schema/money"
+import type { ProviderEditor } from "@dak/plugin/effect/provider"
+import { define } from "@dak/plugin/effect/plugin"
+import { Form } from "@dak/schema/form"
+import { Money } from "@dak/schema/money"
 import { Effect, Option, Result, Schema, Stream } from "effect"
 import { HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http"
 import { App } from "../../app.js"
@@ -22,7 +22,7 @@ import { ProviderRefresh } from "./refresh.js"
 
 const providerID = Provider.ID.make("bifrost")
 const integrationID = Integration.ID.make("bifrost")
-const modelPackage = "@opencode/ai/providers/openai-compatible"
+const modelPackage = "@dak/ai/providers/openai-compatible"
 const keyEnv = ["BIFROST_API_KEY"]
 const baseURLEnv = "BIFROST_BASE_URL"
 // Bifrost reads a virtual key from `x-bf-vk` before any other header, and only from there when it lacks the `sk-bf-`

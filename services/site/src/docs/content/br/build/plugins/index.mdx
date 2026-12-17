@@ -7,7 +7,7 @@ Os plugins modificam o comportamento do OpenCode e adicionam recursos novos. Um 
 ou qualquer combinação.
 
 ```ts title=".opencode/plugins/example/index.ts"
-import { Plugin } from "@opencode/plugin"
+import { Plugin } from "@dak/plugin"
 
 export default Plugin.define({
   id: "example",
@@ -21,7 +21,7 @@ Para migrar um plugin do OpenCode 1, siga o [guia de migração de plugins da V1
 
 ## Partes
 
-Cada parte é um export do pacote. O SDK de todas as partes vem da mesma dependência `@opencode/plugin`.
+Cada parte é um export do pacote. O SDK de todas as partes vem da mesma dependência `@dak/plugin`.
 
 ```json title="package.json"
 {
@@ -36,15 +36,15 @@ Cada parte é um export do pacote. O SDK de todas as partes vem da mesma depend�
   },
   "files": ["src", "gui"],
   "dependencies": {
-    "@opencode/plugin": "latest"
+    "@dak/plugin": "latest"
   }
 }
 ```
 
-- **Servidor** (`.` ou `./server`) roda no servidor do OpenCode com `@opencode/plugin`. Adiciona ferramentas, hooks,
+- **Servidor** (`.` ou `./server`) roda no servidor do OpenCode com `@dak/plugin`. Adiciona ferramentas, hooks,
   integrações, comandos e agentes. Consulte [Servidor](/build/plugins/server) ou [plugins Effect](/build/plugins/effect)
   para a API Effect.
-- **TUI** (`./tui`) roda na interface de terminal com `@opencode/plugin/tui`. Consulte [TUI](/build/plugins/cli).
+- **TUI** (`./tui`) roda na interface de terminal com `@dak/plugin/tui`. Consulte [TUI](/build/plugins/cli).
 - **GUI** (`./gui-experimental`) é um manifesto `plugin.toml` com código-fonte CommonJS que o OpenCode Desktop carrega. Consulte [GUI](/build/plugins/gui).
 - **RPC** (`./rpc`) é um contrato tipado que a parte de servidor implementa e as outras partes e clientes chamam. Consulte
   [RPC](/build/plugins/rpc).

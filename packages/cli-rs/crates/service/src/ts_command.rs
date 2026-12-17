@@ -197,7 +197,7 @@ mod tests {
     #[test]
     fn the_search_follows_path_then_extensions_with_exe_first() {
         let npm = Path::new("npm");
-        let shim_exe = ["npm", "node_modules", "@opencode", "cli", "bin", "opencode.exe"].iter().collect::<PathBuf>();
+        let shim_exe = ["npm", "node_modules", "@dak", "cli", "bin", "opencode.exe"].iter().collect::<PathBuf>();
         let find = |pathext: Option<&str>, files: &[PathBuf], shim: &str| {
             search(
                 std::ffi::OsStr::new("\"npm\";;winget"),

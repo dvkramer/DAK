@@ -2,8 +2,8 @@ import { toStandardJsonSchema } from "@valibot/to-json-schema"
 import * as v from "valibot"
 import { Effect } from "effect"
 import { z } from "zod"
-import { AI, ai, tool } from "@opencode/ai/effect"
-import { openai } from "@opencode/ai/providers"
+import { AI, ai, tool } from "@dak/ai/effect"
+import { openai } from "@dak/ai/providers"
 
 // #region schemas
 const convert = tool({

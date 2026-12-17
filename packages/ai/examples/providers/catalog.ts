@@ -1,4 +1,4 @@
-import { Provider } from "@opencode/ai"
+import { Provider } from "@dak/ai"
 import {
   ChatCompletions,
   CohereChat,
@@ -11,7 +11,7 @@ import {
   OpenAIImages,
   Responses,
   SystemOne,
-} from "@opencode/ai/apis"
+} from "@dak/ai/apis"
 import {
   alibaba,
   amazonBedrock,
@@ -46,7 +46,7 @@ import {
   volcengine,
   zai,
   zaiCodingPlan,
-} from "@opencode/ai/providers"
+} from "@dak/ai/providers"
 
 export async function main() {
   // #region catalog

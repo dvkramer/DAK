@@ -1,9 +1,9 @@
 import { describe, expect, test } from "bun:test"
 import path from "node:path"
-import { Global } from "@opencode/util/global"
+import { Global } from "@dak/util/global"
 import { OPENCODE_VERSION } from "../src/version"
 import { renderHelp } from "./fixture/help"
-import type { FormFields } from "@opencode/client"
+import type { FormFields } from "@dak/client"
 
 const consoleForm = [
   { type: "string", key: "server", hidden: true, format: "uri", default: "https://opencode.ai/console" },

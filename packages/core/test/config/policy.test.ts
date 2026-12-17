@@ -1,24 +1,24 @@
 import { describe, expect } from "bun:test"
 import path from "node:path"
-import { Document, Event, Info, type Entry } from "@opencode/schema/config"
-import { ConfigPolicy } from "@opencode/schema/config/policy"
-import { Permission } from "@opencode/core/permission"
-import { Config } from "@opencode/core/config"
-import { Environment, makeMemoryDriver } from "@opencode/core/environment/index"
-import { Integration } from "@opencode/core/integration"
-import { Machines } from "@opencode/core/machine/machines"
-import { Workspace } from "@opencode/core/workspace"
-import { ConfigPolicyPlugin } from "@opencode/core/config/plugin/policy"
-import { ManagedPolicy } from "@opencode/core/managed-policy"
-import { Bus } from "@opencode/core/bus"
-import { Plugin } from "@opencode/core/plugin"
-import { PluginHost } from "@opencode/core/plugin/host"
-import { Provider } from "@opencode/core/provider"
-import { Credential } from "@opencode/core/credential"
-import { ConfigIntegration } from "@opencode/core/config/integration"
-import { WebSearch } from "@opencode/core/websearch"
-import { WebSearchExa } from "@opencode/core/plugin/websearch/exa"
-import { WebSearchTinyFish } from "@opencode/core/plugin/websearch/tinyfish"
+import { Document, Event, Info, type Entry } from "@dak/schema/config"
+import { ConfigPolicy } from "@dak/schema/config/policy"
+import { Permission } from "@dak/core/permission"
+import { Config } from "@dak/core/config"
+import { Environment, makeMemoryDriver } from "@dak/core/environment/index"
+import { Integration } from "@dak/core/integration"
+import { Machines } from "@dak/core/machine/machines"
+import { Workspace } from "@dak/core/workspace"
+import { ConfigPolicyPlugin } from "@dak/core/config/plugin/policy"
+import { ManagedPolicy } from "@dak/core/managed-policy"
+import { Bus } from "@dak/core/bus"
+import { Plugin } from "@dak/core/plugin"
+import { PluginHost } from "@dak/core/plugin/host"
+import { Provider } from "@dak/core/provider"
+import { Credential } from "@dak/core/credential"
+import { ConfigIntegration } from "@dak/core/config/integration"
+import { WebSearch } from "@dak/core/websearch"
+import { WebSearchExa } from "@dak/core/plugin/websearch/exa"
+import { WebSearchTinyFish } from "@dak/core/plugin/websearch/tinyfish"
 import { Effect, Schema } from "effect"
 import { FetchHttpClient } from "effect/http"
 import { waitUntil } from "../lib/eventually"
@@ -452,13 +452,13 @@ describe("integration policy", () => {
             type: "document",
             integrationID: origin,
             info: decode({
-              providers: { "acme-gateway": { package: "@opencode/ai/providers/openai-compatible", models: {} } },
+              providers: { "acme-gateway": { package: "@dak/ai/providers/openai-compatible", models: {} } },
             }),
           }),
           new Document({
             type: "document",
             info: decode({
-              providers: { "my-llm": { package: "@opencode/ai/providers/openai-compatible", models: {} } },
+              providers: { "my-llm": { package: "@dak/ai/providers/openai-compatible", models: {} } },
             }),
           }),
         ])

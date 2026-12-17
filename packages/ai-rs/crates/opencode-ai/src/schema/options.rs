@@ -420,7 +420,7 @@ pub enum CacheMessagesPolicy {
     Tail(usize),
 }
 
-/// Fine-grained prompt cache policy object mirroring `CachePolicyObject` in `@opencode/ai`.
+/// Fine-grained prompt cache policy object mirroring `CachePolicyObject` in `@dak/ai`.
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct CachePolicyObject {
     /// Tool declarations available to the model, sent in the given order.

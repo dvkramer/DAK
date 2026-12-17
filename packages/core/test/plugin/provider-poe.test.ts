@@ -1,13 +1,13 @@
-import { AI, ai } from "@opencode/ai/effect"
-import { Credential } from "@opencode/core/credential"
-import { Integration } from "@opencode/core/integration"
-import { Model } from "@opencode/core/model"
-import { ModelResolver } from "@opencode/core/model-resolver"
-import { Plugin } from "@opencode/core/plugin"
-import { PluginHost } from "@opencode/core/plugin/host"
-import { ProviderPlugins } from "@opencode/core/plugin/provider"
-import { PoePlugin } from "@opencode/core/plugin/provider/poe"
-import { Provider } from "@opencode/core/provider"
+import { AI, ai } from "@dak/ai/effect"
+import { Credential } from "@dak/core/credential"
+import { Integration } from "@dak/core/integration"
+import { Model } from "@dak/core/model"
+import { ModelResolver } from "@dak/core/model-resolver"
+import { Plugin } from "@dak/core/plugin"
+import { PluginHost } from "@dak/core/plugin/host"
+import { ProviderPlugins } from "@dak/core/plugin/provider"
+import { PoePlugin } from "@dak/core/plugin/provider/poe"
+import { Provider } from "@dak/core/provider"
 import { expect } from "bun:test"
 import { Clock, Deferred, Effect, Fiber, Layer, Schedule, Stream } from "effect"
 import { TestClock } from "effect/testing"
@@ -41,7 +41,7 @@ const fixture = Effect.gen(function* () {
   })
   yield* providers.transform((editor) => {
     editor.update(providerID, (provider) => {
-      provider.package = "@opencode/ai/providers/openai-compatible"
+      provider.package = "@dak/ai/providers/openai-compatible"
       provider.settings = { baseURL: "https://api.poe.com/v1" }
     })
     editor.models.update(providerID, modelID, () => {})

@@ -1,6 +1,6 @@
 //! Branded identifier newtypes mirroring `packages/ai/src/schema/ids.ts`.
 //!
-//! Only `ModelId` (`ModelID`) and `ProviderId` (`ProviderID`) are branded in `@opencode/ai`;
+//! Only `ModelId` (`ModelID`) and `ProviderId` (`ProviderID`) are branded in `@dak/ai`;
 //! protocol, route, response, content-block, and tool-call IDs remain plain `String` to match TS.
 
 use std::borrow::{Borrow, Cow};

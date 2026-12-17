@@ -151,7 +151,7 @@ export const content = {
       features: {
         "typescript-client": {
           title: "TypeScript-Client",
-          body: "Typisierte Anfragen und Events mit denselben Werten wie @opencode/client.",
+          body: "Typisierte Anfragen und Events mit denselben Werten wie @dak/client.",
         },
         "sessions-from-code": {
           title: "Sessions aus Code",
@@ -160,7 +160,7 @@ export const content = {
         "any-model": { title: "Jedes Modell", body: "Nutzt alle Modelle aus deiner OpenCode-Konfiguration." },
         "npm-or-bun": {
           title: "npm oder bun",
-          body: "Installiere es mit npm i @opencode/sdk oder bun add @opencode/sdk.",
+          body: "Installiere es mit npm i @dak/sdk oder bun add @dak/sdk.",
         },
         "in-process-host": {
           title: "In-Process-Host",

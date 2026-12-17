@@ -1,21 +1,21 @@
-import { Agent } from "@opencode/core/agent"
-import { Bus } from "@opencode/core/bus"
-import { Config } from "@opencode/core/config"
-import { ConfigIdentityPlugin } from "@opencode/core/config/plugin/identity"
-import { ConfigProviderPlugin } from "@opencode/core/config/plugin/provider"
-import { Credential } from "@opencode/core/credential"
-import { Identity } from "@opencode/core/identity"
-import { Integration } from "@opencode/core/integration"
-import { Model } from "@opencode/core/model"
-import { Plugin } from "@opencode/core/plugin"
-import { PluginHooks } from "@opencode/core/plugin/hooks"
-import { PluginHost } from "@opencode/core/plugin/host"
-import { ProviderPlugins } from "@opencode/core/plugin/provider"
-import { KongPlugin } from "@opencode/core/plugin/provider/kong"
-import { Provider } from "@opencode/core/provider"
-import { Session } from "@opencode/core/session"
-import { define } from "@opencode/plugin/effect/plugin"
-import { Document, Event, Info } from "@opencode/schema/config"
+import { Agent } from "@dak/core/agent"
+import { Bus } from "@dak/core/bus"
+import { Config } from "@dak/core/config"
+import { ConfigIdentityPlugin } from "@dak/core/config/plugin/identity"
+import { ConfigProviderPlugin } from "@dak/core/config/plugin/provider"
+import { Credential } from "@dak/core/credential"
+import { Identity } from "@dak/core/identity"
+import { Integration } from "@dak/core/integration"
+import { Model } from "@dak/core/model"
+import { Plugin } from "@dak/core/plugin"
+import { PluginHooks } from "@dak/core/plugin/hooks"
+import { PluginHost } from "@dak/core/plugin/host"
+import { ProviderPlugins } from "@dak/core/plugin/provider"
+import { KongPlugin } from "@dak/core/plugin/provider/kong"
+import { Provider } from "@dak/core/provider"
+import { Session } from "@dak/core/session"
+import { define } from "@dak/plugin/effect/plugin"
+import { Document, Event, Info } from "@dak/schema/config"
 import { describe, expect } from "bun:test"
 import { Effect, Schema } from "effect"
 import { TestClock } from "effect/testing"
@@ -79,7 +79,7 @@ const Catalog = define({
   effect: Effect.fn(function* (ctx) {
     yield* ctx.provider.transform((providers) => {
       providers.add({
-        info: { ...Provider.Info.empty(Provider.ID.openai), name: "OpenAI", package: "@opencode/ai/providers/openai" },
+        info: { ...Provider.Info.empty(Provider.ID.openai), name: "OpenAI", package: "@dak/ai/providers/openai" },
         models: [
           {
             ...Model.Info.default(Provider.ID.openai, Model.ID.make("gpt-test")),
@@ -98,7 +98,7 @@ const Catalog = define({
         info: {
           ...Provider.Info.empty(Provider.ID.anthropic),
           name: "Anthropic",
-          package: "@opencode/ai/providers/anthropic",
+          package: "@dak/ai/providers/anthropic",
         },
         models: [
           {
@@ -250,7 +250,7 @@ describe("KongPlugin", () => {
         expect(yield* providers.get(providerID)).toMatchObject({
           name: "Kong AI Gateway",
           integrationID,
-          package: "@opencode/ai/providers/openai-compatible",
+          package: "@dak/ai/providers/openai-compatible",
           activation: "enabled",
           settings: { baseURL: kong.route, provider: "kong" },
         })
@@ -442,7 +442,7 @@ describe("KongPlugin", () => {
         // A `providers.kong` written by hand before Kong was built in, for a route that takes a bearer token.
         yield* configure({
           kong: {
-            package: "@opencode/ai/providers/openai-compatible",
+            package: "@dak/ai/providers/openai-compatible",
             settings: { baseURL: kong.route, apiKey: "config-key" },
             models: { "gpt-test": {} },
           },
@@ -470,7 +470,7 @@ describe("KongPlugin", () => {
         kong.state.key = { header: "authorization", value: "Bearer config-key" }
         yield* configure({
           kong: {
-            package: "@opencode/ai/providers/openai-compatible",
+            package: "@dak/ai/providers/openai-compatible",
             settings: { baseURL: kong.route, apiKey: "config-key" },
           },
         })
@@ -498,7 +498,7 @@ describe("KongPlugin", () => {
           (item) => item?.package !== undefined && item.package !== "",
         )
         expect(provider).toMatchObject({
-          package: "@opencode/ai/providers/openai-compatible",
+          package: "@dak/ai/providers/openai-compatible",
           settings: { baseURL: "http://127.0.0.1:9/openai" },
         })
         expect(yield* models.get(providerID, Model.ID.make("gpt-test"))).toMatchObject({ name: "GPT Test" })

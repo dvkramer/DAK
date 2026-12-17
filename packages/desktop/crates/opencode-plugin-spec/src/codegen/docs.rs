@@ -24,10 +24,10 @@ pub fn api(c: &Contract) -> String {
 
     o.line("## Modules and globals");
     o.blank();
-    o.line("### `require(\"@opencode/plugin\")`");
+    o.line("### `require(\"@dak/plugin\")`");
     o.blank();
     members(&mut o, &c.plugin_module);
-    o.line("### `require(\"@opencode/ui\")`");
+    o.line("### `require(\"@dak/ui\")`");
     o.blank();
     o.line("Every [UI node](#ui-nodes) constructor, and:");
     o.blank();

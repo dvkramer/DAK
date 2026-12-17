@@ -1,4 +1,4 @@
-//! What every plugin VM gets: the `@opencode/plugin` and `@opencode/ui` modules, the app's
+//! What every plugin VM gets: the `@dak/plugin` and `@dak/ui` modules, the app's
 //! palette, elevations and type, its host nodes, and the hooks that start a half's setup and
 //! put the app within the bindings' reach around every entry from the UI.
 
@@ -26,7 +26,7 @@ pub struct Vmx {
     pub vm: Cell<u64>,
     /// `require("@rune/signal").new`.
     pub script_signal: JsFn,
-    /// The hot-state object shared with `@opencode/plugin` (`save` / `load`).
+    /// The hot-state object shared with `@dak/plugin` (`save` / `load`).
     pub hot: JsObj,
     warned: RefCell<HashSet<String>>,
 }

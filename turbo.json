@@ -23,20 +23,20 @@
     "typecheck:tsc": {
       "dependsOn": ["transit"]
     },
-    "@opencode/cli#typecheck:tsc": {
-      "dependsOn": ["transit", "@opencode/core#typecheck:tsc"]
+    "@dak/cli#typecheck:tsc": {
+      "dependsOn": ["transit", "@dak/core#typecheck:tsc"]
     },
-    "@opencode/sdk#typecheck:tsc": {
-      "dependsOn": ["transit", "@opencode/core#typecheck:tsc"]
+    "@dak/sdk#typecheck:tsc": {
+      "dependsOn": ["transit", "@dak/core#typecheck:tsc"]
     },
-    "@opencode/server#typecheck:tsc": {
-      "dependsOn": ["transit", "@opencode/core#typecheck:tsc"]
+    "@dak/server#typecheck:tsc": {
+      "dependsOn": ["transit", "@dak/core#typecheck:tsc"]
     },
-    "@opencode/simulation#typecheck:tsc": {
-      "dependsOn": ["transit", "@opencode/core#typecheck:tsc"]
+    "@dak/simulation#typecheck:tsc": {
+      "dependsOn": ["transit", "@dak/core#typecheck:tsc"]
     },
-    "@opencode/tui#typecheck:tsc": {
-      "dependsOn": ["transit", "@opencode/core#typecheck:tsc"]
+    "@dak/tui#typecheck:tsc": {
+      "dependsOn": ["transit", "@dak/core#typecheck:tsc"]
     },
     "build": {
       "dependsOn": ["transit"],
@@ -58,7 +58,7 @@
       "dependsOn": ["transit"],
       "outputs": []
     },
-    "@opencode/sdk#verify:package": {
+    "@dak/sdk#verify:package": {
       "outputs": []
     }
   }

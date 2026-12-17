@@ -1,6 +1,6 @@
 [package]
 name = "opencode-ai-replay"
-description = "Cassette replay conformance harness for opencode-ai matching @opencode/http-recorder"
+description = "Cassette replay conformance harness for opencode-ai matching @dak/http-recorder"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

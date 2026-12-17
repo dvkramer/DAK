@@ -1,8 +1,8 @@
 // The window half: one per window. It adds the Add WSL server dialog and a settings section, and
 // reaches the app half through its contract.
 
-const plugin = require("@opencode/plugin");
-const ui = require("@opencode/ui");
+const plugin = require("@dak/plugin");
+const ui = require("@dak/ui");
 
 /**
  * @typedef {{ refresh: () => void, start: (name: string) => void }} WslApi

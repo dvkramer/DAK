@@ -7,7 +7,7 @@
 // - Collapsible `Advanced` section automatically expands when Settings search targets an entry
 //   inside it, without mutating the stored `advanced` preference.
 
-const ui = require("@opencode/ui");
+const ui = require("@dak/ui");
 const hostDisplay = require("./host_display");
 
 const settings = {};

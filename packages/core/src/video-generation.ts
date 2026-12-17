@@ -2,7 +2,7 @@ export * as VideoGeneration from "./video-generation.js"
 
 import { randomUUID } from "node:crypto"
 import path from "node:path"
-import type { VideoStatus } from "@opencode/ai/effect"
+import type { VideoStatus } from "@dak/ai/effect"
 import { and, eq, sql } from "drizzle-orm"
 import {
   type VideoCompleted,
@@ -11,12 +11,12 @@ import {
   VideoID,
   type VideoJob,
   type VideoRunning,
-} from "@opencode/schema/generate"
-import type { Progress as JobProgress } from "@opencode/schema/job"
-import { Model } from "@opencode/schema/model"
-import { makeGlobalNode, Node } from "@opencode/util/effect/app-node"
-import { LayerNode } from "@opencode/util/effect/layer-node"
-import { Global } from "@opencode/util/global"
+} from "@dak/schema/generate"
+import type { Progress as JobProgress } from "@dak/schema/job"
+import { Model } from "@dak/schema/model"
+import { makeGlobalNode, Node } from "@dak/util/effect/app-node"
+import { LayerNode } from "@dak/util/effect/layer-node"
+import { Global } from "@dak/util/global"
 import { Clock, Context, Duration, Effect, Fiber, FiberMap, Layer, Option, Queue, Schedule, Schema } from "effect"
 import { BlobStore } from "./blob-store.js"
 import { Database } from "./database/database.js"
@@ -37,7 +37,7 @@ export class NotFoundError extends Schema.TaggedError<NotFoundError>()("VideoGen
 
 const INTERVAL = Duration.seconds(5)
 
-export const PollInterval = Context.Reference<Duration.Input>("@opencode/VideoGeneration/PollInterval", {
+export const PollInterval = Context.Reference<Duration.Input>("@dak/VideoGeneration/PollInterval", {
   defaultValue: () => INTERVAL,
 })
 const DEADLINE = Duration.hours(2)
@@ -85,7 +85,7 @@ export interface Interface {
   readonly cancel: (id: VideoID) => Effect.Effect<void, NotFoundError>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/VideoGeneration") {}
+export class Service extends Context.Service<Service, Interface>()("@dak/VideoGeneration") {}
 
 // `remote` is the provider's ID for the job; it never leaves this service.
 const fields = { model: Model.Ref, location: Location.Ref, created: Schema.Finite }

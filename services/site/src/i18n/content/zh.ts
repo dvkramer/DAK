@@ -93,10 +93,10 @@ export const content = {
       intro:
         "在你自己的脚本、CI 任务和工具中驱动 OpenCode。SDK 在你的进程内运行 OpenCode，使用你的配置和模型。带类型的客户端可以创建会话、发送提示词并流式传输每个事件。",
       features: {
-        "typescript-client": { title: "TypeScript 客户端", body: "带类型的请求和事件，值与 @opencode/client 相同。" },
+        "typescript-client": { title: "TypeScript 客户端", body: "带类型的请求和事件，值与 @dak/client 相同。" },
         "sessions-from-code": { title: "用代码创建会话", body: "在任意脚本中创建会话并发送提示词。" },
         "any-model": { title: "任意模型", body: "使用你 OpenCode 配置中已有的模型。" },
-        "npm-or-bun": { title: "npm 或 bun", body: "使用 npm i @opencode/sdk 或 bun add @opencode/sdk 安装。" },
+        "npm-or-bun": { title: "npm 或 bun", body: "使用 npm i @dak/sdk 或 bun add @dak/sdk 安装。" },
         "in-process-host": { title: "进程内宿主", body: "在内存中运行 OpenCode，无需经过网络。" },
         "your-plugins": { title: "你的插件", body: "创建进程内宿主时传入你自己的插件。" },
         "promise-or-effect": { title: "Promise 或 Effect", body: "Promise API 和 Effect API，返回相同的值。" },

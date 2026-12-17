@@ -26,7 +26,7 @@ pub(crate) fn draft() -> TextEdit {
     e.insert("Ask ");
     e.insert_pill("agent:explore", "@explore");
     e.insert(" and ");
-    e.insert_pill("skill:opencode", "@opencode");
+    e.insert_pill("skill:opencode", "@dak");
     e.insert(" about ");
     e.insert_pill("file:src/stream.rs", "@src/stream.rs");
     e.insert(" and ");
@@ -54,7 +54,7 @@ fn prompt(s: &mut App, tx: &mut Tx) {
             "messageID": format!("msg_zzzzmention{n:04}"),
             "text": text,
             "agents": [{ "name": "explore", "mention": at("@explore") }],
-            "skills": [{ "id": "opencode", "name": "OpenCode", "mention": at("@opencode") }],
+            "skills": [{ "id": "opencode", "name": "OpenCode", "mention": at("@dak") }],
             "files": [
                 { "uri": "file:///repo/assets/screenshot.png", "name": "screenshot.png", "mime": "image/png", "mention": at("@assets/screenshot.png") },
                 { "uri": "file:///repo/src/stream.rs", "name": "stream.rs", "mime": "text/plain", "mention": at("@src/stream.rs") },

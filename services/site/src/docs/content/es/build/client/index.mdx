@@ -1,16 +1,16 @@
 ---
 title: "JavaScript"
-description: "Conecta tu aplicación a un servidor de OpenCode con @opencode/client, el cliente de TypeScript para la API HTTP de OpenCode."
+description: "Conecta tu aplicación a un servidor de OpenCode con @dak/client, el cliente de TypeScript para la API HTTP de OpenCode."
 ---
 
-`@opencode/client` es el cliente de TypeScript para la API HTTP de OpenCode. Úsalo cuando tu aplicación se conecte a un servidor de OpenCode
+`@dak/client` es el cliente de TypeScript para la API HTTP de OpenCode. Úsalo cuando tu aplicación se conecte a un servidor de OpenCode
 a través de la red. Sus tipos y métodos nativos se generan a partir del mismo contrato que la
 [referencia de la API](/build/api). Los tipos RPC de los plugins vienen de las definiciones RPC importadas.
 
 ## Instalar
 
 ```sh
-bun add @opencode/client
+bun add @dak/client
 ```
 
 ## Crear un cliente
@@ -18,7 +18,7 @@ bun add @opencode/client
 Crea un cliente con la URL del servidor y luego llama a los métodos agrupados por recurso de la API:
 
 ```ts
-import { OpenCode } from "@opencode/client"
+import { OpenCode } from "@dak/client"
 
 const client = OpenCode.make({
   baseUrl: "http://localhost:4096",
@@ -90,7 +90,7 @@ for await (const event of client.event.subscribe({ types: ["config.updated"] }))
 Importa el contrato compartido de un plugin y pásalo a `client.rpc`:
 
 ```ts
-import { OpenCode } from "@opencode/client"
+import { OpenCode } from "@dak/client"
 import { Acme } from "opencode-acme-plugin/rpc"
 
 const acme = client.rpc(Acme)
@@ -144,7 +144,7 @@ API de definición y registro. Cualquier cliente HTTP también puede invocar la 
 ## Servicio local en segundo plano
 
 Los puntos de entrada principales del cliente son compatibles con el navegador y no incluyen la gestión de procesos
-locales. En una aplicación Node, importa la API de servicio Promise nativa de `@opencode/client/service`.
+locales. En una aplicación Node, importa la API de servicio Promise nativa de `@dak/client/service`.
 
 - `Service.discover()` devuelve un endpoint registrado y operativo sin iniciar
   un proceso.
@@ -153,8 +153,8 @@ locales. En una aplicación Node, importa la API de servicio Promise nativa de `
 - `Service.headers(endpoint)` crea los encabezados de autenticación de un cliente.
 
 ```ts
-import { OpenCode } from "@opencode/client"
-import { Service } from "@opencode/client/service"
+import { OpenCode } from "@dak/client"
+import { Service } from "@dak/client/service"
 
 const endpoint = await Service.ensure()
 const client = OpenCode.make({

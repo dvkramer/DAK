@@ -1,26 +1,26 @@
 import { describe, expect } from "bun:test"
 import path from "node:path"
-import { Document, Info } from "@opencode/schema/config"
-import { Bus } from "@opencode/core/bus"
-import { Config } from "@opencode/core/config"
-import { ConfigIdentityPlugin } from "@opencode/core/config/plugin/identity"
-import { ConfigProviderPlugin } from "@opencode/core/config/plugin/provider"
-import { Credential } from "@opencode/core/credential"
-import { Identity } from "@opencode/core/identity"
-import { Integration } from "@opencode/core/integration"
-import { Model } from "@opencode/core/model"
-import { ModelResolver } from "@opencode/core/model-resolver"
-import { Plugin } from "@opencode/core/plugin"
-import { PluginHost } from "@opencode/core/plugin/host"
-import { make as makeAzurePlugin } from "@opencode/core/plugin/provider/azure"
-import { Provider } from "@opencode/core/provider"
-import { SessionRunnerModel } from "@opencode/core/session/runner/model"
-import { SessionSchema } from "@opencode/core/session/schema"
-import { Location } from "@opencode/core/location"
-import { Project } from "@opencode/core/project"
-import { AbsolutePath } from "@opencode/core/schema"
-import { Money } from "@opencode/schema/money"
-import { AI, ai } from "@opencode/ai/effect"
+import { Document, Info } from "@dak/schema/config"
+import { Bus } from "@dak/core/bus"
+import { Config } from "@dak/core/config"
+import { ConfigIdentityPlugin } from "@dak/core/config/plugin/identity"
+import { ConfigProviderPlugin } from "@dak/core/config/plugin/provider"
+import { Credential } from "@dak/core/credential"
+import { Identity } from "@dak/core/identity"
+import { Integration } from "@dak/core/integration"
+import { Model } from "@dak/core/model"
+import { ModelResolver } from "@dak/core/model-resolver"
+import { Plugin } from "@dak/core/plugin"
+import { PluginHost } from "@dak/core/plugin/host"
+import { make as makeAzurePlugin } from "@dak/core/plugin/provider/azure"
+import { Provider } from "@dak/core/provider"
+import { SessionRunnerModel } from "@dak/core/session/runner/model"
+import { SessionSchema } from "@dak/core/session/schema"
+import { Location } from "@dak/core/location"
+import { Project } from "@dak/core/project"
+import { AbsolutePath } from "@dak/core/schema"
+import { Money } from "@dak/schema/money"
+import { AI, ai } from "@dak/ai/effect"
 import { DateTime, Effect, Exit, Schedule, Schema } from "effect"
 import { identityProvider, seconds } from "./fixture/oidc"
 import { tmpdir } from "./fixture/tmpdir"
@@ -74,7 +74,7 @@ const oidc = (issuer: string, fields: Record<string, unknown> = {}) => ({
     acme: { type: "oidc", name: "Acme SSO", issuer, client_id: "opencode", scope: "openid offline_access", ...fields },
   },
   providers: {
-    "acme-ai": { name: "Acme AI", package: "@opencode/ai/providers/openai-compatible", identity: "acme" },
+    "acme-ai": { name: "Acme AI", package: "@dak/ai/providers/openai-compatible", identity: "acme" },
   },
 })
 
@@ -123,7 +123,7 @@ describe("Identity", () => {
       editor.method.update({ integrationID: gateway, method: { type: "key", label: "API key" } })
     })
     yield* configure(oidc(issuer), {
-      providers: { gateway: { package: "@opencode/ai/providers/openai-compatible", identity: "acme" } },
+      providers: { gateway: { package: "@dak/ai/providers/openai-compatible", identity: "acme" } },
     })
   })
   const connections = Effect.fn(function* (id: Integration.ID) {
@@ -170,7 +170,7 @@ describe("Identity", () => {
         identities: oidc(idp.issuer).identities,
         providers: {
           portkey: {
-            package: "@opencode/ai/providers/openai-compatible",
+            package: "@dak/ai/providers/openai-compatible",
             settings: { baseURL: `${gatewayServer.url.origin}/v1` },
             headers: { "x-portkey-api-key": "{identity:acme}" },
             identity: "acme",
@@ -222,13 +222,13 @@ describe("Identity", () => {
           },
         },
         providers: {
-          "azure-openai": { ...azure, package: "@opencode/ai/providers/azure" },
-          "azure-claude": { ...azure, package: "@opencode/ai/providers/azure/messages" },
-          "vertex-gemini": { ...vertex, package: "@opencode/ai/providers/google-vertex" },
-          "vertex-claude": { ...vertex, package: "@opencode/ai/providers/google-vertex/messages" },
+          "azure-openai": { ...azure, package: "@dak/ai/providers/azure" },
+          "azure-claude": { ...azure, package: "@dak/ai/providers/azure/messages" },
+          "vertex-gemini": { ...vertex, package: "@dak/ai/providers/google-vertex" },
+          "vertex-claude": { ...vertex, package: "@dak/ai/providers/google-vertex/messages" },
           "vertex-header": {
             ...vertex,
-            package: "@opencode/ai/providers/google-vertex",
+            package: "@dak/ai/providers/google-vertex",
             headers: { authorization: "Bearer {identity:corp}" },
           },
         },
@@ -264,7 +264,7 @@ describe("Identity", () => {
         const providers = yield* Provider.Service
         yield* providers.transform((editor) => {
           editor.update(Provider.ID.azure, (provider) => {
-            provider.package = "@opencode/ai/providers/azure/responses"
+            provider.package = "@dak/ai/providers/azure/responses"
           })
           editor.models.update(Provider.ID.azure, Model.ID.make("gpt-5"), () => {})
         })
@@ -456,7 +456,7 @@ describe("Identity", () => {
       yield* configure({
         experimental: { identity_status: true },
         identities: { acme: { type: "command", name: "Acme SSO", command: ["acme-token"] } },
-        providers: { gateway: { package: "@opencode/ai/providers/openai-compatible", identity: "acme" } },
+        providers: { gateway: { package: "@dak/ai/providers/openai-compatible", identity: "acme" } },
       })
 
       // The command's token is what the provider sends, so a key entered in /connect would go unused.

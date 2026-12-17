@@ -27,7 +27,7 @@ struct RecordedWsConnection {
     events: Vec<WebSocketEvent>,
 }
 
-/// Replay-only WebSocket connector backed by a recorded `@opencode/http-recorder` cassette.
+/// Replay-only WebSocket connector backed by a recorded `@dak/http-recorder` cassette.
 #[derive(Clone)]
 pub struct CassetteWebSocketConnector {
     name: String,

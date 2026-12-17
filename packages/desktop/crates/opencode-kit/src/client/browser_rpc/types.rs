@@ -8,10 +8,10 @@ use serde_json::Value;
 
 use crate::wire_error::WireError;
 
-/// RPC identifier registered by `@opencode/plugin-browser`.
+/// RPC identifier registered by `@dak/plugin-browser`.
 pub const RPC_ID: &str = "experimental.browser";
 
-/// SSE event type emitted by `@opencode/plugin-browser` for attachment handshakes, commands, and cancellations.
+/// SSE event type emitted by `@dak/plugin-browser` for attachment handshakes, commands, and cancellations.
 pub const CONTROL_EVENT: &str = "rpc.experimental.browser.control";
 
 /// Protocol version spoken by this client (`Browser.Control` `version: 4`).

@@ -1,4 +1,4 @@
-import type { Plugin } from "@opencode/plugin/tui"
+import type { Plugin } from "@dak/plugin/tui"
 import { useTerminalDimensions } from "../../../util/terminal-dimensions"
 import { readdirSync, statSync } from "node:fs"
 import path from "node:path"

@@ -1,6 +1,6 @@
 import { Schema } from "effect"
-import { NonNegativeInt } from "@opencode/schema"
-import { Tool } from "@opencode/schema/tool"
+import { NonNegativeInt } from "@dak/schema"
+import { Tool } from "@dak/schema/tool"
 import { ProviderID, RouteID } from "./ids.js"
 import { FinishDetails, PartialResponse } from "./finish.js"
 import { reportedCode } from "../utils/provider-codes.js"

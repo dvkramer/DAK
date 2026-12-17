@@ -1,6 +1,6 @@
 export * as EnvironmentHost from "./host.js"
 
-import { makeGlobalNode } from "@opencode/util/effect/app-node"
+import { makeGlobalNode } from "@dak/util/effect/app-node"
 import { Context, Effect, Layer, PlatformError } from "effect"
 import { ChildProcessSpawner, make } from "effect/process/ChildProcessSpawner"
 
@@ -9,7 +9,7 @@ export interface Interface {
   readonly available: boolean
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/EnvironmentHost") {}
+export class Service extends Context.Service<Service, Interface>()("@dak/EnvironmentHost") {}
 
 export const unavailableSpawner = make(() =>
   Effect.fail(

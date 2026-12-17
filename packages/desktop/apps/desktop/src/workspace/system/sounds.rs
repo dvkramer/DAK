@@ -1,4 +1,4 @@
-//! Desktop's sound effects (`shell/notifications/sound.ts`, `@opencode/ui/assets/audio`): the
+//! Desktop's sound effects (`shell/notifications/sound.ts`, `@dak/ui/assets/audio`): the
 //! sound Settings › Notifications › Sound effects picks for each event, played when the agent
 //! finishes or fails in a session with an open tab (or a listed session in list-based navigation layouts), or asks
 //! a permission or a question, and as

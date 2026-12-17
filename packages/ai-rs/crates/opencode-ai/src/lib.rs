@@ -1,4 +1,4 @@
-//! `opencode-ai` — Schema-first multi-provider AI SDK for Rust (Rust port of `@opencode/ai`).
+//! `opencode-ai` — Schema-first multi-provider AI SDK for Rust (Rust port of `@dak/ai`).
 //!
 //! # Core guarantees
 //! - **Plain data:** `Message`, content parts, `StreamEvent`, `Usage`, `FinishDetails`, and `Model`
@@ -66,7 +66,7 @@ mod tools_unit_tests;
 #[cfg(test)]
 mod websocket_pool_unit_tests;
 
-/// Reusable public wire API constructors matching `@opencode/ai/apis`.
+/// Reusable public wire API constructors matching `@dak/ai/apis`.
 pub mod apis {
     #[cfg(any(
         feature = "alibaba",

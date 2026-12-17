@@ -1,40 +1,40 @@
 import { expect, test } from "bun:test"
-import { EnvironmentDriver } from "@opencode/core/environment/driver"
-import { EnvironmentFiles } from "@opencode/core/environment/files"
-import { Location as CoreLocation } from "@opencode/core/location"
-import { Identity } from "@opencode/core/machine/identity"
-import { WorkerClient } from "@opencode/core/machine/worker-client"
-import { WorkspaceDriver } from "@opencode/core/workspace/driver"
-import { SessionInbox as CoreSessionInbox } from "@opencode/core/session/inbox"
-import { SessionMessage as CoreSessionMessage } from "@opencode/core/session/message"
-import { Agent } from "@opencode/schema/agent"
-import { Config } from "@opencode/schema/config"
-import { Environment } from "@opencode/schema/environment"
-import { Event } from "@opencode/schema/event"
-import { Location } from "@opencode/schema/location"
-import { Model } from "@opencode/schema/model"
-import { Project } from "@opencode/schema/project"
-import { Provider } from "@opencode/schema/provider"
-import { WebSearch } from "@opencode/schema/websearch"
-import { Session } from "@opencode/schema/session"
-import { SessionInbox } from "@opencode/schema/session-inbox"
-import { SessionMessage } from "@opencode/schema/session-message"
-import { Tool } from "@opencode/schema/tool"
-import { Workspace } from "@opencode/schema/workspace"
-import { Worktree } from "@opencode/schema/worktree"
-import { Api } from "@opencode/server/api"
-import { ClientApi } from "@opencode/protocol/client"
+import { EnvironmentDriver } from "@dak/core/environment/driver"
+import { EnvironmentFiles } from "@dak/core/environment/files"
+import { Location as CoreLocation } from "@dak/core/location"
+import { Identity } from "@dak/core/machine/identity"
+import { WorkerClient } from "@dak/core/machine/worker-client"
+import { WorkspaceDriver } from "@dak/core/workspace/driver"
+import { SessionInbox as CoreSessionInbox } from "@dak/core/session/inbox"
+import { SessionMessage as CoreSessionMessage } from "@dak/core/session/message"
+import { Agent } from "@dak/schema/agent"
+import { Config } from "@dak/schema/config"
+import { Environment } from "@dak/schema/environment"
+import { Event } from "@dak/schema/event"
+import { Location } from "@dak/schema/location"
+import { Model } from "@dak/schema/model"
+import { Project } from "@dak/schema/project"
+import { Provider } from "@dak/schema/provider"
+import { WebSearch } from "@dak/schema/websearch"
+import { Session } from "@dak/schema/session"
+import { SessionInbox } from "@dak/schema/session-inbox"
+import { SessionMessage } from "@dak/schema/session-message"
+import { Tool } from "@dak/schema/tool"
+import { Workspace } from "@dak/schema/workspace"
+import { Worktree } from "@dak/schema/worktree"
+import { Api } from "@dak/server/api"
+import { ClientApi } from "@dak/protocol/client"
 
 const SDK = await import("../src/index")
 const SDKEffect = await import("../src/effect")
-const CoreAgent = await import("@opencode/core/agent")
-const CoreEnvironment = await import("@opencode/core/environment/index")
-const CoreTool = await import("@opencode/core/tool")
-const CoreWorkspace = await import("@opencode/core/workspace")
-const CoreModel = await import("@opencode/core/model")
-const CoreProject = await import("@opencode/core/project")
-const CoreSession = await import("@opencode/core/session")
-const CoreWorktree = await import("@opencode/core/worktree")
+const CoreAgent = await import("@dak/core/agent")
+const CoreEnvironment = await import("@dak/core/environment/index")
+const CoreTool = await import("@dak/core/tool")
+const CoreWorkspace = await import("@dak/core/workspace")
+const CoreModel = await import("@dak/core/model")
+const CoreProject = await import("@dak/core/project")
+const CoreSession = await import("@dak/core/session")
+const CoreWorktree = await import("@dak/core/worktree")
 
 test("re-exports canonical contracts directly from Schema", () => {
   expect(SDK.Agent).toBe(Agent)
@@ -120,7 +120,7 @@ test("Core and Server reuse the authoritative Schema and Protocol values", () =>
 })
 
 
-test("re-exports workspace and environment driver contracts from @opencode/sdk/effect", () => {
+test("re-exports workspace and environment driver contracts from @dak/sdk/effect", () => {
   expect(SDKEffect.WorkspaceDriver).toBe(WorkspaceDriver)
   expect(SDKEffect.EnvironmentDriver).toBe(EnvironmentDriver)
   expect(SDKEffect.EnvironmentFiles).toBe(EnvironmentFiles)

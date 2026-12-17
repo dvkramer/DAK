@@ -1,6 +1,6 @@
 {
   "$schema": "https://json.schemastore.org/package.json",
-  "name": "@opencode/plugin",
+  "name": "@dak/plugin",
   "version": "2.6.1",
   "type": "module",
   "license": "MIT",
@@ -36,21 +36,21 @@
   ],
   "dependencies": {
     "@ai-sdk/provider": "3.0.19",
-    "@opencode/ai": "workspace:*",
-    "@opencode/client": "workspace:*",
-    "@opencode/protocol": "workspace:*",
-    "@opencode/schema": "workspace:*",
-    "@opencode/util": "workspace:*",
+    "@dak/ai": "workspace:*",
+    "@dak/client": "workspace:*",
+    "@dak/protocol": "workspace:*",
+    "@dak/schema": "workspace:*",
+    "@dak/util": "workspace:*",
     "effect": "catalog:"
   },
   "peerDependencies": {
-    "@opencode/theme": "workspace:*",
+    "@dak/theme": "workspace:*",
     "@opentui/core": ">=0.8.0",
     "@opentui/solid": ">=0.8.0",
     "solid-js": ">=1.9.0"
   },
   "peerDependenciesMeta": {
-    "@opencode/theme": {
+    "@dak/theme": {
       "optional": true
     },
     "@opentui/core": {
@@ -64,7 +64,7 @@
     }
   },
   "devDependencies": {
-    "@opencode/theme": "workspace:*",
+    "@dak/theme": "workspace:*",
     "@opentui/core": "catalog:",
     "@opentui/solid": "catalog:",
     "@tsconfig/bun": "catalog:",

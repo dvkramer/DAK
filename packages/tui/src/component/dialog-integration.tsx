@@ -12,8 +12,8 @@ import {
   type FormFields,
   type FormValue,
   type LocationRef,
-} from "@opencode/client"
-import { openUrl } from "@opencode/util/open"
+} from "@dak/client"
+import { openUrl } from "@dak/util/open"
 import { createEffect, createMemo, createSignal, For, onCleanup, onMount, Show } from "solid-js"
 import { createStore } from "solid-js/store"
 import { useNewDesigns } from "../config"

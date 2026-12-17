@@ -1,23 +1,23 @@
 import { NodeHttpServerRequest } from "@effect/platform-node"
 import { type WebSocket, WebSocketServer } from "@effect/platform-node-shared/NodeWS"
-import { App } from "@opencode/core/app"
-import { Config } from "@opencode/core/config"
-import { Environment } from "@opencode/core/environment/index"
-import { EnvironmentPath } from "@opencode/core/environment/path"
-import { Environments } from "@opencode/core/environments"
-import { Flag } from "@opencode/core/flag"
-import { Location } from "@opencode/core/location"
-import { LocationServiceMap } from "@opencode/core/location-service-map"
-import { describeRefusal, NotSent } from "@opencode/core/machine/driver"
-import { Frames } from "@opencode/core/machine/frames"
-import { Identity } from "@opencode/core/machine/identity"
-import { Iroh } from "@opencode/core/machine/iroh"
-import { Join } from "@opencode/core/machine/join"
-import { Link } from "@opencode/core/machine/link"
-import { Machines } from "@opencode/core/machine/machines"
-import { AbsolutePath } from "@opencode/core/schema"
-import { Workspace } from "@opencode/core/workspace"
-import { WorkspaceDriver } from "@opencode/core/workspace/driver"
+import { App } from "@dak/core/app"
+import { Config } from "@dak/core/config"
+import { Environment } from "@dak/core/environment/index"
+import { EnvironmentPath } from "@dak/core/environment/path"
+import { Environments } from "@dak/core/environments"
+import { Flag } from "@dak/core/flag"
+import { Location } from "@dak/core/location"
+import { LocationServiceMap } from "@dak/core/location-service-map"
+import { describeRefusal, NotSent } from "@dak/core/machine/driver"
+import { Frames } from "@dak/core/machine/frames"
+import { Identity } from "@dak/core/machine/identity"
+import { Iroh } from "@dak/core/machine/iroh"
+import { Join } from "@dak/core/machine/join"
+import { Link } from "@dak/core/machine/link"
+import { Machines } from "@dak/core/machine/machines"
+import { AbsolutePath } from "@dak/core/schema"
+import { Workspace } from "@dak/core/workspace"
+import { WorkspaceDriver } from "@dak/core/workspace/driver"
 import {
   ConflictError,
   FileNotFoundError,
@@ -26,16 +26,16 @@ import {
   MachineNotFoundError,
   ServiceUnavailableError,
   UnauthorizedError,
-} from "@opencode/protocol/errors"
+} from "@dak/protocol/errors"
 import {
   isWebSocketUpgrade,
   MACHINE_FILE_READ_PATH,
   MACHINE_FILE_TICKET_QUERY,
-} from "@opencode/protocol/groups/machine"
-import type { Machine } from "@opencode/schema/machine"
-import { makeGlobalNode } from "@opencode/util/effect/app-node"
-import { FSUtil } from "@opencode/util/fs-util"
-import { Global } from "@opencode/util/global"
+} from "@dak/protocol/groups/machine"
+import type { Machine } from "@dak/schema/machine"
+import { makeGlobalNode } from "@dak/util/effect/app-node"
+import { FSUtil } from "@dak/util/fs-util"
+import { Global } from "@dak/util/global"
 import { Clock, Context, Effect, Latch, Layer, Option, Schedule, Schema, Scope, Semaphore, Stream } from "effect"
 import { HttpMiddleware, type HttpServerRequest, HttpServerResponse } from "effect/http"
 import { HttpApiSchema } from "effect/http-api"
@@ -82,7 +82,7 @@ export const CLOSE = 1008
  * Only for tests, as `Link.Fixed` is: called with the endpoint's `ws` server when it is made, so a test can count its
  * clients and watch a socket from the home's side. Production never sets it.
  */
-export const Watch = Context.Reference<(sockets: WebSocketServer) => void>("@opencode/MachineLink/Watch", {
+export const Watch = Context.Reference<(sockets: WebSocketServer) => void>("@dak/MachineLink/Watch", {
   defaultValue: () => () => {},
 })
 
@@ -127,7 +127,7 @@ export namespace MachinesFlag {
     readonly relays?: Effect.Effect<ReadonlyArray<string> | false | undefined>
   }
 
-  export class Service extends Context.Service<Service, Interface>()("@opencode/MachineLink/MachinesFlag") {}
+  export class Service extends Context.Service<Service, Interface>()("@dak/MachineLink/MachinesFlag") {}
 
   export const node = makeGlobalNode({
     service: Service,

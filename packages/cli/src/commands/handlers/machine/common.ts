@@ -9,10 +9,10 @@ import {
   type MachineInvite,
   type MachineStatus,
   type MachineUpdateResult,
-} from "@opencode/client/promise"
-import { Service } from "@opencode/client/effect/service"
-import { MACHINE_LINK_PATH } from "@opencode/protocol/groups/machine"
-import type { Machine } from "@opencode/schema/machine"
+} from "@dak/client/promise"
+import { Service } from "@dak/client/effect/service"
+import { MACHINE_LINK_PATH } from "@dak/protocol/groups/machine"
+import type { Machine } from "@dak/schema/machine"
 import { Effect, Option } from "effect"
 import { EOL } from "node:os"
 import { Server, Standalone } from "../../commands"

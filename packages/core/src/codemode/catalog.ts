@@ -1,6 +1,6 @@
 export * as CodeModeCatalog from "./catalog.js"
 
-import { searchSignature, toolExpression } from "@opencode/codemode"
+import { searchSignature, toolExpression } from "@dak/codemode"
 import { Token } from "../util/token.js"
 import { Schema, SchemaGetter } from "effect"
 

@@ -3,7 +3,7 @@
 // settings-view.ts,choices.tsx}` (`b9a60d9d07`; the Add dialog as of `5050225a09`, opencode#66355)
 // and `proof/reference/e51247f626/ws9/`.
 
-const ui = require("@opencode/ui");
+const ui = require("@dak/ui");
 
 let _review = null;
 function getReview() {

@@ -4,8 +4,8 @@
 // plugin owns the goal and serves it over its RPC (`opencode.goal`): `get` reads it, `changed`
 // keeps it current, and the actions run `/goal pause|resume|clear` as the session's command.
 
-const plugin = require("@opencode/plugin");
-const ui = require("@opencode/ui");
+const plugin = require("@dak/plugin");
+const ui = require("@dak/ui");
 const machine = require("./machine");
 
 // The pill and the popover's status line of each goal status (`renderer.tsx`). The glyphs are the

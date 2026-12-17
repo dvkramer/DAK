@@ -1,21 +1,21 @@
-import { Agent } from "@opencode/core/agent"
-import { Bus } from "@opencode/core/bus"
-import { Config } from "@opencode/core/config"
-import { ConfigIdentityPlugin } from "@opencode/core/config/plugin/identity"
-import { ConfigProviderPlugin } from "@opencode/core/config/plugin/provider"
-import { Credential } from "@opencode/core/credential"
-import { Identity } from "@opencode/core/identity"
-import { Integration } from "@opencode/core/integration"
-import { Model } from "@opencode/core/model"
-import { Plugin } from "@opencode/core/plugin"
-import { PluginHooks } from "@opencode/core/plugin/hooks"
-import { PluginHost } from "@opencode/core/plugin/host"
-import { ProviderPlugins } from "@opencode/core/plugin/provider"
-import { PortkeyPlugin } from "@opencode/core/plugin/provider/portkey"
-import { Provider } from "@opencode/core/provider"
-import { Session } from "@opencode/core/session"
-import { Document, Event, Info } from "@opencode/schema/config"
-import { Money } from "@opencode/schema/money"
+import { Agent } from "@dak/core/agent"
+import { Bus } from "@dak/core/bus"
+import { Config } from "@dak/core/config"
+import { ConfigIdentityPlugin } from "@dak/core/config/plugin/identity"
+import { ConfigProviderPlugin } from "@dak/core/config/plugin/provider"
+import { Credential } from "@dak/core/credential"
+import { Identity } from "@dak/core/identity"
+import { Integration } from "@dak/core/integration"
+import { Model } from "@dak/core/model"
+import { Plugin } from "@dak/core/plugin"
+import { PluginHooks } from "@dak/core/plugin/hooks"
+import { PluginHost } from "@dak/core/plugin/host"
+import { ProviderPlugins } from "@dak/core/plugin/provider"
+import { PortkeyPlugin } from "@dak/core/plugin/provider/portkey"
+import { Provider } from "@dak/core/provider"
+import { Session } from "@dak/core/session"
+import { Document, Event, Info } from "@dak/schema/config"
+import { Money } from "@dak/schema/money"
 import { describe, expect } from "bun:test"
 import { Effect, Schema } from "effect"
 import { TestClock } from "effect/testing"
@@ -89,12 +89,12 @@ const catalog = Effect.fn(function* () {
     editor.add({
       info: {
         ...Provider.Info.empty(Provider.ID.make("reseller")),
-        package: "@opencode/ai/providers/openai-compatible",
+        package: "@dak/ai/providers/openai-compatible",
       },
       models: [model("reseller", "gpt-4o", { name: "GPT-4o (reseller)", limit: { context: 64_000, output: 4_096 } })],
     })
     editor.add({
-      info: { ...Provider.Info.empty(Provider.ID.make("openai")), package: "@opencode/ai/providers/openai" },
+      info: { ...Provider.Info.empty(Provider.ID.make("openai")), package: "@dak/ai/providers/openai" },
       models: [
         model("openai", "gpt-4o", {
           name: "GPT-4o",
@@ -114,7 +114,7 @@ const catalog = Effect.fn(function* () {
       ],
     })
     editor.add({
-      info: { ...Provider.Info.empty(Provider.ID.make("anthropic")), package: "@opencode/ai/providers/anthropic" },
+      info: { ...Provider.Info.empty(Provider.ID.make("anthropic")), package: "@dak/ai/providers/anthropic" },
       models: [
         model("anthropic", "claude-sonnet-4-5", {
           name: "Claude Sonnet 4.5",
@@ -260,7 +260,7 @@ describe("PortkeyPlugin", () => {
         expect(yield* providers.get(providerID)).toMatchObject({
           name: "Portkey",
           integrationID,
-          package: "@opencode/ai/providers/openai-compatible",
+          package: "@dak/ai/providers/openai-compatible",
           activation: "enabled",
           settings: { baseURL: `${portkey.origin}/v1`, provider: "portkey" },
         })

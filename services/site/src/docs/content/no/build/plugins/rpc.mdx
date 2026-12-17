@@ -11,7 +11,7 @@ kalles av andre plugins eller klienter.
 Bruk `Rpc.define` for å liste RPC-ens metoder, feil og hendelser.
 
 ```ts title="src/rpc.ts"
-import { Rpc } from "@opencode/plugin/rpc"
+import { Rpc } from "@dak/plugin/rpc"
 
 export const Acme = Rpc.define({
   id: "acme",
@@ -139,7 +139,7 @@ Skalarer, matriser, `null` og `undefined` er ikke gyldige hendelsesdata.
 Registrer implementasjonen inne i `setup`:
 
 ```ts title="src/index.ts"
-import { Plugin } from "@opencode/plugin"
+import { Plugin } from "@dak/plugin"
 import { Acme } from "./rpc.js"
 
 export default Plugin.define({
@@ -179,7 +179,7 @@ Lag en OpenCode-klient, og bruk deretter `client.rpc` for å lage en subklient f
 RPC-en:
 
 ```ts
-import { OpenCode } from "@opencode/client"
+import { OpenCode } from "@dak/client"
 import { Acme } from "opencode-acme-plugin/rpc"
 
 const client = OpenCode.make({
@@ -196,7 +196,7 @@ Plugins har allerede en OpenCode-klient. For eksempel kan en TUI-plugin lage
 samme RPC-subklient fra `context.client`:
 
 ```ts title="src/tui.ts"
-import { Plugin } from "@opencode/plugin/tui"
+import { Plugin } from "@dak/plugin/tui"
 import { Acme } from "opencode-acme-plugin/rpc"
 
 export default Plugin.define({
@@ -212,7 +212,7 @@ export default Plugin.define({
 En [GUI-plugin](/build/plugins/gui) kaller RPC-en med ID-en dens gjennom `Server`-tjenesten. Kallet krever kapabiliteten `server-write`:
 
 ```js title="gui/init.js"
-const plugin = require("@opencode/plugin")
+const plugin = require("@dak/plugin")
 
 module.exports = plugin.defineWindow((ctx) => {
   const Server = ctx.GetService("Server")

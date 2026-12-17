@@ -1,4 +1,4 @@
-import { Identity } from "@opencode/core/identity"
+import { Identity } from "@dak/core/identity"
 import { Effect, Layer } from "effect"
 
 /** No identities configured: headers pass through unchanged. */

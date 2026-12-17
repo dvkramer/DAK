@@ -1,22 +1,22 @@
-import { ServerHandoff } from "@opencode/core/codemode/handoff-signal"
-import { Location } from "@opencode/core/location"
-import { LocationServiceMap } from "@opencode/core/location-service-map"
-import { PersistentPty } from "@opencode/core/persistent-pty"
-import { Plugin } from "@opencode/core/plugin/service"
-import { PtyTicket } from "@opencode/core/pty/ticket"
-import { Session } from "@opencode/core/session"
-import { ShellSelect } from "@opencode/core/shell/select"
+import { ServerHandoff } from "@dak/core/codemode/handoff-signal"
+import { Location } from "@dak/core/location"
+import { LocationServiceMap } from "@dak/core/location-service-map"
+import { PersistentPty } from "@dak/core/persistent-pty"
+import { Plugin } from "@dak/core/plugin/service"
+import { PtyTicket } from "@dak/core/pty/ticket"
+import { Session } from "@dak/core/session"
+import { ShellSelect } from "@dak/core/shell/select"
 import {
   ForbiddenError,
   InvalidRequestError,
   PtyNotFoundError,
   ServiceUnavailableError,
-} from "@opencode/protocol/errors"
+} from "@dak/protocol/errors"
 import {
   PTY_CONNECT_TICKET_QUERY,
   PTY_CONNECT_TOKEN_HEADER,
   PTY_CONNECT_TOKEN_HEADER_VALUE,
-} from "@opencode/protocol/groups/persistent-pty"
+} from "@dak/protocol/groups/persistent-pty"
 import { Cause, Effect, Queue } from "effect"
 import { HttpServerRequest, HttpServerResponse } from "effect/http"
 import { HttpApiBuilder, HttpApiSchema } from "effect/http-api"

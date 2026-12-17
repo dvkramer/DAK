@@ -101,7 +101,7 @@ Google AI Ultra plan และเลือก Sign in with Google (AI Ultra) ห
     "acme": {
       "name": "Acme",
       "env": ["ACME_API_KEY"],
-      "package": "@opencode/ai/providers/openai-compatible",
+      "package": "@dak/ai/providers/openai-compatible",
       "settings": {
         "baseURL": "https://llm.acme.example/v1",
       },
@@ -245,7 +245,7 @@ Google AI Ultra plan และเลือก Sign in with Google (AI Ultra) ห
   "$schema": "https://opencode.ai/config.json",
   "providers": {
     "acme": {
-      "package": "@opencode/ai/providers/openai-compatible",
+      "package": "@dak/ai/providers/openai-compatible",
       "settings": {
         "baseURL": "https://llm.acme.example/v1",
       },
@@ -259,29 +259,29 @@ Google AI Ultra plan และเลือก Sign in with Google (AI Ultra) ห
 
 ตัวเลือกแพ็กเกจเนทีฟรวมถึง
 
-- `@opencode/ai/providers/openai`
-- `@opencode/ai/providers/openai/chat`
-- `@opencode/ai/providers/openai/responses`
-- `@opencode/ai/providers/openai-compatible`
-- `@opencode/ai/providers/openai-compatible/responses`
-- `@opencode/ai/providers/anthropic`
-- `@opencode/ai/providers/anthropic-compatible`
-- `@opencode/ai/providers/google`
-- `@opencode/ai/providers/google-vertex`
-- `@opencode/ai/providers/google-vertex/gemini`
-- `@opencode/ai/providers/google-vertex/chat`
-- `@opencode/ai/providers/google-vertex/responses`
-- `@opencode/ai/providers/google-vertex/messages`
-- `@opencode/ai/providers/azure`
-- `@opencode/ai/providers/azure/chat`
-- `@opencode/ai/providers/azure/responses`
-- `@opencode/ai/providers/amazon-bedrock`
-- `@opencode/ai/providers/amazon-bedrock/mantle`
-- `@opencode/ai/providers/amazon-bedrock/mantle/chat`
-- `@opencode/ai/providers/amazon-bedrock/mantle/messages`
-- `@opencode/ai/providers/amazon-bedrock/mantle/responses`
-- `@opencode/ai/providers/openrouter`
-- `@opencode/ai/providers/xai`
+- `@dak/ai/providers/openai`
+- `@dak/ai/providers/openai/chat`
+- `@dak/ai/providers/openai/responses`
+- `@dak/ai/providers/openai-compatible`
+- `@dak/ai/providers/openai-compatible/responses`
+- `@dak/ai/providers/anthropic`
+- `@dak/ai/providers/anthropic-compatible`
+- `@dak/ai/providers/google`
+- `@dak/ai/providers/google-vertex`
+- `@dak/ai/providers/google-vertex/gemini`
+- `@dak/ai/providers/google-vertex/chat`
+- `@dak/ai/providers/google-vertex/responses`
+- `@dak/ai/providers/google-vertex/messages`
+- `@dak/ai/providers/azure`
+- `@dak/ai/providers/azure/chat`
+- `@dak/ai/providers/azure/responses`
+- `@dak/ai/providers/amazon-bedrock`
+- `@dak/ai/providers/amazon-bedrock/mantle`
+- `@dak/ai/providers/amazon-bedrock/mantle/chat`
+- `@dak/ai/providers/amazon-bedrock/mantle/messages`
+- `@dak/ai/providers/amazon-bedrock/mantle/responses`
+- `@dak/ai/providers/openrouter`
+- `@dak/ai/providers/xai`
 
 คุณยังใช้แพ็กเกจ npm เช่น `@acme/opencode-provider` หรือ URL `file://` แบบสัมบูรณ์สำหรับแพ็กเกจในเครื่องได้
 
@@ -326,7 +326,7 @@ ID ที่ส่งไปยังผู้ให้บริการ
 | `family` | ตระกูลโมเดลที่ใช้จัดกลุ่มโมเดลที่เกี่ยวข้อง |
 | `type` | สิ่งที่โมเดลสร้าง: `chat`, `decision`, `image`, `video`, `realtime`, `embedding` หรือ `transcription` ค่าเริ่มต้นคือ `chat` เซสชันปกติเลือกได้เฉพาะโมเดลแชต ส่วนเซสชันเสียงเลือกโมเดลเรียลไทม์ที่ตอบด้วยเสียงได้ เว้นแต่จะตั้ง `disabled: true` |
 | `releaseDate` | วันที่ออกรุ่นเป็น `YYYY-MM-DD` หรือ `YYYY-MM` |
-| `package` | รันไทม์แทนที่สำหรับโมเดลนี้ โมเดลถอดเสียงระบุโปรโตคอลถอดเสียง เช่น `@opencode/ai/protocols/openai-transcription` ส่วนโมเดลเรียลไทม์ไม่ต้องระบุ เพราะเซสชันเสียงเริ่มผ่าน API ของมัน |
+| `package` | รันไทม์แทนที่สำหรับโมเดลนี้ โมเดลถอดเสียงระบุโปรโตคอลถอดเสียง เช่น `@dak/ai/protocols/openai-transcription` ส่วนโมเดลเรียลไทม์ไม่ต้องระบุ เพราะเซสชันเสียงเริ่มผ่าน API ของมัน |
 | `realtime` | โปรโตคอลเสียง (`openai-realtime`, `openai-live`, `xai-realtime` หรือ `gemini-live`) พร้อม `transports` ที่รองรับ (`webrtc`, `websocket`) และโหมด `auth` ของ WebSocket (`ephemeral`, `none` หรือ `direct`) ซึ่งสองค่าหลังระบุหรือไม่ก็ได้ สำหรับโมเดลเรียลไทม์ผ่านเกตเวย์แบบกำหนดเองหรือที่รันในเครื่อง |
 | `settings` | ตัวควบคุม OpenCode ระดับโมเดลและการตั้งค่า JSON เฉพาะแพ็กเกจ |
 | `headers` | เฮดเดอร์คำขอแบบสตริงเพิ่มเติม |
@@ -940,7 +940,7 @@ OpenRouter ใช้รันไทม์และแคตตาล็อกเ
   "providers": {
     "company": {
       "env": ["COMPANY_GATEWAY_KEY"],
-      "package": "@opencode/ai/providers/openai-compatible",
+      "package": "@dak/ai/providers/openai-compatible",
       "settings": {
         "baseURL": "https://gateway.example.com/v1",
       },

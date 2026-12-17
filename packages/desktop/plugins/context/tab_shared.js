@@ -2,7 +2,7 @@
 // used across the unified Context tab modules (`tab.js`, `tab_charts.js`, `tab_ledger.js`,
 // and `raw_modal.js`).
 
-const ui = require("@opencode/ui");
+const ui = require("@dak/ui");
 
 const LINE = Object.freeze({ size: 13, weight: "regular", lineHeight: 16, tracking: -0.04 });
 const LINE_MED = Object.freeze({ size: 13, weight: "medium", lineHeight: 16, tracking: -0.04 });

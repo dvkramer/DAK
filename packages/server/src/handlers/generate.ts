@@ -1,8 +1,8 @@
-import { Generate } from "@opencode/core/generate"
-import { VideoGeneration } from "@opencode/core/video-generation"
-import { Location } from "@opencode/core/location"
-import { LocationServiceMap } from "@opencode/core/location-service-map"
-import { AbsolutePath } from "@opencode/core/schema"
+import { Generate } from "@dak/core/generate"
+import { VideoGeneration } from "@dak/core/video-generation"
+import { Location } from "@dak/core/location"
+import { LocationServiceMap } from "@dak/core/location-service-map"
+import { AbsolutePath } from "@dak/core/schema"
 import {
   VideoNotFoundError,
   InvalidRequestError,
@@ -10,7 +10,7 @@ import {
   ProviderRequestError,
   ServiceUnavailableError,
   UnsupportedModelError,
-} from "@opencode/protocol/errors"
+} from "@dak/protocol/errors"
 import type {
   DecisionRequest,
   VideoID,
@@ -18,9 +18,9 @@ import type {
   SpeechRequest,
   TranscriptionRequest,
   VideoRequest,
-} from "@opencode/schema/generate"
-import { Global } from "@opencode/util/global"
-import { Model } from "@opencode/schema/model"
+} from "@dak/schema/generate"
+import { Global } from "@dak/util/global"
+import { Model } from "@dak/schema/model"
 import { Effect } from "effect"
 import { HttpServerResponse } from "effect/http"
 import { HttpApiBuilder } from "effect/http-api"

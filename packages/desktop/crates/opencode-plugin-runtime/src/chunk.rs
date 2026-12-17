@@ -1,4 +1,4 @@
-//! Evaluation helpers for small static host JS snippets (`@opencode/plugin`, `I18n` cache,
+//! Evaluation helpers for small static host JS snippets (`@dak/plugin`, `I18n` cache,
 //! `Askpass` wrapper) inside a live PsychoScript [`HostCtx`].
 
 #![forbid(unsafe_code)]

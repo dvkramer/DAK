@@ -1,4 +1,4 @@
-//! A vertical scroll container with the bar `@opencode/ui` gives its Desktop counterpart. Desktop
+//! A vertical scroll container with the bar `@dak/ui` gives its Desktop counterpart. Desktop
 //! styles every plain `overflow: auto` box with `scrollbar.css` (`packages/ui/src/styles/scrollbar.css:25-63`),
 //! so [`scroller`] gives that bar unless the box names another: [`Bar::ScrollView`] or
 //! [`Bar::MenuScroll`] where Desktop wraps the box in that component, or [`Bar::Hidden`] where it

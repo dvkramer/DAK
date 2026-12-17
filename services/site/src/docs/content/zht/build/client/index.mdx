@@ -1,9 +1,9 @@
 ---
 title: "JavaScript"
-description: "使用 @opencode/client（OpenCode HTTP API 的 TypeScript 用戶端）將你的應用程式連接到 OpenCode 伺服器。"
+description: "使用 @dak/client（OpenCode HTTP API 的 TypeScript 用戶端）將你的應用程式連接到 OpenCode 伺服器。"
 ---
 
-`@opencode/client` 是 OpenCode HTTP
+`@dak/client` 是 OpenCode HTTP
 API 的 TypeScript 用戶端。當你的應用程式透過
 網路連接到 OpenCode 伺服器時使用它。它的原生型別與方法會從與
 [API 參考](/build/api)相同的契約產生。外掛 RPC 型別來自匯入的 RPC 定義。
@@ -11,7 +11,7 @@ API 的 TypeScript 用戶端。當你的應用程式透過
 ## 安裝
 
 ```sh
-bun add @opencode/client
+bun add @dak/client
 ```
 
 ## 建立用戶端
@@ -19,7 +19,7 @@ bun add @opencode/client
 以伺服器 URL 建立用戶端，然後呼叫依 API 資源分組的方法：
 
 ```ts
-import { OpenCode } from "@opencode/client"
+import { OpenCode } from "@dak/client"
 
 const client = OpenCode.make({
   baseUrl: "http://localhost:4096",
@@ -89,7 +89,7 @@ for await (const event of client.event.subscribe({ types: ["config.updated"] }))
 匯入外掛的共用契約並傳遞給 `client.rpc`：
 
 ```ts
-import { OpenCode } from "@opencode/client"
+import { OpenCode } from "@dak/client"
 import { Acme } from "opencode-acme-plugin/rpc"
 
 const acme = client.rpc(Acme)
@@ -140,7 +140,7 @@ for await (const event of acme.events.subscribe("updated")) {
 ## 本機背景服務
 
 主要的用戶端進入點與瀏覽器相容，且不包含本機
-處理程序管理。在 Node 應用程式中，請從 `@opencode/client/service` 匯入原生 Promise 服務
+處理程序管理。在 Node 應用程式中，請從 `@dak/client/service` 匯入原生 Promise 服務
 API。
 
 - `Service.discover()` 會回傳健全的已註冊端點，而不啟動
@@ -150,8 +150,8 @@ API。
 - `Service.headers(endpoint)` 會為用戶端建立驗證標頭。
 
 ```ts
-import { OpenCode } from "@opencode/client"
-import { Service } from "@opencode/client/service"
+import { OpenCode } from "@dak/client"
+import { Service } from "@dak/client/service"
 
 const endpoint = await Service.ensure()
 const client = OpenCode.make({

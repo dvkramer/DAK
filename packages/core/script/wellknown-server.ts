@@ -7,7 +7,7 @@ const config = {
   providers: {
     "example-primary": {
       name: "Example Primary",
-      package: "@opencode/ai/providers/openai-compatible",
+      package: "@dak/ai/providers/openai-compatible",
       settings: {
         baseURL: "https://models.example.com/v1",
         apiKey: "{env:TOKEN}",
@@ -37,7 +37,7 @@ const config = {
     },
     "example-secondary": {
       name: "Example Secondary",
-      package: "@opencode/ai/providers/openai-compatible",
+      package: "@dak/ai/providers/openai-compatible",
       settings: {
         baseURL: "https://inference.example.org/v1",
         apiKey: "{env:TOKEN}",

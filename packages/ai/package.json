@@ -1,7 +1,7 @@
 {
   "$schema": "https://json.schemastore.org/package.json",
   "version": "2.6.1",
-  "name": "@opencode/ai",
+  "name": "@dak/ai",
   "type": "module",
   "sideEffects": false,
   "license": "MIT",
@@ -167,7 +167,7 @@
   "devDependencies": {
     "@clack/prompts": "1.0.0-alpha.1",
     "@effect/platform-node": "catalog:",
-    "@opencode/http-recorder": "workspace:*",
+    "@dak/http-recorder": "workspace:*",
     "@tsconfig/bun": "catalog:",
     "@types/bun": "catalog:",
     "@typescript/native": "catalog:",
@@ -181,7 +181,7 @@
     "@standard-schema/spec": "catalog:",
     "@smithy/eventstream-codec": "4.2.14",
     "@smithy/util-utf8": "4.2.2",
-    "@opencode/schema": "workspace:*",
+    "@dak/schema": "workspace:*",
     "aws4fetch": "1.0.20",
     "effect": "catalog:",
     "google-auth-library": "10.9.1"

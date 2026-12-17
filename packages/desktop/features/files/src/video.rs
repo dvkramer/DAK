@@ -1,4 +1,4 @@
-//! A video file open in the Files panel: Desktop's `ArtifactVideo` (`@opencode/plugin` file
+//! A video file open in the Files panel: Desktop's `ArtifactVideo` (`@dak/plugin` file
 //! `artifact-view.tsx:508-690`). The clip sits in the stage's frame (`p-6`), as wide as the frame,
 //! on black with 4 pt corners and the artifact shadow, under the controls Chromium draws for a
 //! `<video controls>`: play, the time, the mute button with its slider, the overflow menu and the

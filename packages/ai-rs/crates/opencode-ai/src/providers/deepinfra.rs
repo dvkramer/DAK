@@ -49,7 +49,7 @@ static PROVIDER: std::sync::LazyLock<Provider> = std::sync::LazyLock::new(|| {
 define_provider_handle! {
     /// Typed DeepInfra provider handle serving Chat Completions, embeddings, and images.
     ///
-    /// Calling `.base_url(...)` automatically appends `/openai` when absent, matching `@opencode/ai`.
+    /// Calling `.base_url(...)` automatically appends `/openai` when absent, matching `@dak/ai`.
     pub struct DeepInfra;
 }
 impl_provider_default_from_env!(DeepInfra);

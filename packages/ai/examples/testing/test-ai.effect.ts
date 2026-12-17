@@ -1,7 +1,7 @@
 import { Effect, Stream } from "effect"
-import { ai, Media } from "@opencode/ai/effect"
-import { openai } from "@opencode/ai/providers"
-import { compileRequest, TestAI, TestLLM } from "@opencode/ai/testing"
+import { ai, Media } from "@dak/ai/effect"
+import { openai } from "@dak/ai/providers"
+import { compileRequest, TestAI, TestLLM } from "@dak/ai/testing"
 
 // #region test-ai
 // Stub only the operations a test needs; anything else fails as not implemented.

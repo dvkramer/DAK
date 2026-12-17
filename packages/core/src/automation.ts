@@ -27,9 +27,9 @@ import {
   Stream,
   SubscriptionRef,
 } from "effect"
-import { Node, makeGlobalNode } from "@opencode/util/effect/app-node"
-import { LayerNode } from "@opencode/util/effect/layer-node"
-import { FSUtil } from "@opencode/util/fs-util"
+import { Node, makeGlobalNode } from "@dak/util/effect/app-node"
+import { LayerNode } from "@dak/util/effect/layer-node"
+import { FSUtil } from "@dak/util/fs-util"
 import {
   Action,
   ActionInput,
@@ -45,9 +45,9 @@ import {
   Trigger,
   Update,
   UpdateInput,
-} from "@opencode/schema/automation"
-import type { ProjectID } from "@opencode/schema/project-id"
-import { AbsolutePath } from "@opencode/schema/schema"
+} from "@dak/schema/automation"
+import type { ProjectID } from "@dak/schema/project-id"
+import { AbsolutePath } from "@dak/schema/schema"
 import { Agent } from "./agent.js"
 import { type Invocation, matchesAuthor } from "./automation/author.js"
 import { AutomationCode } from "./automation/code.js"
@@ -145,7 +145,7 @@ export interface Interface {
   readonly run: Effect.Effect<never>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/Automation") {}
+export class Service extends Context.Service<Service, Interface>()("@dak/Automation") {}
 
 type Row = typeof AutomationTable.$inferSelect
 type Record = AutomationLifecycle.Record

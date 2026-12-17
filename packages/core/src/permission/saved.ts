@@ -2,12 +2,12 @@ export * as PermissionSaved from "./saved.js"
 
 import { eq } from "drizzle-orm"
 import { Context, DateTime, Effect, Layer, Schema } from "effect"
-import type { Project } from "@opencode/schema/project"
+import type { Project } from "@dak/schema/project"
 import { Database } from "../database/database.js"
 import { isUniqueViolation } from "../database/errors.js"
-import { makeGlobalNode } from "@opencode/util/effect/app-node"
+import { makeGlobalNode } from "@dak/util/effect/app-node"
 import { PermissionTable } from "./sql.js"
-import { PermissionSaved } from "@opencode/schema/permission-saved"
+import { PermissionSaved } from "@dak/schema/permission-saved"
 
 export const ID = PermissionSaved.ID
 export type ID = typeof ID.Type
@@ -48,7 +48,7 @@ export interface Interface {
   readonly remove: (id: ID) => Effect.Effect<void>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/PermissionSaved") {}
+export class Service extends Context.Service<Service, Interface>()("@dak/PermissionSaved") {}
 
 const layer = Layer.effect(
   Service,

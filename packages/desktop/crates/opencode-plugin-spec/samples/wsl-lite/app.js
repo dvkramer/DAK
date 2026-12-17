@@ -2,7 +2,7 @@
 // server source, starts `opencode serve` in a distro on demand, and shares a small API with the
 // window halves as a contract.
 
-const plugin = require("@opencode/plugin");
+const plugin = require("@dak/plugin");
 
 /**
  * @typedef {{ name: string, process?: ProcessHandle, url?: string, state: ServerState }} Distro

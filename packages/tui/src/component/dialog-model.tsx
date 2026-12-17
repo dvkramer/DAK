@@ -1,4 +1,4 @@
-import type { ModelInfo } from "@opencode/client"
+import type { ModelInfo } from "@dak/client"
 import { useRenderer } from "@opentui/solid"
 import { createMemo, createSignal, onCleanup, Show } from "solid-js"
 import { useLocal } from "../context/local"

@@ -1,14 +1,14 @@
 import fs from "fs/promises"
 import path from "path"
 import { expect } from "bun:test"
-import { ChatCompletions } from "@opencode/ai/apis"
-import { TestAI, TestLLM } from "@opencode/ai/testing"
-import { aiClient } from "@opencode/core/effect/app-node-platform"
-import { makeMemoryDriver } from "@opencode/core/environment/index"
-import { SessionRunnerModel } from "@opencode/core/session/runner/model"
-import { WorkspaceDriver } from "@opencode/core/workspace/driver"
-import { Plugin } from "@opencode/plugin/effect"
-import { bytesToBase64 } from "@opencode/util/base64"
+import { ChatCompletions } from "@dak/ai/apis"
+import { TestAI, TestLLM } from "@dak/ai/testing"
+import { aiClient } from "@dak/core/effect/app-node-platform"
+import { makeMemoryDriver } from "@dak/core/environment/index"
+import { SessionRunnerModel } from "@dak/core/session/runner/model"
+import { WorkspaceDriver } from "@dak/core/workspace/driver"
+import { Plugin } from "@dak/plugin/effect"
+import { bytesToBase64 } from "@dak/util/base64"
 import { makeDurableObjectStorage } from "../../core/test/fixture/durable-object-storage"
 import { AbsolutePath, Identity, Location } from "../src/effect"
 import { EffectSdk } from "../src/internal/effect"
@@ -140,7 +140,7 @@ pluginTest("seeds host plugins from CreateOptions and loads delayed model plugin
               providers.update(fixture.sdk.Provider.ID.make("seeded"), (provider) => {
                 provider.name = "Seeded Provider"
                 provider.activation = "enabled"
-                provider.package = "@opencode/ai/providers/openai-compatible"
+                provider.package = "@dak/ai/providers/openai-compatible"
                 provider.settings = { baseURL: "https://provider.example/v1", apiKey: "secret" }
               })
               providers.models.update(
@@ -208,7 +208,7 @@ pluginTest("OpenCodeWorkerd seeds plugins before cold model resolution", () =>
                   providers.update(fixture.sdk.Provider.ID.make("workerd-seeded"), (provider) => {
                     provider.name = "Workerd Seeded"
                     provider.activation = "enabled"
-                    provider.package = "@opencode/ai/providers/openai-compatible"
+                    provider.package = "@dak/ai/providers/openai-compatible"
                     provider.settings = { baseURL: "https://provider.example/v1", apiKey: "secret" }
                   })
                   providers.models.update(

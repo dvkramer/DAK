@@ -1,7 +1,7 @@
-import { Session } from "@opencode/core/session"
-import type { Snapshot } from "@opencode/core/snapshot"
-import { Skill } from "@opencode/core/skill"
-import { MessageNotFoundError, SessionNotFoundError, SkillLoadError, UnknownError } from "@opencode/protocol/errors"
+import { Session } from "@dak/core/session"
+import type { Snapshot } from "@dak/core/snapshot"
+import { Skill } from "@dak/core/skill"
+import { MessageNotFoundError, SessionNotFoundError, SkillLoadError, UnknownError } from "@dak/protocol/errors"
 import { Effect } from "effect"
 
 export function missingSession(error: Session.NotFoundError) {

@@ -93,7 +93,7 @@ done <<< "$changed"
 
 if [ -z "$pr" ]; then
   body=$(cat <<'BODY'
-Refreshes the bundled models.dev provider catalogs for both `@opencode/ai` (`packages/ai/src/providers/catalog/*.json`) and `opencode-ai` (`packages/ai-rs/crates/opencode-ai/catalog/*.json`) using `bun run --cwd packages/ai catalog`.
+Refreshes the bundled models.dev provider catalogs for both `@dak/ai` (`packages/ai/src/providers/catalog/*.json`) and `opencode-ai` (`packages/ai-rs/crates/opencode-ai/catalog/*.json`) using `bun run --cwd packages/ai catalog`.
 
 Auto-merge is disabled; an agent or human merges this PR once CI is green.
 BODY
@@ -109,7 +109,7 @@ fi
 for workflow in check.yml check-ai-rs.yml check-bot-scope.yml; do
   gh workflow run "$workflow" --repo "$GH_REPO" --ref "$branch"
 done
-gh workflow run check-test.yml --repo "$GH_REPO" --ref "$branch" -f packages="@opencode/ai @opencode/core"
+gh workflow run check-test.yml --repo "$GH_REPO" --ref "$branch" -f packages="@dak/ai @dak/core"
 
 echo "### models.dev catalogs" >> "${GITHUB_STEP_SUMMARY:-/dev/null}"
 echo "Updated pull request #$pr" >> "${GITHUB_STEP_SUMMARY:-/dev/null}"

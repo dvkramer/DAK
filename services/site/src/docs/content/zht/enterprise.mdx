@@ -74,7 +74,7 @@ description: "控制組織中的人員可以在 OpenCode 中使用哪些模型�
 {
   "providers": {
     "company-ai": {
-      "package": "@opencode/ai/providers/openai-compatible",
+      "package": "@dak/ai/providers/openai-compatible",
       "settings": { "baseURL": "https://ai.company.example/v1" },
     },
   },
@@ -204,7 +204,7 @@ OpenCode 只會儲存憑證一次，不會再次執行指令。金鑰到期後�
     "providers": {
       "company": {
         "name": "Company AI",
-        "package": "@opencode/ai/providers/openai-compatible",
+        "package": "@dak/ai/providers/openai-compatible",
         "settings": {
           "baseURL": "https://ai.company.example/v1",
           "apiKey": "{env:COMPANY_AI_KEY}"

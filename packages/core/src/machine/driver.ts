@@ -1,5 +1,5 @@
-import { Machine, Refusal, type Transport } from "@opencode/schema/machine"
-import { CrossSpawnSpawner } from "@opencode/util/cross-spawn-spawner"
+import { Machine, Refusal, type Transport } from "@dak/schema/machine"
+import { CrossSpawnSpawner } from "@dak/util/cross-spawn-spawner"
 import { posix, win32 } from "node:path"
 import { Cause, Deferred, Duration, Effect, PlatformError, Queue, Redacted, Schema, Sink, Stream, Struct } from "effect"
 import { ChildProcess, ChildProcessSpawner } from "effect/process"

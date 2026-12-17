@@ -1,4 +1,4 @@
-//! `Qr`: QR codes as Desktop's pairing dialog draws them (`@opencode/util/qr`): the text's UTF-8
+//! `Qr`: QR codes as Desktop's pairing dialog draws them (`@dak/util/qr`): the text's UTF-8
 //! bytes in byte mode at error correction level L, in the smallest version that fits, with the
 //! mask whose penalty is lowest; and the code as an icon (`renderSVG(value, { border: 4 })`) of
 //! its dark modules inside a 4-module quiet zone, which `ui.icon` draws crisp at any size in the

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json.schemastore.org/package.json",
-  "name": "@opencode/update",
+  "name": "@dak/update",
   "version": "2.6.1",
   "private": true,
   "type": "module",

@@ -23,7 +23,7 @@ const text = /\.(tsx?|jsx?|css|md|mdx|txt|json|html|xml|webmanifest)$/
 // as history, not as an install command. The V1 docs are OpenCode 1's, so they install it.
 const exempt = (file: string) => file === "src/lib/github-snapshot.json" || file.startsWith("src/docs/v1/")
 // `opencode-ai` is also the Rust crate on crates.io (packages/ai-rs). Allow crate mentions in the
-// @opencode/ai docs and explicit Rust/Cargo lines while still blocking V1 npm/CLI installs.
+// @dak/ai docs and explicit Rust/Cargo lines while still blocking V1 npm/CLI installs.
 const rustCrate = (file: string, line: string) =>
   file.startsWith("src/docs/content/build/ai/") ||
   /(?:cargo add opencode-ai|opencode-ai\s*=|(?:crates\.io\/crates|docs\.rs)\/opencode-ai|@opencode\/ai and opencode-ai)/.test(
@@ -53,8 +53,8 @@ describe("install commands", () => {
     commands.forEach((command) => v1.forEach((item) => expect(command).not.toMatch(item.pattern)))
     expect(installs.map((item) => item.command)).toEqual([
       "curl -fsSL https://opencode.ai/v2/install | bash",
-      "npm install -g @opencode/cli",
-      "bun install -g --trust @opencode/cli",
+      "npm install -g @dak/cli",
+      "bun install -g --trust @dak/cli",
       "brew install anomalyco/tap/opencode-v2",
       "paru -S opencode-beta",
     ])

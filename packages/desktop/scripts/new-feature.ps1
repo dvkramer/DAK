@@ -174,8 +174,8 @@ description = "__TITLE_ESC__ panel and command"
   $initJs = @'
 // __TITLE__ plugin (`plugins/__ID__`): Lane A UI feature hot-reloaded under `--plugin-hot`.
 
-const plugin = require("@opencode/plugin");
-const ui = require("@opencode/ui");
+const plugin = require("@dak/plugin");
+const ui = require("@dak/ui");
 
 const PANEL = "main";
 

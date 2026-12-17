@@ -111,7 +111,7 @@ Copy the directory to `~/.config/opencode/plugins/hello/`. There is no build, an
 ```tsx
 /** @jsxImportSource @opentui/solid */
 // The quick start as a TypeScript TUI plugin, which the JS host runs.
-import { Plugin } from "@opencode/plugin/tui"
+import { Plugin } from "@dak/plugin/tui"
 
 export default Plugin.define({
   id: "example.ts-hello",

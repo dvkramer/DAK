@@ -1,4 +1,4 @@
-//! Test doubles and request compilation helpers mirroring `@opencode/ai/testing`.
+//! Test doubles and request compilation helpers mirroring `@dak/ai/testing`.
 //!
 //! - [`TestLlm`]: scripted language and compaction test double with request capture, FIFO queue,
 //!   constant or request-dependent fallbacks, arrival waits, and scoped concurrency gates.
@@ -50,7 +50,7 @@ use crate::transport::BoxFuture;
 
 /// Compile a language [`Request`] into its exact wire [`CompiledRequest`] without sending it.
 ///
-/// Mirrors `compileRequest` from `@opencode/ai/testing`.
+/// Mirrors `compileRequest` from `@dak/ai/testing`.
 pub fn compile_request(request: &Request) -> Result<CompiledRequest> {
     crate::client::compile_request_standalone(request)
 }
@@ -442,7 +442,7 @@ impl TestBackend {
     }
 }
 
-/// Entrypoint for building a partial test [`Client`] stub, mirroring `TestClient` in `@opencode/ai/testing`.
+/// Entrypoint for building a partial test [`Client`] stub, mirroring `TestClient` in `@dak/ai/testing`.
 pub struct TestClient;
 
 impl TestClient {
@@ -901,7 +901,7 @@ impl TestLlmInner {
     }
 }
 
-/// Scripted language and compaction test double mirroring `TestLlm` in `@opencode/ai/testing`.
+/// Scripted language and compaction test double mirroring `TestLlm` in `@dak/ai/testing`.
 ///
 /// Obtain a [`Client`] backed by this double via [`TestLlm::client`] and pass it to code under
 /// test; queue responses with [`TestLlm::push`], [`TestLlm::always`], or [`TestLlm::serve`],

@@ -48,10 +48,10 @@ import {
   Stream,
   type Types,
 } from "effect"
-import { ConfigMCP } from "@opencode/schema/config/mcp"
-import { Mcp } from "@opencode/schema/mcp"
-import type { Session } from "@opencode/schema/session"
-import { isRecord } from "@opencode/util/record"
+import { ConfigMCP } from "@dak/schema/config/mcp"
+import { Mcp } from "@dak/schema/mcp"
+import type { Session } from "@dak/schema/session"
+import { isRecord } from "@dak/util/record"
 import { codecFor } from "../tool/runtime.js"
 import { McpStdio } from "./stdio.js"
 import { McpTarget } from "./target.js"
@@ -82,7 +82,7 @@ const DEFAULT_EXECUTION_TIMEOUT = 12 * 60 * 60 * 1_000 // 12 hours
 const ATTACHED_EXECUTION_TIMEOUT = 10 * 60 * 1_000 // 10 minutes
 const TERMINATE_TIMEOUT = 1_000
 /** How long a server has to answer the version probe before it is taken for a legacy one. */
-export const ProbeTimeout = Context.Reference<number>("@opencode/McpClient/ProbeTimeout", {
+export const ProbeTimeout = Context.Reference<number>("@dak/McpClient/ProbeTimeout", {
   defaultValue: () => 5_000,
 })
 // SEP-2243 HeaderMismatch; the SDK does not export the constant.

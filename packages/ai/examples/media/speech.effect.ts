@@ -1,6 +1,6 @@
 import { Effect, Stream } from "effect"
-import { AI, ai } from "@opencode/ai/effect"
-import { openai } from "@opencode/ai/providers"
+import { AI, ai } from "@dak/ai/effect"
+import { openai } from "@dak/ai/providers"
 
 const model = openai().speech("gpt-4o-mini-tts")
 

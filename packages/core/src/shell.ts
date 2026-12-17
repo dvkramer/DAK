@@ -21,13 +21,13 @@ import {
 } from "effect"
 import { ChildProcess } from "effect/process"
 import { produce } from "immer"
-import { Shell } from "@opencode/schema/shell"
-import { AppProcess } from "@opencode/util/process"
-import { CrossSpawnSpawner } from "@opencode/util/cross-spawn-spawner"
-import { makeGlobalNode, makeLocationNode } from "@opencode/util/effect/app-node"
-import { FSUtil } from "@opencode/util/fs-util"
-import { Global } from "@opencode/util/global"
-import type { ShellCreateBefore } from "@opencode/plugin/effect/shell"
+import { Shell } from "@dak/schema/shell"
+import { AppProcess } from "@dak/util/process"
+import { CrossSpawnSpawner } from "@dak/util/cross-spawn-spawner"
+import { makeGlobalNode, makeLocationNode } from "@dak/util/effect/app-node"
+import { FSUtil } from "@dak/util/fs-util"
+import { Global } from "@dak/util/global"
+import type { ShellCreateBefore } from "@dak/plugin/effect/shell"
 import { Bus } from "./bus.js"
 import { Config } from "./config.js"
 import { EnvironmentHost } from "./environment/host.js"
@@ -59,7 +59,7 @@ export const DIRECTORY = "shell"
 const SPAN_COMMAND_LIMIT = 200
 const STOP_GRACE = Duration.seconds(3)
 
-export const StopGrace = Context.Reference<Duration.Input>("@opencode/Shell/StopGrace", {
+export const StopGrace = Context.Reference<Duration.Input>("@dak/Shell/StopGrace", {
   defaultValue: () => STOP_GRACE,
 })
 // Bounds the reads a result needs when the daemon did not report the line count, so stopping a call stays quick.
@@ -187,7 +187,7 @@ export interface Interface {
   readonly handoffPrepared: (id: Shell.ID) => boolean
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/Shell") {}
+export class Service extends Context.Service<Service, Interface>()("@dak/Shell") {}
 
 export const cleanup = Effect.fn("Shell.cleanup")(function* () {
   const fs = yield* FSUtil.Service
@@ -275,7 +275,7 @@ export interface DaemonInterface {
 }
 
 /** The process daemon's shell commands, owned by the server and grouped by Location. */
-export class Daemon extends Context.Service<Daemon, DaemonInterface>()("@opencode/Shell/Daemon") {}
+export class Daemon extends Context.Service<Daemon, DaemonInterface>()("@dak/Shell/Daemon") {}
 
 // Unified process lifecycle (timeout, stop escalation, exit, retention eviction, removal) shared by
 // persistent daemon runs and Location-scoped spawned runs.

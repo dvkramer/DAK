@@ -7,12 +7,12 @@
 npm_dir=$1
 shift
 targets="linux-arm64 linux-x64 linux-x64-baseline linux-arm64-musl linux-x64-musl linux-x64-baseline-musl darwin-arm64 darwin-x64 darwin-x64-baseline windows-arm64 windows-x64 windows-x64-baseline"
-expected="@opencode/cli"
-for target in $targets; do expected="$expected @opencode/cli-$target"; done
-for lib in schema codemode theme ai util protocol client plugin plugin-browser core simulation server sdk ui; do expected="$expected @opencode/$lib"; done
+expected="@dak/cli"
+for target in $targets; do expected="$expected @dak/cli-$target"; done
+for lib in schema codemode theme ai util protocol client plugin plugin-browser core simulation server sdk ui; do expected="$expected @dak/$lib"; done
 if [ "$OPENCODE_CHANNEL" != latest ]; then
-  expected="$expected @opencode/cli-node"
-  for target in linux-arm64 linux-x64 darwin-arm64 windows-arm64 windows-x64; do expected="$expected @opencode/cli-node-$target"; done
+  expected="$expected @dak/cli-node"
+  for target in linux-arm64 linux-x64 darwin-arm64 windows-arm64 windows-x64; do expected="$expected @dak/cli-node-$target"; done
 fi
 
 shopt -s nullglob
@@ -63,11 +63,11 @@ for file in ${files[@]+"${files[@]}"}; do
   # The signed copy of a macOS or Windows CLI package replaces the unsigned one from the build.
   if cut -f1 "$list" | grep -qxF -- "$name"; then continue; fi
   case "$name:$file" in
-    @opencode/cli-darwin-*:"$npm_dir"/* | @opencode/cli-windows-*:"$npm_dir"/*) die "$name is not signed" ;;
+    @dak/cli-darwin-*:"$npm_dir"/* | @dak/cli-windows-*:"$npm_dir"/*) die "$name is not signed" ;;
   esac
   [ "$version" = "$OPENCODE_VERSION" ] || die "$name has version $version, expected $OPENCODE_VERSION"
   [ "$config" = false ] || die "$name sets publishConfig beyond access"
-  [ "$install" = false ] || [ "$name" = @opencode/cli ] || [ "$name" = @opencode/cli-node ] || die "$name has an install script"
+  [ "$install" = false ] || [ "$name" = @dak/cli ] || [ "$name" = @dak/cli-node ] || die "$name has an install script"
   printf '%s\t%s\n' "$name" "$file" >> "$list"
 done
 for name in $expected; do cut -f1 "$list" | grep -qxF -- "$name" || die "Missing package $name"; done
@@ -75,12 +75,12 @@ for name in $expected; do cut -f1 "$list" | grep -qxF -- "$name" || die "Missing
 # The CLI wrappers resolve their platform packages from postinstall, so they publish last.
 packages=$(mktemp) || die "Failed to create temporary file"
 wrappers=$(mktemp) || die "Failed to create temporary file"
-grep -vP '^@opencode/cli(-node)?\t' "$list" > "$packages" || true
-grep -P '^@opencode/cli(-node)?\t' "$list" > "$wrappers" || true
+grep -vP '^@dak/cli(-node)?\t' "$list" > "$packages" || true
+grep -P '^@dak/cli(-node)?\t' "$list" > "$wrappers" || true
 expected_non_wrappers=0
 for name in $expected; do
   case "$name" in
-    @opencode/cli|@opencode/cli-node) ;;
+    @dak/cli|@dak/cli-node) ;;
     *) expected_non_wrappers=$((expected_non_wrappers + 1)) ;;
   esac
 done

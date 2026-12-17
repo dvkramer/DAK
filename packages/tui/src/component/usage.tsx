@@ -1,5 +1,5 @@
-import type { ModelInfo, SessionMessageAssistant } from "@opencode/client"
-import { GoRefusal } from "@opencode/schema/go-refusal"
+import type { ModelInfo, SessionMessageAssistant } from "@dak/client"
+import { GoRefusal } from "@dak/schema/go-refusal"
 import { TextAttributes } from "@opentui/core"
 import { createEffect, createMemo, createSignal, For, Match, onCleanup, onMount, Show, Switch } from "solid-js"
 import { useData } from "../context/data"

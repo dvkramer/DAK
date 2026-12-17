@@ -1,5 +1,5 @@
-import type { Environment } from "@opencode/schema/environment"
-import type { Workspace } from "@opencode/schema/workspace"
+import type { Environment } from "@dak/schema/environment"
+import type { Workspace } from "@dak/schema/workspace"
 
 /** Structural subset of standard WebSocket (DOM, Bun, Node, and Cloudflare Workers `workerd`). */
 export interface WebSocketLike {

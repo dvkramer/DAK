@@ -1,9 +1,9 @@
 ---
 title: "JavaScript"
-description: "Підключіть свій застосунок до сервера OpenCode за допомогою @opencode/client — TypeScript-клієнта для HTTP API OpenCode."
+description: "Підключіть свій застосунок до сервера OpenCode за допомогою @dak/client — TypeScript-клієнта для HTTP API OpenCode."
 ---
 
-`@opencode/client` — це TypeScript-клієнт для HTTP API OpenCode. Використовуйте
+`@dak/client` — це TypeScript-клієнт для HTTP API OpenCode. Використовуйте
 його, коли ваш застосунок підключається до сервера OpenCode через мережу. Його
 нативні типи й методи згенеровано з того самого контракту, що й
 [довідник API](/build/api). Типи RPC плагінів надходять з імпортованих визначень RPC.
@@ -11,7 +11,7 @@ description: "Підключіть свій застосунок до серве
 ## Встановлення
 
 ```sh
-bun add @opencode/client
+bun add @dak/client
 ```
 
 ## Створення клієнта
@@ -19,7 +19,7 @@ bun add @opencode/client
 Створіть клієнт з URL-адресою сервера, а потім викликайте методи, згруповані за ресурсами API:
 
 ```ts
-import { OpenCode } from "@opencode/client"
+import { OpenCode } from "@dak/client"
 
 const client = OpenCode.make({
   baseUrl: "http://localhost:4096",
@@ -93,7 +93,7 @@ for await (const event of client.event.subscribe({ types: ["config.updated"] }))
 Імпортуйте спільний контракт плагіна й передайте його в `client.rpc`:
 
 ```ts
-import { OpenCode } from "@opencode/client"
+import { OpenCode } from "@dak/client"
 import { Acme } from "opencode-acme-plugin/rpc"
 
 const acme = client.rpc(Acme)
@@ -152,7 +152,7 @@ API визначення й реєстрації. Будь-який HTTP-клі�
 
 Основні точки входу клієнта сумісні з браузером і не містять керування локальними
 процесами. У застосунку Node імпортуйте нативний Promise API служби з
-`@opencode/client/service`.
+`@dak/client/service`.
 
 - `Service.discover()` повертає зареєстрований ендпоінт, який пройшов перевірку стану, не запускаючи
   процес.
@@ -161,8 +161,8 @@ API визначення й реєстрації. Будь-який HTTP-клі�
 - `Service.headers(endpoint)` створює заголовки автентифікації для клієнта.
 
 ```ts
-import { OpenCode } from "@opencode/client"
-import { Service } from "@opencode/client/service"
+import { OpenCode } from "@dak/client"
+import { Service } from "@dak/client/service"
 
 const endpoint = await Service.ensure()
 const client = OpenCode.make({

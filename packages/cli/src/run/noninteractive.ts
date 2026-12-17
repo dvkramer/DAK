@@ -11,10 +11,10 @@ import {
   type SessionMessageAssistantTool,
   type SessionMessageIdle,
   type SessionMessageInfo,
-} from "@opencode/client/promise"
-import { SessionMessage } from "@opencode/schema/session-message"
+} from "@dak/client/promise"
+import { SessionMessage } from "@dak/schema/session-message"
 import { EOL } from "node:os"
-import { toolOutputText, type MiniToolPart } from "@opencode/tui/mini/tool"
+import { toolOutputText, type MiniToolPart } from "@dak/tui/mini/tool"
 import { UI } from "./ui"
 
 type Input = {

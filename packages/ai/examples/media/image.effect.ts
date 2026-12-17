@@ -1,6 +1,6 @@
 import { Effect } from "effect"
-import { AI, ai } from "@opencode/ai/effect"
-import { openai } from "@opencode/ai/providers"
+import { AI, ai } from "@dak/ai/effect"
+import { openai } from "@dak/ai/providers"
 
 // #region image
 export const program = Effect.gen(function* () {

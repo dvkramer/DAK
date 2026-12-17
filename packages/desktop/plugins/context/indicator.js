@@ -2,7 +2,7 @@
 // that leads the Context tab's title. The session header button itself is rendered natively by
 // the desktop shell and wakes this plugin on click.
 
-const ui = require("@opencode/ui");
+const ui = require("@dak/ui");
 
 const indicator = {};
 

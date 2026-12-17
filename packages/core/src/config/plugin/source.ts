@@ -1,11 +1,11 @@
 export * as ConfigPluginSource from "./source.js"
 
-import { Directory, Document, type Entry } from "@opencode/schema/config"
-import { ConfigPlugin } from "@opencode/schema/config/plugin"
-import { FSUtil } from "@opencode/util/fs-util"
-import { containsDirectory, sameDirectory } from "@opencode/util/path"
-import { Host } from "@opencode/plugin/host"
-import { makeLocationNode } from "@opencode/util/effect/app-node"
+import { Directory, Document, type Entry } from "@dak/schema/config"
+import { ConfigPlugin } from "@dak/schema/config/plugin"
+import { FSUtil } from "@dak/util/fs-util"
+import { containsDirectory, sameDirectory } from "@dak/util/path"
+import { Host } from "@dak/plugin/host"
+import { makeLocationNode } from "@dak/util/effect/app-node"
 import { Context, Effect, Layer, Option, PubSub, Scope, Stream } from "effect"
 import path from "path"
 import { fileURLToPath, pathToFileURL } from "url"
@@ -32,7 +32,7 @@ export interface Interface {
   readonly changes: () => Stream.Stream<void>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/ConfigPluginSource") {}
+export class Service extends Context.Service<Service, Interface>()("@dak/ConfigPluginSource") {}
 
 export const layer = Layer.effect(
   Service,

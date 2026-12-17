@@ -10,7 +10,7 @@ description: "플러그인의 커스텀 메서드와 이벤트를 다른 플러�
 `Rpc.define`으로 RPC의 메서드, 오류, 이벤트를 나열하세요.
 
 ```ts title="src/rpc.ts"
-import { Rpc } from "@opencode/plugin/rpc"
+import { Rpc } from "@dak/plugin/rpc"
 
 export const Acme = Rpc.define({
   id: "acme",
@@ -135,7 +135,7 @@ events: {
 `setup` 안에서 구현을 등록하세요.
 
 ```ts title="src/index.ts"
-import { Plugin } from "@opencode/plugin"
+import { Plugin } from "@dak/plugin"
 import { Acme } from "./rpc.js"
 
 export default Plugin.define({
@@ -173,7 +173,7 @@ RPC가 등록되면 HTTP로 또는 다른 플러그인에서 호출할 수 있�
 OpenCode 클라이언트를 만든 다음 `client.rpc`로 RPC의 서브클라이언트를 만드세요.
 
 ```ts
-import { OpenCode } from "@opencode/client"
+import { OpenCode } from "@dak/client"
 import { Acme } from "opencode-acme-plugin/rpc"
 
 const client = OpenCode.make({
@@ -189,7 +189,7 @@ const result = await acme.search({ query: "hello" })
 플러그인에는 이미 OpenCode 클라이언트가 있습니다. 예를 들어 TUI 플러그인은 `context.client`에서 같은 RPC 서브클라이언트를 만들 수 있습니다.
 
 ```ts title="src/tui.ts"
-import { Plugin } from "@opencode/plugin/tui"
+import { Plugin } from "@dak/plugin/tui"
 import { Acme } from "opencode-acme-plugin/rpc"
 
 export default Plugin.define({
@@ -205,7 +205,7 @@ export default Plugin.define({
 [GUI 플러그인](/build/plugins/gui)은 `Server` 서비스를 통해 ID로 RPC를 호출합니다. 이 호출에는 `server-write` 기능이 필요합니다:
 
 ```js title="gui/init.js"
-const plugin = require("@opencode/plugin")
+const plugin = require("@dak/plugin")
 
 module.exports = plugin.defineWindow((ctx) => {
   const Server = ctx.GetService("Server")

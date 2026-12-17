@@ -1,16 +1,16 @@
 ---
 title: "JavaScript"
-description: "Połącz swoją aplikację z serwerem OpenCode przez @opencode/client, klienta TypeScript do API HTTP OpenCode."
+description: "Połącz swoją aplikację z serwerem OpenCode przez @dak/client, klienta TypeScript do API HTTP OpenCode."
 ---
 
-`@opencode/client` to klient TypeScript do API HTTP OpenCode. Używaj go, gdy Twoja aplikacja łączy się z serwerem
+`@dak/client` to klient TypeScript do API HTTP OpenCode. Używaj go, gdy Twoja aplikacja łączy się z serwerem
 OpenCode przez sieć. Jego natywne typy i metody są generowane z tego samego kontraktu co [dokumentacja API](/build/api).
 Typy RPC pluginów pochodzą z importowanych definicji RPC.
 
 ## Instalacja
 
 ```sh
-bun add @opencode/client
+bun add @dak/client
 ```
 
 ## Tworzenie klienta
@@ -18,7 +18,7 @@ bun add @opencode/client
 Utwórz klienta z adresem URL serwera, a następnie wywołuj metody pogrupowane według zasobów API:
 
 ```ts
-import { OpenCode } from "@opencode/client"
+import { OpenCode } from "@dak/client"
 
 const client = OpenCode.make({
   baseUrl: "http://localhost:4096",
@@ -88,7 +88,7 @@ for await (const event of client.event.subscribe({ types: ["config.updated"] }))
 Zaimportuj współdzielony kontrakt pluginu i przekaż go do `client.rpc`:
 
 ```ts
-import { OpenCode } from "@opencode/client"
+import { OpenCode } from "@dak/client"
 import { Acme } from "opencode-acme-plugin/rpc"
 
 const acme = client.rpc(Acme)
@@ -138,7 +138,7 @@ wejścia/wyjścia oznaczają brak wartości.
 ## Lokalna usługa w tle
 
 Główne punkty wejścia klienta są zgodne z przeglądarką i nie obejmują zarządzania lokalnymi procesami. W aplikacji Node
-zaimportuj natywne API usługi Promise z `@opencode/client/service`.
+zaimportuj natywne API usługi Promise z `@dak/client/service`.
 
 - `Service.discover()` zwraca działający zarejestrowany endpoint bez uruchamiania procesu.
 - `Service.ensure()` zwraca zgodną usługę, uruchamiając ją w razie potrzeby.
@@ -146,8 +146,8 @@ zaimportuj natywne API usługi Promise z `@opencode/client/service`.
 - `Service.headers(endpoint)` tworzy nagłówki uwierzytelniania dla klienta.
 
 ```ts
-import { OpenCode } from "@opencode/client"
-import { Service } from "@opencode/client/service"
+import { OpenCode } from "@dak/client"
+import { Service } from "@dak/client/service"
 
 const endpoint = await Service.ensure()
 const client = OpenCode.make({

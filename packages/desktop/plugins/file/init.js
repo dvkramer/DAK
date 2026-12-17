@@ -4,7 +4,7 @@
 // view. The tree, the files and their code come from the host's file engine (`Workspace`); the
 // change letters from `review.changes` when provided, else directly from host `Diff.Files`.
 
-const plugin = require("@opencode/plugin");
+const plugin = require("@dak/plugin");
 const panel = require("./panel");
 
 // The panel's id: its tabs key as `file:<instance>`, as Desktop's.

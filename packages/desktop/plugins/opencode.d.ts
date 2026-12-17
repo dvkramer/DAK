@@ -11441,7 +11441,7 @@ interface AppContext {
 
 // Modules -----------------------------------------------------------------------------------------
 
-/** `require("@opencode/ui")`: declarative node constructors. Nodes build host elements directly; there is no virtual DOM. */
+/** `require("@dak/ui")`: declarative node constructors. Nodes build host elements directly; there is no virtual DOM. */
 interface UiLibrary {
     /** A container with no direction of its own: children stack on top of each other. */
     box(props: UiBoxProps, children?: (UiNode | string | number | null | undefined | false)[]): UiNode;
@@ -11612,7 +11612,7 @@ interface UiLibrary {
     readonly Fragment: typeof __rune_frag;
 }
 
-/** `require("@opencode/plugin")`: defines a plugin's halves. */
+/** `require("@dak/plugin")`: defines a plugin's halves. */
 interface PluginLibrary {
     /** The contract version the host implements, such as `"1.0"`. */
     readonly contract: string;
@@ -11793,19 +11793,19 @@ declare namespace JSX {
 declare var module: { exports: any };
 declare var exports: any;
 
-/** Loads a built-in host module (`@opencode/*`, `@rune/*`) or a local plugin module (`@self/*`, `./...`). */
-declare function require(id: "@opencode/plugin"): PluginLibrary;
-declare function require(id: "@opencode/ui"): UiLibrary;
+/** Loads a built-in host module (`@dak/*`, `@rune/*`) or a local plugin module (`@self/*`, `./...`). */
+declare function require(id: "@dak/plugin"): PluginLibrary;
+declare function require(id: "@dak/ui"): UiLibrary;
 declare function require(id: "@rune/ui"): UiLibrary;
 declare function require(id: "@rune/signal"): RuneSignalLibrary;
 declare function require(id: string): any;
 
-declare module "@opencode/plugin" {
+declare module "@dak/plugin" {
     const plugin: PluginLibrary;
     export = plugin;
 }
 
-declare module "@opencode/ui" {
+declare module "@dak/ui" {
     namespace ui {
         type Token = SemanticToken;
         type Color = SemanticToken | HexColor;

@@ -1,7 +1,7 @@
 export * as SessionInterruptTool from "./session-interrupt.js"
 
-import { ToolFailure } from "@opencode/ai/effect"
-import type { Context } from "@opencode/plugin/effect/plugin"
+import { ToolFailure } from "@dak/ai/effect"
+import type { Context } from "@dak/plugin/effect/plugin"
 import { Effect, Schema } from "effect"
 import { Job } from "../../job.js"
 import { Session } from "../../session.js"

@@ -102,9 +102,9 @@ try {
     ),
     Bun.write(
       join(consumer, "worker.js"),
-      `import { bodyDigest } from "@opencode/core/models-dev"
-import { EnvironmentDriver, WorkspaceProvider } from "@opencode/sdk/environment"
-import { OpenCodeWorkerd } from "@opencode/sdk/workerd"
+      `import { bodyDigest } from "@dak/core/models-dev"
+import { EnvironmentDriver, WorkspaceProvider } from "@dak/sdk/environment"
+import { OpenCodeWorkerd } from "@dak/sdk/workerd"
 
 export class OpenCodeDO {
   constructor(state) {
@@ -138,7 +138,7 @@ export class OpenCodeDO {
 
   async fetch() {
     if (typeof WorkspaceProvider.define !== "function" || typeof EnvironmentDriver.memory !== "function") {
-      throw new Error("Packed @opencode/sdk/environment exports missing")
+      throw new Error("Packed @dak/sdk/environment exports missing")
     }
     if (bodyDigest("packed-workerd") !== "5fc174bf63e8dd108ebb6c53d85e7bbc4525b2f4c1c43280364cdbfd9b37aaf5") {
       throw new Error("Packed workerd SHA-256 mismatch")
@@ -206,10 +206,10 @@ try {
     Bun.write(
       join(consumer, "imports.mjs"),
       `const modules = await Promise.all([
-  import("@opencode/sdk"),
-  import("@opencode/sdk/effect"),
-  import("@opencode/sdk/workerd"),
-  import("@opencode/sdk/workerd/effect"),
+  import("@dak/sdk"),
+  import("@dak/sdk/effect"),
+  import("@dak/sdk/workerd"),
+  import("@dak/sdk/workerd/effect"),
 ])
 
 for (const module of modules) {
@@ -218,8 +218,8 @@ for (const module of modules) {
 }
 
 const envModules = await Promise.all([
-  import("@opencode/sdk/environment"),
-  import("@opencode/sdk/environment/effect"),
+  import("@dak/sdk/environment"),
+  import("@dak/sdk/environment/effect"),
 ])
 
 for (const module of envModules) {
@@ -231,7 +231,7 @@ for (const module of envModules) {
     ),
   ])
 
-  const sdk = archives.get("@opencode/sdk")
+  const sdk = archives.get("@dak/sdk")
   if (!sdk) throw new Error("Packed SDK archive was not created")
   await $`npm install --ignore-scripts --no-audit --no-fund --package-lock=false ${sdk} wrangler@4.110.0`.cwd(consumer)
   const runtimes = (await $`npm ls effect --all --parseable`.cwd(consumer).text()).trim().split("\n")
@@ -269,7 +269,7 @@ for (const module of envModules) {
   ].filter((specifier) => specifier === "bun" || specifier.startsWith("bun:"))
   if (leaked.length > 0) throw new Error(`Packed workerd bundle statically imports Bun builtins: ${leaked.join(", ")}`)
 
-  // Verify @opencode/sdk/environment public declarations never leak @opencode/core/* imports.
+  // Verify @dak/sdk/environment public declarations never leak @dak/core/* imports.
   const sdkDist = join(root, "packages", "sdk", "dist")
   const queue = [join(sdkDist, "environment", "index.d.ts")]
   const seenDts = new Set<string>()
@@ -278,8 +278,8 @@ for (const module of envModules) {
     if (!file || seenDts.has(file)) continue
     seenDts.add(file)
     const dts = await Bun.file(file).text()
-    if (dts.includes("@opencode/core")) {
-      throw new Error(`Public @opencode/sdk/environment declaration leaks @opencode/core: ${file}`)
+    if (dts.includes("@dak/core")) {
+      throw new Error(`Public @dak/sdk/environment declaration leaks @dak/core: ${file}`)
     }
     for (const match of dts.matchAll(/(?:from\s+|import\()["'](\.\.?\/[^"']+)["']/g)) {
       const base = join(file, "..", match[1])

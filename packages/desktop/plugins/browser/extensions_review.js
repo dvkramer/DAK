@@ -1,7 +1,7 @@
 // InstallReview confirmation step for Settings > Browser > Extensions, extracted from
 // `extensions.js` so each module stays compact and lazily loaded only when confirming an install.
 
-const ui = require("@opencode/ui");
+const ui = require("@dak/ui");
 
 const DIALOG_TITLE = Object.freeze({ size: 15, weight: "medium", lineHeight: 20, color: "text-chrome", wrap: true });
 const WARN_LABEL = Object.freeze({ size: 13, weight: "medium", lineHeight: 18, color: "status-warning", wrap: true });

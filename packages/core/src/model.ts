@@ -1,9 +1,9 @@
-import { Model } from "@opencode/schema/model"
+import { Model } from "@dak/schema/model"
 import { Provider } from "./provider.js"
 import type { DeepMutable } from "./schema.js"
 import { Context, Effect, Layer, Schema, Stream } from "effect"
 import { and, desc, isNotNull, isNull } from "drizzle-orm"
-import { makeLocationNode } from "@opencode/util/effect/app-node"
+import { makeLocationNode } from "@dak/util/effect/app-node"
 import { Bus } from "./bus.js"
 import { State } from "./state.js"
 import { Location } from "./location.js"
@@ -67,7 +67,7 @@ export type RuntimeInfo = Omit<Info, "settings"> & { readonly settings?: Provide
 
 export type MutableInfo = DeepMutable<Info>
 
-export { Event } from "@opencode/schema/model"
+export { Event } from "@dak/schema/model"
 
 export interface Editor {
   /** Includes disabled candidates so later transforms can re-enable them. */
@@ -95,7 +95,7 @@ export interface Interface extends State.Transformable<Editor> {
   readonly small: (providerID: Provider.ID) => Effect.Effect<Info | undefined>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/Model") {}
+export class Service extends Context.Service<Service, Interface>()("@dak/Model") {}
 
 export class ResolveRefError extends Schema.TaggedError<ResolveRefError>()("Model.ResolveRefError", {
   reason: Schema.String,

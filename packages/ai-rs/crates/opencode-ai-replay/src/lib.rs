@@ -1,4 +1,4 @@
-//! In-place cassette replayer for `opencode-ai` matching `@opencode/http-recorder` exactly.
+//! In-place cassette replayer for `opencode-ai` matching `@dak/http-recorder` exactly.
 //!
 //! Cassettes are loaded strictly read-only from `packages/ai/test/fixtures/recordings/` and
 //! hashed with SHA-256 on open so tests can assert recordings are never mutated.

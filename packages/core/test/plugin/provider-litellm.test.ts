@@ -1,15 +1,15 @@
-import { Config } from "@opencode/core/config"
-import { ConfigIdentityPlugin } from "@opencode/core/config/plugin/identity"
-import { ConfigProviderPlugin } from "@opencode/core/config/plugin/provider"
-import { Credential } from "@opencode/core/credential"
-import { Identity } from "@opencode/core/identity"
-import { Integration } from "@opencode/core/integration"
-import { Model } from "@opencode/core/model"
-import { Plugin } from "@opencode/core/plugin"
-import { PluginHost } from "@opencode/core/plugin/host"
-import { LiteLLMPlugin } from "@opencode/core/plugin/provider/litellm"
-import { Provider } from "@opencode/core/provider"
-import { Document, Info } from "@opencode/schema/config"
+import { Config } from "@dak/core/config"
+import { ConfigIdentityPlugin } from "@dak/core/config/plugin/identity"
+import { ConfigProviderPlugin } from "@dak/core/config/plugin/provider"
+import { Credential } from "@dak/core/credential"
+import { Identity } from "@dak/core/identity"
+import { Integration } from "@dak/core/integration"
+import { Model } from "@dak/core/model"
+import { Plugin } from "@dak/core/plugin"
+import { PluginHost } from "@dak/core/plugin/host"
+import { LiteLLMPlugin } from "@dak/core/plugin/provider/litellm"
+import { Provider } from "@dak/core/provider"
+import { Document, Info } from "@dak/schema/config"
 import { describe, expect } from "bun:test"
 import { Clock, Effect, Schema } from "effect"
 import { TestClock } from "effect/testing"
@@ -221,7 +221,7 @@ describe("LiteLLMPlugin", () => {
         expect(litellm.state.requests[0]?.path).toBe("/v1/model/info")
         expect(yield* providers.get(providerID)).toMatchObject({
           name: "LiteLLM",
-          package: "@opencode/ai/providers/openai-compatible",
+          package: "@dak/ai/providers/openai-compatible",
           activation: "enabled",
           settings: { baseURL: `${litellm.origin}/v1`, provider: "litellm" },
         })
@@ -278,7 +278,7 @@ describe("LiteLLMPlugin", () => {
         litellm.state.info = { error: { message: "key not allowed to access route" } }
         yield* configure({
           litellm: {
-            package: "@opencode/ai/providers/openai-compatible",
+            package: "@dak/ai/providers/openai-compatible",
             settings: { baseURL: litellm.origin, apiKey: "sk-key" },
             models: { "claude-sonnet": {} },
           },

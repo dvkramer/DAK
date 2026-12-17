@@ -734,7 +734,7 @@ rune_register::register!(crate::scenes::SCENE_LIST: crate::scenes::Scene = [
             r#"console.log("Browser plugin VM ready")"#.to_owned(),
             r#"console.warn("Live heap & console stream active")"#.to_owned(),
         ];
-        let repl = vec![r#"({ plugin: "browser", contract: require("@opencode/plugin").contract, sum: 21 * 2 })"#.to_owned()];
+        let repl = vec![r#"({ plugin: "browser", contract: require("@dak/plugin").contract, sum: 21 * 2 })"#.to_owned()];
         dispatch(
             s,
             InspectorEvent::Open {

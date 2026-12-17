@@ -1,32 +1,32 @@
 import { expect, test } from "bun:test"
 import { Schema } from "effect"
-import { Agent } from "@opencode/core/agent"
-import { Session } from "@opencode/core/session"
-import { SessionStore } from "@opencode/core/session/store"
-import { Location } from "@opencode/schema/location"
-import { Model } from "@opencode/schema/model"
-import { Provider } from "@opencode/schema/provider"
-import { Project } from "@opencode/schema/project"
-import { Worktree } from "@opencode/schema/worktree"
-import { Prompt } from "@opencode/schema/prompt"
-import { SessionInbox } from "@opencode/schema/session-inbox"
-import { SessionMessage } from "@opencode/schema/session-message"
-import { Workspace } from "@opencode/schema/workspace"
-import { Command } from "@opencode/schema/command"
-import { Connection } from "@opencode/schema/connection"
-import { Credential } from "@opencode/schema/credential"
-import { FileSystem } from "@opencode/schema/filesystem"
-import { Integration } from "@opencode/schema/integration"
-import { LLM } from "@opencode/schema/llm"
-import { Permission } from "@opencode/schema/permission"
-import { Pty } from "@opencode/schema/pty"
-import { Reference } from "@opencode/schema/reference"
-import { Skill } from "@opencode/schema/skill"
-import { AbsolutePath, optional, statics } from "@opencode/schema/schema"
+import { Agent } from "@dak/core/agent"
+import { Session } from "@dak/core/session"
+import { SessionStore } from "@dak/core/session/store"
+import { Location } from "@dak/schema/location"
+import { Model } from "@dak/schema/model"
+import { Provider } from "@dak/schema/provider"
+import { Project } from "@dak/schema/project"
+import { Worktree } from "@dak/schema/worktree"
+import { Prompt } from "@dak/schema/prompt"
+import { SessionInbox } from "@dak/schema/session-inbox"
+import { SessionMessage } from "@dak/schema/session-message"
+import { Workspace } from "@dak/schema/workspace"
+import { Command } from "@dak/schema/command"
+import { Connection } from "@dak/schema/connection"
+import { Credential } from "@dak/schema/credential"
+import { FileSystem } from "@dak/schema/filesystem"
+import { Integration } from "@dak/schema/integration"
+import { LLM } from "@dak/schema/llm"
+import { Permission } from "@dak/schema/permission"
+import { Pty } from "@dak/schema/pty"
+import { Reference } from "@dak/schema/reference"
+import { Skill } from "@dak/schema/skill"
+import { AbsolutePath, optional, statics } from "@dak/schema/schema"
 
 test("Core reuses the canonical shared schemas", async () => {
-  const schemaAgent = await import("@opencode/schema/agent")
-  const schemaSession = await import("@opencode/schema/session")
+  const schemaAgent = await import("@dak/schema/agent")
+  const schemaSession = await import("@dak/schema/session")
   const [
     coreCommand,
     coreConnection,
@@ -48,25 +48,25 @@ test("Core reuses the canonical shared schemas", async () => {
     coreSchema,
     coreWorkspace,
   ] = await Promise.all([
-    import("@opencode/core/command"),
-    import("@opencode/core/integration/connection"),
-    import("@opencode/core/credential"),
-    import("@opencode/core/filesystem"),
-    import("@opencode/core/integration"),
-    import("@opencode/core/location"),
-    import("@opencode/ai/effect"),
-    import("@opencode/core/model"),
-    import("@opencode/core/permission"),
-    import("@opencode/core/worktree"),
-    import("@opencode/core/pty"),
-    import("@opencode/core/project/schema"),
-    import("@opencode/core/provider"),
-    import("@opencode/core/reference"),
-    import("@opencode/core/session/inbox"),
-    import("@opencode/core/session/message"),
-    import("@opencode/core/skill"),
-    import("@opencode/core/schema"),
-    import("@opencode/core/workspace"),
+    import("@dak/core/command"),
+    import("@dak/core/integration/connection"),
+    import("@dak/core/credential"),
+    import("@dak/core/filesystem"),
+    import("@dak/core/integration"),
+    import("@dak/core/location"),
+    import("@dak/ai/effect"),
+    import("@dak/core/model"),
+    import("@dak/core/permission"),
+    import("@dak/core/worktree"),
+    import("@dak/core/pty"),
+    import("@dak/core/project/schema"),
+    import("@dak/core/provider"),
+    import("@dak/core/reference"),
+    import("@dak/core/session/inbox"),
+    import("@dak/core/session/message"),
+    import("@dak/core/skill"),
+    import("@dak/core/schema"),
+    import("@dak/core/workspace"),
   ])
 
   const schemas = [

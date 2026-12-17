@@ -1,6 +1,6 @@
 {
   "$schema": "https://json.schemastore.org/package.json",
-  "name": "@opencode/protocol",
+  "name": "@dak/protocol",
   "version": "2.6.1",
   "type": "module",
   "license": "MIT",
@@ -29,7 +29,7 @@
     "typecheck:tsc": "tsc --noEmit"
   },
   "dependencies": {
-    "@opencode/schema": "workspace:*",
+    "@dak/schema": "workspace:*",
     "effect": "catalog:"
   },
   "devDependencies": {

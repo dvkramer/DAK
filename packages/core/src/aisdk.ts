@@ -1,7 +1,7 @@
 export * as AISDK from "./aisdk.js"
 
-import { makeLocationNode } from "@opencode/util/effect/app-node"
-import { httpFetch } from "@opencode/util/effect/app-node-platform"
+import { makeLocationNode } from "@dak/util/effect/app-node"
+import { httpFetch } from "@dak/util/effect/app-node-platform"
 import { APICallError } from "@ai-sdk/provider"
 import type {
   JSONSchema7,
@@ -16,7 +16,7 @@ import type {
   LanguageModelV3ToolChoice,
   SharedV3ProviderOptions,
 } from "@ai-sdk/provider"
-import { Api } from "@opencode/ai"
+import { Api } from "@dak/ai"
 import {
   FinishReason,
   StreamEvent,
@@ -31,8 +31,8 @@ import {
   type ToolDefinition,
   type ToolMessage,
   type UsageInput,
-} from "@opencode/ai/effect"
-import { isRecord } from "@opencode/util/record"
+} from "@dak/ai/effect"
+import { isRecord } from "@dak/util/record"
 import { Cause, Context, Effect, Layer, Option, Schema, Scope, Struct } from "effect"
 import { FetchHttpClient } from "effect/http"
 import { AsyncLocalStorage } from "node:async_hooks"
@@ -141,7 +141,7 @@ export interface Interface {
   readonly model: (model: RuntimeInfo) => Effect.Effect<LanguageModel, InitError>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/AISDK") {}
+export class Service extends Context.Service<Service, Interface>()("@dak/AISDK") {}
 
 export const locationLayer = Layer.effect(
   Service,

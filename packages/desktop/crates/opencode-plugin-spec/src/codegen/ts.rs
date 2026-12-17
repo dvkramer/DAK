@@ -1,6 +1,6 @@
 //! Generates TypeScript authoring declarations for Psychoscript JavaScript plugins:
 //! - `plugins/opencode.d.ts` (global ambient contract types, `task`, `require`, and ambient
-//!   `@opencode/plugin`, `@opencode/ui`, `@rune/signal` modules)
+//!   `@dak/plugin`, `@dak/ui`, `@rune/signal` modules)
 //! - `plugins/types/ui.d.ts` and `plugins/types/plugin.d.ts` (path-mapped module stubs)
 //! - `plugins/tsconfig.json` (`allowJs` editor configuration)
 
@@ -73,7 +73,7 @@ pub fn definitions(c: &Contract) -> Result<String, String> {
     }
 
     o.section("Modules");
-    jsdoc(&mut o, 0, "`require(\"@opencode/ui\")`: declarative node constructors. Nodes build host elements directly; there is no virtual DOM.", None, None);
+    jsdoc(&mut o, 0, "`require(\"@dak/ui\")`: declarative node constructors. Nodes build host elements directly; there is no virtual DOM.", None, None);
     o.line("interface UiLibrary {");
     for n in &c.nodes {
         let native = if n.native.is_some() { " Native: the host renders it." } else { "" };
@@ -94,7 +94,7 @@ pub fn definitions(c: &Contract) -> Result<String, String> {
     o.line("}");
     o.blank();
 
-    jsdoc(&mut o, 0, "`require(\"@opencode/plugin\")`: defines a plugin's halves.", None, None);
+    jsdoc(&mut o, 0, "`require(\"@dak/plugin\")`: defines a plugin's halves.", None, None);
     o.line("interface PluginLibrary {");
     for m in &c.plugin_module {
         member(&mut o, m, false)?;
@@ -245,19 +245,19 @@ pub fn definitions(c: &Contract) -> Result<String, String> {
     o.line("declare var module: { exports: any };");
     o.line("declare var exports: any;");
     o.blank();
-    o.line("/** Loads a built-in host module (`@opencode/*`, `@rune/*`) or a local plugin module (`@self/*`, `./...`). */");
-    o.line("declare function require(id: \"@opencode/plugin\"): PluginLibrary;");
-    o.line("declare function require(id: \"@opencode/ui\"): UiLibrary;");
+    o.line("/** Loads a built-in host module (`@dak/*`, `@rune/*`) or a local plugin module (`@self/*`, `./...`). */");
+    o.line("declare function require(id: \"@dak/plugin\"): PluginLibrary;");
+    o.line("declare function require(id: \"@dak/ui\"): UiLibrary;");
     o.line("declare function require(id: \"@rune/ui\"): UiLibrary;");
     o.line("declare function require(id: \"@rune/signal\"): RuneSignalLibrary;");
     o.line("declare function require(id: string): any;");
     o.blank();
-    o.line("declare module \"@opencode/plugin\" {");
+    o.line("declare module \"@dak/plugin\" {");
     o.line("    const plugin: PluginLibrary;");
     o.line("    export = plugin;");
     o.line("}");
     o.blank();
-    o.line("declare module \"@opencode/ui\" {");
+    o.line("declare module \"@dak/ui\" {");
     write_ui_namespace(&mut o, c, 1, false);
     o.line("    const ui: UiLibrary;");
     o.line("    export = ui;");
@@ -422,7 +422,7 @@ fn write_ui_namespace(o: &mut Out, c: &Contract, indent: usize, declare_kw: bool
 
 /// `plugins/types/ui.d.ts`: re-exports the `Ui*` types without their prefix (`ui.Node`).
 pub fn ui_stub(c: &Contract) -> String {
-    let mut o = stub_head("@opencode/ui");
+    let mut o = stub_head("@dak/ui");
     write_ui_namespace(&mut o, c, 0, true);
     o.blank();
     o.line("declare const ui: UiLibrary;");
@@ -432,7 +432,7 @@ pub fn ui_stub(c: &Contract) -> String {
 
 /// `plugins/types/plugin.d.ts`.
 pub fn plugin_stub() -> String {
-    let mut o = stub_head("@opencode/plugin");
+    let mut o = stub_head("@dak/plugin");
     o.line("declare const plugin: PluginLibrary;");
     o.line("export = plugin;");
     o.finish()

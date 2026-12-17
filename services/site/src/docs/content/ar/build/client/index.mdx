@@ -1,9 +1,9 @@
 ---
 title: "JavaScript"
-description: "اربط تطبيقك بخادم OpenCode باستخدام @opencode/client، عميل TypeScript لواجهة HTTP API في OpenCode."
+description: "اربط تطبيقك بخادم OpenCode باستخدام @dak/client، عميل TypeScript لواجهة HTTP API في OpenCode."
 ---
 
-`@opencode/client` هو عميل TypeScript لواجهة HTTP API في OpenCode.
+`@dak/client` هو عميل TypeScript لواجهة HTTP API في OpenCode.
 استخدمه عندما يتصل تطبيقك بخادم OpenCode عبر
 الشبكة. وتُولَّد أنواعه الأصلية وطرقه من العقد نفسه الذي يولّد
 [مرجع API](/build/api). وتأتي أنواع RPC للملحقات من تعريفات RPC المستوردة.
@@ -11,7 +11,7 @@ description: "اربط تطبيقك بخادم OpenCode باستخدام @openco
 ## التثبيت
 
 ```sh
-bun add @opencode/client
+bun add @dak/client
 ```
 
 ## إنشاء عميل
@@ -19,7 +19,7 @@ bun add @opencode/client
 أنشئ عميلًا باستخدام عنوان URL للخادم. ستجد الطرق مجمّعة حسب موارد API:
 
 ```ts
-import { OpenCode } from "@opencode/client"
+import { OpenCode } from "@dak/client"
 
 const client = OpenCode.make({
   baseUrl: "http://localhost:4096",
@@ -91,7 +91,7 @@ for await (const event of client.event.subscribe({ types: ["config.updated"] }))
 استورد العقد المشترك لملحق ومرّره إلى `client.rpc`:
 
 ```ts
-import { OpenCode } from "@opencode/client"
+import { OpenCode } from "@dak/client"
 import { Acme } from "opencode-acme-plugin/rpc"
 
 const acme = client.rpc(Acme)
@@ -149,7 +149,7 @@ for await (const event of acme.events.subscribe("updated")) {
 
 نقاط دخول العميل الرئيسية متوافقة مع المتصفح ولا تتضمن إدارة
 العمليات المحلية. وفي تطبيق Node، استورد واجهة خدمة Promise
-الأصلية من `@opencode/client/service`.
+الأصلية من `@dak/client/service`.
 
 - يعيد `Service.discover()` نقطة نهاية مسجّلة سليمة دون بدء
   عملية.
@@ -158,8 +158,8 @@ for await (const event of acme.events.subscribe("updated")) {
 - وينشئ `Service.headers(endpoint)` ترويسات المصادقة لعميل.
 
 ```ts
-import { OpenCode } from "@opencode/client"
-import { Service } from "@opencode/client/service"
+import { OpenCode } from "@dak/client"
+import { Service } from "@dak/client/service"
 
 const endpoint = await Service.ensure()
 const client = OpenCode.make({

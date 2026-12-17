@@ -6,7 +6,7 @@
 // carry their notes, and What's New after an update. The host's updater does the work
 // (`Updater`); this window's own requests follow `machine.js` (`window-machine.ts`).
 
-const plugin = require("@opencode/plugin");
+const plugin = require("@dak/plugin");
 const machine = require("./machine");
 let _action = null;
 function getAction() {

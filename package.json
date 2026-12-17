@@ -110,7 +110,7 @@
     "@anomaly/tear": "catalog:",
     "@ast-grep/cli": "0.44.0",
     "@hona/strobe": "catalog:",
-    "@opencode/client": "workspace:*",
+    "@dak/client": "workspace:*",
     "@oxlint/plugins": "1.93.0",
     "@tsconfig/bun": "catalog:",
     "@types/bun": "catalog:",
@@ -125,8 +125,8 @@
     "turbo": "2.10.2"
   },
   "dependencies": {
-    "@opencode/plugin": "workspace:*",
-    "@opencode/script": "workspace:*",
+    "@dak/plugin": "workspace:*",
+    "@dak/script": "workspace:*",
     "typescript": "catalog:"
   },
   "repository": {

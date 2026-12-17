@@ -1,6 +1,6 @@
 {
   "$schema": "https://json.schemastore.org/package.json",
-  "name": "@opencode/plugin-cloudflare-artifacts",
+  "name": "@dak/plugin-cloudflare-artifacts",
   "version": "2.6.1",
   "description": "Publish OpenCode artifacts to Cloudflare Workers, with D1, KV, R2 and Cron Triggers",
   "type": "module",
@@ -27,11 +27,11 @@
     "typecheck:tsc": "tsc --noEmit"
   },
   "peerDependencies": {
-    "@opencode/plugin": "^2.0.27 || ^0.0.0-dev"
+    "@dak/plugin": "^2.0.27 || ^0.0.0-dev"
   },
   "devDependencies": {
-    "@opencode/core": "workspace:*",
-    "@opencode/plugin": "workspace:*",
+    "@dak/core": "workspace:*",
+    "@dak/plugin": "workspace:*",
     "@tsconfig/bun": "1.0.9",
     "@types/bun": "1.4.3",
     "@typescript/native": "npm:typescript@7.1.0-beta",

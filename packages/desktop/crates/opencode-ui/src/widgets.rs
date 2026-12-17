@@ -1,4 +1,4 @@
-//! Desktop's v2 controls the provider, model and MCP views share (`@opencode/ui`): `button-v2`,
+//! Desktop's v2 controls the provider, model and MCP views share (`@dak/ui`): `button-v2`,
 //! the overlay dialog over its scrim, `Badge`, the loader's status row, provider marks and the
 //! MCP status dot.
 

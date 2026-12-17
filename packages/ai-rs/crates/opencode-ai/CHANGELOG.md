@@ -12,7 +12,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - **OpenAI Transcription:** OpenCode's `jeff-asr` accepts `TranscriptionTimestamps::Segment` or `TranscriptionTimestamps::Word`, requesting `verbose_json` and returning timed segments and words.
 - **Bedrock Converse:** user messages and tool results now accept inline audio and `s3://` audio URLs.
 - **Cohere Chat:** tool results can include images alongside text, keeping each image with its tool call.
-- **Azure without a key:** `AzureBuilder::without_api_key()` sends no Azure key and keeps the caller's `authorization` header, such as a Microsoft Entra ID token, like `apiKey: false` in `@opencode/ai`. A per-request `api_key` still replaces it.
+- **Azure without a key:** `AzureBuilder::without_api_key()` sends no Azure key and keeps the caller's `authorization` header, such as a Microsoft Entra ID token, like `apiKey: false` in `@dak/ai`. A per-request `api_key` still replaces it.
 - **Inline audio input:** Chat Completions, Mistral Chat and Meta Responses encode user and tool-result audio as native `input_audio` parts, including Alibaba Chat's data URL format.
 - **Bedrock Converse:** user messages and tool results now accept inline video and `s3://` video URLs.
 - **Persistent reasoning on OpenAI Responses (experimental):** `OpenAiResponsesOptions::persistent_reasoning(PersistentReasoning::new("24h"))` turns on OpenAI's persistent reasoning (beta). Requests and `/responses/compact` send `reasoning.experimental.persistent` without an effort, add the hosted `clock` tool, and reject `truncation: "auto"`. The `reasoning_deadline`, `current_time_reminder`, `clock_call` and `clock_call_output` items decode as provider-executed tool calls whose results keep the whole item for stateless replay (and drop when persistent reasoning is off). `incomplete_details.reason: "reasoning_deadline_exceeded"` maps to `FinishReason::Stop` (or `FinishReason::ToolCalls` when a function call completed) with the raw reason preserved.
@@ -39,7 +39,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [0.1.0] - 2026-12-11
 
-Initial `0.1.0` release of `opencode-ai`, the async Rust port of `@opencode/ai` (Rust 2024 edition, MSRV 1.88). It shares wire formats, defaults, error classification, and recorded replay cassettes with `@opencode/ai`.
+Initial `0.1.0` release of `opencode-ai`, the async Rust port of `@dak/ai` (Rust 2024 edition, MSRV 1.88). It shares wire formats, defaults, error classification, and recorded replay cassettes with `@dak/ai`.
 
 ### Added
 
@@ -51,7 +51,7 @@ Initial `0.1.0` release of `opencode-ai`, the async Rust port of `@opencode/ai` 
 - **Video understanding on OpenAI Responses:** `openai::video_read()` declares OpenAI's hosted `video_read` tool (server execution). A video part built with `MediaAsset::from_provider_ref("openai", file_id).media_type("video/mp4")` is sent as `input_video_reference`, and the `video_metadata_call`, `video_metadata_call_output`, `video_read_call` and `video_read_call_output` items come back as provider-executed `video_read` tool calls whose results keep the whole item, so stateless follow-ups replay them unchanged.
 - **Custom providers and HTTP hooks:** build custom providers with `Provider::builder` and reusable wire APIs in `opencode_ai::apis`, attach client-wide or per-call `HttpMiddleware`, and configure per-phase HTTP timeouts (`total`, `headers`, `chunk`).
 - **Incremental streaming:** pull-based incremental SSE, AWS event-stream, and WebSocket decoders.
-- **Intentional Rust API divergences from `@opencode/ai`:**
+- **Intentional Rust API divergences from `@dak/ai`:**
   - Fluent `IntoFuture` call builders (`client.generate(req).websocket(ws).await?`, `client.agent_loop(req).until(stop).collect().await?`) instead of trailing option arguments, with `Client::close(self)` consuming `self`.
   - Typed per-provider handles (`OpenAi::from_env()`, `Anthropic::from_env()`, `Azure::resource(...).build()?`) that expose only supported modalities at compile time, fallible `try_*` methods on dynamic `Provider`, and `Arc`-backed `Model`.
   - Closed, protocol-validated typed `ProviderOptions` via `.provider_options(...)` (plus `Request::reasoning_effort(...)`) instead of untyped `native` pass-through maps; arbitrary wire JSON overrides go through `HttpOptions::body(serde_json::Value)`.
@@ -72,9 +72,9 @@ Initial `0.1.0` release of `opencode-ai`, the async Rust port of `@opencode/ai` 
 - **OpenAI:** skipped default GPT-5 reasoning options when the bundled catalog marks reasoning unsupported (such as `gpt-5-search-api`), and validated `image_generation_call` items before base64 decoding.
 - **Anthropic and Amazon Bedrock:** emitted prompt-cache markers on tool-call parts in Anthropic Messages and on media and tool-call parts in Amazon Bedrock Converse, dropped blank text blocks in Bedrock Converse requests, and attached the bundled models.dev catalog to `Anthropic::from_env()`.
 - **Media usage, retries, and queued jobs:** included thinking tokens, cache reads, tool-use prompt tokens, and cost metadata in Gemini media usage, ignored empty and negative speech usage headers, preserved job IDs when OpenRouter video or AssemblyAI transcription returns an unknown start status, and routed transcription read retries and polling sleeps through the client `Clock`.
-- **Venice and bundled catalogs:** forwarded `VeniceOptions::prompt_cache_key` (respecting cache-affinity gating), and synced the bundled OpenAI and OpenCode catalogs with `@opencode/ai` (including `gpt-6.3-astra`).
+- **Venice and bundled catalogs:** forwarded `VeniceOptions::prompt_cache_key` (respecting cache-affinity gating), and synced the bundled OpenAI and OpenCode catalogs with `@dak/ai` (including `gpt-6.3-astra`).
 - **Authentication and API keys:** resolved async authentication (such as Google ADC) and custom auth hooks in media, embeddings, decisions, extraction, and compaction requests, rejected `"<redacted>"` placeholder API keys with `AiErrorReason::Authentication`, and fell back to environment variables when passed `.api_key("")`.
-- **Protocol wrappers and tool normalization:** forwarded effort updates, tool updates, async-tool support, schema sanitizers, and request paths across gateway, Open Responses, and compatible provider routes (Alibaba, Meta, xAI, Z.ai, OpenRouter), aligned Mistral and Bedrock tool-call ID hashing with `@opencode/ai`, and deduplicated flattened tool names by keeping the last definition at its first-seen position.
+- **Protocol wrappers and tool normalization:** forwarded effort updates, tool updates, async-tool support, schema sanitizers, and request paths across gateway, Open Responses, and compatible provider routes (Alibaba, Meta, xAI, Z.ai, OpenRouter), aligned Mistral and Bedrock tool-call ID hashing with `@dak/ai`, and deduplicated flattened tool names by keeping the last definition at its first-seen position.
 - **WebSocket pool lifecycle:** cleaned up `WebSocketPool` sessions, transport checkouts, and locks when a stream or execution future is dropped mid-flight, and removed idle session entries after an idle close.
 - **Error classification and timeout safety:** stopped classifying non-count unit errors (such as image token or pixel limits) as `MediaLimit`, parsed RFC 9110 HTTP-date `Retry-After` headers, and avoided `Instant` overflow panics on large HTTP/WebSocket timeouts and Google ADC token TTLs.
 

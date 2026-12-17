@@ -1,4 +1,4 @@
-import { Plugin } from "@opencode/plugin/tui"
+import { Plugin } from "@dak/plugin/tui"
 import { useTerminalDimensions } from "../../../util/terminal-dimensions"
 import { createSignal, For, type JSX } from "solid-js"
 import { StoryFooter } from "./footer"

@@ -1,10 +1,10 @@
 import { and, asc, desc, eq, gte, inArray, lt, or, sql } from "drizzle-orm"
-import { Message } from "@opencode/ai/effect"
+import { Message } from "@dak/ai/effect"
 import { Effect, Option, Schema, SchemaGetter } from "effect"
-import type { Credential } from "@opencode/schema/credential"
-import type { Model } from "@opencode/schema/model"
-import { SessionLegacy } from "@opencode/schema/session-legacy"
-import { isRecord } from "@opencode/util/record"
+import type { Credential } from "@dak/schema/credential"
+import type { Model } from "@dak/schema/model"
+import { SessionLegacy } from "@dak/schema/session-legacy"
+import { isRecord } from "@dak/util/record"
 import { Database } from "../database/database.js"
 import { DatabaseBatch } from "../database/batch.js"
 import { MessageDecodeError } from "./error.js"
@@ -48,7 +48,7 @@ export const isNativeCompaction = (
   message.type === "compaction" && message.status === "completed" && message.native?.messages !== undefined
 
 /**
- * A native compaction's window: canonical AI messages, stored as JSON. Windows stored before `@opencode/ai` named
+ * A native compaction's window: canonical AI messages, stored as JSON. Windows stored before `@dak/ai` named
  * provider metadata `native` keep it as `providerMetadata`, so it moves before decoding; stored rows stay as written.
  */
 export const NativeWindow = Schema.Unknown.pipe(

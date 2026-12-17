@@ -2942,7 +2942,7 @@ fn the_typescript_client_distinguishes_declared_errors_from_unexpected_statuses(
     let Some(config) = config() else { return };
     let (root, plugin, log) = plugin_files("errors", "errors.log");
     let module = r#"
-        import { Plugin } from "@opencode/plugin/tui"
+        import { Plugin } from "@dak/plugin/tui"
         import { writeFileSync } from "node:fs"
         export default Plugin.define({
           id: "example.errors",
@@ -3117,7 +3117,7 @@ fn fetch_across_a_reload_with_a_changed_view(slow: bool) {
     let Some(config) = config() else { return };
     let (root, plugin, log) = plugin_files("viewed", "fetched");
     let module = format!(
-        "import {{ Plugin }} from \"@opencode/plugin/tui\"\n\
+        "import {{ Plugin }} from \"@dak/plugin/tui\"\n\
          import {{ createSignal }} from \"solid-js\"\n\
          import {{ jsx }} from \"@opentui/solid/jsx-runtime\"\n\
          import {{ appendFileSync }} from \"node:fs\"\n\

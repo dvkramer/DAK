@@ -6,7 +6,7 @@
 // `/api/info` to answer. Every step is a process the host supervises; a stop kills them and
 // closes the listener. Windows reach it through the `ssh` contract.
 
-const plugin = require("@opencode/plugin");
+const plugin = require("@dak/plugin");
 const machine = require("./machine");
 const command = require("./command");
 const decode = require("./decode");

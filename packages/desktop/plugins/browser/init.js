@@ -4,8 +4,8 @@
 // options popover + More tools submenu, Find in page bar, Refusal notices with 500 ms activation
 // delay, Device toolbar, plain-language error page, new tab page, and MCP tools.
 
-const plugin = require("@opencode/plugin");
-const ui = require("@opencode/ui");
+const plugin = require("@dak/plugin");
+const ui = require("@dak/ui");
 
 let _address = null;
 function getAddress() {

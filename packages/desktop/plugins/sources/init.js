@@ -4,7 +4,7 @@
 // (`opencode-sources:<message id>`). Turning the experiment off stops listing the tabs, which
 // closes them.
 
-const plugin = require("@opencode/plugin");
+const plugin = require("@dak/plugin");
 
 let _panel = null;
 function getPanel() {

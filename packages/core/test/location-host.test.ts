@@ -1,17 +1,17 @@
 import { describe, expect } from "bun:test"
 import { Cause, Context, Deferred, Effect, Exit, Layer, Scope } from "effect"
-import { makeGlobalNode, Node } from "@opencode/util/effect/app-node"
-import { LayerNode } from "@opencode/util/effect/layer-node"
-import { Global } from "@opencode/util/global"
-import { Bus } from "@opencode/core/bus"
-import { CodeModeApi } from "@opencode/core/codemode/api"
-import { Database } from "@opencode/core/database/database"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { Watcher } from "@opencode/core/filesystem/watcher"
-import { Instance } from "@opencode/core/instance"
-import { Location } from "@opencode/core/location"
-import { LocationServiceMap } from "@opencode/core/location-service-map"
-import { AbsolutePath } from "@opencode/core/schema"
+import { makeGlobalNode, Node } from "@dak/util/effect/app-node"
+import { LayerNode } from "@dak/util/effect/layer-node"
+import { Global } from "@dak/util/global"
+import { Bus } from "@dak/core/bus"
+import { CodeModeApi } from "@dak/core/codemode/api"
+import { Database } from "@dak/core/database/database"
+import { AppNodeBuilder } from "@dak/core/effect/app-node-builder"
+import { Watcher } from "@dak/core/filesystem/watcher"
+import { Instance } from "@dak/core/instance"
+import { Location } from "@dak/core/location"
+import { LocationServiceMap } from "@dak/core/location-service-map"
+import { AbsolutePath } from "@dak/core/schema"
 import { tempGlobalLayer } from "./fixture/global"
 import { offlineModels } from "./fixture/models"
 import { tmpdirScoped } from "./fixture/tmpdir"
@@ -97,7 +97,7 @@ describe("location host", () => {
           host: { tag: Node.tags.values.global, context: Context.empty() },
           replacements: [CodeModeApi.node.replace(Layer.succeed(CodeModeApi.Service, CodeModeApi.unavailable))],
         }),
-      ).toThrow("Cannot replace @opencode/CodeModeApi in a child graph")
+      ).toThrow("Cannot replace @dak/CodeModeApi in a child graph")
     }),
   )
 

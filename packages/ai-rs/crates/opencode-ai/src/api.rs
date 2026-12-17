@@ -28,7 +28,7 @@ use crate::transport::{
 
 /// Modality served by an [`Api`].
 ///
-/// All kinds from `@opencode/ai` are declared up front so parallel modality PRs add routes
+/// All kinds from `@dak/ai` are declared up front so parallel modality PRs add routes
 /// without altering `Api`, `Provider`, or `Model`.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Serialize, Deserialize)]
 #[serde(rename_all = "kebab-case")]

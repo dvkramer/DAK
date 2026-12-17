@@ -4,7 +4,7 @@
 // it runs, then the answer as a reply, or why it failed with Retry. Each tab's chat is kept in
 // the session's store until the tab closes.
 
-const plugin = require("@opencode/plugin");
+const plugin = require("@dak/plugin");
 const machine = require("./machine");
 
 let _panel = null;

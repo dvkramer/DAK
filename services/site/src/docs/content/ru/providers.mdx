@@ -84,7 +84,7 @@ OpenCode поддерживает модели Gemini от Google с тариф�
     "acme": {
       "name": "Acme",
       "env": ["ACME_API_KEY"],
-      "package": "@opencode/ai/providers/openai-compatible",
+      "package": "@dak/ai/providers/openai-compatible",
       "settings": {
         "baseURL": "https://llm.acme.example/v1",
       },
@@ -220,7 +220,7 @@ OpenCode поддерживает модели Gemini от Google с тариф�
   "$schema": "https://opencode.ai/config.json",
   "providers": {
     "acme": {
-      "package": "@opencode/ai/providers/openai-compatible",
+      "package": "@dak/ai/providers/openai-compatible",
       "settings": {
         "baseURL": "https://llm.acme.example/v1",
       },
@@ -234,29 +234,29 @@ OpenCode поддерживает модели Gemini от Google с тариф�
 
 Встроенные пакеты включают:
 
-- `@opencode/ai/providers/openai`
-- `@opencode/ai/providers/openai/chat`
-- `@opencode/ai/providers/openai/responses`
-- `@opencode/ai/providers/openai-compatible`
-- `@opencode/ai/providers/openai-compatible/responses`
-- `@opencode/ai/providers/anthropic`
-- `@opencode/ai/providers/anthropic-compatible`
-- `@opencode/ai/providers/google`
-- `@opencode/ai/providers/google-vertex`
-- `@opencode/ai/providers/google-vertex/gemini`
-- `@opencode/ai/providers/google-vertex/chat`
-- `@opencode/ai/providers/google-vertex/responses`
-- `@opencode/ai/providers/google-vertex/messages`
-- `@opencode/ai/providers/azure`
-- `@opencode/ai/providers/azure/chat`
-- `@opencode/ai/providers/azure/responses`
-- `@opencode/ai/providers/amazon-bedrock`
-- `@opencode/ai/providers/amazon-bedrock/mantle`
-- `@opencode/ai/providers/amazon-bedrock/mantle/chat`
-- `@opencode/ai/providers/amazon-bedrock/mantle/messages`
-- `@opencode/ai/providers/amazon-bedrock/mantle/responses`
-- `@opencode/ai/providers/openrouter`
-- `@opencode/ai/providers/xai`
+- `@dak/ai/providers/openai`
+- `@dak/ai/providers/openai/chat`
+- `@dak/ai/providers/openai/responses`
+- `@dak/ai/providers/openai-compatible`
+- `@dak/ai/providers/openai-compatible/responses`
+- `@dak/ai/providers/anthropic`
+- `@dak/ai/providers/anthropic-compatible`
+- `@dak/ai/providers/google`
+- `@dak/ai/providers/google-vertex`
+- `@dak/ai/providers/google-vertex/gemini`
+- `@dak/ai/providers/google-vertex/chat`
+- `@dak/ai/providers/google-vertex/responses`
+- `@dak/ai/providers/google-vertex/messages`
+- `@dak/ai/providers/azure`
+- `@dak/ai/providers/azure/chat`
+- `@dak/ai/providers/azure/responses`
+- `@dak/ai/providers/amazon-bedrock`
+- `@dak/ai/providers/amazon-bedrock/mantle`
+- `@dak/ai/providers/amazon-bedrock/mantle/chat`
+- `@dak/ai/providers/amazon-bedrock/mantle/messages`
+- `@dak/ai/providers/amazon-bedrock/mantle/responses`
+- `@dak/ai/providers/openrouter`
+- `@dak/ai/providers/xai`
 
 Также можно использовать пакет npm, например `@acme/opencode-provider`, или абсолютный URL `file://` для локального пакета.
 
@@ -300,7 +300,7 @@ OpenCode поддерживает модели Gemini от Google с тариф�
 | `family` | Семейство модели для группировки связанных моделей. |
 | `type` | Тип модели: `chat`, `decision`, `image`, `video`, `realtime`, `embedding` или `transcription`. По умолчанию `chat`. Для обычных сессий доступны только чат-модели. Для голосовых сессий доступны модели, которые отвечают голосом в реальном времени, если для них не установлено `disabled: true`. |
 | `releaseDate` | Дата выпуска в формате `YYYY-MM-DD` или `YYYY-MM`. |
-| `package` | Переопределение среды выполнения для этой модели. Модель транскрипции указывает свой протокол, например `@opencode/ai/protocols/openai-transcription`; realtime-модель не принимает его, так как голосовые сессии начинаются через её API. |
+| `package` | Переопределение среды выполнения для этой модели. Модель транскрипции указывает свой протокол, например `@dak/ai/protocols/openai-transcription`; realtime-модель не принимает его, так как голосовые сессии начинаются через её API. |
 | `realtime` | Голосовой протокол (`openai-realtime`, `openai-live`, `xai-realtime` или `gemini-live`), необязательный список поддерживаемых транспортов `transports` (`webrtc`, `websocket`) и необязательный режим аутентификации WebSocket `auth` (`ephemeral`, `none` или `direct`) для realtime-моделей, работающих через собственный шлюз или локально. |
 | `settings` | Параметры OpenCode уровня модели и JSON-параметры пакета. |
 | `headers` | Дополнительные строковые заголовки запроса. |
@@ -809,7 +809,7 @@ OpenRouter использует свою среду выполнения и ка
   "providers": {
     "company": {
       "env": ["COMPANY_GATEWAY_KEY"],
-      "package": "@opencode/ai/providers/openai-compatible",
+      "package": "@dak/ai/providers/openai-compatible",
       "settings": {
         "baseURL": "https://gateway.example.com/v1",
       },

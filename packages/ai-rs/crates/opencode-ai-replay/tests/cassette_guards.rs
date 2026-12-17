@@ -42,7 +42,7 @@ fn walk_files(dir: &Path, skip_dirs: &[&str], out: &mut Vec<PathBuf>) {
     }
 }
 
-/// Returns `true` if a JSON document has the shape of an `@opencode/http-recorder` cassette
+/// Returns `true` if a JSON document has the shape of an `@dak/http-recorder` cassette
 /// or interaction. Used to forbid duplicate/local cassettes anywhere under `packages/ai-rs`.
 fn is_cassette_like_json(value: &Value) -> bool {
     let Some(obj) = value.as_object() else {

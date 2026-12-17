@@ -67,7 +67,7 @@ Release notes for OpenCode V2, newest first.
 
 OpenCode Desktop and the embedded Web UI now run on Rune instead of Electron and SolidJS. The `beta` desktop channel is retired; only **OpenCode** (`latest`) and **OpenCode Dev** (`dev`) publish. ([#70567](https://github.com/anomalyco/opencode/pull/70567), [#71136](https://github.com/anomalyco/opencode/pull/71136))
 
-- **GUI plugins moving to Psychoscript.** As GUI plugins approach their stable release, old Electron and legacy GUI plugins now run on Psychoscript instead of the Electron/SolidJS runtime, so existing GUI plugins will need an update (`server` and `tui` entrypoints keep working). We have no further plans to change the plugin runtime and plan to move GUI plugins to stable soon. Update imports from `@opencode/plugin/gui*` to `@opencode/plugin/gui-experimental/*` (note: `GET /api/plugin/gui` now returns local paths instead of `code`, so GUI plugins load from your local sidecar only). ([#70590](https://github.com/anomalyco/opencode/pull/70590), [#70591](https://github.com/anomalyco/opencode/pull/70591))
+- **GUI plugins moving to Psychoscript.** As GUI plugins approach their stable release, old Electron and legacy GUI plugins now run on Psychoscript instead of the Electron/SolidJS runtime, so existing GUI plugins will need an update (`server` and `tui` entrypoints keep working). We have no further plans to change the plugin runtime and plan to move GUI plugins to stable soon. Update imports from `@dak/plugin/gui*` to `@dak/plugin/gui-experimental/*` (note: `GET /api/plugin/gui` now returns local paths instead of `code`, so GUI plugins load from your local sidecar only). ([#70590](https://github.com/anomalyco/opencode/pull/70590), [#70591](https://github.com/anomalyco/opencode/pull/70591))
 - **Navigation layout and legacy views.** Top tabs remain the default, while the legacy sidebar, Inbox layout, old tab groups, and old organize/tab-grouping settings are removed. Switch between **Tabs** (Top or Side) and the new **Sidebar** list in **Settings → Preferences** (**Layout** and **Tab position**). ([#71934](https://github.com/anomalyco/opencode/pull/71934), [#71992](https://github.com/anomalyco/opencode/pull/71992))
 - **Web links open in your default browser.** Clicking a web link now opens your OS default browser instead of OpenCode's built-in browser, and **Settings → Browser → Open links in** is removed. Hold `Shift` while clicking—or right-click and choose **Open in OpenCode's browser**—to open a link inside OpenCode (plugin and agent opens still use the built-in browser). ([#71939](https://github.com/anomalyco/opencode/pull/71939))
 - **Platforms and browser download.** Desktop requires macOS 13.0+, Windows 10 1803+, or Linux `glibc 2.31+`. When `browser` is enabled, Desktop downloads a ~134–186 MB browser engine in the background shortly after launch (paused on metered or Low Power connections on Windows and macOS, not Linux); disable `browser` to skip it.
@@ -92,9 +92,9 @@ Standard CLI builds (npm, Homebrew, AUR, the install script, and Desktop) still 
 - **Desktop settings, shortcuts, and TUI tabs.** **Default worktree destination** splits into **New sessions start in** and **Worktree**. On Windows and Linux, `Ctrl+G` is Find next (`Esc` stops a session) and `Alt+Home` opens Search sessions. TUI stores tabs and terminal selections per remote `--server` URL, so existing remote sessions start with fresh tabs. ([#70779](https://github.com/anomalyco/opencode/pull/70779), [#70890](https://github.com/anomalyco/opencode/pull/70890))
 - **Upgrades and CPU floor.** The updated Code Mode catalog causes a one-time prompt-cache miss on active sessions, and `tools.shell()` omits `shellID` and `pid`. SQLite migrations are forward-only, and the installer rejects Linux x64 CPUs missing `SSE4.2`+`POPCNT` and Intel Macs missing `AVX`. ([#70027](https://github.com/anomalyco/opencode/pull/70027))
 
-#### SDK: `@opencode/ai`, plugin host, and OpenTUI changes
+#### SDK: `@dak/ai`, plugin host, and OpenTUI changes
 
-- **`@opencode/ai` (library consumers only).** Consolidated errors under `AIError.*`, removed `ai.object` structured output, renamed Effect layers, removed `@opencode/ai/internal` and `@opencode/ai/providers/openai-compatible-responses`, made `LanguageModel` type-only (moving `Provider` to `@opencode/ai`), restricted `ai.text` to plain input, defaulted string tool results to text, and changed `TextPart.make` to take an object. See `packages/ai/CHANGELOG.md`. ([#69774](https://github.com/anomalyco/opencode/pull/69774))
+- **`@dak/ai` (library consumers only).** Consolidated errors under `AIError.*`, removed `ai.object` structured output, renamed Effect layers, removed `@dak/ai/internal` and `@dak/ai/providers/openai-compatible-responses`, made `LanguageModel` type-only (moving `Provider` to `@dak/ai`), restricted `ai.text` to plain input, defaulted string tool results to text, and changed `TextPart.make` to take an object. See `packages/ai/CHANGELOG.md`. ([#69774](https://github.com/anomalyco/opencode/pull/69774))
 - **Plugin host and OpenTUI.** `Host.Entrypoints.gui` is now `{ format: "psychoscript", manifest } | { format: "legacy-cjs", file }`. `@opentui/solid` removes unused `TextareaProps.onKeyPress` (use `onKeyDown`). ([#71349](https://github.com/anomalyco/opencode/pull/71349))
 
 ### Core
@@ -200,18 +200,18 @@ Standard CLI builds (npm, Homebrew, AUR, the install script, and Desktop) still 
 #### Improvements
 
 - Add generated client methods for `experimental.generate.speech`, `experimental.generate.transcription`, `experimental.automation.update`, `experimental.session.asset`, and `experimental.location.scratch`, plus optional `files` and `skills` on `session.generate`. ([#70112](https://github.com/anomalyco/opencode/pull/70112), [#71141](https://github.com/anomalyco/opencode/pull/71141))
-- Add `Api.make`, `await using` (`Symbol.asyncDispose`) on Promise clients, Effect `Duration.Input`, opt-in `async` tool calling, OpenAI `videoRead()`, and pooled WebSockets in `@opencode/ai`. ([#69747](https://github.com/anomalyco/opencode/pull/69747), [#69239](https://github.com/anomalyco/opencode/pull/69239))
+- Add `Api.make`, `await using` (`Symbol.asyncDispose`) on Promise clients, Effect `Duration.Input`, opt-in `async` tool calling, OpenAI `videoRead()`, and pooled WebSockets in `@dak/ai`. ([#69747](https://github.com/anomalyco/opencode/pull/69747), [#69239](https://github.com/anomalyco/opencode/pull/69239))
 
 #### Bug fixes
 
-- Wait the full 11.5-second shutdown deadline before forcing a stop in `@opencode/client`, and add a troubleshooting link on unsupported-CPU crashes. ([#69720](https://github.com/anomalyco/opencode/pull/69720))
+- Wait the full 11.5-second shutdown deadline before forcing a stop in `@dak/client`, and add a troubleshooting link on unsupported-CPU crashes. ([#69720](https://github.com/anomalyco/opencode/pull/69720))
 - Send 20-second keepalive frames on idle persistent terminal WebSockets so reverse proxies do not drop quiet terminals, resolve voice discovery in the request's workspace location, and return `409 Conflict` from experimental `DELETE /api/experimental/blob/:blobID` while a blob is still referenced by a session. ([#70302](https://github.com/anomalyco/opencode/pull/70302), [#67909](https://github.com/anomalyco/opencode/pull/67909))
 
 ### Extensions
 
 #### Improvements
 
-- Replace `@opencode/plugin/gui*` with Psychoscript authoring types under `@opencode/plugin/gui-experimental/*` and `plugin.toml` manifest support with GUI-only reloads; legacy GUI bundles log a warning while `server` and `tui` keep loading. ([#70590](https://github.com/anomalyco/opencode/pull/70590))
+- Replace `@dak/plugin/gui*` with Psychoscript authoring types under `@dak/plugin/gui-experimental/*` and `plugin.toml` manifest support with GUI-only reloads; legacy GUI bundles log a warning while `server` and `tui` keep loading. ([#70590](https://github.com/anomalyco/opencode/pull/70590))
 - Add the `experimental.step` session hook, expose `experimental.generate.transcription` to Promise plugins, and add optional `notice` support to OAuth authorization results. ([#70824](https://github.com/anomalyco/opencode/pull/70824), [#68726](https://github.com/anomalyco/opencode/pull/68726))
 - Group the VS Code extension's commands under the `OpenCode` category in the Command Palette. ([#71396](https://github.com/anomalyco/opencode/pull/71396))
 
@@ -343,8 +343,8 @@ Standard CLI builds (npm, Homebrew, AUR, the install script, and Desktop) still 
 - Forward session goal changes to ACP clients via `session_info_update` metadata (`opencode/goal`). ([#68394](https://github.com/anomalyco/opencode/pull/68394))
 - Support `NPM_CONFIG_REGISTRY` and `npm_config_registry` with connect timeouts in the install script. ([#68993](https://github.com/anomalyco/opencode/pull/68993))
 - Sign bundled Windows `rg.exe` and `opencode-pty.exe` helpers during release builds and bump `@opentunnel/client` to `0.6.2`. ([#68760](https://github.com/anomalyco/opencode/pull/68760), [#68853](https://github.com/anomalyco/opencode/pull/68853))
-- Bundle `models.dev` catalogs (`anthropic`, `openai`, `opencode`) in `@opencode/ai`, cache version-fenced compiled gzipped snapshots in KV, and refresh the bundled catalog snapshot. ([#68242](https://github.com/anomalyco/opencode/pull/68242), [#68631](https://github.com/anomalyco/opencode/pull/68631), [#68583](https://github.com/anomalyco/opencode/pull/68583))
-- Read `GEMINI_API_KEY` and `GOOGLE_API_KEY` fallbacks for the Google provider in `@opencode/ai`. ([#68544](https://github.com/anomalyco/opencode/pull/68544))
+- Bundle `models.dev` catalogs (`anthropic`, `openai`, `opencode`) in `@dak/ai`, cache version-fenced compiled gzipped snapshots in KV, and refresh the bundled catalog snapshot. ([#68242](https://github.com/anomalyco/opencode/pull/68242), [#68631](https://github.com/anomalyco/opencode/pull/68631), [#68583](https://github.com/anomalyco/opencode/pull/68583))
+- Read `GEMINI_API_KEY` and `GOOGLE_API_KEY` fallbacks for the Google provider in `@dak/ai`. ([#68544](https://github.com/anomalyco/opencode/pull/68544))
 - Extend `@mention` attachment labeling and deduplication to PDF, audio, and video prompt attachments. ([#68157](https://github.com/anomalyco/opencode/pull/68157))
 - Speed up startup and hot paths across session search, message projection, MCP lazy-loading, `edit`, `html-markdown`, streaming video uploads, and push notifications. ([#68629](https://github.com/anomalyco/opencode/pull/68629), [#68632](https://github.com/anomalyco/opencode/pull/68632), [#68633](https://github.com/anomalyco/opencode/pull/68633), [#68637](https://github.com/anomalyco/opencode/pull/68637), [#68810](https://github.com/anomalyco/opencode/pull/68810))
 - Clarify parallel tool-call independence and multi-step Code Mode scripting in system prompts. ([#68947](https://github.com/anomalyco/opencode/pull/68947), [#68950](https://github.com/anomalyco/opencode/pull/68950))
@@ -406,8 +406,8 @@ Standard CLI builds (npm, Homebrew, AUR, the install script, and Desktop) still 
 
 #### Improvements
 
-- Add `@opencode/sdk/environment` and `@opencode/sdk/environment/effect` subpaths for custom `WorkspaceProvider`, `EnvironmentDriver`, and `WorkerTransport` integrations, and promote `Environment`, `Workspace`, and `Tool.RegistrationError` into `@opencode/schema`. ([#68443](https://github.com/anomalyco/opencode/pull/68443), [#68435](https://github.com/anomalyco/opencode/pull/68435))
-- Add `reconnectDelay` option to `createClientConnection` in `@opencode/client/solid`. ([#68428](https://github.com/anomalyco/opencode/pull/68428))
+- Add `@dak/sdk/environment` and `@dak/sdk/environment/effect` subpaths for custom `WorkspaceProvider`, `EnvironmentDriver`, and `WorkerTransport` integrations, and promote `Environment`, `Workspace`, and `Tool.RegistrationError` into `@dak/schema`. ([#68443](https://github.com/anomalyco/opencode/pull/68443), [#68435](https://github.com/anomalyco/opencode/pull/68435))
+- Add `reconnectDelay` option to `createClientConnection` in `@dak/client/solid`. ([#68428](https://github.com/anomalyco/opencode/pull/68428))
 
 #### Bug fixes
 
@@ -630,11 +630,11 @@ Standard CLI builds (npm, Homebrew, AUR, the install script, and Desktop) still 
 
 #### Improvements
 
-- `OpenCodeWorkerd` (`@opencode/sdk/workerd` and `@opencode/sdk/workerd/effect`) now exposes `fetch`, `password`, `cors`, `workspace`, machine-link WebSocket upgrades, Durable Object WebSocket hibernation handlers, and a host `imageResizer` hook, with demand-driven background timers so Durable Objects can hibernate. ([#67022](https://github.com/anomalyco/opencode/pull/67022), [#67023](https://github.com/anomalyco/opencode/pull/67023), [#67026](https://github.com/anomalyco/opencode/pull/67026), [#67037](https://github.com/anomalyco/opencode/pull/67037))
+- `OpenCodeWorkerd` (`@dak/sdk/workerd` and `@dak/sdk/workerd/effect`) now exposes `fetch`, `password`, `cors`, `workspace`, machine-link WebSocket upgrades, Durable Object WebSocket hibernation handlers, and a host `imageResizer` hook, with demand-driven background timers so Durable Objects can hibernate. ([#67022](https://github.com/anomalyco/opencode/pull/67022), [#67023](https://github.com/anomalyco/opencode/pull/67023), [#67026](https://github.com/anomalyco/opencode/pull/67026), [#67037](https://github.com/anomalyco/opencode/pull/67037))
 
 #### Bug fixes
 
-- Treated an empty `XDG_STATE_HOME` environment variable as unset in `@opencode/client`, and fixed `@opencode/client/solid` dropping location-less catalog `*.updated` events. Thanks @JorgeRojas2712. ([#61288](https://github.com/anomalyco/opencode/pull/61288), [#66813](https://github.com/anomalyco/opencode/pull/66813))
+- Treated an empty `XDG_STATE_HOME` environment variable as unset in `@dak/client`, and fixed `@dak/client/solid` dropping location-less catalog `*.updated` events. Thanks @JorgeRojas2712. ([#61288](https://github.com/anomalyco/opencode/pull/61288), [#66813](https://github.com/anomalyco/opencode/pull/66813))
 
 ### Extensions
 
@@ -723,7 +723,7 @@ Standard CLI builds (npm, Homebrew, AUR, the install script, and Desktop) still 
 
 ### SDK
 
-- `@opencode/sdk/workerd`: forward your Durable Object's `alarm()` to `opencode.alarm()` so idle remote workspaces suspend. ([#66183](https://github.com/anomalyco/opencode/pull/66183), [#66240](https://github.com/anomalyco/opencode/pull/66240))
+- `@dak/sdk/workerd`: forward your Durable Object's `alarm()` to `opencode.alarm()` so idle remote workspaces suspend. ([#66183](https://github.com/anomalyco/opencode/pull/66183), [#66240](https://github.com/anomalyco/opencode/pull/66240))
 
 ### Extensions
 
@@ -785,7 +785,7 @@ Standard CLI builds (npm, Homebrew, AUR, the install script, and Desktop) still 
 #### Improvements
 
 - Effect and Promise plugins can create, list and delete automations through `ctx.experimental.automation.{create,list,delete}`. ([#65747](https://github.com/anomalyco/opencode/pull/65747))
-- `@opencode/plugin` now supports `@opentui/core` and `@opentui/solid` from version 0.8.0, allowing plugins capped below OpenTUI 0.9 to install again. ([#65819](https://github.com/anomalyco/opencode/pull/65819))
+- `@dak/plugin` now supports `@opentui/core` and `@opentui/solid` from version 0.8.0, allowing plugins capped below OpenTUI 0.9 to install again. ([#65819](https://github.com/anomalyco/opencode/pull/65819))
 
 ## v2.4.0 — 2026-11-23
 
@@ -808,7 +808,7 @@ Standard CLI builds (npm, Homebrew, AUR, the install script, and Desktop) still 
 - **OpenCode Go connects through OpenCode.** The connect dialogs and `opencode auth login` list one **OpenCode** option that includes Go models. **OpenCode Go** is only listed when a Go key is already saved, and saved keys keep working. ([#65466](https://github.com/anomalyco/opencode/pull/65466))
 - **New desktop shortcut.** `Cmd+Shift+S` (`Ctrl+Shift+S` on Windows and Linux) now archives the open session. The composer's `Cmd+U` and `Escape`/`Ctrl+G` now follow the **Attach file** and **Stop session** shortcuts. ([#65428](https://github.com/anomalyco/opencode/pull/65428), [#64394](https://github.com/anomalyco/opencode/pull/64394))
 - **Code Mode session tool paths moved.** `tools.opencode.session_rename` and `session_move` are now `tools.opencode.session.rename` and `.move`. Direct tool names and permission actions are unchanged. ([#65080](https://github.com/anomalyco/opencode/pull/65080))
-- **TUI plugins need OpenTUI 0.9.4.** `@opencode/plugin` requires `@opentui/core` and `@opentui/solid` 0.9.4 or later. Renderers passed to `registerCodeBlockRenderer` now receive an OpenTUI block (`block.text`) instead of a Markdown token; `codeBlockStyle` and `escaped` are gone. ([#63989](https://github.com/anomalyco/opencode/pull/63989))
+- **TUI plugins need OpenTUI 0.9.4.** `@dak/plugin` requires `@opentui/core` and `@opentui/solid` 0.9.4 or later. Renderers passed to `registerCodeBlockRenderer` now receive an OpenTUI block (`block.text`) instead of a Markdown token; `codeBlockStyle` and `escaped` are gone. ([#63989](https://github.com/anomalyco/opencode/pull/63989))
 - **SDK: plugins load in the background again.** Plugins are meant to load asynchronously, and the server never waits for them. In v2.2.7 the model, provider, `generate.*`, `voice.*` and `websearch.query` endpoints started waiting up to 5 seconds for plugins and returning 503 after that ([#63040](https://github.com/anomalyco/opencode/pull/63040)); this release removes that wait. Right after startup these endpoints answer with whatever has loaded, so a list can be empty or partial. Long-lived clients should refresh on the matching `*.updated` event, such as `model.updated`. One-shot scripts should wait on their side, for example by polling `plugin.list` until it returns plugins, or the endpoint until the entry they need appears. ([#63814](https://github.com/anomalyco/opencode/pull/63814))
 - **Desktop voice needs a matching server.** The app reads each voice model's engine, which older servers don't report, so voice shows as unavailable against a server from before this release. ([#65506](https://github.com/anomalyco/opencode/pull/65506))
 - **Storage write path.** Assistant parts are now saved as their own rows. `experimental.part_rows: false` restores the old path for this release. ([#65039](https://github.com/anomalyco/opencode/pull/65039))
@@ -945,7 +945,7 @@ Standard CLI builds (npm, Homebrew, AUR, the install script, and Desktop) still 
 
 #### Improvements
 
-- Added `experimental.job.cancel` to cancel a running background job, and an `experimental.job.updated` event when a job starts, moves to the background or ends. `@opencode/client/solid`'s `createData` has a `job` slice. ([#64790](https://github.com/anomalyco/opencode/pull/64790), [#65266](https://github.com/anomalyco/opencode/pull/65266), [#64956](https://github.com/anomalyco/opencode/pull/64956))
+- Added `experimental.job.cancel` to cancel a running background job, and an `experimental.job.updated` event when a job starts, moves to the background or ends. `@dak/client/solid`'s `createData` has a `job` slice. ([#64790](https://github.com/anomalyco/opencode/pull/64790), [#65266](https://github.com/anomalyco/opencode/pull/65266), [#64956](https://github.com/anomalyco/opencode/pull/64956))
 - The video endpoints (`experimental.generate.video.create` and `.get`) no longer need a flag. Video jobs survive a server restart, can return more than one video, and stay readable for 24 hours after they finish. ([#65664](https://github.com/anomalyco/opencode/pull/65664), [#64546](https://github.com/anomalyco/opencode/pull/64546))
 - The automation endpoints work without a flag, and an automation can run a shell command as its action. ([#65296](https://github.com/anomalyco/opencode/pull/65296), [#65186](https://github.com/anomalyco/opencode/pull/65186))
 
@@ -1211,7 +1211,7 @@ Standard CLI builds (npm, Homebrew, AUR, the install script, and Desktop) still 
 - Promise-based tools can cooperatively stop through `ToolContext.signal`.
 - Added the experimental `session.fork` hook.
 - Promise plugin cleanup failures no longer prevent subsequent plugin replacements.
-- `@opencode/plugin/effect` now exports `Tool`, so an `execute.before` hook can reject a call with `Tool.Error` without importing `@opencode/schema/tool`. ([#63698](https://github.com/anomalyco/opencode/pull/63698))
+- `@dak/plugin/effect` now exports `Tool`, so an `execute.before` hook can reject a call with `Tool.Error` without importing `@dak/schema/tool`. ([#63698](https://github.com/anomalyco/opencode/pull/63698))
 
 ## v2.2.7 — 2026-11-10
 
@@ -1223,9 +1223,9 @@ Standard CLI builds (npm, Homebrew, AUR, the install script, and Desktop) still 
 
 ### Breaking changes
 
-#### `@opencode/ai`: `ImageResponse.image` is removed
+#### `@dak/ai`: `ImageResponse.image` is removed
 
-This affects code that imports `@opencode/ai` directly. Read `response.images[0]` instead of `response.image`. ([#63011](https://github.com/anomalyco/opencode/pull/63011))
+This affects code that imports `@dak/ai` directly. Read `response.images[0]` instead of `response.image`. ([#63011](https://github.com/anomalyco/opencode/pull/63011))
 
 #### SDK: fewer endpoints wait for plugins to load
 
@@ -1535,7 +1535,7 @@ On a Location that is still loading plugins, `agent.list` returns the agents loa
 
 #### TUI plugins require OpenTUI 0.8
 
-`@opencode/plugin` now requires `@opentui/core` and `@opentui/solid` 0.8.0 or later. In OpenTUI 0.8, a ScrollBox's `wrapper`, `viewport`, `content`, and scrollbars are facade objects instead of renderables, and a custom `RenderContext` must implement `clock` and `onAnimationTick`. See the [OpenTUI 0.8.0 release notes](https://opentui.com/docs/releases/0.8.0). ([#60385](https://github.com/anomalyco/opencode/pull/60385))
+`@dak/plugin` now requires `@opentui/core` and `@opentui/solid` 0.8.0 or later. In OpenTUI 0.8, a ScrollBox's `wrapper`, `viewport`, `content`, and scrollbars are facade objects instead of renderables, and a custom `RenderContext` must implement `clock` and `onAnimationTick`. See the [OpenTUI 0.8.0 release notes](https://opentui.com/docs/releases/0.8.0). ([#60385](https://github.com/anomalyco/opencode/pull/60385))
 
 #### Managed policy: `integration.use` covers integrations only
 
@@ -1712,9 +1712,9 @@ On a Location that is still loading plugins, `agent.list` returns the agents loa
 
 ### Breaking changes
 
-#### `@opencode/ai` provider removals and renames
+#### `@dak/ai` provider removals and renames
 
-These changes affect code that imports `@opencode/ai` directly. They don't change the CLI, Desktop, or the HTTP API.
+These changes affect code that imports `@dak/ai` directly. They don't change the CLI, Desktop, or the HTTP API.
 
 - The fal, Black Forest Labs, Replicate, and Stability providers are removed, along with their `./providers/fal`, `./providers/black-forest-labs`, `./providers/replicate`, and `./providers/stability` entry points. ([#59977](https://github.com/anomalyco/opencode/pull/59977))
 - Five legacy entry points are removed. Import the nested paths instead, which 2.2.0 already exports: `./providers/amazon-bedrock-mantle` → `./providers/amazon-bedrock/mantle`, and `./providers/google-vertex-chat`, `-interactions`, `-mistral`, and `-responses` → `./providers/google-vertex/chat`, `/interactions`, `/mistral`, and `/responses`. ([#59506](https://github.com/anomalyco/opencode/pull/59506))
@@ -1807,15 +1807,15 @@ These changes affect code that imports `@opencode/ai` directly. They don't chang
 
 ### Breaking changes
 
-#### `@opencode/ai` root is now the Promise API
+#### `@dak/ai` root is now the Promise API
 
-`@opencode/ai` now works like `@opencode/sdk` and `@opencode/client`: the package root exports the Promise API, and the Effect API moved to `@opencode/ai/effect`. `@opencode/ai/promise` is removed, and the wildcard subpath export is replaced with an explicit list of provider and protocol entry points. ([#58847](https://github.com/anomalyco/opencode/pull/58847), [#59183](https://github.com/anomalyco/opencode/pull/59183))
+`@dak/ai` now works like `@dak/sdk` and `@dak/client`: the package root exports the Promise API, and the Effect API moved to `@dak/ai/effect`. `@dak/ai/promise` is removed, and the wildcard subpath export is replaced with an explicit list of provider and protocol entry points. ([#58847](https://github.com/anomalyco/opencode/pull/58847), [#59183](https://github.com/anomalyco/opencode/pull/59183))
 
 ```diff
--import { AI } from "@opencode/ai/promise"
--import { LLM } from "@opencode/ai"
-+import { AI } from "@opencode/ai"
-+import { LLM } from "@opencode/ai/effect"
+-import { AI } from "@dak/ai/promise"
+-import { LLM } from "@dak/ai"
++import { AI } from "@dak/ai"
++import { LLM } from "@dak/ai/effect"
 ```
 
 #### The OpenCode GitHub Action is removed
@@ -1824,7 +1824,7 @@ The OpenCode GitHub Action is no longer published. Remove it from your workflows
 
 #### TUI plugins require OpenTUI 0.7
 
-`@opencode/plugin` now requires `@opentui/core` and `@opentui/solid` 0.7.0, up from 0.6.8 or later. Plugins that depend on OpenTUI 0.6 fail to install until they upgrade. In OpenTUI 0.7, custom renderables read their hooks from their class at construction: assign `renderBefore`, `renderAfter`, and `onLifecyclePass` in the constructor instead of as class fields, call `refreshHooks()` after adding a hook by reflection, and replace `defineNativeIntegration()` with a `static nativeIntegration` declaration. See the [OpenTUI 0.7.0 release notes](https://opentui.com/docs/releases/0.7.0). ([#59295](https://github.com/anomalyco/opencode/pull/59295))
+`@dak/plugin` now requires `@opentui/core` and `@opentui/solid` 0.7.0, up from 0.6.8 or later. Plugins that depend on OpenTUI 0.6 fail to install until they upgrade. In OpenTUI 0.7, custom renderables read their hooks from their class at construction: assign `renderBefore`, `renderAfter`, and `onLifecyclePass` in the constructor instead of as class fields, call `refreshHooks()` after adding a hook by reflection, and replace `defineNativeIntegration()` with a `static nativeIntegration` declaration. See the [OpenTUI 0.7.0 release notes](https://opentui.com/docs/releases/0.7.0). ([#59295](https://github.com/anomalyco/opencode/pull/59295))
 
 ### Core
 
@@ -2692,7 +2692,7 @@ The transitional `session.compacted` event is removed from the public event surf
 #### Improvements
 
 - Added startup plugin seeding to Effect embedded hosts and workerd through `OpenCode.create({ plugins })` and `OpenCodeWorkerd.create({ plugins })`.
-- Re-exported `WorkspaceDriver`, `EnvironmentDriver`, and `EnvironmentFiles` from `@opencode/sdk/effect`.
+- Re-exported `WorkspaceDriver`, `EnvironmentDriver`, and `EnvironmentFiles` from `@dak/sdk/effect`.
 
 #### Bug fixes
 

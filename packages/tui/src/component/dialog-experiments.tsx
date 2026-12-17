@@ -1,5 +1,5 @@
 import { createMemo, createSignal } from "solid-js"
-import type { ConfigFlag } from "@opencode/schema/config/flag"
+import type { ConfigFlag } from "@dak/schema/config/flag"
 import { useConfig, useNewDesigns } from "../config"
 import { flagEnabled, flagState } from "../config/flag"
 import { useTuiApp } from "../context/runtime"

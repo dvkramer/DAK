@@ -1,4 +1,4 @@
-import { Plugin } from "@opencode/plugin/tui"
+import { Plugin } from "@dak/plugin/tui"
 import { inlineLatexText } from "./inline"
 import { createLatexCodeBlockRenderer } from "./markdown"
 

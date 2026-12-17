@@ -1,4 +1,4 @@
-//! Contract contribution types, spec decoder, withdrawal helpers, and `@opencode/plugin` VM
+//! Contract contribution types, spec decoder, withdrawal helpers, and `@dak/plugin` VM
 //! module bootstrap shared across Rune plugin hosts.
 
 #![forbid(unsafe_code)]
@@ -208,7 +208,7 @@ return (function(hot, contract) {
 });
 "#;
 
-/// Registers `@opencode/plugin` and `@opencode/ui` in `host`'s VM,
+/// Registers `@dak/plugin` and `@dak/ui` in `host`'s VM,
 /// returning the pinned hot-state object shared with `ctx.BindHotState`.
 pub fn register_modules(host: &mut Host<'_>) -> JsResult<JsObj> {
     let (hot_obj, plugin_val) = {
@@ -220,18 +220,18 @@ pub fn register_modules(host: &mut Host<'_>) -> JsResult<JsObj> {
         #[cfg(not(target_arch = "wasm32"))]
         let plugin_val = crate::chunk::eval_call(
             ctx,
-            "=@opencode/plugin",
+            "=@dak/plugin",
             PLUGIN_MODULE,
             &[hot_val, contract_val],
         )?;
         #[cfg(target_arch = "wasm32")]
         let plugin_val =
-            crate::chunk::eval_call_precompiled(ctx, "=@opencode/plugin", &[hot_val, contract_val])?;
+            crate::chunk::eval_call_precompiled(ctx, "=@dak/plugin", &[hot_val, contract_val])?;
         (hot_obj, plugin_val)
     };
-    host.register_module("@opencode/plugin", plugin_val);
+    host.register_module("@dak/plugin", plugin_val);
     if let Some(ui) = host.get_module("@rune/ui") {
-        host.register_module("@opencode/ui", ui);
+        host.register_module("@dak/ui", ui);
     }
     Ok(hot_obj)
 }

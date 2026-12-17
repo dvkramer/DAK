@@ -3,9 +3,9 @@
 // Checked on 5 Nov 2026 against the release workflow on origin/dev (.github/release/publish-npm.sh,
 // publish-homebrew.sh, publish-aur.sh, the repo's install script) and the live registries, where each
 // one installed OpenCode 2.2.5:
-// - npm: @opencode/cli, dist-tag latest = 2.2.5. Its postinstall links the platform binary, so Bun
-//   needs --trust and pnpm needs --allow-build. mise resolves `opencode` to npm:@opencode/cli.
-// - https://opencode.ai/v2/install reads opencode.ai/update/api/latest/cli/npm (@opencode/cli 2.2.5).
+// - npm: @dak/cli, dist-tag latest = 2.2.5. Its postinstall links the platform binary, so Bun
+//   needs --trust and pnpm needs --allow-build. mise resolves `opencode` to npm:@dak/cli.
+// - https://opencode.ai/v2/install reads opencode.ai/update/api/latest/cli/npm (@dak/cli 2.2.5).
 // - Homebrew: anomalyco/tap/opencode-v2 = 2.2.5. AUR: opencode-beta = 2.2.5-1.
 // OpenCode 1 still lives under the old names: the opencode-ai npm package (1.19.5),
 // https://opencode.ai/install, anomalyco/tap/opencode (1.19.5) and the opencode-bin AUR package
@@ -14,8 +14,8 @@
 /** The home install row, the Terminal and Mini pages, llms.txt, the console API and the view-source comment. */
 export const installs = [
   { id: "curl", name: "Script", command: "curl -fsSL https://opencode.ai/v2/install | bash" },
-  { id: "npm", name: "npm", command: "npm install -g @opencode/cli" },
-  { id: "bun", name: "Bun", command: "bun install -g --trust @opencode/cli" },
+  { id: "npm", name: "npm", command: "npm install -g @dak/cli" },
+  { id: "bun", name: "Bun", command: "bun install -g --trust @dak/cli" },
   { id: "brew", name: "Homebrew", command: "brew install anomalyco/tap/opencode-v2" },
   { id: "paru", name: "AUR", command: "paru -S opencode-beta" },
 ] as const
@@ -26,23 +26,23 @@ export const docsInstalls = [
   { label: "homebrew", code: installs[3].command },
   { label: "npm", code: installs[1].command },
   { label: "bun", code: installs[2].command },
-  { label: "pnpm", code: "pnpm add -g --allow-build=@opencode/cli @opencode/cli" },
-  { label: "yarn", code: "yarn global add @opencode/cli" },
-  { label: "vite+", code: "vp install -g @opencode/cli" },
+  { label: "pnpm", code: "pnpm add -g --allow-build=@dak/cli @dak/cli" },
+  { label: "yarn", code: "yarn global add @dak/cli" },
+  { label: "vite+", code: "vp install -g @dak/cli" },
   { label: "aur", code: installs[4].command },
   { label: "mise", code: "mise use -g opencode" },
 ]
 
-/** The v2 SDK (@opencode/sdk, dist-tag latest = 2.2.5). */
+/** The v2 SDK (@dak/sdk, dist-tag latest = 2.2.5). */
 export const sdkInstalls = [
-  { id: "npm", command: "npm i @opencode/sdk" },
-  { id: "bun", command: "bun add @opencode/sdk" },
+  { id: "npm", command: "npm i @dak/sdk" },
+  { id: "bun", command: "bun add @dak/sdk" },
 ] as const
 
-/** @opencode/ai and opencode-ai (Rust) install commands. */
+/** @dak/ai and opencode-ai (Rust) install commands. */
 export const aiInstalls = [
-  { id: "bun", command: "bun add @opencode/ai" },
-  { id: "npm", command: "npm i @opencode/ai" },
+  { id: "bun", command: "bun add @dak/ai" },
+  { id: "npm", command: "npm i @dak/ai" },
   { id: "cargo", command: "cargo add opencode-ai" },
 ] as const
 

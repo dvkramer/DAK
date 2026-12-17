@@ -235,7 +235,7 @@ fn listen(ctx: &mut HostCtx<'_>, b: &Bindings, vm: u64) -> JsResult<Val> {
     let new_signal = b.script_signal.val(ctx);
     crate::chunk::eval_call(
         ctx,
-        "=@opencode/askpass",
+        "=@dak/askpass",
         LISTENER,
         &[raw, raw_cleared, respond, close_fn, env, new_signal],
     )

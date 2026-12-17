@@ -16,7 +16,7 @@ import {
   type CliRenderer,
   type ScrollbackWriter,
 } from "@opentui/core"
-import { isFallbackTitle } from "@opencode/util/session-title-fallback"
+import { isFallbackTitle } from "@dak/util/session-title-fallback"
 import { createSignal } from "solid-js"
 import { setTerminalTitle } from "../util/renderer"
 import { monoSnapshot } from "./mono"

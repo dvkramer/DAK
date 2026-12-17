@@ -1,13 +1,13 @@
 // #region hero
 import { execSync } from "node:child_process"
 import { z } from "zod"
-import { ai, Message, tool } from "@opencode/ai"
-import { anthropic } from "@opencode/ai/providers"
+import { ai, Message, tool } from "@dak/ai"
+import { anthropic } from "@dak/ai/providers"
 // #endregion hero
 import { mkdirSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
 import * as path from "node:path"
-import { AI } from "@opencode/ai"
+import { AI } from "@dak/ai"
 
 const FIXTURE_FILES = [
   "index.ts",

@@ -1,6 +1,6 @@
-import type { IntegrationOAuthMethodRegistration } from "@opencode/plugin/effect/integration"
-import { define } from "@opencode/plugin/effect/plugin"
-import { Form } from "@opencode/schema/form"
+import type { IntegrationOAuthMethodRegistration } from "@dak/plugin/effect/integration"
+import { define } from "@dak/plugin/effect/plugin"
+import { Form } from "@dak/schema/form"
 import { Cause, Clock, Deferred, Effect, Exit, Option, Result, Schema, Stream } from "effect"
 import { FetchHttpClient, HttpClient, HttpClientError, HttpClientRequest, HttpClientResponse } from "effect/http"
 import type { ServerResponse } from "node:http"
@@ -27,7 +27,7 @@ import { ProviderRefresh } from "./refresh.js"
 const providerID = Provider.ID.make("litellm")
 const integrationID = Integration.ID.make("litellm")
 const methodID = Integration.MethodID.make("browser")
-const modelPackage = "@opencode/ai/providers/openai-compatible"
+const modelPackage = "@dak/ai/providers/openai-compatible"
 // LiteLLM's dashboard documents LITELLM_API_KEY; its own CLI and SDK read the LITELLM_PROXY_* names.
 const keyEnv = ["LITELLM_API_KEY", "LITELLM_PROXY_API_KEY"]
 const baseURLEnv = ["LITELLM_BASE_URL", "LITELLM_PROXY_URL"]

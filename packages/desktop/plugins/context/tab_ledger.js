@@ -2,7 +2,7 @@
 // Dimming is applied directly to leaf icons, text, and pre-blended mini-bar tracks so rows and
 // cards never allocate offscreen composite or rounded-clip render passes.
 
-const ui = require("@opencode/ui");
+const ui = require("@dak/ui");
 const palette = require("./palette");
 const analyze = require("./analyze");
 const {

@@ -96,10 +96,10 @@ export const content = {
       intro:
         "تحكّم في OpenCode من سكربتاتك ومهام CI وأدواتك. مع SDK، يعمل OpenCode داخل عمليتك بإعداداتك ونماذجك. ويتيح لك العميل ذو الأنواع المحدّدة إنشاء الجلسات وإرسال المطالبات وبثّ كل حدث.",
       features: {
-        "typescript-client": { title: "عميل TypeScript", body: "طلبات وأحداث ذات أنواع محدّدة بالقيم نفسها في @opencode/client." },
+        "typescript-client": { title: "عميل TypeScript", body: "طلبات وأحداث ذات أنواع محدّدة بالقيم نفسها في @dak/client." },
         "sessions-from-code": { title: "جلسات من الكود", body: "أنشئ الجلسات وأرسل المطالبات من أي سكربت." },
         "any-model": { title: "أي نموذج", body: "يستخدم النماذج المضبوطة في إعداد OpenCode لديك." },
-        "npm-or-bun": { title: "npm أو bun", body: "ثبّته بالأمر \u2066npm i @opencode/sdk\u2069 أو \u2066bun add @opencode/sdk\u2069." },
+        "npm-or-bun": { title: "npm أو bun", body: "ثبّته بالأمر \u2066npm i @dak/sdk\u2069 أو \u2066bun add @dak/sdk\u2069." },
         "in-process-host": { title: "مضيف داخل العملية", body: "يشغّل OpenCode في الذاكرة، دون المرور بالشبكة." },
         "your-plugins": { title: "ملحقاتك", body: "مرّر ملحقاتك عند إنشاء المضيف داخل العملية." },
         "promise-or-effect": { title: "Promise أو Effect", body: "تقدّم Promise API وEffect API القيم نفسها." },

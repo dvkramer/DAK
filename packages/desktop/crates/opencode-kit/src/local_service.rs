@@ -1,5 +1,5 @@
 //! Discovers the local OpenCode background service when `OPENCODE_SERVER_PASSWORD` is unset, where
-//! OpenCode's own clients look (`@opencode/client` `service-probe.ts`, Desktop's
+//! OpenCode's own clients look (`@dak/client` `service-probe.ts`, Desktop's
 //! `background-service.ts`): the service's registration `<state>/opencode/service.json` (`url`,
 //! `password`), with `<state>` = `XDG_STATE_HOME`, else `<home>/.local/state` on every platform
 //! and `<home>` = `USERPROFILE` on Windows; `service-local.json` there for Desktop's local channel

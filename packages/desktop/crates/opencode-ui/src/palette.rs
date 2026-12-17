@@ -1,5 +1,5 @@
 //! OpenCode's v2 tokens, resolved once per appearance from `assets/theme.json`
-//! (generated from `@opencode/ui` by `tools/theme.py`).
+//! (generated from `@dak/ui` by `tools/theme.py`).
 
 use std::cell::{OnceCell, RefCell};
 use std::collections::HashMap;

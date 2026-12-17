@@ -7,7 +7,7 @@ I plugin modificano il comportamento di OpenCode e aggiungono nuove funzionalit�
 o qualsiasi combinazione.
 
 ```ts title=".opencode/plugins/example/index.ts"
-import { Plugin } from "@opencode/plugin"
+import { Plugin } from "@dak/plugin"
 
 export default Plugin.define({
   id: "example",
@@ -21,7 +21,7 @@ Per migrare un plugin OpenCode 1 esistente, segui la [guida alla migrazione dei 
 
 ## Parti
 
-Il pacchetto esporta ogni parte separatamente. Una sola dipendenza, `@opencode/plugin`, fornisce l'SDK per tutte le parti.
+Il pacchetto esporta ogni parte separatamente. Una sola dipendenza, `@dak/plugin`, fornisce l'SDK per tutte le parti.
 
 ```json title="package.json"
 {
@@ -36,15 +36,15 @@ Il pacchetto esporta ogni parte separatamente. Una sola dipendenza, `@opencode/p
   },
   "files": ["src", "gui"],
   "dependencies": {
-    "@opencode/plugin": "latest"
+    "@dak/plugin": "latest"
   }
 }
 ```
 
-- **Server** (`.` o `./server`) viene eseguito nel server OpenCode con `@opencode/plugin`. Aggiunge strumenti, hook,
+- **Server** (`.` o `./server`) viene eseguito nel server OpenCode con `@dak/plugin`. Aggiunge strumenti, hook,
   integrazioni, comandi e agenti. Vedi [Server](/build/plugins/server) o [Plugin Effect](/build/plugins/effect)
   per l'API Effect.
-- **TUI** (`./tui`) viene eseguita nell'interfaccia del terminale con `@opencode/plugin/tui`. Vedi [TUI](/build/plugins/cli).
+- **TUI** (`./tui`) viene eseguita nell'interfaccia del terminale con `@dak/plugin/tui`. Vedi [TUI](/build/plugins/cli).
 - **GUI** (`./gui-experimental`) è un manifest `plugin.toml` con sorgente CommonJS che OpenCode Desktop carica. Vedi [GUI](/build/plugins/gui).
 - **RPC** (`./rpc`) è un contratto tipizzato che la parte server implementa e che le altre parti e i client chiamano. Vedi
   [RPC](/build/plugins/rpc).

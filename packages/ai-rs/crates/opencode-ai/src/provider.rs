@@ -1,6 +1,6 @@
 //! `Provider` and `Model` construction.
 //!
-//! Enforces the core invariant from `@opencode/ai`: models come **only** from providers
+//! Enforces the core invariant from `@dak/ai`: models come **only** from providers
 //! (`provider.model(id)` / `provider.model_with(id, definition)`). There is no public `Model::new`.
 
 use std::collections::BTreeMap;

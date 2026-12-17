@@ -101,7 +101,7 @@ runtime-pakken, endpointet og den første model samlet.
     "acme": {
       "name": "Acme",
       "env": ["ACME_API_KEY"],
-      "package": "@opencode/ai/providers/openai-compatible",
+      "package": "@dak/ai/providers/openai-compatible",
       "settings": {
         "baseURL": "https://llm.acme.example/v1",
       },
@@ -248,7 +248,7 @@ implementerer OpenAIs anmodningsformat.
   "$schema": "https://opencode.ai/config.json",
   "providers": {
     "acme": {
-      "package": "@opencode/ai/providers/openai-compatible",
+      "package": "@dak/ai/providers/openai-compatible",
       "settings": {
         "baseURL": "https://llm.acme.example/v1",
       },
@@ -262,29 +262,29 @@ implementerer OpenAIs anmodningsformat.
 
 Blandt de udbyderspecifikke pakker finder du:
 
-- `@opencode/ai/providers/openai`
-- `@opencode/ai/providers/openai/chat`
-- `@opencode/ai/providers/openai/responses`
-- `@opencode/ai/providers/openai-compatible`
-- `@opencode/ai/providers/openai-compatible/responses`
-- `@opencode/ai/providers/anthropic`
-- `@opencode/ai/providers/anthropic-compatible`
-- `@opencode/ai/providers/google`
-- `@opencode/ai/providers/google-vertex`
-- `@opencode/ai/providers/google-vertex/gemini`
-- `@opencode/ai/providers/google-vertex/chat`
-- `@opencode/ai/providers/google-vertex/responses`
-- `@opencode/ai/providers/google-vertex/messages`
-- `@opencode/ai/providers/azure`
-- `@opencode/ai/providers/azure/chat`
-- `@opencode/ai/providers/azure/responses`
-- `@opencode/ai/providers/amazon-bedrock`
-- `@opencode/ai/providers/amazon-bedrock/mantle`
-- `@opencode/ai/providers/amazon-bedrock/mantle/chat`
-- `@opencode/ai/providers/amazon-bedrock/mantle/messages`
-- `@opencode/ai/providers/amazon-bedrock/mantle/responses`
-- `@opencode/ai/providers/openrouter`
-- `@opencode/ai/providers/xai`
+- `@dak/ai/providers/openai`
+- `@dak/ai/providers/openai/chat`
+- `@dak/ai/providers/openai/responses`
+- `@dak/ai/providers/openai-compatible`
+- `@dak/ai/providers/openai-compatible/responses`
+- `@dak/ai/providers/anthropic`
+- `@dak/ai/providers/anthropic-compatible`
+- `@dak/ai/providers/google`
+- `@dak/ai/providers/google-vertex`
+- `@dak/ai/providers/google-vertex/gemini`
+- `@dak/ai/providers/google-vertex/chat`
+- `@dak/ai/providers/google-vertex/responses`
+- `@dak/ai/providers/google-vertex/messages`
+- `@dak/ai/providers/azure`
+- `@dak/ai/providers/azure/chat`
+- `@dak/ai/providers/azure/responses`
+- `@dak/ai/providers/amazon-bedrock`
+- `@dak/ai/providers/amazon-bedrock/mantle`
+- `@dak/ai/providers/amazon-bedrock/mantle/chat`
+- `@dak/ai/providers/amazon-bedrock/mantle/messages`
+- `@dak/ai/providers/amazon-bedrock/mantle/responses`
+- `@dak/ai/providers/openrouter`
+- `@dak/ai/providers/xai`
 
 Du kan også bruge en npm-pakke som `@acme/opencode-provider` eller en absolut `file://`-URL til en lokal pakke.
 
@@ -329,7 +329,7 @@ det ID, der sendes til udbyderen.
 | `family` | Modelfamilie, der bruges til at gruppere relaterede modeller. |
 | `type` | Hvad modellen producerer: `chat`, `decision`, `image`, `video`, `realtime`, `embedding` eller `transcription`. Standardtypen er `chat`, og kun chatmodeller tilbydes til sessioner. Realtidsmodeller, der svarer med tale, kan bruges til stemmesessioner, medmindre `disabled: true` er angivet. |
 | `releaseDate` | Udgivelsesdato som `YYYY-MM-DD` eller `YYYY-MM`. |
-| `package` | En anden runtime til denne model. For en transskriptionsmodel angives transskriptionsprotokollen, f.eks. `@opencode/ai/protocols/openai-transcription`. Feltet bruges ikke for realtidsmodeller, da stemmesessioner startes via modellens API. |
+| `package` | En anden runtime til denne model. For en transskriptionsmodel angives transskriptionsprotokollen, f.eks. `@dak/ai/protocols/openai-transcription`. Feltet bruges ikke for realtidsmodeller, da stemmesessioner startes via modellens API. |
 | `realtime` | Stemmeprotokol (`openai-realtime`, `openai-live`, `xai-realtime` eller `gemini-live`), valgfrie understøttede `transports` (`webrtc`, `websocket`) og valgfri `auth`-tilstand for WebSocket (`ephemeral`, `none` eller `direct`) for lokale realtidsmodeller eller realtidsmodeller bag en brugerdefineret gateway. |
 | `settings` | OpenCode-indstillinger på modelniveau og pakkespecifikke JSON-indstillinger. |
 | `headers` | Ekstra anmodningsheadere med strengværdier. |
@@ -947,7 +947,7 @@ Konfigurationsnøglen bliver udbyderpræfikset, og hver `models`-nøgle bliver e
   "providers": {
     "company": {
       "env": ["COMPANY_GATEWAY_KEY"],
-      "package": "@opencode/ai/providers/openai-compatible",
+      "package": "@dak/ai/providers/openai-compatible",
       "settings": {
         "baseURL": "https://gateway.example.com/v1",
       },

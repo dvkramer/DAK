@@ -4,7 +4,7 @@
 // tool, and the `review.changes` and `review.details` contracts the Files tree and the session
 // details read. The changes themselves come from the host's diff engine (`Diff`).
 
-const plugin = require("@opencode/plugin");
+const plugin = require("@dak/plugin");
 
 let _kinds = null;
 function getKinds() {
@@ -203,7 +203,7 @@ module.exports = plugin.defineWindow((ctx) => {
         },
     });
 
-    // `Changes` (`@opencode/plugin/gui/review`): the routed session's changes as the panel shows
+    // `Changes` (`@dak/plugin/gui/review`): the routed session's changes as the panel shows
     // them, for the Files tree's change letters and the session details.
     Contracts.Provide("review.changes", {
         diffs(sid) {

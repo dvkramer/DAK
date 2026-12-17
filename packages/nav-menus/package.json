@@ -1,6 +1,6 @@
 {
   "$schema": "https://json.schemastore.org/package.json",
-  "name": "@opencode/nav-menus",
+  "name": "@dak/nav-menus",
   "version": "2.6.1",
   "private": true,
   "type": "module",

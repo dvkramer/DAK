@@ -1,10 +1,10 @@
 import { expect, test } from "bun:test"
 import { Effect, Schema, SchemaGetter } from "effect"
 import { z } from "zod"
-import { Agent } from "@opencode/schema/agent"
-import { Session } from "@opencode/schema/session"
-import { SessionMessage } from "@opencode/schema/session-message"
-import type { Info } from "@opencode/schema/tool"
+import { Agent } from "@dak/schema/agent"
+import { Session } from "@dak/schema/session"
+import { SessionMessage } from "@dak/schema/session-message"
+import type { Info } from "@dak/schema/tool"
 import { Tool } from "../src/tool"
 import { decode, definition, execute } from "../src/tool/runtime"
 import { noToolCalls } from "./lib/tool"
@@ -110,7 +110,7 @@ test("empty input normalization preserves explicit Effect overrides and raw JSON
   }
 })
 
-// Core projects empty Effect inputs the same way @opencode/ai does, and executes the decoded input.
+// Core projects empty Effect inputs the same way @dak/ai does, and executes the decoded input.
 test("Effect inputs project an empty input as an empty object", async () => {
   // Callers send `{}`; the handler receives a token.
   const defaulted = Schema.Struct({}).pipe(

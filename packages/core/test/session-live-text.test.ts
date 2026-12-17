@@ -1,9 +1,9 @@
 import { describe, expect, test } from "bun:test"
-import { Agent } from "@opencode/core/agent"
-import { Model } from "@opencode/core/model"
-import { Provider } from "@opencode/core/provider"
-import { SessionMessage } from "@opencode/core/session/message"
-import { LiveText } from "@opencode/core/session/runner/live-text"
+import { Agent } from "@dak/core/agent"
+import { Model } from "@dak/core/model"
+import { Provider } from "@dak/core/provider"
+import { SessionMessage } from "@dak/core/session/message"
+import { LiveText } from "@dak/core/session/runner/live-text"
 import { DateTime } from "effect"
 
 const id = SessionMessage.ID.create()

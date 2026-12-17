@@ -1,5 +1,5 @@
 // Generated from crates/opencode-plugin-spec/contract.json by `cargo run -p opencode-plugin-spec -- --write`. Do not edit.
-// The host provides `@opencode/ui`; this file gives TypeScript and VS Code its types.
+// The host provides `@dak/ui`; this file gives TypeScript and VS Code its types.
 // Contract types are ambient globals (see ../opencode.d.ts).
 
 declare namespace ui {

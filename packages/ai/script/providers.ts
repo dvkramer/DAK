@@ -116,7 +116,7 @@ export async function check() {
     ...stale.flat(),
     ...[...named]
       .filter((key) => !exported.includes(key))
-      .map((key) => `models.dev names @opencode/ai${key.slice(1)}, which isn't exported`),
+      .map((key) => `models.dev names @dak/ai${key.slice(1)}, which isn't exported`),
   ]
 }
 

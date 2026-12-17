@@ -106,7 +106,7 @@ pakiet środowiska uruchomieniowego, endpoint i pierwszy model.
     "acme": {
       "name": "Acme",
       "env": ["ACME_API_KEY"],
-      "package": "@opencode/ai/providers/openai-compatible",
+      "package": "@dak/ai/providers/openai-compatible",
       "settings": {
         "baseURL": "https://llm.acme.example/v1",
       },
@@ -254,7 +254,7 @@ implementujących format żądań OpenAI.
   "$schema": "https://opencode.ai/config.json",
   "providers": {
     "acme": {
-      "package": "@opencode/ai/providers/openai-compatible",
+      "package": "@dak/ai/providers/openai-compatible",
       "settings": {
         "baseURL": "https://llm.acme.example/v1",
       },
@@ -268,29 +268,29 @@ implementujących format żądań OpenAI.
 
 Natywne opcje pakietów to między innymi:
 
-- `@opencode/ai/providers/openai`
-- `@opencode/ai/providers/openai/chat`
-- `@opencode/ai/providers/openai/responses`
-- `@opencode/ai/providers/openai-compatible`
-- `@opencode/ai/providers/openai-compatible/responses`
-- `@opencode/ai/providers/anthropic`
-- `@opencode/ai/providers/anthropic-compatible`
-- `@opencode/ai/providers/google`
-- `@opencode/ai/providers/google-vertex`
-- `@opencode/ai/providers/google-vertex/gemini`
-- `@opencode/ai/providers/google-vertex/chat`
-- `@opencode/ai/providers/google-vertex/responses`
-- `@opencode/ai/providers/google-vertex/messages`
-- `@opencode/ai/providers/azure`
-- `@opencode/ai/providers/azure/chat`
-- `@opencode/ai/providers/azure/responses`
-- `@opencode/ai/providers/amazon-bedrock`
-- `@opencode/ai/providers/amazon-bedrock/mantle`
-- `@opencode/ai/providers/amazon-bedrock/mantle/chat`
-- `@opencode/ai/providers/amazon-bedrock/mantle/messages`
-- `@opencode/ai/providers/amazon-bedrock/mantle/responses`
-- `@opencode/ai/providers/openrouter`
-- `@opencode/ai/providers/xai`
+- `@dak/ai/providers/openai`
+- `@dak/ai/providers/openai/chat`
+- `@dak/ai/providers/openai/responses`
+- `@dak/ai/providers/openai-compatible`
+- `@dak/ai/providers/openai-compatible/responses`
+- `@dak/ai/providers/anthropic`
+- `@dak/ai/providers/anthropic-compatible`
+- `@dak/ai/providers/google`
+- `@dak/ai/providers/google-vertex`
+- `@dak/ai/providers/google-vertex/gemini`
+- `@dak/ai/providers/google-vertex/chat`
+- `@dak/ai/providers/google-vertex/responses`
+- `@dak/ai/providers/google-vertex/messages`
+- `@dak/ai/providers/azure`
+- `@dak/ai/providers/azure/chat`
+- `@dak/ai/providers/azure/responses`
+- `@dak/ai/providers/amazon-bedrock`
+- `@dak/ai/providers/amazon-bedrock/mantle`
+- `@dak/ai/providers/amazon-bedrock/mantle/chat`
+- `@dak/ai/providers/amazon-bedrock/mantle/messages`
+- `@dak/ai/providers/amazon-bedrock/mantle/responses`
+- `@dak/ai/providers/openrouter`
+- `@dak/ai/providers/xai`
 
 Możesz też użyć pakietu npm, takiego jak `@acme/opencode-provider`, lub bezwzględnego adresu `file://` dla pakietu
 lokalnego.
@@ -336,7 +336,7 @@ ID wysyłane do dostawcy.
 | `family` | Rodzina modelu używana do grupowania powiązanych modeli. |
 | `type` | Co generuje model: `chat`, `decision`, `image`, `video`, `realtime`, `embedding` lub `transcription`. Domyślna wartość to `chat`. W sesjach dostępne są tylko modele czatu. W sesjach głosowych dostępne są modele czasu rzeczywistego, które odpowiadają głosem, o ile nie ustawisz `disabled: true`. |
 | `releaseDate` | Data wydania w formacie `YYYY-MM-DD` lub `YYYY-MM`. |
-| `package` | Nadpisanie środowiska uruchomieniowego dla tego modelu. Model transkrypcji wskazuje swój protokół transkrypcji, taki jak `@opencode/ai/protocols/openai-transcription`; model czasu rzeczywistego nie przyjmuje żadnego, ponieważ sesje głosowe zaczynają się przez jego API. |
+| `package` | Nadpisanie środowiska uruchomieniowego dla tego modelu. Model transkrypcji wskazuje swój protokół transkrypcji, taki jak `@dak/ai/protocols/openai-transcription`; model czasu rzeczywistego nie przyjmuje żadnego, ponieważ sesje głosowe zaczynają się przez jego API. |
 | `realtime` | Protokół głosowy (`openai-realtime`, `openai-live`, `xai-realtime` lub `gemini-live`), opcjonalnie obsługiwane `transports` (`webrtc`, `websocket`) oraz opcjonalny tryb `auth` WebSocket (`ephemeral`, `none` lub `direct`) dla modeli czasu rzeczywistego dostępnych przez własną bramkę lub działających lokalnie. |
 | `settings` | Ustawienia OpenCode na poziomie modelu i opcje JSON właściwe dla pakietu. |
 | `headers` | Dodatkowe tekstowe nagłówki żądań. |
@@ -960,7 +960,7 @@ Klucz konfiguracji staje się prefiksem dostawcy, a każdy klucz `models` staje 
   "providers": {
     "company": {
       "env": ["COMPANY_GATEWAY_KEY"],
-      "package": "@opencode/ai/providers/openai-compatible",
+      "package": "@dak/ai/providers/openai-compatible",
       "settings": {
         "baseURL": "https://gateway.example.com/v1",
       },

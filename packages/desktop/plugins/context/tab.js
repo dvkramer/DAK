@@ -4,7 +4,7 @@
 //   3. Compact temporal strip (`Added` | `Total` | `Cache`) (`tab_charts.js`)
 //   4. Full granular Ledger (`Session` vs `Setup & rules`) (`tab_ledger.js`)
 
-const ui = require("@opencode/ui");
+const ui = require("@dak/ui");
 const palette = require("./palette");
 const sprites = require("./sprites");
 const analyze = require("./analyze");

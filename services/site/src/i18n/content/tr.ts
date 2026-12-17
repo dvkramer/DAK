@@ -199,7 +199,7 @@ export const content = {
       features: {
         "typescript-client": {
           title: "TypeScript istemcisi",
-          body: "@opencode/client ile aynı değerlere sahip tipli istekler ve olaylar.",
+          body: "@dak/client ile aynı değerlere sahip tipli istekler ve olaylar.",
         },
         "sessions-from-code": {
           title: "Koddan oturum başlatma",
@@ -211,7 +211,7 @@ export const content = {
         },
         "npm-or-bun": {
           title: "npm ya da Bun",
-          body: "npm i @opencode/sdk ya da bun add @opencode/sdk ile kurun.",
+          body: "npm i @dak/sdk ya da bun add @dak/sdk ile kurun.",
         },
         "in-process-host": {
           title: "Süreç içi host",

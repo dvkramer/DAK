@@ -1,5 +1,5 @@
-import { AI, Message, WebSocket, type AssistantMessage, type UserMessage } from "@opencode/ai"
-import { openai } from "@opencode/ai/providers"
+import { AI, Message, WebSocket, type AssistantMessage, type UserMessage } from "@dak/ai"
+import { openai } from "@dak/ai/providers"
 
 export async function main(fetch?: typeof globalThis.fetch, connector?: WebSocket.Connector) {
   // #region pool

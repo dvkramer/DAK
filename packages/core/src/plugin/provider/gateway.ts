@@ -1,5 +1,5 @@
-import type { Context } from "@opencode/plugin/effect/plugin"
-import type { ProviderEditor } from "@opencode/plugin/effect/provider"
+import type { Context } from "@dak/plugin/effect/plugin"
+import type { ProviderEditor } from "@dak/plugin/effect/provider"
 import { Effect } from "effect"
 import { Identity } from "../../identity.js"
 import { Provider } from "../../provider.js"

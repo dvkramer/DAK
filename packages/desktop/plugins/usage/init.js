@@ -3,7 +3,7 @@
 // dialog opens. Limits read before show while the new read runs; a read that fails, or takes
 // longer than 15 s, offers Try again; a server not signed in to Console says so.
 
-const plugin = require("@opencode/plugin");
+const plugin = require("@dak/plugin");
 const limits = require("./limits");
 const machine = require("./machine");
 let _view = null;

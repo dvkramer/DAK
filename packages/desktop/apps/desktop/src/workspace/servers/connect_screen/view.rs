@@ -31,7 +31,7 @@ fn scan_error_words(e: ScanError) -> &'static str {
     }
 }
 
-/// 160 pt OpenCode wordmark matching `@opencode/ui/wordmark` (`screen.css:19-23`).
+/// 160 pt OpenCode wordmark matching `@dak/ui/wordmark` (`screen.css:19-23`).
 fn brand_wordmark(p: &Pal) -> El {
     const RECTS: [(f32, f32, f32, f32, bool); 40] = [
         (0., 6., 24., 6., false), (0., 12., 6., 24., false), (18., 12., 6., 24., false), (6., 30., 12., 6., false), (6., 18., 12., 12., true),

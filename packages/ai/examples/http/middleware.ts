@@ -1,5 +1,5 @@
-import { AI } from "@opencode/ai"
-import { openai } from "@opencode/ai/providers"
+import { AI } from "@dak/ai"
+import { openai } from "@dak/ai/providers"
 
 export async function main(fetch?: typeof globalThis.fetch) {
   // #region client

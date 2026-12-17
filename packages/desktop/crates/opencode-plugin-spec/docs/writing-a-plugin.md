@@ -46,8 +46,8 @@ name = "show-spend"
 ## 2. Define a half
 
 ```js
-const plugin = require("@opencode/plugin");
-const ui = require("@opencode/ui");
+const plugin = require("@dak/plugin");
+const ui = require("@dak/ui");
 
 module.exports = plugin.defineWindow((ctx) => {
     const Layout = ctx.GetService("Layout");

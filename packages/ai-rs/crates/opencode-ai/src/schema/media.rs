@@ -529,7 +529,7 @@ impl MediaAsset {
 
     /// Parse a `data:<media_type>[;...];base64,<payload>` URL, returning `None` when the value is not a base64 data URL.
     ///
-    /// Mirrors `Media.parseDataUrl` in `@opencode/ai`.
+    /// Mirrors `Media.parseDataUrl` in `@dak/ai`.
     pub fn parse_data_url(value: &str) -> Option<Self> {
         let rest = strip_ascii_prefix(value, b"data:")?;
         let (meta, payload) = rest.split_once(',')?;
@@ -548,7 +548,7 @@ impl MediaAsset {
 
     /// Parse a `data:<mime>;base64,<data>` URL, failing with [`AiErrorReason::InvalidRequest`](crate::AiErrorReason::InvalidRequest) if malformed.
     ///
-    /// Mirrors `Media.fromDataUrl` in `@opencode/ai`.
+    /// Mirrors `Media.fromDataUrl` in `@dak/ai`.
     pub fn from_data_url(data_url: &str) -> Result<Self> {
         Self::parse_data_url(data_url).ok_or_else(|| {
             AiError::invalid_request("Media data URLs must contain a MIME type and base64 data")

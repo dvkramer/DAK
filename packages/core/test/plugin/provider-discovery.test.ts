@@ -1,19 +1,19 @@
-import { AI } from "@opencode/ai/effect"
-import { Bus } from "@opencode/core/bus"
-import { Config } from "@opencode/core/config"
-import { ConfigIdentityPlugin } from "@opencode/core/config/plugin/identity"
-import { ConfigProviderPlugin } from "@opencode/core/config/plugin/provider"
-import { Credential } from "@opencode/core/credential"
-import { AIHttpClient } from "@opencode/core/effect/app-node-platform"
-import { Identity } from "@opencode/core/identity"
-import { Integration } from "@opencode/core/integration"
-import { Model } from "@opencode/core/model"
-import { Plugin } from "@opencode/core/plugin"
-import { PluginHost } from "@opencode/core/plugin/host"
-import { GatewayDiscoveryPlugin } from "@opencode/core/plugin/provider/discovery"
-import { Provider } from "@opencode/core/provider"
-import { Document, Event, Info } from "@opencode/schema/config"
-import { Money } from "@opencode/schema/money"
+import { AI } from "@dak/ai/effect"
+import { Bus } from "@dak/core/bus"
+import { Config } from "@dak/core/config"
+import { ConfigIdentityPlugin } from "@dak/core/config/plugin/identity"
+import { ConfigProviderPlugin } from "@dak/core/config/plugin/provider"
+import { Credential } from "@dak/core/credential"
+import { AIHttpClient } from "@dak/core/effect/app-node-platform"
+import { Identity } from "@dak/core/identity"
+import { Integration } from "@dak/core/integration"
+import { Model } from "@dak/core/model"
+import { Plugin } from "@dak/core/plugin"
+import { PluginHost } from "@dak/core/plugin/host"
+import { GatewayDiscoveryPlugin } from "@dak/core/plugin/provider/discovery"
+import { Provider } from "@dak/core/provider"
+import { Document, Event, Info } from "@dak/schema/config"
+import { Money } from "@dak/schema/money"
 import { describe, expect } from "bun:test"
 import { Effect, Schema } from "effect"
 import { HttpClient, HttpClientResponse } from "effect/http"
@@ -72,7 +72,7 @@ const catalog = Effect.fn(function* () {
   })
   yield* host.provider.transform((editor) => {
     editor.add({
-      info: { ...Provider.Info.empty(Provider.ID.make("openai")), package: "@opencode/ai/providers/openai" },
+      info: { ...Provider.Info.empty(Provider.ID.make("openai")), package: "@dak/ai/providers/openai" },
       models: [
         model("openai", "gpt-6-astra", {
           name: "GPT-6 Astra",
@@ -86,7 +86,7 @@ const catalog = Effect.fn(function* () {
       ],
     })
     editor.add({
-      info: { ...Provider.Info.empty(Provider.ID.make("deepseek")), package: "@opencode/ai/providers/deepseek" },
+      info: { ...Provider.Info.empty(Provider.ID.make("deepseek")), package: "@dak/ai/providers/deepseek" },
       models: [
         model("deepseek", "deepseek-v4-pro", {
           variants: ["none", "low", "high", "max"].map((id) => ({ id: Model.VariantID.make(id) })),
@@ -94,7 +94,7 @@ const catalog = Effect.fn(function* () {
       ],
     })
     editor.add({
-      info: { ...Provider.Info.empty(Provider.ID.make("anthropic")), package: "@opencode/ai/providers/anthropic" },
+      info: { ...Provider.Info.empty(Provider.ID.make("anthropic")), package: "@dak/ai/providers/anthropic" },
       models: [
         model("anthropic", "claude-sonnet-5-5", {
           name: "Claude Sonnet 5.5",
@@ -108,7 +108,7 @@ const catalog = Effect.fn(function* () {
 
 const acme = (origin: string, patch: Record<string, unknown> = {}) => ({
   name: "Acme AI",
-  package: "@opencode/ai/providers/openai-compatible",
+  package: "@dak/ai/providers/openai-compatible",
   settings: { baseURL: `${origin}/v1` },
   discovery: { format: "openai", path: "/v1/models" },
   ...patch,
@@ -418,7 +418,7 @@ describe("GatewayDiscoveryPlugin", () => {
       yield* configure({
         providers: {
           "acme-ai": acme(acmeGateway.origin, {
-            package: "@opencode/ai/providers/openrouter",
+            package: "@dak/ai/providers/openrouter",
             discovery: { format: "openrouter" },
             models: { pinned: { capabilities: { reasoning: { supported: true, effort: ["low"] } } } },
           }),

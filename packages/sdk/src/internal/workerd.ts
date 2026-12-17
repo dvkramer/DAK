@@ -1,11 +1,11 @@
 export * as WorkerdProfile from "./workerd"
 
-import type { Config } from "@opencode/schema/config"
-import { ServerWorkerd } from "@opencode/server/workerd"
+import type { Config } from "@dak/schema/config"
+import { ServerWorkerd } from "@dak/server/workerd"
 import type { EmbeddedHost } from "./host"
 
-export type { ImageLimits, ImageResizer, ImageResizerInput, ImageResizerOutput } from "@opencode/server/workerd"
-export type { Hibernation } from "@opencode/server/workerd-machine-link"
+export type { ImageLimits, ImageResizer, ImageResizerInput, ImageResizerOutput } from "@dak/server/workerd"
+export type { Hibernation } from "@dak/server/workerd-machine-link"
 
 export type Configuration = Omit<typeof Config.Info.Encoded, "plugins">
 

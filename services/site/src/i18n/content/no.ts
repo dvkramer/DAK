@@ -117,7 +117,7 @@ export const content = {
       features: {
         "typescript-client": {
           title: "TypeScript-klient",
-          body: "Typede forespørsler og hendelser, med de samme verdiene som @opencode/client.",
+          body: "Typede forespørsler og hendelser, med de samme verdiene som @dak/client.",
         },
         "sessions-from-code": {
           title: "Økter fra kode",
@@ -126,7 +126,7 @@ export const content = {
         "any-model": { title: "Alle modeller", body: "Bruker modellene du har satt opp i OpenCode." },
         "npm-or-bun": {
           title: "npm eller bun",
-          body: "Installer med npm i @opencode/sdk eller bun add @opencode/sdk.",
+          body: "Installer med npm i @dak/sdk eller bun add @dak/sdk.",
         },
         "in-process-host": { title: "Vert i egen prosess", body: "Kjører OpenCode i minnet, uten et ekstra nettverkshopp." },
         "your-plugins": { title: "Egne plugins", body: "Legg til egne plugins når du oppretter verten i prosessen din." },

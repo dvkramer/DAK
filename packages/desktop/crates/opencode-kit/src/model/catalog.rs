@@ -28,7 +28,7 @@ impl AudioRoute {
     /// `packages/core/src/provider-packages.generated.ts` and the aliases in
     /// `provider-packages.ts` / `aisdk-native.ts`. Unknown providers fall back to a file.
     fn from_package(package: &str) -> Self {
-        let provider = package.strip_prefix("@opencode/ai/providers/")
+        let provider = package.strip_prefix("@dak/ai/providers/")
             .or_else(|| package.strip_prefix("@opencode-ai/ai/providers/"));
         match provider {
             Some("google" | "google/interactions" | "google-vertex" | "google-vertex/gemini"

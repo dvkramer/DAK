@@ -34,7 +34,7 @@ fn lock_state(state: &Mutex<ReplayState>) -> MutexGuard<'_, ReplayState> {
     state.lock().unwrap_or_else(PoisonError::into_inner)
 }
 
-/// Replay-only HTTP [`Transport`] backed by a recorded `@opencode/http-recorder` cassette.
+/// Replay-only HTTP [`Transport`] backed by a recorded `@dak/http-recorder` cassette.
 #[derive(Clone)]
 pub struct CassetteTransport {
     name: String,

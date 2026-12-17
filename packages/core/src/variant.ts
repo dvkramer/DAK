@@ -1,6 +1,6 @@
 export * as Variant from "./variant.js"
 
-import { ConfigProvider } from "@opencode/schema/config/provider"
+import { ConfigProvider } from "@dak/schema/config/provider"
 import { AISDKNative } from "./aisdk-native.js"
 import { Model } from "./model.js"
 import { Provider } from "./provider.js"
@@ -590,7 +590,7 @@ const gitlab: Protocol = (model, support) => {
   return []
 }
 
-// Default variant protocol by `@opencode/ai` API name; derived automatically for every bundled entrypoint.
+// Default variant protocol by `@dak/ai` API name; derived automatically for every bundled entrypoint.
 const API_PROTOCOLS: Readonly<Record<string, Protocol>> = {
   "chat-completions": openaiChat,
   responses: openaiResponses,
@@ -636,11 +636,11 @@ const PROVIDER_API_PROTOCOLS: Readonly<Record<string, Protocol>> = {
 
 // Multi-API root entrypoints whose model-ID dispatch differs from their probed default API.
 const PACKAGE_OVERRIDES: Readonly<Record<string, Protocol | undefined>> = {
-  "@opencode/ai/providers/vercel-ai-gateway": vercelGateway,
-  "@opencode/ai/providers/opencode": undefined,
+  "@dak/ai/providers/vercel-ai-gateway": vercelGateway,
+  "@dak/ai/providers/opencode": undefined,
 }
 
-// AI SDK packages that aren't bundled `@opencode/ai` entrypoints.
+// AI SDK packages that aren't bundled `@dak/ai` entrypoints.
 const AISDK_PROTOCOLS = new Map<string, Protocol>([
   [Provider.aisdk("venice-ai-sdk-provider"), veniceChat],
   [Provider.aisdk("@ai-sdk/gateway"), vercelGateway],

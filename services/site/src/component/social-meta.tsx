@@ -14,7 +14,7 @@ export function SocialMeta(props: { title: string; description: string; path: st
       <Meta property="og:description" content={props.description} />
       <Meta property="og:image" content={image()} />
       <Meta name="twitter:card" content="summary_large_image" />
-      <Meta name="twitter:site" content="@opencode" />
+      <Meta name="twitter:site" content="@dak" />
       <Meta name="twitter:title" content={props.title} />
       <Meta name="twitter:description" content={props.description} />
       <Meta name="twitter:image" content={image()} />

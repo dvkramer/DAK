@@ -17,7 +17,7 @@ Contract versions are `MAJOR.MINOR`. This is contract `1.21`.
 
 ## Modules and globals
 
-### `require("@opencode/plugin")`
+### `require("@dak/plugin")`
 
 | Member | Type | Description |
 |---|---|---|
@@ -25,7 +25,7 @@ Contract versions are `MAJOR.MINOR`. This is contract `1.21`.
 | `.defineWindow` | `(setup: (ctx: WindowContext) => void) => PluginHalf` | Defines the window half: `setup` runs once per window. Export the result from `init.js` (`module.exports = plugin.defineWindow(...)`). |
 | `.defineApp` | `(setup: (ctx: AppContext) => void) => PluginHalf` | Defines the app half: `setup` runs once per process, before any window half. Export the result from `app.js` (`module.exports = plugin.defineApp(...)`). |
 
-### `require("@opencode/ui")`
+### `require("@dak/ui")`
 
 Every [UI node](#ui-nodes) constructor, and:
 

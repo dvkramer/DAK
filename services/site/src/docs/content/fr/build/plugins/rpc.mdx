@@ -10,7 +10,7 @@ Les plugins peuvent exposer des méthodes et événements personnalisés qui s�
 Utilisez `Rpc.define` pour lister les méthodes, erreurs et événements du RPC.
 
 ```ts title="src/rpc.ts"
-import { Rpc } from "@opencode/plugin/rpc"
+import { Rpc } from "@dak/plugin/rpc"
 
 export const Acme = Rpc.define({
   id: "acme",
@@ -132,7 +132,7 @@ Les scalaires, tableaux, `null` et `undefined` ne sont pas des données d’év�
 Enregistrez l’implémentation dans `setup` :
 
 ```ts title="src/index.ts"
-import { Plugin } from "@opencode/plugin"
+import { Plugin } from "@dak/plugin"
 import { Acme } from "./rpc.js"
 
 export default Plugin.define({
@@ -170,7 +170,7 @@ Une fois le RPC enregistré, il peut être appelé via HTTP ou depuis un autre p
 Créez un client OpenCode, puis utilisez `client.rpc` pour créer un sous-client du RPC :
 
 ```ts
-import { OpenCode } from "@opencode/client"
+import { OpenCode } from "@dak/client"
 import { Acme } from "opencode-acme-plugin/rpc"
 
 const client = OpenCode.make({
@@ -186,7 +186,7 @@ const result = await acme.search({ query: "hello" })
 Les plugins disposent déjà d’un client OpenCode. Par exemple, un plugin TUI peut créer le même sous-client RPC depuis `context.client` :
 
 ```ts title="src/tui.ts"
-import { Plugin } from "@opencode/plugin/tui"
+import { Plugin } from "@dak/plugin/tui"
 import { Acme } from "opencode-acme-plugin/rpc"
 
 export default Plugin.define({
@@ -202,7 +202,7 @@ export default Plugin.define({
 Un [plugin GUI](/build/plugins/gui) appelle le RPC par son id via le service `Server`. L’appel nécessite la capacité `server-write` :
 
 ```js title="gui/init.js"
-const plugin = require("@opencode/plugin")
+const plugin = require("@dak/plugin")
 
 module.exports = plugin.defineWindow((ctx) => {
   const Server = ctx.GetService("Server")

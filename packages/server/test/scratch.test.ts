@@ -1,6 +1,6 @@
 import { expect } from "bun:test"
-import { Flag } from "@opencode/core/flag"
-import { Global } from "@opencode/util/global"
+import { Flag } from "@dak/core/flag"
+import { Global } from "@dak/util/global"
 import { Effect, Schedule } from "effect"
 import { tempGlobalLayer } from "../../core/test/fixture/global"
 import { tmpdirScoped } from "../../core/test/fixture/tmpdir"

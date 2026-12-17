@@ -2,7 +2,7 @@
 // windows and Console budgets in bordered panels with spend and track bars, danger callout when
 // paid models are paused, model-switch action row, and footer with reset time and View details.
 
-const ui = require("@opencode/ui");
+const ui = require("@dak/ui");
 const limits = require("./limits");
 
 const view = {};

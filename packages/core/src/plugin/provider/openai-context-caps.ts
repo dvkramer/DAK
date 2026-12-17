@@ -1,4 +1,4 @@
-import { define } from "@opencode/plugin/effect/plugin"
+import { define } from "@dak/plugin/effect/plugin"
 import { Effect } from "effect"
 import { Integration } from "../../integration.js"
 import type { Model } from "../../model.js"

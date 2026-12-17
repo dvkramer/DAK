@@ -69,6 +69,6 @@ export const httpApi = (model: {
 
 const isShown = (api: object): api is Shown => API_INTERNAL in api
 
-// Every built API has a protocol or, from `Api.make`, a `run`; views from `@opencode/ai/apis` and providers are the
+// Every built API has a protocol or, from `Api.make`, a `run`; views from `@dak/ai/apis` and providers are the
 // records themselves.
 const isRecord = (api: object): api is Api.Any => "protocol" in api || "run" in api

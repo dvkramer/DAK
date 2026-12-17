@@ -1,10 +1,10 @@
-import { AI } from "@opencode/ai/effect"
+import { AI } from "@dak/ai/effect"
 // #region decisions
 import { NodeFileSystem } from "@effect/platform-node"
 import { Effect } from "effect"
 import { fileURLToPath } from "node:url"
-import { ai } from "@opencode/ai/effect"
-import { openai } from "@opencode/ai/providers"
+import { ai } from "@dak/ai/effect"
+import { openai } from "@dak/ai/providers"
 
 const program = Effect.gen(function* () {
   const photo = yield* ai.file(fileURLToPath(new URL("../assets/photo.jpg", import.meta.url)))

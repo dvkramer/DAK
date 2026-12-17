@@ -58,7 +58,7 @@ IT ships this in managed config or `/.well-known/opencode`:
   "providers": {
     "acme-ai": {
       "name": "Acme AI",
-      "package": "@opencode/ai/providers/openai-compatible",
+      "package": "@dak/ai/providers/openai-compatible",
       "settings": { "baseURL": "https://ai.acme.com/v1" },
       "identity": "acme",
       // New: read the model list from GET https://ai.acme.com/v1/models, an OpenAI-style list next to the base URL.

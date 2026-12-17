@@ -80,7 +80,7 @@ Providers and remote MCP servers take an `identity`. The token is sent as `Autho
   "providers": {
     "acme-ai": {
       "name": "Acme AI",
-      "package": "@opencode/ai/providers/openai-compatible",
+      "package": "@dak/ai/providers/openai-compatible",
       "settings": { "baseURL": "https://ai.acme.com/v1" },
       "identity": "acme",
     },

@@ -1,13 +1,13 @@
 ---
 title: "Klient Effect"
-description: "Wywołuj API HTTP OpenCode z Effect przez @opencode/client/effect, który zwraca typowane Effecty i strumienie."
+description: "Wywołuj API HTTP OpenCode z Effect przez @dak/client/effect, który zwraca typowane Effecty i strumienie."
 ---
 
-`@opencode/client/effect` to natywny dla Effect klient API HTTP OpenCode. Zwraca typowane Effecty i strumienie oraz
+`@dak/client/effect` to natywny dla Effect klient API HTTP OpenCode. Zwraca typowane Effecty i strumienie oraz
 dekoduje odpowiedzi na wartości schematów OpenCode.
 
 ```sh
-bun add @opencode/client effect@4.0.1
+bun add @dak/client effect@4.0.1
 ```
 
 ## Tworzenie klienta
@@ -15,7 +15,7 @@ bun add @opencode/client effect@4.0.1
 Utwórz klienta z adresem URL serwera, a następnie wywołuj metody pogrupowane według zasobów API.
 
 ```ts
-import { AbsolutePath, Location, OpenCode } from "@opencode/client/effect"
+import { AbsolutePath, Location, OpenCode } from "@dak/client/effect"
 import { Effect } from "effect"
 import { FetchHttpClient } from "effect/http"
 
@@ -108,7 +108,7 @@ na żywo.
 
 ## Lokalna usługa w tle
 
-Punkt wejścia `@opencode/client/effect/service`, dostępny tylko w Node, odkrywa, uruchamia, uwierzytelnia i zatrzymuje
+Punkt wejścia `@dak/client/effect/service`, dostępny tylko w Node, odkrywa, uruchamia, uwierzytelnia i zatrzymuje
 lokalną usługę w tle jako Effecty.
 
 ```sh
@@ -119,8 +119,8 @@ Utwórz uwierzytelnionego klienta dla usługi, której działanie właśnie zape
 
 ```ts
 import { NodeFileSystem } from "@effect/platform-node"
-import { OpenCode } from "@opencode/client/effect"
-import { Service } from "@opencode/client/effect/service"
+import { OpenCode } from "@dak/client/effect"
+import { Service } from "@dak/client/effect/service"
 import { Effect } from "effect"
 import { FetchHttpClient, HttpClient, HttpClientRequest } from "effect/http"
 

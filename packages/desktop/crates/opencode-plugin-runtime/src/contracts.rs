@@ -318,9 +318,9 @@ fn array_set(ctx: &mut HostCtx<'_>, arr: Val, index: usize, value: Val) -> JsRes
         Some(s) => s.0,
         None => {
             #[cfg(not(target_arch = "wasm32"))]
-            let f_val = crate::chunk::eval(ctx, "=@opencode/contracts", ARRAY_SET_JS)?;
+            let f_val = crate::chunk::eval(ctx, "=@dak/contracts", ARRAY_SET_JS)?;
             #[cfg(target_arch = "wasm32")]
-            let f_val = crate::chunk::eval_precompiled(ctx, "=@opencode/contracts")?;
+            let f_val = crate::chunk::eval_precompiled(ctx, "=@dak/contracts")?;
             let f = JsFn::pin(ctx, f_val)
                 .ok_or_else(|| JsError::runtime("contracts: failed to pin array setter"))?;
             ctx.set_user_data(ArraySetter(f.clone()));

@@ -1,7 +1,7 @@
 import { expect, test } from "bun:test"
 import path from "node:path"
 import { renderHelp } from "./fixture/help"
-import type { IntegrationInfo, McpServer } from "@opencode/client"
+import type { IntegrationInfo, McpServer } from "@dak/client"
 import { mcpAuthChoices } from "../src/commands/handlers/mcp/auth"
 
 const server = (

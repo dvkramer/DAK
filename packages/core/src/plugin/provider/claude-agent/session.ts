@@ -1,8 +1,8 @@
 export * as ClaudeSessionHooks from "./session.js"
 
-import { AssistantMessage, ToolMessage } from "@opencode/ai/effect"
-import type { Context } from "@opencode/plugin/effect/plugin"
-import type { SessionRequest, SessionRequestMessage } from "@opencode/plugin/effect/session"
+import { AssistantMessage, ToolMessage } from "@dak/ai/effect"
+import type { Context } from "@dak/plugin/effect/plugin"
+import type { SessionRequest, SessionRequestMessage } from "@dak/plugin/effect/session"
 import { Effect, Schema } from "effect"
 import { Config } from "../../../config.js"
 import { RequestKind } from "./language-model/request-kind.js"

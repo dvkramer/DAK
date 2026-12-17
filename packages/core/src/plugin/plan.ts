@@ -1,9 +1,9 @@
 export * as PlanPlugin from "./plan.js"
 
-import { ToolFailure } from "@opencode/ai/effect"
-import { define } from "@opencode/plugin/effect/plugin"
-import { Agent } from "@opencode/schema/agent"
-import { Global } from "@opencode/util/global"
+import { ToolFailure } from "@dak/ai/effect"
+import { define } from "@dak/plugin/effect/plugin"
+import { Agent } from "@dak/schema/agent"
+import { Global } from "@dak/util/global"
 import { Effect } from "effect"
 import path from "path"
 import { Permission } from "../permission.js"

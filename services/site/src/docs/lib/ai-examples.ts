@@ -2,7 +2,7 @@ import { readdirSync } from "node:fs"
 import { readFile } from "node:fs/promises"
 import path from "node:path"
 
-// The @opencode/ai docs pages (content/build/ai) show TypeScript and Rust code only as exact
+// The @dak/ai docs pages (content/build/ai) show TypeScript and Rust code only as exact
 // `// #region <id>` slices from real CI-tested example files:
 // - TypeScript: packages/ai/examples/<topic>/<file>.ts (tested offline against cassettes in packages/ai)
 // - Rust: packages/ai-rs/crates/opencode-ai/examples/<file>.rs (tested with `cargo test --examples`)

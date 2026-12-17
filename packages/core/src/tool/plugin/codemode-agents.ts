@@ -2,9 +2,9 @@
 
 export * as CodeModeAgentsPlugin from "./codemode-agents.js"
 
-import { ToolFailure } from "@opencode/ai/effect"
-import type { Context } from "@opencode/plugin/effect/plugin"
-import type { SessionHooks } from "@opencode/plugin/effect/session"
+import { ToolFailure } from "@dak/ai/effect"
+import type { Context } from "@dak/plugin/effect/plugin"
+import type { SessionHooks } from "@dak/plugin/effect/session"
 import { Cause, Deferred, Effect, Exit, Option, Result, type Schema, Scope } from "effect"
 import { and, eq } from "drizzle-orm"
 import { Agent } from "../../agent.js"

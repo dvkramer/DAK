@@ -4,7 +4,7 @@ import os from "os"
 import path from "path"
 import { execFile } from "child_process"
 import { promisify } from "util"
-import { isRecord } from "@opencode/util/record"
+import { isRecord } from "@dak/util/record"
 
 /** Without `bun:ffi` (the Node build), assume Windows' default directory rather than trust the environment. */
 export const windowsDirectory = () => "C:\\Windows"

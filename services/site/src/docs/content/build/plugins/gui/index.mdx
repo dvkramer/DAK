@@ -16,7 +16,7 @@ A GUI plugin is a folder with a `plugin.toml` manifest and CommonJS JavaScript s
 the app loads the source directly.
 
 <Callout type="warning">
-  OpenCode Desktop no longer loads GUI plugins built with the earlier `@opencode/plugin/gui` SDK, where
+  OpenCode Desktop no longer loads GUI plugins built with the earlier `@dak/plugin/gui` SDK, where
   `./gui-experimental` pointed to a prebuilt `.cjs` bundle. The server ignores that bundle and logs a warning. Rewrite
   the GUI part as described on this page.
 </Callout>
@@ -36,7 +36,7 @@ Point the `./gui-experimental` export at the folder's `plugin.toml`, and publish
   },
   "files": ["src", "gui"],
   "dependencies": {
-    "@opencode/plugin": "latest"
+    "@dak/plugin": "latest"
   }
 }
 ```
@@ -67,7 +67,7 @@ gui/
 ```
 
 ```toml title="gui/plugin.toml"
-#:schema ../node_modules/@opencode/plugin/gui-experimental/plugin.schema.json
+#:schema ../node_modules/@dak/plugin/gui-experimental/plugin.schema.json
 id = "acme"
 name = "Acme"
 version = "1.0.0"
@@ -101,8 +101,8 @@ A plugin has a window half, an app half, or both.
 | App    | `plugin.defineApp` in `app.js`     | Once per process | Processes, server sources, menu bar items, shared state |
 
 ```js title="gui/init.js"
-const plugin = require("@opencode/plugin")
-const ui = require("@opencode/ui")
+const plugin = require("@dak/plugin")
+const ui = require("@dak/ui")
 
 module.exports = plugin.defineWindow((ctx) => {
   const Layout = ctx.GetService("Layout")
@@ -270,12 +270,12 @@ requests. The answer holds for the plugin's files as they are: a changed file as
 
 ## Editor types
 
-`@opencode/plugin` ships type declarations for the plugin API, so plain `.js` files get completion and type checking.
+`@dak/plugin` ships type declarations for the plugin API, so plain `.js` files get completion and type checking.
 Add a `tsconfig.json` to the GUI folder:
 
 ```json title="gui/tsconfig.json"
 {
-  "extends": "@opencode/plugin/gui-experimental/tsconfig.json"
+  "extends": "@dak/plugin/gui-experimental/tsconfig.json"
 }
 ```
 

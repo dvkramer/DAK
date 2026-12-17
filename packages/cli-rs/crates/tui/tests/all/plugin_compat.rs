@@ -1583,8 +1583,8 @@ fn a_plugin_imports_runtime_modules_and_calls_its_own_rpc() {
     let module = format!(
         "import {{ createSignal }} from \"opentui:runtime-module:solid-js\"\n\
          import {{ jsx }} from \"opentui:runtime-module:%40opentui%2Fsolid%2Fjsx-runtime\"\n\
-         import {{ Rpc }} from \"opentui:runtime-module:@opencode/plugin/rpc\"\n\
-         import {{ Plugin }} from \"@opencode/plugin/tui\"\n\
+         import {{ Rpc }} from \"opentui:runtime-module:@dak/plugin/rpc\"\n\
+         import {{ Plugin }} from \"@dak/plugin/tui\"\n\
          import {{ appendFileSync }} from \"node:fs\"\n\
          const Echo = Rpc.define({{ id: \"echo\", methods: {{ say: {{ input: {{}}, output: {{}} }} }}, events: {{}} }})\n\
          export default Plugin.define({{ id: \"example.rpc\", setup(context) {{\n\

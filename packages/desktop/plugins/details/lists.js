@@ -2,7 +2,7 @@
 // and switches, its plugins and its skills, each read from the server when the popover opens,
 // and the footer under each: the setup row, the configuration file, Manage MCP servers.
 
-const ui = require("@opencode/ui");
+const ui = require("@dak/ui");
 const machine = require("./machine");
 const mcp = require("./mcp");
 

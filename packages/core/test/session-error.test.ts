@@ -1,11 +1,11 @@
 import { describe, expect, test } from "bun:test"
-import { AIError, ProviderID, ToolFailure, HttpContext } from "@opencode/ai/effect"
-import { Permission } from "@opencode/core/permission"
-import { ID } from "@opencode/core/model"
-import { ModelResolver } from "@opencode/core/model-resolver"
-import { Provider } from "@opencode/core/provider"
-import { Tool } from "@opencode/schema/tool"
-import { toSessionError } from "@opencode/core/session/to-session-error"
+import { AIError, ProviderID, ToolFailure, HttpContext } from "@dak/ai/effect"
+import { Permission } from "@dak/core/permission"
+import { ID } from "@dak/core/model"
+import { ModelResolver } from "@dak/core/model-resolver"
+import { Provider } from "@dak/core/provider"
+import { Tool } from "@dak/schema/tool"
+import { toSessionError } from "@dak/core/session/to-session-error"
 import { Effect } from "effect"
 import { httpFailure } from "./fixture/provider-failure"
 
@@ -389,7 +389,7 @@ describe("toSessionError", () => {
     const configuration = new ModelResolver.ModelConfigurationError({
       providerID: Provider.ID.make("azure"),
       modelID: ID.make("gpt-5.4-nano"),
-      package: "@opencode/ai/providers/azure/responses",
+      package: "@dak/ai/providers/azure/responses",
       detail: "Azure requires resourceName or baseURL",
     })
     expect(toSessionError(configuration)).toEqual({
@@ -399,13 +399,13 @@ describe("toSessionError", () => {
     const initialization = new ModelResolver.ModelInitializationError({
       providerID: Provider.ID.make("custom"),
       modelID: ID.make("model"),
-      package: "@opencode/ai/providers/custom",
+      package: "@dak/ai/providers/custom",
       phase: "load",
-      detail: "Provider package @opencode/ai/providers/custom is broken",
+      detail: "Provider package @dak/ai/providers/custom is broken",
     })
     expect(toSessionError(initialization)).toEqual({
       type: "provider.no-route",
-      message: "Cannot initialize custom/model: Provider package @opencode/ai/providers/custom is broken",
+      message: "Cannot initialize custom/model: Provider package @dak/ai/providers/custom is broken",
     })
   })
 

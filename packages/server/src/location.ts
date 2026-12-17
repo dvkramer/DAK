@@ -1,12 +1,12 @@
-import { FileSystem } from "@opencode/core/filesystem";
-import { Location } from "@opencode/core/location";
-import { LocationServiceMap } from "@opencode/core/location-service-map";
-import { AbsolutePath } from "@opencode/core/schema";
-import { Session } from "@opencode/core/session";
+import { FileSystem } from "@dak/core/filesystem";
+import { Location } from "@dak/core/location";
+import { LocationServiceMap } from "@dak/core/location-service-map";
+import { AbsolutePath } from "@dak/core/schema";
+import { Session } from "@dak/core/session";
 import {
   LocationNotFoundError,
   InvalidRequestError,
-} from "@opencode/protocol/errors";
+} from "@dak/protocol/errors";
 import { Effect, Layer, Schema } from "effect";
 import { HttpServerRequest } from "effect/http";
 import { HttpApiMiddleware } from "effect/http-api";
@@ -19,7 +19,7 @@ export type LocationServices = Layer.Success<
 export class LocationMiddleware extends HttpApiMiddleware.Service<
   LocationMiddleware,
   { provides: LocationServices }
->()("@opencode/HttpApiLocation", { error: [LocationNotFoundError] }) {}
+>()("@dak/HttpApiLocation", { error: [LocationNotFoundError] }) {}
 
 export function locationErrors<A, E, R>(effect: Effect.Effect<A, E, R>) {
   return effect.pipe(

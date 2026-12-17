@@ -1,6 +1,6 @@
-import type { ProviderEditor } from "@opencode/plugin/effect/provider"
-import { define } from "@opencode/plugin/effect/plugin"
-import { Form } from "@opencode/schema/form"
+import type { ProviderEditor } from "@dak/plugin/effect/provider"
+import { define } from "@dak/plugin/effect/plugin"
+import { Form } from "@dak/schema/form"
 import { Effect, Option, Result, Schema, Stream } from "effect"
 import { HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http"
 import { App } from "../../app.js"
@@ -21,7 +21,7 @@ import { ProviderRefresh } from "./refresh.js"
 
 const providerID = Provider.ID.make("kong")
 const integrationID = Integration.ID.make("kong")
-const modelPackage = "@opencode/ai/providers/openai-compatible"
+const modelPackage = "@dak/ai/providers/openai-compatible"
 const keyEnv = ["KONG_API_KEY"]
 const baseURLEnv = "KONG_BASE_URL"
 // Kong's key-auth plugin reads the key from an `apikey` header unless the route's `key_names` name another, which goes

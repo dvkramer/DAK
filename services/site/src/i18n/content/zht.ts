@@ -98,10 +98,10 @@ export const content = {
       intro:
         "用自己的指令碼、CI 工作或工具操作 OpenCode。SDK 在同一個處理程序內執行 OpenCode，沿用你的設定和模型。具型別的用戶端能建立工作階段、傳送提示詞，並串流每個事件。",
       features: {
-        "typescript-client": { title: "TypeScript 用戶端", body: "具型別的請求和事件，與 @opencode/client 的值相同。" },
+        "typescript-client": { title: "TypeScript 用戶端", body: "具型別的請求和事件，與 @dak/client 的值相同。" },
         "sessions-from-code": { title: "用程式碼建立工作階段", body: "透過任一指令碼建立工作階段並傳送提示詞。" },
         "any-model": { title: "任何模型", body: "使用你的 OpenCode 設定中的任何模型。" },
-        "npm-or-bun": { title: "npm 或 bun", body: "使用 npm i @opencode/sdk 或 bun add @opencode/sdk 安裝。" },
+        "npm-or-bun": { title: "npm 或 bun", body: "使用 npm i @dak/sdk 或 bun add @dak/sdk 安裝。" },
         "in-process-host": { title: "在同一處理程序內執行", body: "在記憶體中執行 OpenCode，不必經過網路。" },
         "your-plugins": { title: "使用自訂外掛", body: "建立同一處理程序內的主機時，可傳入自己的外掛。" },
         "promise-or-effect": { title: "Promise 或 Effect", body: "Promise API 和 Effect API，回傳相同的值。" },

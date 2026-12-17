@@ -5,7 +5,7 @@ import { expect, test } from "bun:test"
 import { Effect, Scope } from "effect"
 import { tmpdir } from "../../core/test/fixture/tmpdir"
 import { startServer } from "./fixture/server"
-import { OpenCode } from "@opencode/client"
+import { OpenCode } from "@dak/client"
 import { initRepo } from "../../core/test/fixture/git"
 
 const live = <A, E>(name: string, body: () => Effect.Effect<A, E, Scope.Scope>, timeout?: number) =>

@@ -1,5 +1,5 @@
-import { define } from "@opencode/plugin/effect/plugin"
-import { Form } from "@opencode/schema/form"
+import { define } from "@dak/plugin/effect/plugin"
+import { Form } from "@dak/schema/form"
 import { Effect, Option, Result, Schema, Stream } from "effect"
 import { HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http"
 import { App } from "../../app.js"
@@ -21,7 +21,7 @@ import { ProviderRefresh } from "./refresh.js"
 
 const providerID = Provider.ID.make("portkey")
 const integrationID = Integration.ID.make("portkey")
-const modelPackage = "@opencode/ai/providers/openai-compatible"
+const modelPackage = "@dak/ai/providers/openai-compatible"
 const cloud = "https://api.portkey.ai"
 // The names Portkey's SDKs read.
 const keyEnv = ["PORTKEY_API_KEY"]

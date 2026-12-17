@@ -3,9 +3,9 @@ export * as SessionRestart from "./restart.js"
 import { Cause, Context, Effect, Exit, Layer, Option, Schema } from "effect"
 import { isReadonlyArrayNonEmpty } from "effect/Array"
 import { and, asc, eq, inArray, sql } from "drizzle-orm"
-import { makeGlobalNode } from "@opencode/util/effect/app-node"
-import { ID } from "@opencode/schema/shell"
-import { ShellPersistent } from "@opencode/schema/shell-persistent"
+import { makeGlobalNode } from "@dak/util/effect/app-node"
+import { ID } from "@dak/schema/shell"
+import { ShellPersistent } from "@dak/schema/shell-persistent"
 import { Agent } from "../../agent.js"
 import { BlobStore } from "../../blob-store.js"
 import { Bus } from "../../bus.js"
@@ -111,7 +111,7 @@ export interface Interface {
  * — the managed server invokes it at boot; embedders may call it from their
  * own start-up.
  */
-export class Service extends Context.Service<Service, Interface>()("@opencode/SessionRestart") {}
+export class Service extends Context.Service<Service, Interface>()("@dak/SessionRestart") {}
 
 export const layer = (options?: Options) =>
   Layer.effect(

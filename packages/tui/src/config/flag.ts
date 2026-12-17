@@ -1,6 +1,6 @@
 // Mini loads the config module, and must not bundle Core, so the flag hooks live here rather than in "./index".
-import { FlagResolve } from "@opencode/core/flag/resolve"
-import type { ConfigFlag } from "@opencode/schema/config/flag"
+import { FlagResolve } from "@dak/core/flag/resolve"
+import type { ConfigFlag } from "@dak/schema/config/flag"
 import { useTuiApp } from "../context/runtime"
 import { useConfig } from "."
 

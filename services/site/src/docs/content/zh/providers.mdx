@@ -84,7 +84,7 @@ OpenCode 支持通过 Google AI Ultra 套餐或 Gemini API 密钥使用 Google �
     "acme": {
       "name": "Acme",
       "env": ["ACME_API_KEY"],
-      "package": "@opencode/ai/providers/openai-compatible",
+      "package": "@dak/ai/providers/openai-compatible",
       "settings": {
         "baseURL": "https://llm.acme.example/v1",
       },
@@ -221,7 +221,7 @@ HTTP 请求等待响应头的时间最长为五分钟（Gemini 和 DeepSeek 模�
   "$schema": "https://opencode.ai/config.json",
   "providers": {
     "acme": {
-      "package": "@opencode/ai/providers/openai-compatible",
+      "package": "@dak/ai/providers/openai-compatible",
       "settings": {
         "baseURL": "https://llm.acme.example/v1",
       },
@@ -235,29 +235,29 @@ HTTP 请求等待响应头的时间最长为五分钟（Gemini 和 DeepSeek 模�
 
 可用的原生包包括：
 
-- `@opencode/ai/providers/openai`
-- `@opencode/ai/providers/openai/chat`
-- `@opencode/ai/providers/openai/responses`
-- `@opencode/ai/providers/openai-compatible`
-- `@opencode/ai/providers/openai-compatible/responses`
-- `@opencode/ai/providers/anthropic`
-- `@opencode/ai/providers/anthropic-compatible`
-- `@opencode/ai/providers/google`
-- `@opencode/ai/providers/google-vertex`
-- `@opencode/ai/providers/google-vertex/gemini`
-- `@opencode/ai/providers/google-vertex/chat`
-- `@opencode/ai/providers/google-vertex/responses`
-- `@opencode/ai/providers/google-vertex/messages`
-- `@opencode/ai/providers/azure`
-- `@opencode/ai/providers/azure/chat`
-- `@opencode/ai/providers/azure/responses`
-- `@opencode/ai/providers/amazon-bedrock`
-- `@opencode/ai/providers/amazon-bedrock/mantle`
-- `@opencode/ai/providers/amazon-bedrock/mantle/chat`
-- `@opencode/ai/providers/amazon-bedrock/mantle/messages`
-- `@opencode/ai/providers/amazon-bedrock/mantle/responses`
-- `@opencode/ai/providers/openrouter`
-- `@opencode/ai/providers/xai`
+- `@dak/ai/providers/openai`
+- `@dak/ai/providers/openai/chat`
+- `@dak/ai/providers/openai/responses`
+- `@dak/ai/providers/openai-compatible`
+- `@dak/ai/providers/openai-compatible/responses`
+- `@dak/ai/providers/anthropic`
+- `@dak/ai/providers/anthropic-compatible`
+- `@dak/ai/providers/google`
+- `@dak/ai/providers/google-vertex`
+- `@dak/ai/providers/google-vertex/gemini`
+- `@dak/ai/providers/google-vertex/chat`
+- `@dak/ai/providers/google-vertex/responses`
+- `@dak/ai/providers/google-vertex/messages`
+- `@dak/ai/providers/azure`
+- `@dak/ai/providers/azure/chat`
+- `@dak/ai/providers/azure/responses`
+- `@dak/ai/providers/amazon-bedrock`
+- `@dak/ai/providers/amazon-bedrock/mantle`
+- `@dak/ai/providers/amazon-bedrock/mantle/chat`
+- `@dak/ai/providers/amazon-bedrock/mantle/messages`
+- `@dak/ai/providers/amazon-bedrock/mantle/responses`
+- `@dak/ai/providers/openrouter`
+- `@dak/ai/providers/xai`
 
 你也可以使用 npm 包（例如 `@acme/opencode-provider`），或者用绝对 `file://` URL 指向本地包。
 
@@ -301,7 +301,7 @@ HTTP 请求等待响应头的时间最长为五分钟（Gemini 和 DeepSeek 模�
 | `family` | 模型系列，用于对相关模型分组。 |
 | `type` | 模型产出的内容：`chat`、`decision`、`image`、`video`、`realtime`、`embedding` 或 `transcription`。默认为 `chat`，只有对话模型会提供给会话使用。以语音作答的实时模型会提供给语音使用，将其设为 `disabled: true` 则不会提供。 |
 | `releaseDate` | 发布日期，格式为 `YYYY-MM-DD` 或 `YYYY-MM`。 |
-| `package` | 为该模型覆盖运行时。转写模型需指定其转写协议，例如 `@opencode/ai/protocols/openai-transcription`；实时模型无需指定，因为语音会话通过其 API 启动。 |
+| `package` | 为该模型覆盖运行时。转写模型需指定其转写协议，例如 `@dak/ai/protocols/openai-transcription`；实时模型无需指定，因为语音会话通过其 API 启动。 |
 | `realtime` | 自定义网关或本地实时模型的语音协议（`openai-realtime`、`openai-live`、`xai-realtime` 或 `gemini-live`）、可选的受支持 `transports`（`webrtc`、`websocket`），以及可选的 WebSocket `auth` 模式（`ephemeral`、`none` 或 `direct`）。 |
 | `settings` | 模型级的 OpenCode 控制项，以及特定于包的 JSON 设置。 |
 | `headers` | 额外的字符串类型请求头。 |
@@ -810,7 +810,7 @@ OpenRouter 使用其原生运行时和目录。向 OpenCode 服务器提供 `OPE
   "providers": {
     "company": {
       "env": ["COMPANY_GATEWAY_KEY"],
-      "package": "@opencode/ai/providers/openai-compatible",
+      "package": "@dak/ai/providers/openai-compatible",
       "settings": {
         "baseURL": "https://gateway.example.com/v1",
       },

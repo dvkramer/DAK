@@ -1,5 +1,5 @@
-import { Plugin, type Artifact } from "@opencode/plugin"
-import type { ArtifactProviderDefinition, ArtifactPublishInput } from "@opencode/plugin/promise/artifact"
+import { Plugin, type Artifact } from "@dak/plugin"
+import type { ArtifactProviderDefinition, ArtifactPublishInput } from "@dak/plugin/promise/artifact"
 
 export interface Options {
   readonly accountId: string

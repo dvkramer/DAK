@@ -1,16 +1,16 @@
 ---
 title: "JavaScript"
-description: "Collega la tua applicazione a un server OpenCode con @opencode/client, il client TypeScript per l'API HTTP di OpenCode."
+description: "Collega la tua applicazione a un server OpenCode con @dak/client, il client TypeScript per l'API HTTP di OpenCode."
 ---
 
-`@opencode/client` è il client TypeScript per l'API HTTP di OpenCode. Usalo quando la tua applicazione si collega a un server OpenCode
+`@dak/client` è il client TypeScript per l'API HTTP di OpenCode. Usalo quando la tua applicazione si collega a un server OpenCode
 in rete. I suoi tipi e metodi nativi sono generati dallo stesso contratto del
 [riferimento API](/build/api). I tipi RPC dei plugin vengono dalle definizioni RPC importate.
 
 ## Installazione
 
 ```sh
-bun add @opencode/client
+bun add @dak/client
 ```
 
 ## Creare un client
@@ -18,7 +18,7 @@ bun add @opencode/client
 Crea un client con l'URL del server, poi chiama i metodi raggruppati per risorsa API:
 
 ```ts
-import { OpenCode } from "@opencode/client"
+import { OpenCode } from "@dak/client"
 
 const client = OpenCode.make({
   baseUrl: "http://localhost:4096",
@@ -93,7 +93,7 @@ for await (const event of client.event.subscribe({ types: ["config.updated"] }))
 Importa il contratto condiviso di un plugin e passalo a `client.rpc`:
 
 ```ts
-import { OpenCode } from "@opencode/client"
+import { OpenCode } from "@dak/client"
 import { Acme } from "opencode-acme-plugin/rpc"
 
 const acme = client.rpc(Acme)
@@ -151,7 +151,7 @@ definizione e registrazione. Qualsiasi client HTTP può anche invocare la route 
 
 Gli entrypoint principali del client sono compatibili con il browser e non includono la gestione dei
 processi locali. In un'applicazione Node, importa l'API nativa del servizio Promise
-da `@opencode/client/service`.
+da `@dak/client/service`.
 
 - `Service.discover()` restituisce un endpoint registrato funzionante senza avviare
   un processo.
@@ -160,8 +160,8 @@ da `@opencode/client/service`.
 - `Service.headers(endpoint)` crea gli header di autenticazione per un client.
 
 ```ts
-import { OpenCode } from "@opencode/client"
-import { Service } from "@opencode/client/service"
+import { OpenCode } from "@dak/client"
+import { Service } from "@dak/client/service"
 
 const endpoint = await Service.ensure()
 const client = OpenCode.make({

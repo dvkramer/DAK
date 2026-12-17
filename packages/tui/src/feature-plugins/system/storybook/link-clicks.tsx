@@ -1,5 +1,5 @@
-import type { Plugin } from "@opencode/plugin/tui"
-import type { SessionMessageAssistant, SessionMessageAssistantText } from "@opencode/client"
+import type { Plugin } from "@dak/plugin/tui"
+import type { SessionMessageAssistant, SessionMessageAssistantText } from "@dak/client"
 import { useTerminalDimensions } from "../../../util/terminal-dimensions"
 import { createSignal } from "solid-js"
 import { useConfig } from "../../../config"

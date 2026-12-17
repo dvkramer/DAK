@@ -34,7 +34,7 @@ export const Testing = Context.Reference<{
   readonly offline: boolean
   readonly load: typeof loadBinding
   readonly watch: (endpoint: Endpoint) => void
-}>("@opencode/MachineIroh/Testing", { defaultValue: () => ({ offline: false, load: loadBinding, watch: () => {} }) })
+}>("@dak/MachineIroh/Testing", { defaultValue: () => ({ offline: false, load: loadBinding, watch: () => {} }) })
 
 export interface ListenOptions {
   /**

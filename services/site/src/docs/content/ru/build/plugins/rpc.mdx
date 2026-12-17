@@ -10,7 +10,7 @@ description: "Предоставляйте пользовательские ме
 Используйте `Rpc.define`, чтобы перечислить методы, ошибки и события RPC.
 
 ```ts title="src/rpc.ts"
-import { Rpc } from "@opencode/plugin/rpc"
+import { Rpc } from "@dak/plugin/rpc"
 
 export const Acme = Rpc.define({
   id: "acme",
@@ -132,7 +132,7 @@ events: {
 Зарегистрируйте реализацию внутри `setup`:
 
 ```ts title="src/index.ts"
-import { Plugin } from "@opencode/plugin"
+import { Plugin } from "@dak/plugin"
 import { Acme } from "./rpc.js"
 
 export default Plugin.define({
@@ -170,7 +170,7 @@ export default Plugin.define({
 Создайте клиент OpenCode, затем используйте `client.rpc`, чтобы создать подклиент для RPC:
 
 ```ts
-import { OpenCode } from "@opencode/client"
+import { OpenCode } from "@dak/client"
 import { Acme } from "opencode-acme-plugin/rpc"
 
 const client = OpenCode.make({
@@ -186,7 +186,7 @@ const result = await acme.search({ query: "hello" })
 У плагинов уже есть клиент OpenCode. Например, плагин TUI может создать тот же подклиент RPC из `context.client`:
 
 ```ts title="src/tui.ts"
-import { Plugin } from "@opencode/plugin/tui"
+import { Plugin } from "@dak/plugin/tui"
 import { Acme } from "opencode-acme-plugin/rpc"
 
 export default Plugin.define({
@@ -202,7 +202,7 @@ export default Plugin.define({
 [Плагин GUI](/build/plugins/gui) вызывает RPC по его идентификатору через сервис `Server`. Для вызова нужна возможность `server-write`:
 
 ```js title="gui/init.js"
-const plugin = require("@opencode/plugin")
+const plugin = require("@dak/plugin")
 
 module.exports = plugin.defineWindow((ctx) => {
   const Server = ctx.GetService("Server")

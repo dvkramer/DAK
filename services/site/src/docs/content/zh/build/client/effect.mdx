@@ -1,12 +1,12 @@
 ---
 title: "Effect 客户端"
-description: "用 @opencode/client/effect 在 Effect 中调用 OpenCode HTTP API，它会返回带类型的 Effect 和 Stream。"
+description: "用 @dak/client/effect 在 Effect 中调用 OpenCode HTTP API，它会返回带类型的 Effect 和 Stream。"
 ---
 
-`@opencode/client/effect` 是 OpenCode HTTP API 的 Effect 原生客户端。它返回带类型的 Effect 和 Stream，并将响应解码为 OpenCode 的 schema 值。
+`@dak/client/effect` 是 OpenCode HTTP API 的 Effect 原生客户端。它返回带类型的 Effect 和 Stream，并将响应解码为 OpenCode 的 schema 值。
 
 ```sh
-bun add @opencode/client effect@4.0.1
+bun add @dak/client effect@4.0.1
 ```
 
 ## 创建客户端
@@ -14,7 +14,7 @@ bun add @opencode/client effect@4.0.1
 使用服务器 URL 创建客户端，然后调用按 API 资源分组的方法。
 
 ```ts
-import { AbsolutePath, Location, OpenCode } from "@opencode/client/effect"
+import { AbsolutePath, Location, OpenCode } from "@dak/client/effect"
 import { Effect } from "effect"
 import { FetchHttpClient } from "effect/http"
 
@@ -95,7 +95,7 @@ RPC 事件是带类型的 Stream，而不是回调式的 `on` 监听器。它们
 
 ## 本地后台服务
 
-仅支持 Node 的 `@opencode/client/effect/service` 入口以 Effect 的形式发现、启动、认证和停止本地后台服务。
+仅支持 Node 的 `@dak/client/effect/service` 入口以 Effect 的形式发现、启动、认证和停止本地后台服务。
 
 ```sh
 bun add @effect/platform-node@4.0.1
@@ -105,8 +105,8 @@ bun add @effect/platform-node@4.0.1
 
 ```ts
 import { NodeFileSystem } from "@effect/platform-node"
-import { OpenCode } from "@opencode/client/effect"
-import { Service } from "@opencode/client/effect/service"
+import { OpenCode } from "@dak/client/effect"
+import { Service } from "@dak/client/effect/service"
 import { Effect } from "effect"
 import { FetchHttpClient, HttpClient, HttpClientRequest } from "effect/http"
 

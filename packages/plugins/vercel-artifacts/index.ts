@@ -1,6 +1,6 @@
 import { createHash, randomBytes } from "node:crypto"
-import { Plugin } from "@opencode/plugin"
-import type { ArtifactPublishInput, ArtifactTarget } from "@opencode/plugin/promise/artifact"
+import { Plugin } from "@dak/plugin"
+import type { ArtifactPublishInput, ArtifactTarget } from "@dak/plugin/promise/artifact"
 
 const prompt = `Publishes to Vercel, at the project's production domain (<project>.vercel.app). Every artifact is public.
 - Static files are served as uploaded. With "spa": true, paths that match no file serve index.html.

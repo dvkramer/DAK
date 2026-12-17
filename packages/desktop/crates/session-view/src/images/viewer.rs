@@ -13,7 +13,7 @@ use super::{Dragged, draggable};
 use crate::TimelineHost;
 use crate::palette::Pal;
 
-// The viewer: Desktop's image preview (`@opencode/ui` `image-preview.tsx`). A click on any
+// The viewer: Desktop's image preview (`@dak/ui` `image-preview.tsx`). A click on any
 // timeline image (an attachment, a tool's picture, a reply's markdown image) grows it out of its
 // place into the image, fitted to the window over a scrim with the zoom bar under it
 // (rune-kit's `Preview`: zoom, pan, keys); Escape, the close button or a click on the backdrop

@@ -1,6 +1,6 @@
 /** @jsxImportSource @opentui/solid */
 import { testRender } from "@opentui/solid"
-import type { JobInfo } from "@opencode/client"
+import type { JobInfo } from "@dak/client"
 import { afterAll, expect, test } from "bun:test"
 import { onMount } from "solid-js"
 import { ConfigProvider } from "../../src/config"

@@ -6,7 +6,7 @@ description: "Créez un plugin OpenCode : un même paquet peut réunir tout ou 
 Les plugins modifient le comportement d’OpenCode et ajoutent de nouvelles fonctionnalités. Un paquet de plugin peut contenir une partie serveur, TUI ou GUI, ou en combiner plusieurs.
 
 ```ts title=".opencode/plugins/example/index.ts"
-import { Plugin } from "@opencode/plugin"
+import { Plugin } from "@dak/plugin"
 
 export default Plugin.define({
   id: "example",
@@ -20,7 +20,7 @@ Vous migrez un plugin OpenCode 1 existant ? Suivez le [guide de migration des p
 
 ## Parties
 
-Chaque partie est un export du paquet. Le SDK de chaque partie provient de l’unique dépendance `@opencode/plugin`.
+Chaque partie est un export du paquet. Le SDK de chaque partie provient de l’unique dépendance `@dak/plugin`.
 
 ```json title="package.json"
 {
@@ -35,13 +35,13 @@ Chaque partie est un export du paquet. Le SDK de chaque partie provient de l’u
   },
   "files": ["src", "gui"],
   "dependencies": {
-    "@opencode/plugin": "latest"
+    "@dak/plugin": "latest"
   }
 }
 ```
 
-- **Serveur** (`.` ou `./server`) s’exécute dans le serveur OpenCode avec `@opencode/plugin`. Il ajoute des outils, des hooks, des intégrations, des commandes et des agents. Consultez [Serveur](/build/plugins/server), ou [Plugins Effect](/build/plugins/effect) pour l’API Effect.
-- **TUI** (`./tui`) s’exécute dans l’interface terminal avec `@opencode/plugin/tui`. Consultez [TUI](/build/plugins/cli).
+- **Serveur** (`.` ou `./server`) s’exécute dans le serveur OpenCode avec `@dak/plugin`. Il ajoute des outils, des hooks, des intégrations, des commandes et des agents. Consultez [Serveur](/build/plugins/server), ou [Plugins Effect](/build/plugins/effect) pour l’API Effect.
+- **TUI** (`./tui`) s’exécute dans l’interface terminal avec `@dak/plugin/tui`. Consultez [TUI](/build/plugins/cli).
 - **GUI** (`./gui-experimental`) est un manifeste `plugin.toml` accompagné de code source CommonJS qu’OpenCode Desktop charge. Consultez [GUI](/build/plugins/gui).
 - **RPC** (`./rpc`) est un contrat typé que la partie serveur implémente et que les autres parties et les clients appellent. Consultez [RPC](/build/plugins/rpc).
 

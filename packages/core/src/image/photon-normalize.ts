@@ -1,6 +1,6 @@
 export * as PhotonNormalize from "./photon-normalize.js"
 
-import { base64ToBytes } from "@opencode/util/base64"
+import { base64ToBytes } from "@dak/util/base64"
 import photonWasm from "#photon-wasm"
 import path from "node:path"
 import { fileURLToPath } from "node:url"

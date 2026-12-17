@@ -10,8 +10,8 @@
 import { mkdir, writeFile } from "node:fs/promises"
 import path from "node:path"
 import { Schema } from "effect"
-import { Frontend, Handshake } from "@opencode/protocol/simulation"
-import { Terminal } from "@opencode/protocol/simulation/terminal"
+import { Frontend, Handshake } from "@dak/protocol/simulation"
+import { Terminal } from "@dak/protocol/simulation/terminal"
 import { buildRust, command, parityRoot, sandbox, type Side } from "../../cli/client"
 import { connectDrive } from "../../sim/drive"
 

@@ -2,8 +2,8 @@ export * as EnvSecret from "./env-secret.js"
 
 import { and, asc, eq, isNull, or } from "drizzle-orm"
 import { Clock, Context, Effect, Layer, Schema } from "effect"
-import { EnvSecret } from "@opencode/schema/env-secret"
-import { makeGlobalNode } from "@opencode/util/effect/app-node"
+import { EnvSecret } from "@dak/schema/env-secret"
+import { makeGlobalNode } from "@dak/util/effect/app-node"
 import { Bus } from "./bus.js"
 import { Database } from "./database/database.js"
 import { EnvSecretRedact } from "./env-secret/redact.js"
@@ -75,7 +75,7 @@ export interface Interface {
   readonly redactor: (projectID: ProjectSchema.ID) => Effect.Effect<EnvSecretRedact.Redactor>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/EnvSecret") {}
+export class Service extends Context.Service<Service, Interface>()("@dak/EnvSecret") {}
 
 const scopeKey = (scope: Scope, projectID: ProjectSchema.ID | undefined) =>
   scope === "global" ? "global" : `project:${projectID}`

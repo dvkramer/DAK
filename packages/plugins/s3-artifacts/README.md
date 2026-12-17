@@ -14,7 +14,7 @@ Then configure it in `opencode.jsonc`:
 {
   "plugins": [
     {
-      "package": "@opencode/plugin-s3-artifacts",
+      "package": "@dak/plugin-s3-artifacts",
       "options": {
         "bucket": "my-artifacts",
         "prefix": "pages",

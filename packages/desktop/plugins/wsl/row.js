@@ -2,7 +2,7 @@
 // and the WSL badge, the OpenCode version it runs, Install or Update OpenCode when it needs it,
 // and its menu (Retry start, Remove).
 
-const ui = require("@opencode/ui");
+const ui = require("@dak/ui");
 const model = require("./model");
 
 const row = {};

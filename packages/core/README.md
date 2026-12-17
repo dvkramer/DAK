@@ -1,3 +1,3 @@
-# @opencode/core
+# @dak/core
 
 Core runtime services for OpenCode.

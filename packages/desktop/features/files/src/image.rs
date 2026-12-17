@@ -1,4 +1,4 @@
-//! An image file open in the Files panel: Desktop's `ImageStage` (`@opencode/plugin` file
+//! An image file open in the Files panel: Desktop's `ImageStage` (`@dak/plugin` file
 //! `artifact-view.tsx:281-506`), fitted with room to spare, zoomed with a click, a pinch or its
 //! `PreviewControls`, and panned once zoomed (rune-kit's `Stage`). An SVG previews this way too
 //! and switches to its source, as Markdown does.

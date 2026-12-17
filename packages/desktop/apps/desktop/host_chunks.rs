@@ -101,13 +101,13 @@ const WASM_HOST_CHUNKS: &[HostChunkSpec] = &[
     HostChunkSpec {
         rel_path: "../../crates/opencode-plugin-runtime/src/contracts.rs",
         source: HostChunkSource::Const("ARRAY_SET_JS"),
-        name: "=@opencode/contracts",
+        name: "=@dak/contracts",
         out_file: "contracts.psbc",
     },
     HostChunkSpec {
         rel_path: "../../crates/opencode-plugin-runtime/src/contribs.rs",
         source: HostChunkSource::Const("PLUGIN_MODULE"),
-        name: "=@opencode/plugin",
+        name: "=@dak/plugin",
         out_file: "plugin_module.psbc",
     },
     HostChunkSpec {

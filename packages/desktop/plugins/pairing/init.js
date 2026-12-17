@@ -5,8 +5,8 @@
 // code and a link, replaced as it expires. Remote access and the display setting go through the
 // app half (`app.js`) and its `pairing` contract; codes come from the local server itself.
 
-const plugin = require("@opencode/plugin");
-const ui = require("@opencode/ui");
+const plugin = require("@dak/plugin");
+const ui = require("@dak/ui");
 const machine = require("./machine");
 const copy = require("./copy");
 

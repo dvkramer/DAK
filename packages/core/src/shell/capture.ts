@@ -3,7 +3,7 @@ export * as ShellCapture from "./capture.js"
 import path from "path"
 import { createWriteStream, type WriteStream } from "node:fs"
 import { Duration, Effect, Latch, Result } from "effect"
-import type { Shell } from "@opencode/schema/shell"
+import type { Shell } from "@dak/schema/shell"
 import { Environment } from "../environment/index.js"
 import { Machine } from "../machine/index.js"
 

@@ -6,7 +6,7 @@ description: "OpenCode のプラグインを作成します。サーバー部分
 プラグインは OpenCode の動作を変更し、新しい機能を追加します。プラグインは、サーバー部分、TUI 部分、GUI 部分、またはその任意の組み合わせを持つ 1 つのパッケージです。
 
 ```ts title=".opencode/plugins/example/index.ts"
-import { Plugin } from "@opencode/plugin"
+import { Plugin } from "@dak/plugin"
 
 export default Plugin.define({
   id: "example",
@@ -20,7 +20,7 @@ export default Plugin.define({
 
 ## パッケージの構成
 
-パッケージの各部分は個別にエクスポートします。必要な SDK はすべて、1 つの依存パッケージ `@opencode/plugin` から提供されます。
+パッケージの各部分は個別にエクスポートします。必要な SDK はすべて、1 つの依存パッケージ `@dak/plugin` から提供されます。
 
 ```json title="package.json"
 {
@@ -35,13 +35,13 @@ export default Plugin.define({
   },
   "files": ["src", "gui"],
   "dependencies": {
-    "@opencode/plugin": "latest"
+    "@dak/plugin": "latest"
   }
 }
 ```
 
-- **サーバー**（`.` または `./server`）は `@opencode/plugin` を使って OpenCode サーバーで実行されます。ツール、フック、連携、コマンド、エージェントを追加します。[サーバー](/build/plugins/server)、Effect API については [Effect プラグイン](/build/plugins/effect)を参照してください。
-- **TUI**（`./tui`）は `@opencode/plugin/tui` を使ってターミナル UI で実行されます。[TUI](/build/plugins/cli)を参照してください。
+- **サーバー**（`.` または `./server`）は `@dak/plugin` を使って OpenCode サーバーで実行されます。ツール、フック、連携、コマンド、エージェントを追加します。[サーバー](/build/plugins/server)、Effect API については [Effect プラグイン](/build/plugins/effect)を参照してください。
+- **TUI**（`./tui`）は `@dak/plugin/tui` を使ってターミナル UI で実行されます。[TUI](/build/plugins/cli)を参照してください。
 - **GUI**（`./gui-experimental`）は、OpenCode Desktop が読み込む `plugin.toml` マニフェストと CommonJS ソースです。[GUI](/build/plugins/gui)を参照してください。
 - **RPC**（`./rpc`）は、サーバー部分が実装し、他の部分やクライアントが呼び出す型付きのコントラクトです。[RPC](/build/plugins/rpc)を参照してください。
 

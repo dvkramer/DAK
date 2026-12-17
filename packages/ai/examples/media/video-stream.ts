@@ -1,5 +1,5 @@
-import { AI } from "@opencode/ai"
-import { xai } from "@opencode/ai/providers"
+import { AI } from "@dak/ai"
+import { xai } from "@dak/ai/providers"
 
 export async function main(fetch?: typeof globalThis.fetch) {
   const ai = AI.make({ fetch })

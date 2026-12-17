@@ -147,8 +147,8 @@ function makeManifest(id, title, entry, contractVersion) {
 }
 
 function makeInitTs(id, title) {
-  return `import plugin from "@opencode/plugin";
-import ui from "@opencode/ui";
+  return `import plugin from "@dak/plugin";
+import ui from "@dak/ui";
 
 interface PluginState {
   clicks: number;
@@ -270,8 +270,8 @@ export default plugin.defineWindow((ctx) => {
 }
 
 function makeInitJs(id, title) {
-  return `import plugin from "@opencode/plugin";
-import ui from "@opencode/ui";
+  return `import plugin from "@dak/plugin";
+import ui from "@dak/ui";
 
 export default plugin.defineWindow((ctx) => {
   const { Layout, Toast } = ctx.services;
@@ -389,7 +389,7 @@ export default plugin.defineWindow((ctx) => {
 }
 
 function makeInitTsx(id, title) {
-  return `import plugin from "@opencode/plugin";
+  return `import plugin from "@dak/plugin";
 
 interface PluginState {
   clicks: number;

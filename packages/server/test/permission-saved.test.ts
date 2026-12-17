@@ -1,6 +1,6 @@
 import { expect } from "bun:test"
-import { PermissionSaved } from "@opencode/schema/permission-saved"
-import { Session } from "@opencode/schema/session"
+import { PermissionSaved } from "@dak/schema/permission-saved"
+import { Session } from "@dak/schema/session"
 import { Effect, Schema } from "effect"
 import { it } from "../../core/test/lib/effect"
 import { ServerFetch } from "../src/fetch"

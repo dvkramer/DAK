@@ -1,5 +1,5 @@
-import { shutdownDeadline, shutdownLogFlush } from "@opencode/client/effect/service"
-import { Teardown } from "@opencode/util/teardown"
+import { shutdownDeadline, shutdownLogFlush } from "@dak/client/effect/service"
+import { Teardown } from "@dak/util/teardown"
 import { Duration, Effect } from "effect"
 
 /** After SIGTERM or SIGINT, teardown gets this long before the process reports what it is stuck on and exits. */

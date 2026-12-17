@@ -1,7 +1,7 @@
 // What the Updater plugin draws: Preferences > Updates (`section.tsx`) and the release
 // highlights after an update (`whats-new.tsx`).
 
-const ui = require("@opencode/ui");
+const ui = require("@dak/ui");
 
 const view = {};
 

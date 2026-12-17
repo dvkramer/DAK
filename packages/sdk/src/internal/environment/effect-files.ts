@@ -7,7 +7,7 @@ export {
   type Files,
   type FilesImpl,
   type StreamOptions,
-} from "@opencode/core/environment/files"
+} from "@dak/core/environment/files"
 export {
   Failed,
   FileType,
@@ -16,4 +16,4 @@ export {
   type DirEntry,
   type FileError,
   type FileInfo,
-} from "@opencode/schema/environment"
+} from "@dak/schema/environment"

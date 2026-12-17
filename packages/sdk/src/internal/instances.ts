@@ -1,11 +1,11 @@
 export * as SdkInstances from "./instances"
 
-import { Instance } from "@opencode/core/instance"
-import { LocationServiceMap } from "@opencode/core/location-service-map"
-import { Plugin } from "@opencode/core/plugin"
-import type { InstancePlugins } from "@opencode/core/plugin/instance"
-import type { Session } from "@opencode/schema/session"
-import { makeGlobalNode } from "@opencode/util/effect/app-node"
+import { Instance } from "@dak/core/instance"
+import { LocationServiceMap } from "@dak/core/location-service-map"
+import { Plugin } from "@dak/core/plugin"
+import type { InstancePlugins } from "@dak/core/plugin/instance"
+import type { Session } from "@dak/schema/session"
+import { makeGlobalNode } from "@dak/util/effect/app-node"
 import { Context, Effect, Layer, Scope } from "effect"
 
 export interface Configuration {

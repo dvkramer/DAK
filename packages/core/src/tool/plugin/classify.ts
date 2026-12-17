@@ -1,7 +1,7 @@
 export * as ClassifyTool from "./classify.js"
 
-import { ToolFailure } from "@opencode/ai/effect"
-import type { Context } from "@opencode/plugin/effect/plugin"
+import { ToolFailure } from "@dak/ai/effect"
+import type { Context } from "@dak/plugin/effect/plugin"
 import {
   ChoiceAnswer,
   ChoiceQuestion,
@@ -14,8 +14,8 @@ import {
   PredicateQuestion,
   ScoreAnswer,
   ScoreQuestion,
-} from "@opencode/schema/generate"
-import { Model } from "@opencode/schema/model"
+} from "@dak/schema/generate"
+import { Model } from "@dak/schema/model"
 import { Effect, Schema, SchemaGetter, Stream, Struct } from "effect"
 import { toolFailure, withoutDescriptions } from "../runtime.js"
 import { SessionSchema } from "../../session/schema.js"

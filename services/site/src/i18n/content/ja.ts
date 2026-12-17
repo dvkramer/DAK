@@ -138,7 +138,7 @@ export const content = {
       features: {
         "typescript-client": {
           title: "TypeScript クライアント",
-          body: "型付きのリクエストとイベント。@opencode/client と同じ値を使います。",
+          body: "型付きのリクエストとイベント。@dak/client と同じ値を使います。",
         },
         "sessions-from-code": {
           title: "コードからセッションを作成",
@@ -147,7 +147,7 @@ export const content = {
         "any-model": { title: "任意のモデル", body: "OpenCode の設定にあるモデルをそのまま使います。" },
         "npm-or-bun": {
           title: "npm または Bun",
-          body: "npm i @opencode/sdk または bun add @opencode/sdk でインストールできます。",
+          body: "npm i @dak/sdk または bun add @dak/sdk でインストールできます。",
         },
         "in-process-host": {
           title: "インプロセスホスト",

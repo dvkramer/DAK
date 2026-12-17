@@ -1,5 +1,5 @@
-import type { JobInfo, SessionMessageInfo } from "@opencode/client"
-import type { Plugin } from "@opencode/plugin/tui"
+import type { JobInfo, SessionMessageInfo } from "@dak/client"
+import type { Plugin } from "@dak/plugin/tui"
 import { createSignal } from "solid-js"
 import { ClientContext, useClient } from "../../../context/client"
 import { DataContext, useData } from "../../../context/data"

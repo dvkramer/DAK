@@ -1,5 +1,5 @@
 import { NodeFileSystem } from "@effect/platform-node"
-import { compile, emitEffectImported, emitEffectShape, emitPromise, write } from "@opencode/httpapi-codegen"
+import { compile, emitEffectImported, emitEffectShape, emitPromise, write } from "@dak/httpapi-codegen"
 import {
   ClientApi,
   clientNamespace,
@@ -7,55 +7,55 @@ import {
   effectOmitEndpoints,
   groupNames,
   promiseOmitEndpoints,
-} from "@opencode/protocol/client"
-import { Agent } from "@opencode/schema/agent"
-import { Artifact } from "@opencode/schema/artifact"
-import { Automation } from "@opencode/schema/automation"
-import { BlobStore } from "@opencode/schema/blob-store"
-import { Command } from "@opencode/schema/command"
-import { Config } from "@opencode/schema/config"
-import { Credential } from "@opencode/schema/credential"
-import { EnvSecret } from "@opencode/schema/env-secret"
-import { Event } from "@opencode/schema/event"
-import { EventLog } from "@opencode/schema/event-log"
-import { FileDiff } from "@opencode/schema/file-diff"
-import { FileSystem } from "@opencode/schema/filesystem"
-import { Form } from "@opencode/schema/form"
-import { Generate } from "@opencode/schema/generate"
-import { Instruction } from "@opencode/schema/instruction"
-import { InstructionEntry } from "@opencode/schema/instruction-entry"
-import { Integration } from "@opencode/schema/integration"
-import { Job } from "@opencode/schema/job"
-import { Location } from "@opencode/schema/location"
-import { Mcp } from "@opencode/schema/mcp"
-import { Model } from "@opencode/schema/model"
-import { Money } from "@opencode/schema/money"
-import { Permission } from "@opencode/schema/permission"
-import { PermissionSaved } from "@opencode/schema/permission-saved"
-import { Plugin } from "@opencode/schema/plugin"
-import { Project } from "@opencode/schema/project"
-import { Worktree } from "@opencode/schema/worktree"
-import { AgentAttachment, FileAttachment, Prompt, PromptMention } from "@opencode/schema/prompt"
-import { PromptInput } from "@opencode/schema/prompt-input"
-import { Provider } from "@opencode/schema/provider"
-import { Pty } from "@opencode/schema/pty"
-import { Push } from "@opencode/schema/push"
-import { PtyTicket } from "@opencode/schema/pty-ticket"
-import { Question } from "@opencode/schema/question"
-import { Reference } from "@opencode/schema/reference"
-import { AbsolutePath, RelativePath } from "@opencode/schema/schema"
-import { Session } from "@opencode/schema/session"
-import { SessionAsset } from "@opencode/schema/session-asset"
-import { SessionContextUsage } from "@opencode/schema/session-context-usage"
-import { SessionMessage } from "@opencode/schema/session-message"
-import { SessionInbox } from "@opencode/schema/session-inbox"
-import { Shell } from "@opencode/schema/shell"
-import { Skill } from "@opencode/schema/skill"
-import { Snapshot } from "@opencode/schema/snapshot"
-import { UsageLimits } from "@opencode/schema/usage-limits"
-import { Vcs } from "@opencode/schema/vcs"
-import { WebSearch } from "@opencode/schema/websearch"
-import { Workspace } from "@opencode/schema/workspace"
+} from "@dak/protocol/client"
+import { Agent } from "@dak/schema/agent"
+import { Artifact } from "@dak/schema/artifact"
+import { Automation } from "@dak/schema/automation"
+import { BlobStore } from "@dak/schema/blob-store"
+import { Command } from "@dak/schema/command"
+import { Config } from "@dak/schema/config"
+import { Credential } from "@dak/schema/credential"
+import { EnvSecret } from "@dak/schema/env-secret"
+import { Event } from "@dak/schema/event"
+import { EventLog } from "@dak/schema/event-log"
+import { FileDiff } from "@dak/schema/file-diff"
+import { FileSystem } from "@dak/schema/filesystem"
+import { Form } from "@dak/schema/form"
+import { Generate } from "@dak/schema/generate"
+import { Instruction } from "@dak/schema/instruction"
+import { InstructionEntry } from "@dak/schema/instruction-entry"
+import { Integration } from "@dak/schema/integration"
+import { Job } from "@dak/schema/job"
+import { Location } from "@dak/schema/location"
+import { Mcp } from "@dak/schema/mcp"
+import { Model } from "@dak/schema/model"
+import { Money } from "@dak/schema/money"
+import { Permission } from "@dak/schema/permission"
+import { PermissionSaved } from "@dak/schema/permission-saved"
+import { Plugin } from "@dak/schema/plugin"
+import { Project } from "@dak/schema/project"
+import { Worktree } from "@dak/schema/worktree"
+import { AgentAttachment, FileAttachment, Prompt, PromptMention } from "@dak/schema/prompt"
+import { PromptInput } from "@dak/schema/prompt-input"
+import { Provider } from "@dak/schema/provider"
+import { Pty } from "@dak/schema/pty"
+import { Push } from "@dak/schema/push"
+import { PtyTicket } from "@dak/schema/pty-ticket"
+import { Question } from "@dak/schema/question"
+import { Reference } from "@dak/schema/reference"
+import { AbsolutePath, RelativePath } from "@dak/schema/schema"
+import { Session } from "@dak/schema/session"
+import { SessionAsset } from "@dak/schema/session-asset"
+import { SessionContextUsage } from "@dak/schema/session-context-usage"
+import { SessionMessage } from "@dak/schema/session-message"
+import { SessionInbox } from "@dak/schema/session-inbox"
+import { Shell } from "@dak/schema/shell"
+import { Skill } from "@dak/schema/skill"
+import { Snapshot } from "@dak/schema/snapshot"
+import { UsageLimits } from "@dak/schema/usage-limits"
+import { Vcs } from "@dak/schema/vcs"
+import { WebSearch } from "@dak/schema/websearch"
+import { Workspace } from "@dak/schema/workspace"
 import { Effect, Schema } from "effect"
 import { fileURLToPath } from "url"
 
@@ -72,59 +72,59 @@ const effectContract = compile(ClientApi, {
   aliases: deprecatedClientPaths,
 })
 const effectTypeReferences = [
-  ...namespaceTypes("Agent", "@opencode/schema/agent", Agent),
-  ...namespaceTypes("Artifact", "@opencode/schema/artifact", Artifact),
-  ...namespaceTypes("BlobStore", "@opencode/schema/blob-store", BlobStore),
-  ...namespaceTypes("Automation", "@opencode/schema/automation", Automation),
-  ...namespaceTypes("Command", "@opencode/schema/command", Command),
-  ...namespaceTypes("Config", "@opencode/schema/config", Config),
-  ...namespaceTypes("Credential", "@opencode/schema/credential", Credential),
-  ...namespaceTypes("EnvSecret", "@opencode/schema/env-secret", EnvSecret),
-  ...namespaceTypes("Event", "@opencode/schema/event", Event),
-  ...namespaceTypes("EventLog", "@opencode/schema/event-log", EventLog),
-  ...namespaceTypes("FileDiff", "@opencode/schema/file-diff", FileDiff),
-  ...namespaceTypes("FileSystem", "@opencode/schema/filesystem", FileSystem),
-  ...namespaceTypes("Form", "@opencode/schema/form", Form),
-  ...namespaceTypes("Generate", "@opencode/schema/generate", Generate),
-  ...namespaceTypes("Instruction", "@opencode/schema/instruction", Instruction),
-  ...namespaceTypes("InstructionEntry", "@opencode/schema/instruction-entry", InstructionEntry),
-  ...namespaceTypes("Integration", "@opencode/schema/integration", Integration),
-  ...namespaceTypes("Job", "@opencode/schema/job", Job),
-  typeReference("Location.PublicRef", "@opencode/schema/location", Location.PublicRef),
-  typeReference("Location.PublicInfo", "@opencode/schema/location", Location.PublicInfo),
-  ...namespaceTypes("Mcp", "@opencode/schema/mcp", Mcp),
-  ...namespaceTypes("Model", "@opencode/schema/model", Model),
-  ...namespaceTypes("Money", "@opencode/schema/money", Money),
-  ...namespaceTypes("Permission", "@opencode/schema/permission", Permission),
-  ...namespaceTypes("PermissionSaved", "@opencode/schema/permission-saved", PermissionSaved),
-  ...namespaceTypes("Plugin", "@opencode/schema/plugin", Plugin),
-  ...namespaceTypes("Project", "@opencode/schema/project", Project),
-  ...namespaceTypes("Worktree", "@opencode/schema/worktree", Worktree),
-  ...namespaceTypes("PromptInput", "@opencode/schema/prompt-input", PromptInput),
-  ...namespaceTypes("Provider", "@opencode/schema/provider", Provider),
-  ...namespaceTypes("Pty", "@opencode/schema/pty", Pty),
-  ...namespaceTypes("Push", "@opencode/schema/push", Push),
-  ...namespaceTypes("PtyTicket", "@opencode/schema/pty-ticket", PtyTicket),
-  ...namespaceTypes("Question", "@opencode/schema/question", Question),
-  ...namespaceTypes("Reference", "@opencode/schema/reference", Reference),
-  ...namespaceTypes("Session", "@opencode/schema/session", Session),
-  ...namespaceTypes("SessionAsset", "@opencode/schema/session-asset", SessionAsset),
-  ...namespaceTypes("SessionContextUsage", "@opencode/schema/session-context-usage", SessionContextUsage),
-  ...namespaceTypes("SessionMessage", "@opencode/schema/session-message", SessionMessage),
-  ...namespaceTypes("SessionInbox", "@opencode/schema/session-inbox", SessionInbox),
-  ...namespaceTypes("Shell", "@opencode/schema/shell", Shell),
-  ...namespaceTypes("Skill", "@opencode/schema/skill", Skill),
-  ...namespaceTypes("Snapshot", "@opencode/schema/snapshot", Snapshot),
-  ...namespaceTypes("UsageLimits", "@opencode/schema/usage-limits", UsageLimits),
-  ...namespaceTypes("Vcs", "@opencode/schema/vcs", Vcs),
-  ...namespaceTypes("WebSearch", "@opencode/schema/websearch", WebSearch),
-  ...namespaceTypes("Workspace", "@opencode/schema/workspace", Workspace),
-  typeReference("Prompt", "@opencode/schema/prompt", Prompt),
-  typeReference("PromptMention", "@opencode/schema/prompt", PromptMention),
-  typeReference("FileAttachment", "@opencode/schema/prompt", FileAttachment),
-  typeReference("AgentAttachment", "@opencode/schema/prompt", AgentAttachment),
-  typeReference("AbsolutePath", "@opencode/schema/schema", AbsolutePath),
-  typeReference("RelativePath", "@opencode/schema/schema", RelativePath),
+  ...namespaceTypes("Agent", "@dak/schema/agent", Agent),
+  ...namespaceTypes("Artifact", "@dak/schema/artifact", Artifact),
+  ...namespaceTypes("BlobStore", "@dak/schema/blob-store", BlobStore),
+  ...namespaceTypes("Automation", "@dak/schema/automation", Automation),
+  ...namespaceTypes("Command", "@dak/schema/command", Command),
+  ...namespaceTypes("Config", "@dak/schema/config", Config),
+  ...namespaceTypes("Credential", "@dak/schema/credential", Credential),
+  ...namespaceTypes("EnvSecret", "@dak/schema/env-secret", EnvSecret),
+  ...namespaceTypes("Event", "@dak/schema/event", Event),
+  ...namespaceTypes("EventLog", "@dak/schema/event-log", EventLog),
+  ...namespaceTypes("FileDiff", "@dak/schema/file-diff", FileDiff),
+  ...namespaceTypes("FileSystem", "@dak/schema/filesystem", FileSystem),
+  ...namespaceTypes("Form", "@dak/schema/form", Form),
+  ...namespaceTypes("Generate", "@dak/schema/generate", Generate),
+  ...namespaceTypes("Instruction", "@dak/schema/instruction", Instruction),
+  ...namespaceTypes("InstructionEntry", "@dak/schema/instruction-entry", InstructionEntry),
+  ...namespaceTypes("Integration", "@dak/schema/integration", Integration),
+  ...namespaceTypes("Job", "@dak/schema/job", Job),
+  typeReference("Location.PublicRef", "@dak/schema/location", Location.PublicRef),
+  typeReference("Location.PublicInfo", "@dak/schema/location", Location.PublicInfo),
+  ...namespaceTypes("Mcp", "@dak/schema/mcp", Mcp),
+  ...namespaceTypes("Model", "@dak/schema/model", Model),
+  ...namespaceTypes("Money", "@dak/schema/money", Money),
+  ...namespaceTypes("Permission", "@dak/schema/permission", Permission),
+  ...namespaceTypes("PermissionSaved", "@dak/schema/permission-saved", PermissionSaved),
+  ...namespaceTypes("Plugin", "@dak/schema/plugin", Plugin),
+  ...namespaceTypes("Project", "@dak/schema/project", Project),
+  ...namespaceTypes("Worktree", "@dak/schema/worktree", Worktree),
+  ...namespaceTypes("PromptInput", "@dak/schema/prompt-input", PromptInput),
+  ...namespaceTypes("Provider", "@dak/schema/provider", Provider),
+  ...namespaceTypes("Pty", "@dak/schema/pty", Pty),
+  ...namespaceTypes("Push", "@dak/schema/push", Push),
+  ...namespaceTypes("PtyTicket", "@dak/schema/pty-ticket", PtyTicket),
+  ...namespaceTypes("Question", "@dak/schema/question", Question),
+  ...namespaceTypes("Reference", "@dak/schema/reference", Reference),
+  ...namespaceTypes("Session", "@dak/schema/session", Session),
+  ...namespaceTypes("SessionAsset", "@dak/schema/session-asset", SessionAsset),
+  ...namespaceTypes("SessionContextUsage", "@dak/schema/session-context-usage", SessionContextUsage),
+  ...namespaceTypes("SessionMessage", "@dak/schema/session-message", SessionMessage),
+  ...namespaceTypes("SessionInbox", "@dak/schema/session-inbox", SessionInbox),
+  ...namespaceTypes("Shell", "@dak/schema/shell", Shell),
+  ...namespaceTypes("Skill", "@dak/schema/skill", Skill),
+  ...namespaceTypes("Snapshot", "@dak/schema/snapshot", Snapshot),
+  ...namespaceTypes("UsageLimits", "@dak/schema/usage-limits", UsageLimits),
+  ...namespaceTypes("Vcs", "@dak/schema/vcs", Vcs),
+  ...namespaceTypes("WebSearch", "@dak/schema/websearch", WebSearch),
+  ...namespaceTypes("Workspace", "@dak/schema/workspace", Workspace),
+  typeReference("Prompt", "@dak/schema/prompt", Prompt),
+  typeReference("PromptMention", "@dak/schema/prompt", PromptMention),
+  typeReference("FileAttachment", "@dak/schema/prompt", FileAttachment),
+  typeReference("AgentAttachment", "@dak/schema/prompt", AgentAttachment),
+  typeReference("AbsolutePath", "@dak/schema/schema", AbsolutePath),
+  typeReference("RelativePath", "@dak/schema/schema", RelativePath),
 ]
 
 await Effect.runPromise(
@@ -150,7 +150,7 @@ await Effect.runPromise(
           outputTypes: {
             "event.subscribe": {
               name: "OpenCodeEvent",
-              import: 'import type { OpenCodeEvent } from "@opencode/protocol/groups/event"',
+              import: 'import type { OpenCodeEvent } from "@dak/protocol/groups/event"',
             },
           },
         }),

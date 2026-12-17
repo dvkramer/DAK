@@ -5,7 +5,7 @@
 // is on. Windows reach it through the `pairing` contract: a request returns a call id, and its
 // outcome lands in `results` under it.
 
-const plugin = require("@opencode/plugin");
+const plugin = require("@dak/plugin");
 const service = require("./service");
 
 const RESULTS_KEPT = 64;
