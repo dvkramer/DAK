@@ -210,8 +210,8 @@ export const GoogleAIPlanPlugin = define({
         const copy = status === 429 ? describeLimit(message, violations, wait) : describe(status, message, text)
         if (!copy) return
         yield* Effect.promise(() => event.response.body?.cancel() ?? Promise.resolve())
-        // 402 is a quota error, which OpenCode shows once and doesn't retry. A per-minute 429 keeps its headers, so
-        // OpenCode waits Retry-After and retries.
+        // 402 is a quota error, which DAK shows once and doesn't retry. A per-minute 429 keeps its headers, so
+        // DAK waits Retry-After and retries.
         const keep = copy === burst
         const headers = keep ? new Headers(event.response.headers) : undefined
         // Google's guidance: without a Retry-After, wait 15 seconds (or the time the message gives).
@@ -382,7 +382,7 @@ const refresh = (http: HttpClient.HttpClient, value: Credential.OAuth) =>
     })
   })
 
-// Disconnect Google Account: Google's /revoke takes the refresh token without a DPoP proof. OpenCode deletes the local
+// Disconnect Google Account: Google's /revoke takes the refresh token without a DPoP proof. DAK deletes the local
 // credential even when this fails.
 const revoke = (http: HttpClient.HttpClient, value: Credential.OAuth) =>
   http.execute(HttpClientRequest.post(revokeURL).pipe(HttpClientRequest.bodyUrlParams({ token: value.refresh }))).pipe(

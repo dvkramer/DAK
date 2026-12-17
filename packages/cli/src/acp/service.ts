@@ -137,7 +137,7 @@ export function make(input: {
       }
       if (params.clientCapabilities?._meta?.["terminal-auth"] === true) {
         authMethod._meta = {
-          "terminal-auth": { command: "opencode", args: ["auth", "login"], label: "OpenCode Login" },
+          "terminal-auth": { command: "dak", args: ["auth", "login"], label: "DAK Login" },
         }
       }
       return {
@@ -151,7 +151,7 @@ export function make(input: {
         },
         authMethods: [authMethod],
         _meta: { steering: { supported: true } },
-        agentInfo: { name: "OpenCode", version: DAK_VERSION },
+        agentInfo: { name: "DAK", version: DAK_VERSION },
       }
     }),
     authenticate: Effect.fnUntraced(function* (params) {

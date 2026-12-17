@@ -240,7 +240,7 @@ const GO_WINDOWS = [
   ["monthly", "Monthly"],
 ] as const
 
-// Each warning shows once per model while OpenCode runs, however many sessions use the model.
+// Each warning shows once per model while DAK runs, however many sessions use the model.
 const warned = new Set<string>()
 
 /** Reloads limits as the session's turns end, and warns once as the selected model runs low and once at its limit. */
@@ -325,7 +325,7 @@ export function useLimitNotice(message: () => SessionMessageAssistant) {
 }
 
 /**
- * A Go refusal, usage limit or empty balance says what happened, when Go comes back, and links the steps OpenCode
+ * A Go refusal, usage limit or empty balance says what happened, when Go comes back, and links the steps DAK
  * Console offers in its metadata. Without an offered step it is left to the notice or error line shown before, except
  * that a limit or empty balance names who can take the step.
  */
@@ -356,7 +356,7 @@ function goNotice(error: NonNullable<SessionMessageAssistant["error"]>, resets: 
     }
   }
   if (error.type === "provider.go-limit") {
-    const title = `OpenCode ${plan} ${[goWindowName(refusal.limitName), "limit reached"].filter(Boolean).join(" ")}`
+    const title = `DAK ${plan} ${[goWindowName(refusal.limitName), "limit reached"].filter(Boolean).join(" ")}`
     if (links.length === 0 && refusal.workspace === undefined) return
     return {
       title,
@@ -367,17 +367,17 @@ function goNotice(error: NonNullable<SessionMessageAssistant["error"]>, resets: 
   if (links.length === 0) return
   const body = (text: string) => ({ body: `${text} Switch to a free model with`, links })
   if (refusal.reason === "ended")
-    return { title: `OpenCode ${plan} has ended`, ...body("Your sessions and settings are unchanged.") }
+    return { title: `DAK ${plan} has ended`, ...body("Your sessions and settings are unchanged.") }
   if (refusal.reason === "paused")
     return refusal.resumesAt === undefined
-      ? { title: `OpenCode ${plan} is paused`, ...body("It resumes on its own at the end of the pause.") }
+      ? { title: `DAK ${plan} is paused`, ...body("It resumes on its own at the end of the pause.") }
       : {
-          title: `OpenCode ${plan} is paused until ${formatDay(refusal.resumesAt)}`,
+          title: `DAK ${plan} is paused until ${formatDay(refusal.resumesAt)}`,
           ...body("It resumes on its own then."),
         }
   if (refusal.reason === "lapsed")
     return {
-      title: `OpenCode ${plan} is waiting for its renewal`,
+      title: `DAK ${plan} is waiting for its renewal`,
       ...body(
         refusal.action?.kind === "pay"
           ? `${plan} comes back as soon as next month is paid.`

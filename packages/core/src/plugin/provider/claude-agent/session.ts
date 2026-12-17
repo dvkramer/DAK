@@ -8,7 +8,7 @@ import { Config } from "../../../config.js"
 import { RequestKind } from "./language-model/request-kind.js"
 import { ClaudeProvider } from "./provider.js"
 
-// OpenCode records stopped tools (including a plain permission rejection) with this structured error.
+// DAK records stopped tools (including a plain permission rejection) with this structured error.
 const isAborted = Schema.is(Schema.Struct({ error: Schema.Struct({ type: Schema.Literal("aborted") }) }))
 
 // Hooks see provider metadata as `providerMetadata`.

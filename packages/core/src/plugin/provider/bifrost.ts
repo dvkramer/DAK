@@ -295,7 +295,7 @@ export const BifrostPlugin = define({
     )
 
     // The package sends the key as a bearer token, which Bifrost reads only with the `sk-bf-` prefix. Only a key
-    // OpenCode knows is moved, so an identity's token or one set in the provider's headers is left as it is. Saved keys
+    // DAK knows is moved, so an identity's token or one set in the provider's headers is left as it is. Saved keys
     // other than the active one count too: a session resolved before a switch still sends the key it resolved.
     yield* ctx.session.hook(
       "http.request",
@@ -465,7 +465,7 @@ function lookup(editor: ProviderEditor, prefix: string | undefined, bare: string
     .find((model) => model !== undefined && model.enabled)
 }
 
-// Bifrost prices per token as decimal strings; OpenCode per million. Rounding drops the float noise of the conversion.
+// Bifrost prices per token as decimal strings; DAK per million. Rounding drops the float noise of the conversion.
 function pricing(item: Listed): Model.Info["cost"][number] | undefined {
   const input = perMillion(item.pricing?.prompt)
   const output = perMillion(item.pricing?.completion)

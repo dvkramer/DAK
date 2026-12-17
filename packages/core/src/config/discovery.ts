@@ -35,7 +35,7 @@ export function systemDirectory(
   windowsDirectory = ConfigHost.windowsDirectory,
 ) {
   if (platform === "darwin") return AbsolutePath.make("/Library/Application Support/dak")
-  // ProgramData on the drive Windows runs from, never `%ProgramData%`: whoever launches OpenCode sets its environment,
+  // ProgramData on the drive Windows runs from, never `%ProgramData%`: whoever launches DAK sets its environment,
   // and managed policy must not follow it.
   if (platform === "win32")
     return AbsolutePath.make(path.win32.join(path.win32.parse(windowsDirectory()).root, "ProgramData", "dak"))
@@ -50,7 +50,7 @@ export function preferencePaths(user: string) {
   return [AbsolutePath.make(path.posix.join("/Library/Managed Preferences", user, "ai.dak.managed.plist")), machine]
 }
 
-// Keys macOS and MDM profiles inject into managed preferences that are not OpenCode config.
+// Keys macOS and MDM profiles inject into managed preferences that are not DAK config.
 const preferenceMetadata = new Set([
   "PayloadDisplayName",
   "PayloadIdentifier",

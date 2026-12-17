@@ -11,7 +11,7 @@ export type Tool = {
   /** Read only for pinned tools, the only ones the catalog lists with a signature. */
   readonly signature: string
   readonly pinned?: boolean
-  /** Registration order: OpenCode's own plugins register before others, so their tools come first. */
+  /** Registration order: DAK's own plugins register before others, so their tools come first. */
   readonly order?: number
 }
 
@@ -134,7 +134,7 @@ function listing(
   return { _tag: tag, path, text: path.length === 1 ? text : text.replace(/^/gm, "  ") }
 }
 
-// Listed in registration order, so OpenCode's own come first, until the next line would pass the budget; shown sorted by
+// Listed in registration order, so DAK's own come first, until the next line would pass the budget; shown sorted by
 // name so a change in load order alone changes nothing. Each line has the first sentence of the tool's description,
 // which is what gets models to use it instead of working around it. Past the budget one fixed line says more exist,
 // with no count, so adding or removing a tool that doesn't fit changes nothing.

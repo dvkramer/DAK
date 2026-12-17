@@ -598,7 +598,7 @@ function positive<K extends "context" | "input" | "output">(key: K, value: numbe
   return typeof value === "number" && value > 0 ? ({ [key]: Math.floor(value) } as Record<K, number>) : {}
 }
 
-// Gateways price per token; OpenCode per million. Rounding drops the float noise of the conversion.
+// Gateways price per token; DAK per million. Rounding drops the float noise of the conversion.
 function perToken(value: number) {
   return Money.USDPerMillionTokens.make(Math.round(value * 1e12) / 1e6)
 }

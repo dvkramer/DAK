@@ -331,7 +331,7 @@ export const KongPlugin = define({
     })
 
     // The OpenAI-compatible package sends the key as `Authorization: Bearer`; key-auth reads it from `apikey`. Only a key
-    // OpenCode knows is moved, so an identity's token or one set in the provider's headers is left as it is. Saved keys
+    // DAK knows is moved, so an identity's token or one set in the provider's headers is left as it is. Saved keys
     // other than the active one count too: a session resolved before a switch still sends the key it resolved. A
     // provider that sets its own package was written by hand for a route that takes a bearer token, as every
     // `providers.kong` was before Kong was built in, so its key stays a bearer token, in discovery too.

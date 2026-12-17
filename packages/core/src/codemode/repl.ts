@@ -220,7 +220,7 @@ function entryBusy(entry: WarmEntry | undefined): boolean {
   )
 }
 
-// A session's `globalThis` is a binding of its own (made with the session, or the `const globalThis = {}` OpenCode
+// A session's `globalThis` is a binding of its own (made with the session, or the `const globalThis = {}` DAK
 // seeded in sessions saved before it). One no cell has read or written holds nothing to keep.
 const isUntouchedGlobalThis = (item: CodeMode.SessionBinding) => item.name === "globalThis" && item.lastUsedCell === 0
 

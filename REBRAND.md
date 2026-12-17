@@ -65,6 +65,23 @@ built on its MIT-licensed source. The upstream LICENSE and copyright are unchang
   are still read (they rank below the `dak` names) so existing user
   configs keep working; DAK only writes the `dak` names.
 
+- User-visible prose (stage 1f, part 1): `OpenCode` -> `DAK` in the
+  app's own voice across `packages/tui`, `packages/cli`, `packages/core`,
+  `packages/server`, and `packages/ui` source (209 replacements in 107
+  files): TUI dialogs and crash screen, CLI updater/ACP/pair/uninstall
+  messages, the OAuth result page, error strings, and comments. The
+  system-prompt persona files now say the agent runs in DAK
+  (`trinity.txt`: "You are DAK"), the built-in "DAK" skill
+  (`Skill.Name` "DAK", `packages/core/src/plugin/skill*`) describes DAK,
+  the ACP `agentInfo` name is `DAK` and its terminal-auth command is
+  `dak`, and the initialize command now points at `dak.json`. The 21
+  translated READMEs got the DAK header (repo link, logo alt, build
+  badge). Upstream service names in the same files stay: OpenCode
+  Go / Console / Zen are the live upstream services (see below), the
+  `opencode` provider integration file was left untouched for the same
+  reason, and the models.dev snapshot was left untouched (external
+  catalog data, below).
+
 ## Exceptions: upstream names that stay until a DAK replacement exists
 
 Renaming these today would break installs or point users at packages and
@@ -160,6 +177,17 @@ references, not branding.
   proxy; curl reaches the same URLs fine). That failure is
   environmental and pre-dates the rename; the full desktop build
   and launch verification remains for the GUI build stage.
+
+- `opencode-worker`: the machine worker binary referenced by
+  `packages/core/src/machine/*` and `packages/cli` machine handlers.
+  It is a separately built Rust binary that is not produced by this
+  repo's renamed build outputs yet; its name in user messages and
+  comments stays until the worker ships as a DAK binary.
+- The `install` script and the README install sections: they download
+  and install the upstream opencode packages from opencode.ai / npm /
+  Homebrew, because DAK publishes no install builds yet. Renaming
+  their binary or package names now would break the only working
+  install route; they change when DAK publishes its own builds.
 
 ## Deliberately still upstream naming (later passes)
 

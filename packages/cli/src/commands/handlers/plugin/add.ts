@@ -64,7 +64,7 @@ export function configurationTarget(entrypoints: Host.Entrypoints) {
 
 export function legacyGuiWarning(spec: string, entrypoints: Host.Entrypoints) {
   if (entrypoints.gui?.format !== "legacy-cjs") return undefined
-  return `Warning: plugin "${spec}" exports a legacy CommonJS ./gui-experimental bundle that is no longer supported by OpenCode Desktop; export a Psychoscript plugin.toml manifest from ./gui-experimental instead.`
+  return `Warning: plugin "${spec}" exports a legacy CommonJS ./gui-experimental bundle that is no longer supported by DAK Desktop; export a Psychoscript plugin.toml manifest from ./gui-experimental instead.`
 }
 
 export async function writePluginConfig(configPath: string, spec: string) {
