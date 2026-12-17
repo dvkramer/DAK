@@ -1,6 +1,6 @@
 name: bot-catalog-refresh
 
-# Refreshes the bundled models.dev catalogs for both @opencode/ai and opencode-ai on a daily schedule through a pull
+# Refreshes the bundled models.dev catalogs for both @dak/ai and opencode-ai on a daily schedule through a pull
 # request, using only GITHUB_TOKEN.
 # - generate runs repository code (`bun run --cwd packages/ai catalog`) with a read-only token and no secrets, then
 #   uploads only the generated JSON catalogs.
