@@ -673,6 +673,28 @@ built on its MIT-licensed source. The upstream LICENSE and copyright are unchang
   pre-existing one documented since part 8), and
   `bun run check` passes.
 
+- Site docs demo content (stage 1f, part 21):
+  `OpenCode` -> `DAK` in the docs component samples'
+  own voice in `services/site/src/component/site/docs-samples.tsx`
+  and `docs-code-gallery.tsx`: the demo prose and headings,
+  the `dak` CLI commands (`dak run`, `dak pair`,
+  `dak auth login`, `dak service restart`), `dak.jsonc`,
+  `.dak/` paths, `DAK_DISABLE_PROJECT_CONFIG`, the demo
+  workflow (`DAK review`, `.github/workflows/dak.yml`), and
+  the GitHub links, which now point at dvkramer/DAK. The
+  one `OpenCode` comment in `services/site/src/lib/home-content.ts`
+  now says DAK; `faq-content.ts` was audited and its only
+  hits are `opencode.ai` URLs. Kept as documented
+  exceptions: the `$schema` `opencode.ai/config.json` URL
+  and the `opencode.ai/v2/install` script URL (functional
+  upstream endpoints), the `opencode/claude-opus-5-5`
+  provider/model IDs and the `provider.use` resource
+  `opencode` (the code's provider IDs), the
+  `@opencode-ai/plugin` package (external npm package),
+  and the Homebrew install lines (`brew install opencode`,
+  `anomalyco/tap/opencode-v2` — the upstream install
+  channel, same keep as the install script).
+
 ## Exceptions: upstream names that stay until a DAK replacement exists
 
 Renaming these today would break installs or point users at packages and
