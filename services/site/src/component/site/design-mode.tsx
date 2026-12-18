@@ -153,7 +153,7 @@ export const copyVariants = {
     label: "Get started lead",
     lines: 2,
     options: [
-      "The easiest way to start is to download OpenCode and use the free models. No account needed. For more, bring your own subscription or use OpenCode Go.",
+      "The easiest way to start is to download DAK and use the free models. No account needed. For more, bring your own subscription or use OpenCode Go.",
       "Download OpenCode and start with free models, no account needed. Later, log in with a subscription you already have, or get OpenCode Go from $10/month.",
       "Start free. Download OpenCode and pick a free model. When you need more, bring your own subscription or use OpenCode Go.",
     ],

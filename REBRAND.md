@@ -487,6 +487,37 @@ built on its MIT-licensed source. The upstream LICENSE and copyright are unchang
   one `ai-hero-stills` failure fails identically on the
   pre-change tree), and `bun run check` passes.
 
+- Site get-started and download/pair sources (stage 1f, part 14):
+  `OpenCode` -> `DAK` in the site's own voice in
+  `services/site/src/lib/get-started.ts` (the lead, the
+  "download DAK" link phrase, the free-models step, and the
+  summary sentence) and `services/site/src/lib/download-content.ts`
+  (the Mini lead and its `dak mini` command, the pair command
+  `dak pair --remote`, the `dak service` / `dak pair` Wi-Fi
+  instructions, and the pair intro's product reference). The
+  Design mode copy of the get-started lead
+  (`src/component/site/design-mode.tsx`, whose first option is
+  the page's own copy) was renamed with it; the rest of that
+  file's options are a later pass. Kept as documented
+  exceptions below: the OpenCode Go / Go Plus service names,
+  the `opencode` provider references in the get-started header
+  comments, "OpenCode Mobile" and its store install lines (the
+  published upstream mobile app), and — audited in this pass
+  and kept whole — `lib/brand-content.ts` (the upstream
+  OpenCode brand/trademark page: Anomaly's trademark line and
+  the actual `/brand/files/opencode-*` asset and badge names),
+  `lib/press-content.ts` (factual upstream company copy:
+  OpenCode by Anomaly, its stars/users/timeline, and the
+  Console/Go/Data service descriptions — transferring those
+  facts to DAK would be false, as in part 13), and
+  `lib/byos.ts` / `lib/byos-options.ts` (their OpenCode
+  references are the upstream subscription service's names).
+  The translated overlays of the get-started/download sections
+  follow in a later pass, like parts 9 -> 10 and 11 -> 12.
+  Verified 2026-12-18: the full site suite passes (297 pass;
+  the one `ai-hero-stills` failure fails identically on the
+  pre-change tree), and `bun run check` passes.
+
 ## Exceptions: upstream names that stay until a DAK replacement exists
 
 Renaming these today would break installs or point users at packages and
@@ -519,6 +550,18 @@ references, not branding.
   (V2 docs parts 5–7 and the llms.txt index in part 8, above); what
   remains is the Console service's own documentation and data, and
   renaming that now would misdescribe the live upstream service.
+- The site's upstream factual and service pages (audited in stage
+  1f part 14): `lib/brand-content.ts` (the OpenCode brand page —
+  Anomaly's trademark, the real `/brand/files/opencode-*` asset
+  names and badge URLs), `lib/press-content.ts` (the upstream
+  press kit — OpenCode by Anomaly, its stats and timeline, the
+  Console/Go/Data services), the OpenCode subscription names in
+  `lib/byos.ts` / `lib/byos-options.ts`, and "OpenCode Mobile"
+  with its App Store / Google Play install lines in
+  `lib/download-content.ts` (the published upstream mobile app;
+  DAK publishes no mobile app yet). DAK's own brand page, press
+  facts, subscription, and mobile app replace these when they
+  exist.
 - `.github/release/publish-cli.sh` and `.github/release/render-aur.sh`:
   the upstream release publisher (uploads update artifacts to the
   opencode.ai update service) and the AUR renderer for the upstream
