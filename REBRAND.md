@@ -647,6 +647,32 @@ built on its MIT-licensed source. The upstream LICENSE and copyright are unchang
   pre-existing one documented since part 8), and
   `bun run check` passes.
 
+- Site docs Intro mock own-voice prose (stage 1f, part 20):
+  `OpenCode` -> `DAK` in the Intro article prose of
+  `services/site/src/lib/docs-content.ts` (10 replacements):
+  the meta title and description, the lead, the native binary
+  code span (`dak`), the Desktop line, the Web section's lead
+  and its `dak pair` command, the Connect section's opening
+  line, and the Customize section's opening line and its
+  `DAK config` link text. Kept in the same file, as
+  documented exceptions: the header comment's
+  `opencode.ai/docs` source URL, the `opencode.ai/update`
+  download base and every artifact filename under it (the
+  functional upstream update-service URLs the mock links to;
+  DAK publishes no builds there), the
+  `ghcr.io/anomalyco/opencode` Docker image (the published
+  upstream image, same keep as the V2 docs pass), `OpenCode 1`
+  (the upstream v1 lineage name, same keep as `lib/llms.ts`),
+  the OpenCode Console / OpenCode Go link texts (live
+  upstream services), and the Learn section whole (Boot.dev's
+  external course `AI Coding with OpenCode` is a third-party
+  course title, not the site's own voice). Verified
+  2026-12-18: the remaining `opencode` hits in the file are
+  exactly those kept items, the site test suite passes
+  (297 pass; the one `ai-hero-stills` failure is the
+  pre-existing one documented since part 8), and
+  `bun run check` passes.
+
 ## Exceptions: upstream names that stay until a DAK replacement exists
 
 Renaming these today would break installs or point users at packages and
