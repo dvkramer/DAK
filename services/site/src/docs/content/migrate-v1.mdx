@@ -471,7 +471,7 @@ You may keep these fields in V1 syntax. DAK normalizes them without warning.
 The V1 schema also accepted fields that have no supported V2 behavior. V2 ignores these values and emits a warning so
 they are not mistaken for active configuration:
 
-- `logLevel`: use `DAK_LOG_LEVEL` when starting OpenCode.
+- `logLevel`: use `DAK_LOG_LEVEL` when starting DAK.
 - `server`: use the V2 service and explicit server options; the server API is an intentional breaking change.
 - Top-level `subagent_depth`: use `experimental.subagent_depth` instead.
 - `compaction.tail_turns` and `compaction.prune`: V2 uses `compaction.keep.tokens` and checkpoint-based compaction instead.

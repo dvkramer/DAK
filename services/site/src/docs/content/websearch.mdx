@@ -23,7 +23,7 @@ DAK includes five search providers:
 | Tavily | `tavily` | `TAVILY_API_KEY` |
 | TinyFish | `tinyfish` | `TINYFISH_API_KEY` (optional) |
 
-Connect an account from the TUI with `/connect`, or set the provider's environment variable before starting OpenCode.
+Connect an account from the TUI with `/connect`, or set the provider's environment variable before starting DAK.
 
 ```bash
 $ TAVILY_API_KEY=your-key dak
@@ -50,7 +50,7 @@ WebSearch returns page contents encrypted, so a Claude model has to run each sea
 
 When a Perplexity API key is connected, DAK also offers a search provider with the ID `perplexity`. The [Perplexity Search API](https://docs.perplexity.ai/docs/search/quickstart) needs an API key, so DAK lists this provider only while a key is connected.
 
-Connect Perplexity from the TUI with `/connect`, or set `PERPLEXITY_API_KEY` before starting OpenCode. A key saved only under Perplexity Agent is not used for search.
+Connect Perplexity from the TUI with `/connect`, or set `PERPLEXITY_API_KEY` before starting DAK. A key saved only under Perplexity Agent is not used for search.
 
 ```bash
 $ PERPLEXITY_API_KEY=your-key dak

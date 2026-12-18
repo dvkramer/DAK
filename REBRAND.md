@@ -325,7 +325,28 @@ built on its MIT-licensed source. The upstream LICENSE and copyright are unchang
   `bun run check` passes. Known leftover from part 5: a handful of
   English pages still end sentences with `OpenCode.` (the English
   script's code-identifier protection stashed them); they are
-  cleaned up with the remaining site pass.
+  cleaned up in part 7 below.
+
+- Site docs, English sentence-final cleanup (stage 1f, part 7):
+  the 10 remaining prose `OpenCode.` sentence endings in the
+  English (non-locale, non-console) docs — in `build/index`,
+  `build/plugins/rpc`, `cli/commands`, `commands`, `config`,
+  `enterprise`, `migrate-v1`, `plugins`, and `websearch` — now
+  read `DAK.`. The rename matched only `OpenCode.` not followed
+  by a letter, so the SDK identifiers the docs must keep
+  (`OpenCode.make`, `OpenCode.create`, `OpenCode.layer`,
+  `OpenCode.Service`, `OpenCodeEvent`, `OpenCodeWorkerd`,
+  `OpenCodeDO`) and the upstream service names (OpenCode Go /
+  Console / Zen / Free, and OpenCode Web Search from the Console)
+  are untouched. One further hit was left as-is: the speech
+  example string `"Hello from OpenCode."` in `build/ai/index.mdx`
+  is a synced region of `packages/ai/examples/media/speech*.ts`
+  and matches the recorded speech cassette text
+  (`packages/ai/test/provider/speech-recording.ts`), so it is
+  example/cassette data, not prose. Verified 2026-12-17: no prose
+  `OpenCode` remains in the English non-console docs outside
+  those identifiers, service names, and that example string; the
+  site docs tests pass and `bun run check` passes.
 
 ## Exceptions: upstream names that stay until a DAK replacement exists
 
