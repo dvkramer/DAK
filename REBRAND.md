@@ -378,6 +378,26 @@ built on its MIT-licensed source. The upstream LICENSE and copyright are unchang
   which the site's install-commands test explicitly exempts for
   that reason.
 
+- Site global identity and English i18n (stage 1f, part 9): the
+  site's own identity strings now say DAK — the app `<Title>`,
+  `og:site_name`, the schema.org WebSite name, the legal and
+  changelog RSS feed titles/descriptions, the changelog entry page
+  titles, the robots.txt agent greeting, and the English
+  (`src/i18n/en.ts`) home/download/brand/changelog/product strings
+  (standalone `OpenCode` -> `DAK`, the `dak` CLI word in prose).
+  Kept as documented exceptions below: the OpenCode Models / Go /
+  Go Plus / Console service names (including inside the zen/go
+  strings, where the product they work with is now DAK), the
+  `@opencode` X handle (upstream social account; DAK has none),
+  "OpenCode V1" in the V1-docs notice (the V1 product's name; the
+  same line's V2 reference now says DAK V2), and the `opencode.ai`
+  URLs. The Anomaly organization block in structured data stays:
+  it is the factual publisher record for the upstream site.
+  Verified 2026-12-17: the site i18n/meta/robots/changelog/legal/
+  product-name tests pass (53 pass) and `bun run check` passes.
+  The other locales' i18n files follow in a later pass, like the
+  docs locales did.
+
 ## Exceptions: upstream names that stay until a DAK replacement exists
 
 Renaming these today would break installs or point users at packages and

@@ -28,7 +28,7 @@ export function websiteData(language: string) {
   return {
     "@type": "WebSite",
     "@id": `${config.baseUrl}/#website`,
-    name: "OpenCode",
+    name: "DAK",
     url: `${config.baseUrl}/`,
     inLanguage: language,
     publisher: { "@id": organizationId },
