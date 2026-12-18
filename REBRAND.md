@@ -695,6 +695,37 @@ built on its MIT-licensed source. The upstream LICENSE and copyright are unchang
   `anomalyco/tap/opencode-v2` — the upstream install
   channel, same keep as the install script).
 
+- Built-in skill files and CLI updater strings (stage 1f,
+  part 22): the built-in "DAK" skill content
+  (`packages/core/src/plugin/skill/opencode.md`) still taught
+  the agent the upstream names for DAK's own commands and
+  paths — it now uses `dak mcp` / `dak service` / `dak api`,
+  `dak.json(c)`, `.dak/`, `~/.config/dak/cli.json`,
+  `~/.local/share/dak/log/dak.log`, and its V1-migration
+  section now states the stage-1d truth (DAK reads the dak
+  names only, so conversion is required, not optional). The
+  built-in Report skill (`skill/report.md`, registered in
+  `skill.ts`) now files against dvkramer/DAK and collects
+  `dak --version` / `dak.log` diagnostics under the DAK
+  names. The CLI updater's user-visible strings now say DAK
+  throughout (`upgrade DAK`, `restart DAK`, and the seven
+  `run dak upgrade again` retry instructions). Kept in the
+  same files: the `opencode.ai` docs and `$schema` URLs
+  (functional upstream docs host), `tools.opencode.*`,
+  `opencode://`, `skill://opencode`, the `opencode.skill`
+  plugin id, the Skill.ID `opencode`, and the
+  `opencode_api` flag (Code Mode / internal protocol
+  identifiers, same class as the cli-rs parity list below),
+  the skill source filenames (`opencode.md`,
+  `opencode-api.md`, `skill/opencode/` — internal module
+  paths, not user-visible), and the updater's functional
+  install-channel names (Homebrew formula `opencode`,
+  WinGet `Anomaly.OpenCode`, the curl channel's
+  `~/.opencode/bin/opencode` path — the upstream install
+  channels, same keep as the install script). Verified
+  2026-12-18: `bun run check` passes (35/35) and the core
+  skill tests pass.
+
 ## Exceptions: upstream names that stay until a DAK replacement exists
 
 Renaming these today would break installs or point users at packages and
@@ -711,6 +742,18 @@ references, not branding.
   console docs under `services/site`. No DAK replacement exists.
 - `@opencode/browse`: external npm package referenced in
   `services/site` extension data. No DAK replacement exists.
+- `packages/data` (the "OpenCode Data" site at
+  opencode.ai/data, audited in stage 1f part 22): a separate
+  upstream service whose entire content is measured usage
+  of the live OpenCode products (Go, Free, and paid Zen
+  tiers, synced from the upstream `opencode-stats`
+  database into `opencode-data-*` Cloudflare Workers).
+  Its i18n prose, README, and worker names describe that
+  upstream data source, not DAK's own identity; renaming
+  them would misdescribe whose usage the site reports.
+  DAK's own packages inside it are already `@dak/*`
+  (`@dak/data-app`, `@dak/data-core`). It changes if DAK
+  ever publishes its own usage-data service.
 - Published CLI binary packages `@opencode/cli-<target>`: fetched from
   npm by `packages/desktop/scripts/fetch-cli.mjs`,
   `packages/desktop/plugins/ssh/command.js`, and
