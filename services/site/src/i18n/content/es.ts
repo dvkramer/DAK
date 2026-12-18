@@ -275,9 +275,9 @@ export const content = {
   extensions: {
     browse: {
       body: "Deja que los agentes usen tu navegador real.",
-      title: "OpenCode | Browse, tu navegador real para agentes de programación",
+      title: "DAK | Browse, tu navegador real para agentes de programación",
       description:
-        "Browse permite a OpenCode y a otros clientes MCP usar tu navegador real. Los agentes pueden leer, hacer clic, escribir, hacer capturas y grabar pestañas. Te devuelven el control para iniciar sesión o completar el 2FA.",
+        "Browse permite a DAK y a otros clientes MCP usar tu navegador real. Los agentes pueden leer, hacer clic, escribir, hacer capturas y grabar pestañas. Te devuelven el control para iniciar sesión o completar el 2FA.",
       intro:
         "Un servidor MCP y una extensión de Chromium para que tus agentes usen tu navegador real, con tus pestañas, tus sesiones abiertas y tus extensiones. Abren pestañas agrupadas en segundo plano para no interrumpirte. Pueden leer páginas, hacer clic, escribir, hacer capturas y grabar pestañas. Si necesitas iniciar sesión, completar el 2FA o confirmar un pago, te ceden la pestaña y retoman el trabajo cuando haces clic en Continuar.",
       features: {
@@ -303,7 +303,7 @@ export const content = {
         },
         "any-mcp-client": {
           title: "Cualquier cliente MCP",
-          body: "OpenCode, Claude Code, Cursor, Codex, Zed y muchos más.",
+          body: "DAK, Claude Code, Cursor, Codex, Zed y muchos más.",
         },
         "all-your-logins": {
           title: "Todas tus sesiones iniciadas",

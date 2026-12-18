@@ -212,9 +212,9 @@ export const content = {
   extensions: {
     browse: {
       body: "Giv agenter adgang til den browser, du bruger til daglig.",
-      title: "OpenCode | Browse giver kodningsagenter adgang til din egen browser",
+      title: "DAK | Browse giver kodningsagenter adgang til din egen browser",
       description:
-        "Med Browse kan OpenCode og andre MCP-klienter bruge din egen browser. Agenter kan læse, klikke, skrive, tage skærmbilleder og optage faner. Du tager selv over, når du skal logge ind eller bekræfte med 2FA.",
+        "Med Browse kan DAK og andre MCP-klienter bruge din egen browser. Agenter kan læse, klikke, skrive, tage skærmbilleder og optage faner. Du tager selv over, når du skal logge ind eller bekræfte med 2FA.",
       intro:
         "En MCP-server og en Chromium-udvidelse, så dine agenter kan bruge din egen browser med dine faner, login og udvidelser. Agenterne åbner grupper af faner i baggrunden, så de ikke forstyrrer dig. De kan læse sider, klikke, skrive, tage skærmbilleder og optage faner. Skal du logge ind, bekræfte med 2FA eller betale, får du fanen tilbage. Agenterne fortsætter, når du klikker på Continue.",
       features: {
@@ -234,7 +234,7 @@ export const content = {
         },
         "any-mcp-client": {
           title: "Enhver MCP-klient",
-          body: "OpenCode, Claude Code, Cursor, Codex, Zed og mange flere.",
+          body: "DAK, Claude Code, Cursor, Codex, Zed og mange flere.",
         },
         "all-your-logins": {
           title: "Allerede logget ind",

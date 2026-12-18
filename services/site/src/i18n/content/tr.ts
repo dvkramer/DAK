@@ -300,9 +300,9 @@ export const content = {
     browse: {
       name: "Browse",
       body: "Agent'lar gerçek tarayıcınızı kullansın.",
-      title: "OpenCode | Browse, kodlama agent'ları için gerçek tarayıcınız",
+      title: "DAK | Browse, kodlama agent'ları için gerçek tarayıcınız",
       description:
-        "Browse, OpenCode ve diğer MCP istemcilerinin gerçek tarayıcınızı kullanmasını sağlar. Agent'lar sayfaları okur, tıklar, yazı yazar, ekran görüntüsü alıp sekmeleri kaydeder. Oturum açma ve 2FA adımlarını size bırakır.",
+        "Browse, DAK ve diğer MCP istemcilerinin gerçek tarayıcınızı kullanmasını sağlar. Agent'lar sayfaları okur, tıklar, yazı yazar, ekran görüntüsü alıp sekmeleri kaydeder. Oturum açma ve 2FA adımlarını size bırakır.",
       intro:
         "Agent'larınızın gerçek tarayıcınızı açık sekmeleriniz, oturumlarınız ve eklentilerinizle birlikte kullanmasını sağlayan bir MCP sunucusu ve Chromium eklentisi. Agent'lar sekmeleri arka planda gruplandırarak açar, böylece işiniz bölünmez. Sayfaları okur, tıklar, yazı yazar, ekran görüntüsü alıp sekmeleri kaydederler. Oturum açma, 2FA veya ödeme için sıra size geldiğinde sekmeyi size devrederler. Continue düğmesine tıkladığınızda kaldıkları yerden devam ederler.",
       features: {
@@ -328,7 +328,7 @@ export const content = {
         },
         "any-mcp-client": {
           title: "Her MCP istemcisi",
-          body: "OpenCode, Claude Code, Cursor, Codex, Zed ve çok daha fazlası.",
+          body: "DAK, Claude Code, Cursor, Codex, Zed ve çok daha fazlası.",
         },
         "all-your-logins": {
           title: "Açık oturumlarınız",

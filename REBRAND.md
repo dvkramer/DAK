@@ -598,6 +598,23 @@ built on its MIT-licensed source. The upstream LICENSE and copyright are unchang
   fails identically on the pre-change tree), and
   `bun run check` passes.
 
+- Site Browse overlays in translated locales (stage 1f,
+  part 18): `OpenCode` -> `DAK` in the `extensions.browse`
+  section of all 17 translated overlays in
+  `services/site/src/i18n/content/<locale>.ts` (51 lines:
+  exactly the three lines part 17 renamed in the English
+  `extension-data.ts` — the page title, the description's
+  product reference, and the any-MCP-client feature body
+  listing the product first). No other section of the
+  overlays was touched: the brand / press / byos sections in
+  the same files stay as the documented exceptions below,
+  as do the OpenCode Go / Console service names elsewhere in
+  the overlays. Verified 2026-12-18: no `opencode` hit
+  remains in any locale's browse section, the full site
+  suite passes (297 pass; the one `ai-hero-stills` failure
+  is the pre-existing one documented since part 8), and
+  `bun run check` passes.
+
 ## Exceptions: upstream names that stay until a DAK replacement exists
 
 Renaming these today would break installs or point users at packages and

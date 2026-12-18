@@ -233,9 +233,9 @@ export const content = {
   extensions: {
     browse: {
       body: "Lass Agenten in deinem eigenen Browser arbeiten.",
-      title: "OpenCode | Browse: dein Browser für Coding-Agenten",
+      title: "DAK | Browse: dein Browser für Coding-Agenten",
       description:
-        "Mit Browse nutzen OpenCode und andere MCP-Clients deinen eigenen Browser. Agenten lesen, klicken und tippen, erstellen Screenshots und zeichnen Tabs auf. Für die Anmeldung oder 2FA übernimmst du.",
+        "Mit Browse nutzen DAK und andere MCP-Clients deinen eigenen Browser. Agenten lesen, klicken und tippen, erstellen Screenshots und zeichnen Tabs auf. Für die Anmeldung oder 2FA übernimmst du.",
       intro:
         "Mit dem MCP-Server und der Chromium-Erweiterung arbeiten deine Agenten in deinem eigenen Browser, mit deinen Tabs, Anmeldungen und Erweiterungen. Sie öffnen eigene Tab-Gruppen im Hintergrund, lesen Seiten, klicken und tippen, erstellen Screenshots und zeichnen Tabs auf. Bei Anmeldungen, 2FA oder Zahlungen geben sie dir den Tab zurück. Sobald du auf „Continue“ klickst, machen sie weiter.",
       features: {
@@ -258,7 +258,7 @@ export const content = {
         },
         "any-mcp-client": {
           title: "Jeder MCP-Client",
-          body: "OpenCode, Claude Code, Cursor, Codex, Zed und viele mehr.",
+          body: "DAK, Claude Code, Cursor, Codex, Zed und viele mehr.",
         },
         "all-your-logins": {
           title: "Deine Anmeldungen",

@@ -241,9 +241,9 @@ export const content = {
   extensions: {
     browse: {
       body: "Laissez les agents utiliser votre navigateur habituel.",
-      title: "OpenCode | Browse, votre navigateur au service de vos agents de code",
+      title: "DAK | Browse, votre navigateur au service de vos agents de code",
       description:
-        "Browse permet à OpenCode et aux autres clients MCP d’utiliser votre navigateur habituel. Les agents lisent les pages, cliquent, saisissent du texte, prennent des captures d’écran et enregistrent des onglets. Ils vous rendent la main pour les connexions et la 2FA.",
+        "Browse permet à DAK et aux autres clients MCP d’utiliser votre navigateur habituel. Les agents lisent les pages, cliquent, saisissent du texte, prennent des captures d’écran et enregistrent des onglets. Ils vous rendent la main pour les connexions et la 2FA.",
       intro:
         "Un serveur MCP et une extension Chromium permettent à vos agents d’utiliser votre navigateur habituel, avec vos onglets, vos connexions et vos extensions. Ils ouvrent des groupes d’onglets en arrière-plan pour ne pas vous gêner. Ils lisent les pages, cliquent, saisissent du texte, prennent des captures d’écran et enregistrent des onglets. Pour une connexion, une étape 2FA ou un paiement, ils vous rendent l’onglet et reprennent quand vous cliquez sur Continue.",
       features: {
@@ -269,7 +269,7 @@ export const content = {
         },
         "any-mcp-client": {
           title: "Tout client MCP",
-          body: "OpenCode, Claude Code, Cursor, Codex, Zed et bien d’autres.",
+          body: "DAK, Claude Code, Cursor, Codex, Zed et bien d’autres.",
         },
         "all-your-logins": {
           title: "Vos connexions actives",

@@ -145,9 +145,9 @@ export const content = {
     browse: {
       name: "Browse",
       body: "让 agent 使用你真实的浏览器。",
-      title: "OpenCode | Browse，为编程 agent 打造的真实浏览器",
+      title: "DAK | Browse，为编程 agent 打造的真实浏览器",
       description:
-        "Browse 让 OpenCode 和其他 MCP 客户端使用你真实的浏览器。agent 会阅读页面、点击、输入、截图、录制标签页，并把登录和双重验证交还给你。",
+        "Browse 让 DAK 和其他 MCP 客户端使用你真实的浏览器。agent 会阅读页面、点击、输入、截图、录制标签页，并把登录和双重验证交还给你。",
       intro:
         "一个 MCP 服务器加一个 Chromium 扩展，让你的 agent 使用真实的浏览器，包括你的标签页、登录状态和扩展。agent 在后台打开标签页，分组收好，不打扰你，并阅读页面、点击、输入、截图和录制标签页。轮到你操作时，比如登录、双重验证或付款，agent 会把标签页交还给你，你点击“继续”后它再接着工作。",
       features: {
@@ -161,7 +161,7 @@ export const content = {
         "record-and-capture": { title: "录制和捕获", body: "截图、标签页录制和网络流量。" },
         "any-mcp-client": {
           title: "任意 MCP 客户端",
-          body: "OpenCode、Claude Code、Cursor、Codex、Zed 等众多客户端。",
+          body: "DAK、Claude Code、Cursor、Codex、Zed 等众多客户端。",
         },
         "all-your-logins": {
           title: "沿用你的所有登录",

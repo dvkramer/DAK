@@ -241,9 +241,9 @@ export const content = {
   extensions: {
     browse: {
       body: "Fai usare agli agenti il browser che usi già.",
-      title: "OpenCode | Browse, il tuo browser per gli agenti di coding",
+      title: "DAK | Browse, il tuo browser per gli agenti di coding",
       description:
-        "Con Browse, OpenCode e gli altri client MCP usano il tuo browser. Gli agenti leggono le pagine, fanno clic, digitano, scattano screenshot e registrano le schede. Per l'accesso o la 2FA riprendi tu il controllo.",
+        "Con Browse, DAK e gli altri client MCP usano il tuo browser. Gli agenti leggono le pagine, fanno clic, digitano, scattano screenshot e registrano le schede. Per l'accesso o la 2FA riprendi tu il controllo.",
       intro:
         "Un server MCP e un'estensione Chromium permettono agli agenti di usare il tuo browser, con le schede, gli accessi e le estensioni che hai già. Gli agenti aprono le proprie schede in gruppi separati e in background. Possono leggere le pagine, fare clic, digitare, scattare screenshot e registrare le schede. Per un accesso, la 2FA o un pagamento, ti lasciano il controllo della scheda e ripartono quando fai clic su Continua.",
       features: {
@@ -269,7 +269,7 @@ export const content = {
         },
         "any-mcp-client": {
           title: "Qualsiasi client MCP",
-          body: "OpenCode, Claude Code, Cursor, Codex, Zed e molti altri.",
+          body: "DAK, Claude Code, Cursor, Codex, Zed e molti altri.",
         },
         "all-your-logins": {
           title: "Tutti i tuoi accessi",

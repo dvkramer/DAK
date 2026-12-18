@@ -150,9 +150,9 @@ export const content = {
     browse: {
       name: "Browse",
       body: "讓 agent 直接使用你平常用的瀏覽器。",
-      title: "OpenCode Browse｜讓編碼 agent 使用你平常用的瀏覽器",
+      title: "DAK Browse｜讓編碼 agent 使用你平常用的瀏覽器",
       description:
-        "Browse 讓 OpenCode 和其他 MCP 用戶端使用你平常用的瀏覽器。agent 能讀取網頁、點選、輸入、擷取畫面及錄製分頁；遇到登入或雙重驗證（2FA）就交給你操作。",
+        "Browse 讓 DAK 和其他 MCP 用戶端使用你平常用的瀏覽器。agent 能讀取網頁、點選、輸入、擷取畫面及錄製分頁；遇到登入或雙重驗證（2FA）就交給你操作。",
       intro:
         "透過 MCP 伺服器和 Chromium 擴充功能，讓 agent 使用你平常用的瀏覽器，沿用現有的分頁、登入狀態和擴充功能。agent 會在背景開啟分頁並分組，不打擾你，還能讀取網頁、點選、輸入、擷取畫面及錄製分頁。需要登入、雙重驗證（2FA）或付款時，agent 會把分頁交給你。點選「Continue」後，它就會接著工作。",
       features: {
@@ -166,7 +166,7 @@ export const content = {
         "record-and-capture": { title: "錄製與擷取", body: "螢幕截圖、分頁錄製和網路流量。" },
         "any-mcp-client": {
           title: "任何 MCP 用戶端",
-          body: "OpenCode、Claude Code、Cursor、Codex、Zed 等眾多用戶端。",
+          body: "DAK、Claude Code、Cursor、Codex、Zed 等眾多用戶端。",
         },
         "all-your-logins": {
           title: "沿用登入狀態",

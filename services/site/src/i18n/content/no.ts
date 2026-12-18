@@ -190,9 +190,9 @@ export const content = {
   extensions: {
     browse: {
       body: "La agentene bruke nettleseren din.",
-      title: "OpenCode | Browse – nettleseren din for kodingsagenter",
+      title: "DAK | Browse – nettleseren din for kodingsagenter",
       description:
-        "Med Browse kan OpenCode og andre MCP-klienter bruke nettleseren din. Agentene kan lese, klikke, skrive og ta skjermbilder og opptak av faner. Du tar over ved innlogging og 2FA.",
+        "Med Browse kan DAK og andre MCP-klienter bruke nettleseren din. Agentene kan lese, klikke, skrive og ta skjermbilder og opptak av faner. Du tar over ved innlogging og 2FA.",
       intro:
         "Browse består av en MCP-server og en Chromium-utvidelse. Agentene bruker nettleseren din med fanene, innloggingene og utvidelsene dine. De grupperer fanene de åpner i bakgrunnen, leser sider, klikker, skriver og tar skjermbilder og opptak av faner. Ved innlogging, 2FA eller betaling får du kontroll over fanen. Agenten fortsetter når du klikker på Continue.",
       features: {
@@ -215,7 +215,7 @@ export const content = {
         },
         "any-mcp-client": {
           title: "Alle MCP-klienter",
-          body: "OpenCode, Claude Code, Cursor, Codex, Zed og mange flere.",
+          body: "DAK, Claude Code, Cursor, Codex, Zed og mange flere.",
         },
         "all-your-logins": {
           title: "Alle innloggingene dine",

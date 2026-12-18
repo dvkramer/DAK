@@ -184,9 +184,9 @@ export const content = {
     browse: {
       name: "Browse",
       body: "에이전트가 실제 브라우저를 쓰게 하세요.",
-      title: "OpenCode | Browse, 코딩 에이전트를 위한 실제 브라우저",
+      title: "DAK | Browse, 코딩 에이전트를 위한 실제 브라우저",
       description:
-        "Browse를 쓰면 OpenCode와 다른 MCP 클라이언트에서 실제 브라우저를 사용할 수 있습니다. 에이전트는 페이지 읽기, 클릭, 입력, 스크린샷, 탭 녹화를 맡고 로그인과 2FA는 사용자에게 넘깁니다.",
+        "Browse를 쓰면 DAK와 다른 MCP 클라이언트에서 실제 브라우저를 사용할 수 있습니다. 에이전트는 페이지 읽기, 클릭, 입력, 스크린샷, 탭 녹화를 맡고 로그인과 2FA는 사용자에게 넘깁니다.",
       intro:
         "MCP 서버와 Chromium 확장 프로그램을 연결하면 에이전트가 탭, 로그인 상태, 확장 프로그램을 그대로 쓰는 실제 브라우저에서 작업합니다. 탭을 백그라운드에서 별도 그룹으로 열어 쓰던 탭을 방해하지 않습니다. 에이전트는 페이지 읽기, 클릭, 입력, 스크린샷, 탭 녹화를 맡습니다. 로그인, 2FA, 결제는 직접 처리할 수 있도록 탭을 넘겨주며, Continue를 클릭하면 작업을 재개합니다.",
       features: {
@@ -200,7 +200,7 @@ export const content = {
         "record-and-capture": { title: "녹화와 캡처", body: "스크린샷, 탭 녹화, 네트워크 트래픽." },
         "any-mcp-client": {
           title: "모든 MCP 클라이언트",
-          body: "OpenCode, Claude Code, Cursor, Codex, Zed 등 다양한 클라이언트.",
+          body: "DAK, Claude Code, Cursor, Codex, Zed 등 다양한 클라이언트.",
         },
         "all-your-logins": {
           title: "로그인 상태 그대로",

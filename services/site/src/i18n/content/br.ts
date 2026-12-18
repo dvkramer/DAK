@@ -266,9 +266,9 @@ export const content = {
     browse: {
       name: "Browse",
       body: "Deixe os agentes usarem o navegador que você já usa.",
-      title: "OpenCode | Browse, seu navegador para agentes de codificação",
+      title: "DAK | Browse, seu navegador para agentes de codificação",
       description:
-        "Browse permite que OpenCode e outros clientes MCP usem seu próprio navegador. Os agentes leem, clicam, digitam, tiram capturas de tela e gravam abas. Em etapas de login ou 2FA, você assume o controle.",
+        "Browse permite que DAK e outros clientes MCP usem seu próprio navegador. Os agentes leem, clicam, digitam, tiram capturas de tela e gravam abas. Em etapas de login ou 2FA, você assume o controle.",
       intro:
         "Um servidor MCP e uma extensão para Chromium que dão aos agentes acesso ao seu próprio navegador, com suas abas, seus logins e suas extensões. As abas abrem em grupos, em segundo plano, sem atrapalhar você. Os agentes leem páginas, clicam, digitam, tiram capturas de tela e gravam abas. Se precisarem de login, 2FA ou pagamento, passam o controle da aba para você e voltam ao trabalho quando você clica em Continue.",
       features: {
@@ -294,7 +294,7 @@ export const content = {
         },
         "any-mcp-client": {
           title: "Qualquer cliente MCP",
-          body: "OpenCode, Claude Code, Cursor, Codex, Zed e muitos outros.",
+          body: "DAK, Claude Code, Cursor, Codex, Zed e muitos outros.",
         },
         "all-your-logins": {
           title: "Todos os seus logins",
