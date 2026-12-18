@@ -539,6 +539,34 @@ built on its MIT-licensed source. The upstream LICENSE and copyright are unchang
   identically on the pre-change tree), and `bun run check`
   passes.
 
+- Site design-mode copy options (stage 1f, part 16):
+  `OpenCode` -> `DAK` in the remaining copy-variant options in
+  `services/site/src/component/site/design-mode.tsx` (34 lines:
+  the hero subtitle, "What is DAK?" intro, any-device and tools
+  leads, the get-started alternatives, the byos line's product
+  references, and the desktop / mobile / terminal / SDK /
+  extensions / products-hero / mini intros and card bodies),
+  plus the `dak mini` and `dak pair` CLI words and the comments
+  naming the product. Part 14 renamed this file's first
+  get-started option; this pass does the rest. Kept as
+  documented exceptions below: the OpenCode Go and OpenCode
+  subscription service names (the Console services the byos
+  options link to, as in `lib/byos.ts`), the `opencode.ai`
+  domain in a comment (the live site address), the localStorage
+  keys (`opencode-site-design-mode`, `opencode-site-design-copy-v2`,
+  `opencode-site-dev-tools` — structural storage keys, not
+  branding, like the `oc-2` theme id), and the
+  `home.openSource.lead` option whole: it carries the upstream
+  contributor / commit / monthly-user counts from
+  `config.stats`, which are upstream's numbers, not DAK's (the
+  same reasoning that kept `lib/press-content.ts` whole in
+  part 14). Design mode itself loads only on the development
+  server. Verified 2026-12-18: the remaining `opencode` hits
+  in the file are exactly the kept items above, the full site
+  suite passes (297 pass; the one `ai-hero-stills` failure
+  fails identically on the pre-change tree), and
+  `bun run check` passes.
+
 ## Exceptions: upstream names that stay until a DAK replacement exists
 
 Renaming these today would break installs or point users at packages and
