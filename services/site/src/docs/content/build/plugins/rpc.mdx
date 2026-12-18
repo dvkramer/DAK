@@ -176,11 +176,11 @@ Once the RPC is registered, it can be called over HTTP or from another plugin.
 
 ### HTTP
 
-Create an OpenCode client, then use `client.rpc` to create a subclient for the
+Create a DAK client, then use `client.rpc` to create a subclient for the
 RPC:
 
 ```ts
-import { OpenCode } from "@dak/client"
+import { DAK } from "@dak/client"
 import { Acme } from "opencode-acme-plugin/rpc"
 
 const client = OpenCode.make({
@@ -193,7 +193,7 @@ const result = await acme.search({ query: "hello" })
 
 ### Plugin
 
-Plugins already have an OpenCode client. For example, a TUI plugin can create
+Plugins already have a DAK client. For example, a TUI plugin can create
 the same RPC subclient from `context.client`:
 
 ```ts title="src/tui.ts"

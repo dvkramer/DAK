@@ -1,9 +1,9 @@
 ---
 title: "GUI"
-description: "Build the GUI part of an OpenCode plugin for OpenCode Desktop with a plugin.toml manifest."
+description: "Build the GUI part of a DAK plugin for DAK Desktop with a plugin.toml manifest."
 ---
 
-A GUI plugin adds panels, commands, settings pages, and native integrations to OpenCode Desktop. It is the
+A GUI plugin adds panels, commands, settings pages, and native integrations to DAK Desktop. It is the
 `./gui-experimental` part of a [plugin package](/build/plugins), alone or beside a
 [server part](/build/plugins/server) and a [TUI part](/build/plugins/cli).
 
@@ -16,7 +16,7 @@ A GUI plugin is a folder with a `plugin.toml` manifest and CommonJS JavaScript s
 the app loads the source directly.
 
 <Callout type="warning">
-  OpenCode Desktop no longer loads GUI plugins built with the earlier `@dak/plugin/gui` SDK, where
+  DAK Desktop no longer loads GUI plugins built with the earlier `@dak/plugin/gui` SDK, where
   `./gui-experimental` pointed to a prebuilt `.cjs` bundle. The server ignores that bundle and logs a warning. Rewrite
   the GUI part as described on this page.
 </Callout>
@@ -43,7 +43,7 @@ Point the `./gui-experimental` export at the folder's `plugin.toml`, and publish
 
 Users install it like any other plugin; there is no separate GUI install step.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="dak.jsonc"
 {
   "plugins": ["opencode-acme-plugin"],
 }
@@ -51,8 +51,8 @@ Users install it like any other plugin; there is no separate GUI install step.
 
 - The export must resolve to a file named `plugin.toml`. Any other target is ignored.
 - A local plugin directory without `exports` loads the `plugin.toml` at its root.
-- OpenCode Desktop loads GUI parts from the server it runs, so configure the plugin in your global
-  `opencode.json(c)` to use it in every window. See [Configure plugins](/plugins#desktop).
+- DAK Desktop loads GUI parts from the server it runs, so configure the plugin in your global
+  `dak.json(c)` to use it in every window. See [Configure plugins](/plugins#desktop).
 
 ## Lay out the folder
 
@@ -130,7 +130,7 @@ module.exports = plugin.defineWindow((ctx) => {
 - Use CommonJS only: `require("./format")` and `module.exports = ...`. ES module `import` and `export` do not load.
 - `ctx.GetService("Name")` returns a host service, such as `Layout`, `Server`, `Workspace`, or `Terminal`.
 - Each `ctx.Add*` call adds a contribution. The host withdraws it when the half goes away.
-- `ctx.options` is a read-only object with the `options` from the plugin's `opencode.json(c)` entry, or `{}`.
+- `ctx.options` is a read-only object with the `options` from the plugin's `dak.json(c)` entry, or `{}`.
 - The halves share values through the `Contracts` service: `Contracts.Provide("acme", api)` in one, and
   `Contracts.Use("acme")` in the other.
 
@@ -151,7 +151,7 @@ module.exports = plugin.defineWindow((ctx) => {
 | `AddFileViewer`                         | Window      | A viewer for a kind of file                 |
 | `AddLinkHandler`                        | Window      | A handler for links                         |
 | `AddTheme`                              | Window      | A theme                                     |
-| `AddServerSource`                       | Window, app | A source of OpenCode servers                |
+| `AddServerSource`                       | Window, app | A source of DAK servers                |
 | `AddMcpTool`                            | Window, app | An MCP tool                                 |
 
 ## Build UI
@@ -256,7 +256,7 @@ fails.
 | `network`         | Outbound HTTP and WebSocket connections                            |
 | `workspace-write` | Writing, renaming, and deleting workspace files                    |
 | `terminal`        | Creating and controlling workspace terminals                       |
-| `server-write`    | Mutating requests to OpenCode servers, including `Server.RpcAsync` |
+| `server-write`    | Mutating requests to DAK servers, including `Server.RpcAsync` |
 | `servers`         | Registering server sources and switching servers                   |
 | `secrets`         | Reading and writing credentials in the OS keychain                 |
 | `embeds`          | Embedded web views and browser tabs                                |
@@ -284,10 +284,10 @@ Add a JSDoc type, such as `/** @param {PanelProps} props */`, where you want str
 ## Run and reload
 
 - Saving a file reloads the plugin in place when the app runs with `--plugin-hot`.
-- `opencode-desktop --plugin-dir <folder>` runs a plugin folder, or a folder of them, for one launch without asking.
+- `dak-desktop --plugin-dir <folder>` runs a plugin folder, or a folder of them, for one launch without asking.
 - [**Settings > Extensions > Plugins**](/plugins#desktop) lists the plugin with **Reload** and a switch that turns its
   GUI off.
-- `opencode-desktop --plugin-index` prints every plugin, where it runs from, its state, and what it contributed.
+- `dak-desktop --plugin-index` prints every plugin, where it runs from, its state, and what it contributed.
 
 ## Reference
 

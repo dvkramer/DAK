@@ -1,9 +1,9 @@
 ---
 title: "Intro"
-description: "Install OpenCode, the open source coding agent, as a CLI, desktop app, web app, or Docker image, then connect a model provider."
+description: "Install DAK, the open source coding agent, as a CLI, desktop app, web app, or Docker image, then connect a model provider."
 ---
 
-OpenCode is an open source coding agent. It’s available as a terminal-based interface, desktop app, or web app.
+DAK is an open source coding agent. It’s available as a terminal-based interface, desktop app, or web app.
 
 
 ## CLI
@@ -24,9 +24,9 @@ OpenCode is an open source coding agent. It’s available as a terminal-based in
   ]}
 />
 
-The npm package uses a postinstall script to select the native `opencode` binary for your platform. The Bun and pnpm commands
+The npm package uses a postinstall script to select the native `dak` binary for your platform. The Bun and pnpm commands
 explicitly allow the required script; Vite+ requires no additional flag. The mise command requires mise 2026.10.9 or later;
-older versions install OpenCode 1.
+older versions install DAK 1.
 
 Windows package managers are not supported.
 
@@ -40,7 +40,7 @@ Download a standalone CLI binary for your platform.
 
 ## Desktop
 
-Download the latest OpenCode Desktop build for your platform.
+Download the latest DAK Desktop build for your platform.
 
 - **macOS:** [Apple silicon](https://opencode.ai/update/api/latest/desktop/opencode/opencode-desktop-mac-arm64.dmg) · [Intel](https://opencode.ai/update/api/latest/desktop/opencode/opencode-desktop-mac-x64.dmg)
 - **Windows:** [x64](https://opencode.ai/update/api/latest/desktop/opencode/opencode-desktop-win-x64.exe) · [ARM64](https://opencode.ai/update/api/latest/desktop/opencode/opencode-desktop-win-arm64.exe)
@@ -51,10 +51,10 @@ Download the latest OpenCode Desktop build for your platform.
 
 ## Web
 
-Access the OpenCode web interface with the `opencode pair` command.
+Access the DAK web interface with the `dak pair` command.
 
 ```bash
-$ opencode pair
+$ dak pair
 
   Open a link to connect. Links work once and expire in 5 minutes.
 
@@ -68,10 +68,10 @@ the server in a container.
 
 ## System requirements
 
-OpenCode runs on macOS, Linux, and Windows, on ARM64 and x64 CPUs.
+DAK runs on macOS, Linux, and Windows, on ARM64 and x64 CPUs.
 
 On x64, the CPU must support SSE4.2 and POPCNT: Intel Nehalem (first-generation Core i3, i5, and i7) or AMD Bulldozer
-or newer. Intel Macs also need AVX (Sandy Bridge or newer). OpenCode does not run on older CPUs, such as Intel Core 2 or
+or newer. Intel Macs also need AVX (Sandy Bridge or newer). DAK does not run on older CPUs, such as Intel Core 2 or
 AMD Athlon II and Phenom II, and there is no build for them. The install script and npm package stop with an error on
 these CPUs.
 
@@ -81,7 +81,7 @@ The `baseline` downloads are for x64 CPUs without AVX2. The install script and n
 
 ## Connect
 
-OpenCode has built-in support for many LLM providers. You can connect to them
+DAK has built-in support for many LLM providers. You can connect to them
 directly [in the TUI](/cli/providers) with `/connect`.
 
 See [Providers](/providers) to configure custom providers.
@@ -96,7 +96,7 @@ plan that grants you access to the best coding models.
 
 ## Customize
 
-Make OpenCode your own by editing the [OpenCode config](/config), [loading plugins](/plugins), [connecting MCP
+Make DAK your own by editing the [DAK config](/config), [loading plugins](/plugins), [connecting MCP
 servers](/mcp-servers), or [creating commands](/commands). For terminal interface themes and keybindings, see [CLI
 settings](/cli/config).
 
@@ -104,6 +104,6 @@ settings](/cli/config).
 
 ## Learn
 
-If you are interested in an in-depth course on OpenCode, Boot.dev has created an excellent [AI Coding with
-OpenCode](https://www.boot.dev/courses/learn-ai-coding) course in consultation with our team. All the information in the course is
+If you are interested in an in-depth course on DAK, Boot.dev has created an excellent [AI Coding with
+DAK](https://www.boot.dev/courses/learn-ai-coding) course in consultation with our team. All the information in the course is
 free to read and watch, though some interactive features may require payment.

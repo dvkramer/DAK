@@ -1,10 +1,10 @@
 ---
 title: "JavaScript"
-description: "Connect your application to an OpenCode server with @dak/client, the TypeScript client for the OpenCode HTTP API."
+description: "Connect your application to a DAK server with @dak/client, the TypeScript client for the DAK HTTP API."
 ---
 
-`@dak/client` is the TypeScript client for the OpenCode HTTP
-API. Use it when your application connects to an OpenCode server over the
+`@dak/client` is the TypeScript client for the DAK HTTP
+API. Use it when your application connects to a DAK server over the
 network. Its native types and methods are generated from the same contract as the
 [API reference](/build/api). Plugin RPC types come from imported RPC definitions.
 
@@ -19,7 +19,7 @@ bun add @dak/client
 Create a client with the server URL, then call methods grouped by API resource:
 
 ```ts
-import { OpenCode } from "@dak/client"
+import { DAK } from "@dak/client"
 
 const client = OpenCode.make({
   baseUrl: "http://localhost:4096",
@@ -47,7 +47,7 @@ subscriber-local cancellation and use the base client's headers.
 const client = OpenCode.make({
   baseUrl: "https://opencode.example.com",
   headers: {
-    authorization: `Bearer ${process.env.OPENCODE_TOKEN}`,
+    authorization: `Bearer ${process.env.DAK_TOKEN}`,
   },
 })
 
@@ -91,7 +91,7 @@ for await (const event of client.event.subscribe({ types: ["config.updated"] }))
 Import a plugin's shared contract and pass it to `client.rpc`:
 
 ```ts
-import { OpenCode } from "@dak/client"
+import { DAK } from "@dak/client"
 import { Acme } from "opencode-acme-plugin/rpc"
 
 const acme = client.rpc(Acme)
@@ -158,7 +158,7 @@ API from `@dak/client/service`.
 - `Service.headers(endpoint)` creates the authentication headers for a client.
 
 ```ts
-import { OpenCode } from "@dak/client"
+import { DAK } from "@dak/client"
 import { Service } from "@dak/client/service"
 
 const endpoint = await Service.ensure()
@@ -176,9 +176,9 @@ compatibility predicate:
 
 ```ts
 const endpoint = await Service.ensure({
-  file: "/var/run/opencode/service.json",
+  file: "/var/run/dak/service.json",
   version: (version) => version.startsWith("2."),
-  command: ["opencode", "serve", "--service"],
+  command: ["dak", "serve", "--service"],
   onStart(reason, previousVersion) {
     console.log(reason, previousVersion)
   },
@@ -186,4 +186,4 @@ const endpoint = await Service.ensure({
 ```
 
 Omit these options to use the standard registration path and
-`opencode serve --service` command.
+`dak serve --service` command.

@@ -1,10 +1,10 @@
 ---
 title: "SDK overview"
-description: "Host OpenCode inside your application with @dak/sdk, which serves the API in memory with no HTTP listener."
+description: "Host DAK inside your application with @dak/sdk, which serves the API in memory with no HTTP listener."
 ---
 
-`@dak/sdk` hosts OpenCode directly inside your application. Unlike the
-[network client](/build/client), it assembles the OpenCode server and routes API
+`@dak/sdk` hosts DAK directly inside your application. Unlike the
+[network client](/build/client), it assembles the DAK server and routes API
 calls through its HTTP router in memory. It opens no HTTP listener and adds no
 network hop between the client and server.
 
@@ -22,9 +22,9 @@ bun add @dak/sdk
 release its router, Location services, fibers, and scoped plugin registrations:
 
 ```ts
-import { OpenCode } from "@dak/sdk"
+import { DAK } from "@dak/sdk"
 
-await using opencode = await OpenCode.create()
+await using dak = await OpenCode.create()
 const session = await opencode.sessions.create({
   location: { directory: "/workspace" },
 })
@@ -72,13 +72,13 @@ iteration to cancel its response body.
 
 ## Customize
 
-Customize your OpenCode instance by registering plugins. Pass plugins to
+Customize your DAK instance by registering plugins. Pass plugins to
 `OpenCode.create()` to customize agents, models, tools, and other behavior when
 the embedded host starts:
 
 ```ts
 import { Plugin } from "@dak/plugin"
-import { OpenCode } from "@dak/sdk"
+import { DAK } from "@dak/sdk"
 
 const plugin = Plugin.define({
   id: "customize-agent",
@@ -91,7 +91,7 @@ const plugin = Plugin.define({
   },
 })
 
-await using opencode = await OpenCode.create({ plugins: [plugin] })
+await using dak = await OpenCode.create({ plugins: [plugin] })
 ```
 
 Call `await opencode.plugin(plugin)` to register another plugin after startup.

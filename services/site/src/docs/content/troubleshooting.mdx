@@ -1,14 +1,14 @@
 ---
 title: "Troubleshooting"
-description: "Diagnose OpenCode problems by checking the background service, inspecting the API, reading logs, and capturing profiles."
+description: "Diagnose DAK problems by checking the background service, inspecting the API, reading logs, and capturing profiles."
 ---
 
 <Callout type="tip">
-  You can ask OpenCode to debug itself. Describe the problem and ask it to use this troubleshooting page; it can read
+  You can ask DAK to debug itself. Describe the problem and ask it to use this troubleshooting page; it can read
   the steps below, inspect its service and logs, and help identify the issue.
 </Callout>
 
-OpenCode uses a client-server architecture. A background server owns sessions, plugins, permissions, and other application
+DAK uses a client-server architecture. A background server owns sessions, plugins, permissions, and other application
 state. Start by determining whether an issue is in a client, the shared server, or a specific project.
 
 ## Check the background service
@@ -16,30 +16,30 @@ state. Start by determining whether an issue is in a client, the shared server, 
 Show the current server information:
 
 ```bash
-opencode service status
+dak service status
 ```
 
 Verify that its API is healthy:
 
 ```bash
-opencode api get /api/info
+dak api get /api/info
 ```
 
 If the service is stuck or unhealthy, restart it:
 
 ```bash
-opencode service restart
+dak service restart
 ```
 
 You can also stop and start it explicitly:
 
 ```bash
-opencode service stop
-opencode service start
+dak service stop
+dak service start
 ```
 
 <Callout type="note">
-  OpenCode normally discovers or starts the shared background service automatically. The service commands are only
+  DAK normally discovers or starts the shared background service automatically. The service commands are only
   needed when diagnosing its lifecycle.
 </Callout>
 
@@ -48,30 +48,30 @@ opencode service start
 If a browser client on another origin cannot connect because of CORS, add the client's origin to the service configuration:
 
 ```bash
-opencode service set cors http://192.168.1.10:3001
-opencode service get cors
+dak service set cors http://192.168.1.10:3001
+dak service get cors
 ```
 
 Use an exact HTTP or HTTPS origin, including the port when needed, without a path or trailing slash. To allow multiple
 origins, pass a comma-separated list as one argument; whitespace around each origin is trimmed:
 
 ```bash
-opencode service set cors "http://192.168.1.10:3001, https://app.example.com"
+dak service set cors "http://192.168.1.10:3001, https://app.example.com"
 ```
 
 `service get cors` prints a JSON array. Remove the configured list with:
 
 ```bash
-opencode service unset cors
+dak service unset cors
 ```
 
 Setting or unsetting service configuration stops the background service. Its next start picks up the new configuration;
-use `opencode service start` to start it explicitly.
+use `dak service start` to start it explicitly.
 
 For a foreground server, repeat `--cors` for each additional allowed origin:
 
 ```bash
-opencode serve --cors http://192.168.1.10:3001 --cors https://app.example.com
+dak serve --cors http://192.168.1.10:3001 --cors https://app.example.com
 ```
 
 With `serve --service`, supplied `--cors` flags override the persisted list for that process. Without those flags, service
@@ -87,7 +87,7 @@ See the [API reference](/build/api) for all endpoints and operation IDs.
 Pass a JSON request body with `--data` or `-d`, and add headers with `--header` or `-H`.
 
 <Callout type="warning">
-  Running `opencode api` may start the background service when no compatible healthy service is available.
+  Running `dak api` may start the background service when no compatible healthy service is available.
 </Callout>
 
 ## Read logs
@@ -95,33 +95,33 @@ Pass a JSON request body with `--data` or `-d`, and add headers with `--header` 
 Installed builds write logs to:
 
 ```text
-~/.local/share/opencode/log/opencode.log
+~/.local/share/dak/log/dak.log
 ```
 
 Follow the log while reproducing the problem:
 
 ```bash
-tail -f ~/.local/share/opencode/log/opencode.log
+tail -f ~/.local/share/dak/log/dak.log
 ```
 
 Each line includes a process `run` ID and a `role` field. Use `role=server` for session, provider, plugin, permission, and
 tool activity.
 
 ```bash
-grep 'role=server' ~/.local/share/opencode/log/opencode.log
-grep 'run=8fc3b1d5' ~/.local/share/opencode/log/opencode.log
+grep 'role=server' ~/.local/share/dak/log/dak.log
+grep 'run=8fc3b1d5' ~/.local/share/dak/log/dak.log
 ```
 
 ## Export telemetry
 
-OpenCode can send its logs and traces to an OpenTelemetry collector or an APM backend that accepts OTLP over HTTP. Set
+DAK can send its logs and traces to an OpenTelemetry collector or an APM backend that accepts OTLP over HTTP. Set
 the collector's base URL, without a path:
 
 ```bash
 export OTEL_EXPORTER_OTLP_ENDPOINT=http://localhost:4318
 export OTEL_EXPORTER_OTLP_HEADERS="authorization=Bearer example-token"
 export OTEL_RESOURCE_ATTRIBUTES="team=platform,host.name=dev-laptop"
-opencode
+dak
 ```
 
 | Variable                      | Behavior                                                                                                       |
@@ -130,16 +130,16 @@ opencode
 | `OTEL_EXPORTER_OTLP_HEADERS`  | Comma-separated `key=value` headers sent with every export, such as an API key.                                |
 | `OTEL_RESOURCE_ATTRIBUTES`    | Comma-separated, URL-encoded `key=value` attributes added to every record. One malformed entry drops them all. |
 
-Every record also carries `service.name` (`opencode`), `service.version`, `deployment.environment.name` (the release
+Every record also carries `service.name` (`dak`), `service.version`, `deployment.environment.name` (the release
 channel), `opencode.client`, and `opencode.run`, the same run ID as in the log file.
 
 The background service is a separate process and doesn't inherit your shell. Set the variables on it too, so model
 calls and tool runs are traced:
 
 ```bash
-opencode service set env OTEL_EXPORTER_OTLP_ENDPOINT http://localhost:4318
-opencode service set env OTEL_EXPORTER_OTLP_HEADERS "authorization=Bearer example-token"
-opencode service start
+dak service set env OTEL_EXPORTER_OTLP_ENDPOINT http://localhost:4318
+dak service set env OTEL_EXPORTER_OTLP_HEADERS "authorization=Bearer example-token"
+dak service start
 ```
 
 ## Capture a heap snapshot
@@ -147,23 +147,23 @@ opencode service start
 Write a memory (heap) snapshot of the running background server on any platform:
 
 ```bash
-opencode debug heap-dump
+dak debug heap-dump
 ```
 
 The command waits until the snapshot is complete, then prints its path:
 
 ```text
-/home/me/.local/share/opencode/log/heap-48213-2026-10-23T013012345Z.heapsnapshot
+/home/me/.local/share/dak/log/heap-48213-2026-10-23T013012345Z.heapsnapshot
 ```
 
 Write it somewhere else with `--directory`. The server creates the directory when it is missing:
 
 ```bash
-opencode debug heap-dump --directory ./snapshots
+dak debug heap-dump --directory ./snapshots
 ```
 
 - It only uses a server that is already running. It never starts, replaces, or restarts one.
-- Use `--server <url>` to capture a server you started with `opencode serve`. Set `OPENCODE_PASSWORD` if it has one.
+- Use `--server <url>` to capture a server you started with `dak serve`. Set `DAK_PASSWORD` if it has one.
   `--directory` is then a path on the server's machine.
 - Open the file in the Memory panel of Chrome DevTools.
 
@@ -190,17 +190,17 @@ opencode-heap-2026-10-23T013012345Z/
 
 - A heap snapshot holds only JavaScript objects and the page. Images, layout, compositor layers and GPU memory are in
   `memory.json` and `memory-infra.json` instead.
-- Remote servers are not captured. Use `opencode debug heap-dump` on that machine instead.
+- Remote servers are not captured. Use `dak debug heap-dump` on that machine instead.
 - The server writes its snapshot straight into the folder, so nothing large is moved or copied.
 - Browser tabs are not included, because their snapshots contain the content of the pages you visited.
 
 ## Capture CPU and memory profiles
 
-On macOS and Linux, you can signal a running OpenCode process to capture diagnostic data. Get the background server PID
+On macOS and Linux, you can signal a running DAK process to capture diagnostic data. Get the background server PID
 from the health endpoint:
 
 ```bash
-opencode api get /api/info
+dak api get /api/info
 ```
 
 Use the `pid` from the response with one of these signals:
@@ -221,11 +221,11 @@ Use the `pid` from the response with one of these signals:
 
   The result is written to the log directory as `heap-<pid>-<timestamp>.heapsnapshot`.
 
-Wait for `CPU profile written` or `heap snapshot written` in `opencode.log` before opening the file. The corresponding
+Wait for `CPU profile written` or `heap snapshot written` in `dak.log` before opening the file. The corresponding
 log entry includes its complete path. You can inspect both file types in Chrome DevTools.
 
 <Callout type="note">
-  Signal-triggered profiles are not available on Windows. Use `opencode debug heap-dump` for heap snapshots instead.
+  Signal-triggered profiles are not available on Windows. Use `dak debug heap-dump` for heap snapshots instead.
   Writing a heap snapshot can pause the process and temporarily increase its memory usage.
 </Callout>
 
@@ -234,22 +234,22 @@ log entry includes its complete path. You can inspect both file types in Chrome 
 The shared server registers itself at:
 
 ```text
-~/.local/state/opencode/service.json
+~/.local/state/dak/service.json
 ```
 
 Its private service configuration is stored separately at:
 
 ```text
-~/.config/opencode/service.json
+~/.config/dak/service.json
 ```
 
 The database normally lives at:
 
 ```text
-~/.local/share/opencode/opencode.db
+~/.local/share/dak/opencode.db
 ```
 
-`OPENCODE_DB` can override the database location.
+`DAK_DB` can override the database location.
 
 <Callout type="warning">
   Do not delete or edit service files or the database while troubleshooting. Use the service commands to manage the
@@ -258,8 +258,8 @@ The database normally lives at:
 
 ## Illegal instruction at startup
 
-If `opencode` exits right away with `Illegal instruction` or `SIGILL`, or the desktop app reports
-`Server process terminated by SIGILL`, the CPU is probably missing instructions that OpenCode needs. Check it against the
+If `dak` exits right away with `Illegal instruction` or `SIGILL`, or the desktop app reports
+`Server process terminated by SIGILL`, the CPU is probably missing instructions that DAK needs. Check it against the
 [system requirements](/#system-requirements):
 
 <CodeTabs
@@ -272,15 +272,15 @@ If `opencode` exits right away with `Illegal instruction` or `SIGILL`, or the de
 />
 
 On a CPU without AVX, every crash report includes `CPU lacks AVX support`, whatever caused the crash. If the CPU meets
-the requirements, or OpenCode crashes later instead of at startup, [report an issue](#report-an-issue) with the full
+the requirements, or DAK crashes later instead of at startup, [report an issue](#report-an-issue) with the full
 crash output, including the `bun.report` link.
 
 ## Report an issue
 
 Include the following when reporting a reproducible problem:
 
-- Output from `opencode --version`
-- Output from `opencode service status`
+- Output from `dak --version`
+- Output from `dak service status`
 - The smallest sequence of steps that reproduces the issue
 - Whether the issue affects the shared service, a specific client, or one project
 - Relevant log lines, including their `run` and `role` fields

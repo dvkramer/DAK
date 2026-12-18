@@ -276,6 +276,30 @@ built on its MIT-licensed source. The upstream LICENSE and copyright are unchang
   glossary files moved unchanged in content; they are translation
   data for the services/site docs, renamed with that stage.
 
+- Site docs, English (stage 1f, part 5): `OpenCode` -> `DAK` in the
+  site's own voice across the 53 English (non-locale) V2 docs pages
+  under `services/site/src/docs/content`, excluding `console/`
+  (51 files changed): prose, the `dak` CLI commands, `dak.json(c)`,
+  `.dak/` dirs, the `~/.config/dak` / `/etc/dak` / data-dir paths,
+  `DAK_*` env vars, the `ai.dak.managed` plist and
+  `HKLM\SOFTWARE\Policies\dak` key (the docs still named the old
+  values; the code already uses the DAK ones), and `dak.log`.
+  Kept, because the code still uses them: the `opencode` provider
+  and integration IDs (including `opencode#<account>` policy
+  resources, the `opencode` / `opencode-go` model providers, and
+  `providerID: "opencode"` examples), the default TUI theme name
+  `opencode`, `opencode.db` (the database file name in
+  `packages/cli/src/database-path.ts`), the `OpenCode` client
+  namespace (`OpenCode.make`, `OpenCodeClient`, `OpenCodeWorkerd`),
+  the `opencode.*` / `opencode_*` protocol identifiers, the
+  `opencode.ai` schema/site URLs, the published
+  `ghcr.io/anomalyco/opencode` image, and the mise registry name
+  (`mise use -g opencode` — DAK has no mise package; the npm tabs
+  already install `@dak/cli`). The translated docs and the
+  `console/` tree (upstream Console service docs) follow in later
+  passes. Verified 2026-12-17: the site sitemap test passes
+  (9 pass) and `bun run check` passes.
+
 ## Exceptions: upstream names that stay until a DAK replacement exists
 
 Renaming these today would break installs or point users at packages and
