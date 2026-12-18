@@ -1,6 +1,6 @@
 name: bot-catalog-refresh
 
-# Refreshes the bundled models.dev catalogs for both @dak/ai and opencode-ai on a daily schedule through a pull
+# Refreshes the bundled models.dev catalogs for both @dak/ai and dak-ai on a daily schedule through a pull
 # request, using only GITHUB_TOKEN.
 # - generate runs repository code (`bun run --cwd packages/ai catalog`) with a read-only token and no secrets, then
 #   uploads only the generated JSON catalogs.
@@ -50,9 +50,9 @@ jobs:
 
           mkdir -p "$RUNNER_TEMP/catalogs/ts" "$RUNNER_TEMP/catalogs/rs"
           cp packages/ai/src/providers/catalog/*.json "$RUNNER_TEMP/catalogs/ts/"
-          cp packages/ai-rs/crates/opencode-ai/catalog/*.json "$RUNNER_TEMP/catalogs/rs/"
+          cp packages/ai-rs/crates/dak-ai/catalog/*.json "$RUNNER_TEMP/catalogs/rs/"
 
-          status="$(git status --porcelain -- packages/ai/src/providers/catalog packages/ai-rs/crates/opencode-ai/catalog)"
+          status="$(git status --porcelain -- packages/ai/src/providers/catalog packages/ai-rs/crates/dak-ai/catalog)"
           if [ -z "$status" ]; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "### models.dev catalogs" >> "$GITHUB_STEP_SUMMARY"
@@ -103,7 +103,7 @@ jobs:
           path: repo
           sparse-checkout: |
             /packages/ai/src/providers/catalog/
-            /packages/ai-rs/crates/opencode-ai/catalog/
+            /packages/ai-rs/crates/dak-ai/catalog/
           sparse-checkout-cone-mode: false
 
       - name: Download catalogs
