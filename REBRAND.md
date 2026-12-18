@@ -726,6 +726,33 @@ built on its MIT-licensed source. The upstream LICENSE and copyright are unchang
   2026-12-18: `bun run check` passes (35/35) and the core
   skill tests pass.
 
+- Final audit fixes (stage 1f, part 23): a structured audit of
+  the remaining `opencode` hits (59,801 lines in 6,309 files)
+  confirmed the buckets map to the exceptions below (upstream
+  service names and `opencode.ai` URLs, provider/protocol IDs,
+  tests/fixtures/parity goldens, CHANGELOG history, the
+  press/brand/data upstream factual pages, install channels,
+  and desktop OS/signing identity), and found four own-voice
+  leftovers no exception covered. The ACP
+  `ServerUnavailable` message is now "DAK server is
+  unavailable" in the Rust client
+  (`packages/cli-rs/crates/acp`), matching the TypeScript ACP
+  (whose test expectation still said OpenCode and was failing
+  at HEAD: 2 fail before, 3 pass after; the cli-rs ACP suite
+  passes 66/66). The Node build's bundle assertion marker now
+  reads "You are an AI agent running in DAK" (the system
+  prompts it guards were renamed in stage 1f part 1, so the
+  old marker could never match). The generated API skill's
+  heading is "# DAK HTTP API"
+  (`packages/core/script/generate-api-skill.ts`), and the
+  Code Mode flag description in `packages/schema` says the
+  DAK HTTP API and the `dak api` shell command. Kept in the
+  same files: the `opencode:///` fetch scheme and the
+  `x-opencode-directory` header (protocol identifiers, same
+  class as the cli-rs parity list below), and the OpenCode
+  Console service name in the neighbouring flag description.
+  Verified 2026-12-18: `bun run check` passes (35/35).
+
 ## Exceptions: upstream names that stay until a DAK replacement exists
 
 Renaming these today would break installs or point users at packages and
