@@ -1,6 +1,6 @@
-# OpenCode native CLI
+# DAK native CLI
 
-The OpenCode CLI and TUI in Rust, built on OpenTUI's Rust crates. It is a client of the TypeScript `opencode`
+The DAK CLI and TUI in Rust, built on OpenTUI's Rust crates. It is a client of the TypeScript `dak`
 server and talks to it over HTTP. Its binary is `dak-native`, and it does not ship yet.
 
 ## Build and run
@@ -17,7 +17,7 @@ session there.
 
 ## Server
 
-The client runs the server from `DAK_TS_BIN`, else the `opencode` beside its own executable, else `opencode` on
+The client runs the server from `DAK_TS_BIN`, else the `dak` beside its own executable, else `dak` on
 `PATH`. It shares sessions, the background service, and `cli.json` with the TypeScript client.
 
 ## Editor

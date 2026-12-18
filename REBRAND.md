@@ -753,6 +753,54 @@ built on its MIT-licensed source. The upstream LICENSE and copyright are unchang
   Console service name in the neighbouring flag description.
   Verified 2026-12-18: `bun run check` passes (35/35).
 
+- Package-level docs (stage 1f, part 24): `OpenCode` -> `DAK` in the
+  package READMEs' and desktop docs' own voice: `packages/core`
+  ("Core runtime services for DAK"), `packages/client` (the DAK
+  `HttpApi` the clients derive from; the exported `OpenCode.make`
+  API symbol and the `opencode.example` placeholder host stay),
+  `packages/cli-rs` README and `docs/architecture.md` (the Rust
+  client now runs the TypeScript `dak` server: `DAK_TS_BIN`, else
+  the `dak` beside it, else `dak` on `PATH` — verified against
+  `crates/service/src/connect.rs`, whose tests assert the default
+  program is `dak`; the `opencode.latex` / `opencode.merman`
+  parentheticals stay: they are the built-in plugins' IDs in both
+  the TypeScript and Rust sources), `packages/plugin` (DAK V2
+  plugins, DAK Desktop, the DAK CLI / binary / release), and
+  `packages/desktop` README / SECURITY / ARCHITECTURE (header now
+  shows the Kramer identity mark and "DAK (Rune)", hero/architecture
+  alt texts, threat-model prose, the dak-kit / DAK Drive crate
+  descriptions). The same pass fixed a broken rename residue the
+  docs exposed: the desktop canonical plugin-types file is
+  `dak.d.ts` (stage 1e), but `@dak/plugin`'s gui-types sync still
+  copied `opencode.d.ts` and told contributors to run the renamed
+  `opencode-plugin-spec` crate, so `bun run build` / `pack` in
+  `packages/plugin` would have thrown — the sync script, the
+  gui-experimental tsconfig, the package export, and the package
+  AGENTS.md now use `dak.d.ts` / `dak-plugin-spec`, and the sync
+  runs clean. Kept in the same files: the desktop download URLs
+  (the functional `opencode.ai/update` service paths), the
+  `OpenCode Dev` dev-channel app name the packaging scripts
+  actually install (the channel identities in the exceptions
+  below), the security-reporting destination (the upstream
+  advisory route the root SECURITY.md also keeps), the
+  `OpenCode Browser Engine` sidecar folder names (the on-disk
+  install paths in `crates/browser-pane/src/installer.rs`), the
+  `packages/data` README (the upstream usage-data service,
+  exception below), the `packages/ai` / `ai-rs` provider section
+  (the `opencode` provider ID, its `opencode()` API, and the
+  `OPENCODE_API_KEY` Zen/Go credential, exceptions below), the
+  "Hello from OpenCode." speech strings in the ai READMEs,
+  examples, and tests (the literal text of the recorded speech
+  fixtures the transcription tests match against), the
+  `packages/sdk` README's `OpenCode` symbols (the SDK's exported
+  API names in `@dak/sdk` / `@dak/client`), the
+  `packages/process-daemon` README (it documents the published
+  `opencode-pty` binary behind `@opencode/pty`, exception
+  below), the codemode README's example tool-namespace key, and
+  the `repository` URLs in package.json files (uniform upstream
+  repo metadata across 21 packages). Verified 2026-12-18:
+  `bun run check` passes and the desktop guardrails pass.
+
 ## Exceptions: upstream names that stay until a DAK replacement exists
 
 Renaming these today would break installs or point users at packages and

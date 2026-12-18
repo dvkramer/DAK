@@ -1,6 +1,6 @@
 # Architecture
 
-`dak-native` is a client of the OpenCode server. It finds or starts the TypeScript `opencode` server and talks
+`dak-native` is a client of the DAK server. It finds or starts the TypeScript `dak` server and talks
 to it over HTTP. It is held to the behavior of the TypeScript client (`packages/cli`, `packages/tui`): most modules
 port a TypeScript module and name it in their documentation, a deliberate difference is a file in
 `parity/deviations/`, and [`testing.md`](testing.md) describes how the two are compared. Paths are relative to
@@ -39,7 +39,7 @@ Two tests hold the table to the TypeScript tree: `src/tests/tree.rs` against the
 dumps, and `src/tests/output.rs` byte for byte against the help and usage errors that `script/gen/cli-output.ts`
 records.
 
-`serve`, `uninstall` and `plugin` run the TypeScript `opencode` with the same arguments, streams and exit code
+`serve`, `uninstall` and `plugin` run the TypeScript `dak` with the same arguments, streams and exit code
 (`crates/service/src/delegate.rs`). Two forms of `plugin` are the client's own, for script plugins
 ([`plugins.md`](plugins.md#types)): `plugin types`, and `plugin check` of a local plugin directory.
 
@@ -76,7 +76,7 @@ on which the client serves MCP tools to the server.
 
 1. `--server <url>`.
 2. `--standalone`, or a service config with `disabled: true`: a private server for this client, with a random
-   password, run as `<opencode> serve --stdio --port 0`. Its standard input is the lease: it exits when the client
+   password, run as `<dak> serve --stdio --port 0`. Its standard input is the lease: it exits when the client
    does.
 3. The first ready, compatible service among the registrations in the state directory (`discover.rs`, `probe.rs`).
 4. Otherwise `ensure` starts the background service, `<dak> serve --service`, and waits for it.

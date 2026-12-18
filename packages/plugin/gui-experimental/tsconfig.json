@@ -19,7 +19,7 @@
       "@rune/ui": ["./types/ui.d.ts"]
     }
   },
-  "files": ["./opencode.d.ts"],
+  "files": ["./dak.d.ts"],
   "include": [
     "${configDir}/**/*.js",
     "${configDir}/**/*.jsx",

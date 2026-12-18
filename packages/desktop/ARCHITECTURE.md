@@ -1,6 +1,6 @@
 # Architecture
 
-`packages/desktop` (OpenCode Rune inside `anomalyco/opencode`) uses **progressive disclosure** in its folder layout so contributors and agents can ship features without navigating core internals. All paths below are relative to `packages/desktop/`.
+`packages/desktop` (DAK Rune inside `dvkramer/DAK`) uses **progressive disclosure** in its folder layout so contributors and agents can ship features without navigating core internals. All paths below are relative to `packages/desktop/`.
 
 ## 1. Progressive-Disclosure Layout
 
@@ -63,7 +63,7 @@ Shell kernel, UI foundation, headless runtime, platform utilities, and embeddabl
 | `crates/dak-code-view` | `dak-code-view` | Virtualized syntax-highlighted code and diff viewers plus review, delimited table, and label-find data models (built on `dak-ui`, zero `session-view` dependency) |
 | `crates/dak-i18n` | `dak-i18n` | Desktop message catalogs and Rune strings with compile-time validated keys (`t!`, `plural!`, locale date/number formatting) |
 | `crates/dak-kernel` | `dak-kernel` | Shell kernel registries (`StateSlots`/`Slot`, `OverlayStack`/`OverlayDispatcher`, `LifecycleScheduler`, `CommandRegistry`), shared host traits (`AppEnv`, `AppFeedback`, `AppOverlays`), and `Feature<S>` (`#![forbid(unsafe_code)]`) |
-| `crates/dak-kit` | `dak-kit` | Reusable OpenCode HTTP/SSE/WS client, local `service.json` discovery, general server primitives (`servers/{key,probe,fs,link,sync}`), and session/transcript model (free of app-specific concepts) |
+| `crates/dak-kit` | `dak-kit` | Reusable DAK HTTP/SSE/WS client, local `service.json` discovery, general server primitives (`servers/{key,probe,fs,link,sync}`), and session/transcript model (free of app-specific concepts) |
 | `crates/dak-platform` | `dak-platform` | OS and WASM host utilities: `wall`, `telemetry`, `askpass`, `web_fetch`, `host` (`PlatformPaths`/`PlatformInfo`), and `storage` (`StoragePort`, zero `dak-storage` dependency) (`#![forbid(unsafe_code)]`) |
 | `crates/dak-plugin-runtime` | `dak-plugin-runtime` | `App`-independent Psychoscript JS plugin runtime primitives (`askpass`, `boot`, `bytes`, `catalogs`, `chunk`, `console`, `contracts`, `contribs`, `dormant`, `flyout`, `hot`, `i18n`, `icons`, `js`, `machines`, `native_icons`, `open_path`, `power`, `qr`, `redraw`, `secrets`, `server_sources`, `sources`, `tasks`, `theme`, `ui_nodes`, `watcher`) |
 | `crates/dak-plugin-spec` | `dak-plugin-spec` | Engine-agnostic plugin contract (`contract.json`), TypeScript `.d.ts`/JSON-schema/Rust codegen, and host decoders (`#![forbid(unsafe_code)]`) |
@@ -74,7 +74,7 @@ Shell kernel, UI foundation, headless runtime, platform utilities, and embeddabl
 | `crates/dak-ui` | `dak-ui` | Bottom-layer UI design-system foundation: `palette`, `themes`, `style`, `dialog`, `scroller`, `odometer`, `sheet`, `popover`, `provider_mark`, `keymap`, `widgets`, `panel_chrome`, `popup`, `prompt_history`, `toast` (`#![forbid(unsafe_code)]`, zero `session-view` dependency) |
 | `crates/otlp-lite` | `otlp-lite` | Lightweight OTLP/HTTP trace exporter for local collectors |
 | `crates/project-icon` | `project-icon` | Procedural CPU-shaded project icons and custom icon loader |
-| `crates/rune-drive` | `rune-drive` | OpenCode Drive's simulation frontend endpoint (`DAK_DRIVE`) for any `rune::Runtime`: a headless wall-clock host, the protocol's handshake and `ui.*` requests over WebSocket, the element tree as `ui.state`/`ui.snapshot`, and offscreen pixels as `ui.captureImage` (the image surface) |
+| `crates/rune-drive` | `rune-drive` | DAK Drive's simulation frontend endpoint (`DAK_DRIVE`) for any `rune::Runtime`: a headless wall-clock host, the protocol's handshake and `ui.*` requests over WebSocket, the element tree as `ui.state`/`ui.snapshot`, and offscreen pixels as `ui.captureImage` (the image surface) |
 | `crates/rune-parts` | `rune-parts` | Generative UI (```` ```ui ````) outline catalog, parser, checker, HTML renderer, and optional Rune `view` feature (`skills/rune-ui/SKILL.md`) |
 | `crates/session-view` | `session-view` | Embeddable virtualized session timeline built on `dak-ui` (`TimelineHost` + composable sub-traits in `traits.rs`, `ViewState`, `examples/read_only.rs`; re-exports core `dak-ui` modules for embedder compatibility; free of desktop shell assumptions) |
 | `crates/tar-zst` | `tar-zst` | Pure-Rust (`#![forbid(unsafe_code)]`) streaming `.tar.zst` unpacker (ustar/PAX/GNU plus strict sidecar bundle policy, bounded 8 MiB zstd window, traversal and symlink-chain confinement) shared by the updater, Windows setup, browser engine, and office engine |
@@ -320,6 +320,6 @@ pwsh scripts/guardrails.ps1   # Windows PowerShell
 
 - **Non-generic (`dyn`) crate boundaries:** keep `features/*` entrypoints concrete or `&dyn *Host` / `&mut dyn *Host` (limiting generic `H: *Host + 'static` wrappers to `rune::El` / `Tx` callback edges) so `apps/desktop` does not re-monomorphize leaf feature codegen on every edit (see [`docs/fast-builds.md`](docs/fast-builds.md)).
 - **Semantic crate scoping:** keep `session-view` free of `dak-desktop`-only window/tab/sidebar assumptions and `dak-kit` free of app-specific concepts.
-- **Explicit state machines & official parity:** model modal/phased behaviour with an explicit `enum State` and `step(&mut State, Event) -> Effects`, and match official OpenCode desktop behaviour with source-file citations (see `AGENTS.md`).
+- **Explicit state machines & official parity:** model modal/phased behaviour with an explicit `enum State` and `step(&mut State, Event) -> Effects`, and match official DAK desktop behaviour with source-file citations (see `AGENTS.md`).
 - **Rune `dev` branch policy:** pin `anomalyco/rune` only to revs on Rune's `dev` branch and land upstream fixes there first (rev equality across `Cargo.toml` is enforced by Rule 11).
 - **Non-Rust test artefacts & sensitive data:** keep mocks, fuzzers, golden/snapshot files, motion audits, test benchmarks, CI test steps, personal paths, tailnet hostnames, real session IDs, and credentials out of the repository.
