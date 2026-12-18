@@ -348,6 +348,36 @@ built on its MIT-licensed source. The upstream LICENSE and copyright are unchang
   those identifiers, service names, and that example string; the
   site docs tests pass and `bun run check` passes.
 
+- Site llms.txt index (stage 1f, part 8): `OpenCode` -> `DAK` in the
+  site's own voice in `services/site/src/lib/llms.ts` (10 lines): the
+  `# DAK` and `# DAK: the full site` headings, the "source of truth
+  for DAK / current version is DAK v2" line, and the Docs list
+  descriptions (install DAK, the DAK config file, run DAK inside
+  your own app, connect to a running DAK server, the DAK v2 docs
+  index). The AI line's Rust crate name is now `dak-ai` (was
+  `opencode-ai`), matching the renamed `packages/ai-rs` crate and
+  the site docs' Rust page; this also fixes the site's
+  install-commands test, which failed on the pre-change tree over
+  exactly that `llms.ts` line (it scans llms.txt's sources for
+  OpenCode 1 install names and its crate allowlist does not cover
+  this file). Kept as documented exceptions below: the
+  `opencode.ai` domain and the Console API / status URLs (functional
+  upstream endpoints), the OpenCode Console and OpenCode Models
+  service names, the "upgrade from OpenCode 1" migrate line (the V1
+  product's name), and the humans.txt line naming the upstream team
+  behind the site. Verified 2026-12-17: the site test suite passes
+  (297 pass; the one failure, `ai-hero-stills` stills vs the
+  `tools/bash-agent.ts` hero region, fails identically on the
+  pre-change tree), and `bun run check` passes (35/35). The two
+  remaining site docs trees were audited in this pass and stay as
+  exceptions, not prose passes: the `console/` docs (472 files)
+  document the live upstream Console service itself — its
+  `opencode.ai` inference endpoints, `OPENCODE_API_KEY`, the
+  `@opencode/ai-sdk-provider` package, and OpenCode Models — and
+  the V1 docs (`src/docs/v1`, 594 files) are OpenCode 1's own docs,
+  which the site's install-commands test explicitly exempts for
+  that reason.
+
 ## Exceptions: upstream names that stay until a DAK replacement exists
 
 Renaming these today would break installs or point users at packages and
@@ -376,8 +406,10 @@ references, not branding.
   other tools too; they stay until a DAK service replaces Zen/Go.
 - `services/site` (the opencode.ai console/site tree, 657 files with
   `OPENCODE_*`): documents the upstream console service, including the
-  Zen/Go key names above. Deferred to the site pass; renaming its API
-  documentation now would misdescribe the live upstream service.
+  Zen/Go key names above. The site's own-voice prose passes are done
+  (V2 docs parts 5–7 and the llms.txt index in part 8, above); what
+  remains is the Console service's own documentation and data, and
+  renaming that now would misdescribe the live upstream service.
 - `.github/release/publish-cli.sh` and `.github/release/render-aur.sh`:
   the upstream release publisher (uploads update artifacts to the
   opencode.ai update service) and the AUR renderer for the upstream

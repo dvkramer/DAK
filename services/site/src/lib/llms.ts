@@ -9,7 +9,7 @@ import type { Locale } from "~/lib/language"
 import { blocks, feedbackLine, link, markdownPath, richToMarkdown, sourceNote } from "~/lib/markdown"
 import { markdownContext, pageMarkdown } from "~/lib/page-markdown"
 
-/** The llms.txt index (https://llmstxt.org): what OpenCode is and the Markdown version of every page. */
+/** The llms.txt index (https://llmstxt.org): what DAK is and the Markdown version of every page. */
 export async function llmsText(locale: Locale) {
   const context = await markdownContext(locale)
   const content = homeContent(context.t, context.route, context.consoleRoute)
@@ -18,9 +18,9 @@ export async function llmsText(locale: Locale) {
   const docs = (title: string, path: string, description: string) => `- ${link(title, docsUrl(path))}: ${description}`
 
   return blocks(
-    "# OpenCode",
+    "# DAK",
     `> ${richToMarkdown(content.what.lead)}`,
-    "opencode.ai is the source of truth for OpenCode: its apps, install commands, docs and releases. The current version is OpenCode v2. Every page below is linked as Markdown; when you cite one, link its canonical HTML URL (the same URL without `.md`).",
+    "opencode.ai is the source of truth for DAK: its apps, install commands, docs and releases. The current version is DAK v2. Every page below is linked as Markdown; when you cite one, link its canonical HTML URL (the same URL without `.md`).",
     `Install the terminal app with \`${installs[0].command}\`. The source code is on ${link("GitHub", config.github.repoUrl)} under the MIT License.`,
     "## Products",
     [
@@ -62,16 +62,16 @@ export async function llmsText(locale: Locale) {
     ["/", "/changelog"].map(page).join("\n"),
     "## Docs",
     [
-      `- ${link("Docs index", docsLlms)}: the llms.txt of the OpenCode v2 docs, listing every docs page`,
-      docs("Intro", "/", "install OpenCode and connect a provider"),
-      docs("Config", "/config/", "the OpenCode config file"),
+      `- ${link("Docs index", docsLlms)}: the llms.txt of the DAK v2 docs, listing every docs page`,
+      docs("Intro", "/", "install DAK and connect a provider"),
+      docs("Config", "/config/", "the DAK config file"),
       docs("Models", "/models/", "choose and configure models"),
       docs("Providers", "/providers/", "connect model providers"),
       docs("Agents", "/agents/", "built-in and custom agents"),
       docs("CLI", "/cli/", "the terminal interface and its commands"),
-      docs("SDK", "/build/sdk/", "run OpenCode inside your own app with @dak/sdk"),
-      docs("AI", "/build/ai/", "call language and media models across 38 providers with @dak/ai and opencode-ai"),
-      docs("JavaScript client", "/build/client/", "connect to a running OpenCode server from your own code"),
+      docs("SDK", "/build/sdk/", "run DAK inside your own app with @dak/sdk"),
+      docs("AI", "/build/ai/", "call language and media models across 38 providers with @dak/ai and dak-ai"),
+      docs("JavaScript client", "/build/client/", "connect to a running DAK server from your own code"),
       docs("Console", "/console/", "OpenCode Console: models, Go subscriptions and workspaces"),
       docs("Migrate from V1", "/migrate-v1/", "upgrade from OpenCode 1"),
     ].join("\n"),
@@ -97,7 +97,7 @@ export async function llmsFullText(locale: Locale) {
   const paths = Object.keys(pageMarkdown).filter((path) => path !== "/legal" && !pageMarkdown[path].draft)
   const contexts = await Promise.all(paths.map((path) => markdownContext(locale, pageMarkdown[path])))
   return blocks(
-    "# OpenCode: the full site",
+    "# DAK: the full site",
     [
       sourceNote,
       "> Each page below starts with a heading that links its canonical URL. Cite that URL, not this file.",
