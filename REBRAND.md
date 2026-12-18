@@ -127,6 +127,26 @@ built on its MIT-licensed source. The upstream LICENSE and copyright are unchang
   the `oc-2` interactive icon tinted the same blue. The theme id
   `oc-2` itself stays (a saved-settings identifier, not branding).
 
+- CLI with the embedded web UI (stage 4, completed 2026-12-17): the
+  Rune web bundle is built into `packages/desktop/target/web`
+  (`pwsh scripts/web.ps1 -NoServe -FastRelease` from
+  `packages/desktop`; app_bg.wasm 37,086,174 bytes, build
+  4a65e79d9b2a, all bundle-size budgets PASS), and the CLI is rebuilt
+  without `--skip-web-ui` (`bun run build --single` in
+  `packages/cli`), producing `dist/cli-linux-x64/bin/dak`
+  (281 MB, up from the 266 MB headless build). Verified live:
+  `dak --version` prints `dak v0.0.0-dev-202612180251`, `--help`
+  reads "DAK command line interface", and `dak serve` on
+  127.0.0.1:4199 returns HTTP 200 for `/` (the bundle's index.html,
+  build 4a65e79d9b2a) and for `/app.js` (198,157 bytes) — the
+  embedded GUI the CLI serves is the DAK/Kramer-branded web build.
+  Toolchain notes for this sandbox: PowerShell 7.4.6 and the
+  prebuilt wasm-bindgen-cli 0.2.129 binary (matching Cargo.lock)
+  live under `~/workspace/tools/`, and the wasm32 target must be
+  added to the pinned 1.99.1 toolchain
+  (`rustup target add wasm32-unknown-unknown --toolchain 1.99.1`),
+  not just the default stable toolchain.
+
 - cli-rs workspace (`packages/cli-rs`): every workspace crate is
   renamed `opencode-*` → `dak-*` (17 crates: `dak-acp`, `dak-api`,
   `dak-api-types`, `dak-cli`, `dak-drive`, `dak-latex`, `dak-local`,
