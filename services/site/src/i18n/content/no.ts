@@ -273,7 +273,7 @@ export const content = {
     naming: {
       title: "Navn",
       body: "Skriv OpenCode som ett ord, med stor O og stor C. Ikke skriv Opencode, Open Code, OpenCode AI eller Open-Code.",
-      code: "Bruk `opencode` med små bokstaver bare i kode og pakkenavn, som `opencode-figma` eller `@acme/opencode-plugin`.",
+      code: "Bruk `dak` med små bokstaver bare i kode og pakkenavn, som `dak-figma` eller `@acme/dak-plugin`.",
     },
     families: {
       logo: {
@@ -410,7 +410,7 @@ export const content = {
       naming: {
         title: "Navngi prosjektet",
         body: "Start med ditt eget navn, så det er tydelig at prosjektet er ditt.",
-        rule: "Skriv `Linear for OpenCode`, eller gi pakken navnet `opencode-linear`. Ikke skriv `OpenCode Linear` eller `Linear by OpenCode`.",
+        rule: "Skriv `Linear for DAK`, eller gi pakken navnet `dak-linear`. Ikke skriv `DAK Linear` eller `Linear by DAK`.",
       },
     },
     trademarks: {

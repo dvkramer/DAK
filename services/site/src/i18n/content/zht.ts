@@ -218,7 +218,7 @@ export const content = {
     naming: {
       title: "命名",
       body: "OpenCode 寫成一個字，O 和 C 大寫。不要寫成 Opencode、Open Code、OpenCode AI 或 Open-Code。",
-      code: "小寫的 `opencode` 只用於程式碼和套件名稱，例如 `opencode-figma` 或 `@acme/opencode-plugin`。",
+      code: "小寫的 `dak` 只用於程式碼和套件名稱，例如 `dak-figma` 或 `@acme/dak-plugin`。",
     },
     families: {
       logo: {
@@ -349,7 +349,7 @@ export const content = {
       naming: {
         title: "為專案命名",
         body: "以你自己的名稱開頭，清楚表明專案屬於你。",
-        rule: "寫成 `Linear for OpenCode`，或將套件命名為 `opencode-linear`。不要寫成 `OpenCode Linear` 或 `Linear by OpenCode`。",
+        rule: "寫成 `Linear for DAK`，或將套件命名為 `dak-linear`。不要寫成 `DAK Linear` 或 `Linear by DAK`。",
       },
     },
     trademarks: {

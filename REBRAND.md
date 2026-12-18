@@ -615,6 +615,38 @@ built on its MIT-licensed source. The upstream LICENSE and copyright are unchang
   is the pre-existing one documented since part 8), and
   `bun run check` passes.
 
+- Site brand page own-voice guidance (stage 1f, part 19):
+  `OpenCode` -> `DAK` in the guidance prose of
+  `services/site/src/lib/brand-content.ts` that speaks in the
+  site's own voice (8 replacements): the Naming section now
+  gives the DAK writing rule (all capitals; lowercase `dak`
+  only in code and package names, with `dak-figma` /
+  `@acme/dak-plugin` examples), the Integrations prose and
+  project-naming rule (`Linear for DAK`, `dak-linear`), and
+  the agent style guide's heading and writing bullet. The
+  17 translated content overlays follow in the same pass for
+  the two keys whose code spans the i18n test ties to the
+  English (`brand.naming.code` and
+  `brand.integrations.naming.rule` in
+  `services/site/src/i18n/content/<locale>.ts`): only the
+  code spans changed there (`dak-figma`, `@acme/dak-plugin`,
+  `dak`, `dak-linear` and the quoted rule phrases); the
+  overlays' translated brand prose follows with the remaining
+  overlay sections. Kept
+  as the documented exception below: everything in the file
+  that describes the brand assets themselves — the
+  `/brand/files/opencode-*` asset names and badge URLs (the
+  file's header notes these are stable public URLs), the
+  wordmark letterform and logo-color descriptions (the art
+  spells OpenCode), the badge alt texts (the badge art's own
+  words), the partner-lockup logo reference, the OpenMono
+  font name, and the Anomaly trademark line. Verified
+  2026-12-18: the remaining `OpenCode` hits in the file are
+  exactly those asset items, the site test suite passes
+  (297 pass; the one `ai-hero-stills` failure is the
+  pre-existing one documented since part 8), and
+  `bun run check` passes.
+
 ## Exceptions: upstream names that stay until a DAK replacement exists
 
 Renaming these today would break installs or point users at packages and
@@ -648,9 +680,11 @@ references, not branding.
   remains is the Console service's own documentation and data, and
   renaming that now would misdescribe the live upstream service.
 - The site's upstream factual and service pages (audited in stage
-  1f part 14): `lib/brand-content.ts` (the OpenCode brand page —
-  Anomaly's trademark, the real `/brand/files/opencode-*` asset
-  names and badge URLs), `lib/press-content.ts` (the upstream
+  1f part 14): `lib/brand-content.ts` (the brand assets on the
+  brand page — Anomaly's trademark, the real
+  `/brand/files/opencode-*` asset names and badge URLs; the
+  page's own-voice guidance prose was renamed in part 19),
+  `lib/press-content.ts` (the upstream
   press kit — OpenCode by Anomaly, its stats and timeline, the
   Console/Go/Data services), the OpenCode subscription names in
   `lib/byos.ts` / `lib/byos-options.ts`, and "OpenCode Mobile"

@@ -299,7 +299,7 @@ export const content = {
     naming: {
       title: "表記",
       body: "OpenCode は、O と C を大文字にして 1 語で書きます。Opencode、Open Code、OpenCode AI、Open-Code とは書きません。",
-      code: "小文字の `opencode` は、`opencode-figma` や `@acme/opencode-plugin` のように、コードとパッケージ名でのみ使います。",
+      code: "小文字の `dak` は、`dak-figma` や `@acme/dak-plugin` のように、コードとパッケージ名でのみ使います。",
     },
     families: {
       logo: {
@@ -434,7 +434,7 @@ export const content = {
       naming: {
         title: "プロジェクトの名前",
         body: "独自のプロジェクトだとわかるよう、プロジェクト名を先に記載してください。",
-        rule: "`Linear for OpenCode` と書くか、パッケージ名を `opencode-linear` にします。`OpenCode Linear` や `Linear by OpenCode` とは書きません。",
+        rule: "`Linear for DAK` と書くか、パッケージ名を `dak-linear` にします。`DAK Linear` や `Linear by DAK` とは書きません。",
       },
     },
     trademarks: {

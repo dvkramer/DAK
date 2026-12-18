@@ -224,7 +224,7 @@ export const content = {
     naming: {
       title: "التسمية",
       body: "اكتب OpenCode كلمة واحدة، بحرف O كبير وحرف C كبير. لا تكتب Opencode أو Open Code أو OpenCode AI أو Open-Code.",
-      code: "استخدم `opencode` بالأحرف الصغيرة فقط في الكود وأسماء الحزم، مثل `opencode-figma` أو `@acme/opencode-plugin`.",
+      code: "استخدم `dak` بالأحرف الصغيرة فقط في الكود وأسماء الحزم، مثل `dak-figma` أو `@acme/dak-plugin`.",
     },
     families: {
       logo: {
@@ -358,7 +358,7 @@ export const content = {
       naming: {
         title: "تسمية مشروعك",
         body: "ابدأ باسمك أنت، حتى يتضح أن المشروع لك.",
-        rule: "اكتب `Linear for OpenCode` أو سمِّ الحزمة `opencode-linear`. لا تكتب `OpenCode Linear` أو `Linear by OpenCode`.",
+        rule: "اكتب `Linear for DAK` أو سمِّ الحزمة `dak-linear`. لا تكتب `DAK Linear` أو `Linear by DAK`.",
       },
     },
     trademarks: {

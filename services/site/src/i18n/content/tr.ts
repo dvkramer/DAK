@@ -444,7 +444,7 @@ export const content = {
     naming: {
       title: "Adlandırma",
       body: "OpenCode'u büyük O ve büyük C ile tek kelime olarak yazın. Opencode, Open Code, OpenCode AI ya da Open-Code yazmayın.",
-      code: "Küçük harfli `opencode` adını yalnızca kodda ve `opencode-figma` ya da `@acme/opencode-plugin` gibi paket adlarında kullanın.",
+      code: "Küçük harfli `dak` adını yalnızca kodda ve `dak-figma` ya da `@acme/dak-plugin` gibi paket adlarında kullanın.",
     },
     families: {
       logo: {
@@ -716,7 +716,7 @@ export const content = {
       naming: {
         title: "Projenizi adlandırma",
         body: "Projenin size ait olduğu anlaşılsın diye kendi adınızla başlayın.",
-        rule: "`Linear for OpenCode` yazın ya da paketi `opencode-linear` olarak adlandırın. `OpenCode Linear` ya da `Linear by OpenCode` yazmayın.",
+        rule: "`Linear for DAK` yazın ya da paketi `dak-linear` olarak adlandırın. `DAK Linear` ya da `Linear by DAK` yazmayın.",
       },
     },
     trademarks: {

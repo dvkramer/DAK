@@ -258,7 +258,7 @@ export const content = {
     naming: {
       title: "명칭",
       body: "OpenCode는 대문자 O와 대문자 C를 써서 한 단어로 표기합니다. Opencode, Open Code, OpenCode AI, Open-Code로 쓰지 마세요.",
-      code: "소문자 `opencode`는 `opencode-figma`나 `@acme/opencode-plugin`처럼 코드와 패키지 이름에만 쓰세요.",
+      code: "소문자 `dak`는 `dak-figma`나 `@acme/dak-plugin`처럼 코드와 패키지 이름에만 쓰세요.",
     },
     families: {
       logo: {
@@ -393,7 +393,7 @@ export const content = {
       naming: {
         title: "프로젝트 이름 짓기",
         body: "누가 만든 프로젝트인지 명확하도록 자체 이름을 앞에 쓰세요.",
-        rule: "`Linear for OpenCode`로 쓰거나 패키지 이름을 `opencode-linear`로 지으세요. `OpenCode Linear`나 `Linear by OpenCode`로 쓰지 마세요.",
+        rule: "`Linear for DAK`로 쓰거나 패키지 이름을 `dak-linear`로 지으세요. `DAK Linear`나 `Linear by DAK`로 쓰지 마세요.",
       },
     },
     trademarks: {

@@ -256,7 +256,7 @@ export const content = {
     naming: {
       title: "ชื่อเรียก",
       body: "เขียน OpenCode เป็นคำเดียว โดยใช้ O และ C ตัวพิมพ์ใหญ่ อย่าเขียนเป็น Opencode, Open Code, OpenCode AI หรือ Open-Code",
-      code: "ใช้ `opencode` ตัวพิมพ์เล็กเฉพาะในโค้ดและชื่อแพ็กเกจ เช่น `opencode-figma` หรือ `@acme/opencode-plugin`",
+      code: "ใช้ `dak` ตัวพิมพ์เล็กเฉพาะในโค้ดและชื่อแพ็กเกจ เช่น `dak-figma` หรือ `@acme/dak-plugin`",
     },
     families: {
       logo: {
@@ -395,7 +395,7 @@ export const content = {
       naming: {
         title: "การตั้งชื่อโปรเจกต์",
         body: "ขึ้นต้นด้วยชื่อของคุณเอง เพื่อให้ชัดว่าโปรเจกต์เป็นของคุณ",
-        rule: "เขียน `Linear for OpenCode` หรือตั้งชื่อแพ็กเกจว่า `opencode-linear` อย่าเขียน `OpenCode Linear` หรือ `Linear by OpenCode`",
+        rule: "เขียน `Linear for DAK` หรือตั้งชื่อแพ็กเกจว่า `dak-linear` อย่าเขียน `DAK Linear` หรือ `Linear by DAK`",
       },
     },
     trademarks: {

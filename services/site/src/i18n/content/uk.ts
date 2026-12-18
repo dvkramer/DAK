@@ -296,7 +296,7 @@ export const content = {
     naming: {
       title: "Написання",
       body: "Пишіть OpenCode одним словом, з великими O і C. Не пишіть Opencode, Open Code, OpenCode AI чи Open-Code.",
-      code: "Мале `opencode` використовуйте лише в коді й назвах пакетів, наприклад `opencode-figma` або `@acme/opencode-plugin`.",
+      code: "Мале `dak` використовуйте лише в коді й назвах пакетів, наприклад `dak-figma` або `@acme/dak-plugin`.",
     },
     families: {
       logo: {
@@ -434,7 +434,7 @@ export const content = {
       naming: {
         title: "Назва проєкту",
         body: "Починайте з власної назви, щоб було ясно, що проєкт ваш.",
-        rule: "Пишіть `Linear for OpenCode` або називайте пакет `opencode-linear`. Не пишіть `OpenCode Linear` чи `Linear by OpenCode`.",
+        rule: "Пишіть `Linear for DAK` або називайте пакет `dak-linear`. Не пишіть `DAK Linear` чи `Linear by DAK`.",
       },
     },
     trademarks: {

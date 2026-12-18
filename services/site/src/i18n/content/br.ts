@@ -410,7 +410,7 @@ export const content = {
     naming: {
       title: "Nome",
       body: "Escreva OpenCode como uma palavra só, com O e C maiúsculos. Não escreva Opencode, Open Code, OpenCode AI nem Open-Code.",
-      code: "Use `opencode` em minúsculas só em código e nomes de pacotes, como `opencode-figma` ou `@acme/opencode-plugin`.",
+      code: "Use `dak` em minúsculas só em código e nomes de pacotes, como `dak-figma` ou `@acme/dak-plugin`.",
     },
     families: {
       logo: {
@@ -682,7 +682,7 @@ export const content = {
       naming: {
         title: "Nome do seu projeto",
         body: "Comece pelo seu próprio nome, para deixar claro que o projeto é seu.",
-        rule: "Escreva `Linear for OpenCode` ou chame o pacote de `opencode-linear`. Não escreva `OpenCode Linear` nem `Linear by OpenCode`.",
+        rule: "Escreva `Linear for DAK` ou chame o pacote de `dak-linear`. Não escreva `DAK Linear` nem `Linear by DAK`.",
       },
     },
     trademarks: {
