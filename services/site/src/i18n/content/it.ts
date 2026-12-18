@@ -304,10 +304,10 @@ export const content = {
   },
   getStarted: {
     title: "Inizia",
-    lead: "Per iniziare, scarica OpenCode e usa i modelli gratuiti, senza account. Per accedere ad altri modelli, usa il tuo abbonamento oppure OpenCode Go.",
+    lead: "Per iniziare, scarica DAK e usa i modelli gratuiti, senza account. Per accedere ad altri modelli, usa il tuo abbonamento oppure OpenCode Go.",
     phrases: {
       "download-opencode": {
-        text: "scaricare OpenCode",
+        text: "scaricare DAK",
       },
       "free-models": {
         text: "modelli gratuiti",
@@ -331,7 +331,7 @@ export const content = {
       },
       "use-free-models": {
         title: "Usa i modelli gratuiti",
-        line: "OpenCode include una serie di modelli gratuiti. Nessun account necessario.",
+        line: "DAK include una serie di modelli gratuiti. Nessun account necessario.",
       },
       "add-more-models": {
         title: "Aggiungi altri modelli",
@@ -339,7 +339,7 @@ export const content = {
       },
     },
     sentence:
-      "Scarica OpenCode e inizia con i modelli gratuiti. Per accedere ad altri modelli, collega il tuo abbonamento o passa a OpenCode Go.",
+      "Scarica DAK e inizia con i modelli gratuiti. Per accedere ad altri modelli, collega il tuo abbonamento o passa a OpenCode Go.",
   },
   byos: {
     title: "Collega il tuo abbonamento",
@@ -1040,7 +1040,7 @@ export const content = {
       },
     },
     mini: {
-      lead: "Mini è incluso nella CLI di OpenCode. Installala con uno di questi comandi, poi esegui opencode mini.",
+      lead: "Mini è incluso nella CLI di DAK. Installala con uno di questi comandi, poi esegui dak mini.",
       commands: {
         curl: {
           name: "Script",
@@ -1059,7 +1059,7 @@ export const content = {
     title: "Collega il telefono",
     cardTitle: "Abbina il telefono con un solo comando",
     intro:
-      "Con OpenCode Mobile controlli OpenCode sul tuo computer. Le sessioni continuano a girare sul computer e puoi seguirle e guidarle dall'app.",
+      "Con OpenCode Mobile controlli DAK sul tuo computer. Le sessioni continuano a girare sul computer e puoi seguirle e guidarle dall'app.",
     steps: {
       "get-the-app": {
         title: "Scarica l'app",
@@ -1074,12 +1074,12 @@ export const content = {
         body: "Scansiona il codice QR con l'app o incolla il link. Le sessioni recenti del computer si aprono sul telefono.",
       },
     },
-    note: "--remote si collega tramite un indirizzo OpenTunnel, quindi funziona da qualsiasi rete. Sulla stessa rete Wi-Fi, esegui una volta opencode service set hostname 0.0.0.0, poi opencode pair.",
+    note: "--remote si collega tramite un indirizzo OpenTunnel, quindi funziona da qualsiasi rete. Sulla stessa rete Wi-Fi, esegui una volta dak service set hostname 0.0.0.0, poi dak pair.",
     facts: [
       "L'abbinamento funziona da qualsiasi rete, perché --remote si collega tramite un indirizzo OpenTunnel.",
       "Il link e il codice funzionano una sola volta e scadono dopo 5 minuti.",
       "Tieni acceso il computer, perché l'agente gira lì e non sul telefono.",
-      "Sulla stessa rete Wi-Fi, esegui una volta opencode service set hostname 0.0.0.0, poi opencode pair.",
+      "Sulla stessa rete Wi-Fi, esegui una volta dak service set hostname 0.0.0.0, poi dak pair.",
     ],
   },
   announcements: {

@@ -180,9 +180,9 @@ export const content = {
   },
   getStarted: {
     title: "开始使用",
-    lead: "最简单的入门方式是下载 OpenCode 并使用免费模型，无需账号。想要更多，可以使用你自己的订阅或 OpenCode Go。",
+    lead: "最简单的入门方式是下载 DAK 并使用免费模型，无需账号。想要更多，可以使用你自己的订阅或 OpenCode Go。",
     phrases: {
-      "download-opencode": { text: "下载 OpenCode" },
+      "download-opencode": { text: "下载 DAK" },
       "free-models": { text: "免费模型" },
       "your-own-subscription": { text: "你自己的订阅" },
       "a-subscription-you-already-have": { text: "已有的订阅" },
@@ -191,13 +191,13 @@ export const content = {
     subscriptions: { "chatgpt-plus-pro": { name: "ChatGPT Plus/Pro" } },
     steps: {
       download: { title: "下载", line: "桌面应用、终端或移动应用。" },
-      "use-free-models": { title: "使用免费模型", line: "OpenCode 内置一组免费模型，无需账号。" },
+      "use-free-models": { title: "使用免费模型", line: "DAK 内置一组免费模型，无需账号。" },
       "add-more-models": {
         title: "添加更多模型",
         line: "使用你自己的订阅，或选择 OpenCode Go 的精选模型，每月 $10 起。",
       },
     },
-    sentence: "下载 OpenCode，从免费模型开始，想要更多时再使用你自己的订阅或 OpenCode Go。",
+    sentence: "下载 DAK，从免费模型开始，想要更多时再使用你自己的订阅或 OpenCode Go。",
   },
   byos: {
     title: "自带订阅",
@@ -584,13 +584,13 @@ export const content = {
     sdk: { more: { label: "阅读 SDK 文档" } },
     mini: {
       commands: { curl: { name: "脚本" } },
-      lead: "Mini 随 OpenCode CLI 一起提供。用以下任一方式安装，然后运行 opencode mini。",
+      lead: "Mini 随 DAK CLI 一起提供。用以下任一方式安装，然后运行 dak mini。",
     },
   },
   pair: {
     title: "连接手机",
     cardTitle: "一条命令配对手机",
-    intro: "OpenCode Mobile 是你电脑上 OpenCode 的遥控器。会话继续在电脑上运行，应用会显示会话，并让你引导它们。",
+    intro: "OpenCode Mobile 是你电脑上 DAK 的遥控器。会话继续在电脑上运行，应用会显示会话，并让你引导它们。",
     steps: {
       "get-the-app": {
         title: "获取应用",
@@ -602,12 +602,12 @@ export const content = {
       },
       "scan-the-code": { title: "扫码", body: "用应用扫描二维码，或粘贴链接。电脑上最近的会话就会在手机上打开。" },
     },
-    note: "--remote 通过 OpenTunnel 地址连接，因此可在任意网络中使用。在同一 Wi-Fi 下，先运行一次 opencode service set hostname 0.0.0.0，然后运行 opencode pair。",
+    note: "--remote 通过 OpenTunnel 地址连接，因此可在任意网络中使用。在同一 Wi-Fi 下，先运行一次 dak service set hostname 0.0.0.0，然后运行 dak pair。",
     facts: [
       "可在任意网络中使用，--remote 通过 OpenTunnel 地址连接。",
       "链接和二维码只能使用一次，5 分钟后过期。",
       "请保持电脑开机，agent 在电脑上运行，而不是在手机上。",
-      "如果在同一 Wi-Fi 下，先运行一次 opencode service set hostname 0.0.0.0，然后运行 opencode pair。",
+      "如果在同一 Wi-Fi 下，先运行一次 dak service set hostname 0.0.0.0，然后运行 dak pair。",
     ],
   },
   announcements: {

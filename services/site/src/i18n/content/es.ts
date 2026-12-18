@@ -338,10 +338,10 @@ export const content = {
   },
   getStarted: {
     title: "Empieza",
-    lead: "Para empezar, solo tienes que descargar OpenCode y usar los modelos gratuitos. No necesitas cuenta. Para acceder a más modelos, usa tu propia suscripción u OpenCode Go.",
+    lead: "Para empezar, solo tienes que descargar DAK y usar los modelos gratuitos. No necesitas cuenta. Para acceder a más modelos, usa tu propia suscripción u OpenCode Go.",
     phrases: {
       "download-opencode": {
-        text: "descargar OpenCode",
+        text: "descargar DAK",
       },
       "free-models": {
         text: "modelos gratuitos",
@@ -365,7 +365,7 @@ export const content = {
       },
       "use-free-models": {
         title: "Usa modelos gratis",
-        line: "OpenCode incluye modelos gratuitos. No necesitas cuenta.",
+        line: "DAK incluye modelos gratuitos. No necesitas cuenta.",
       },
       "add-more-models": {
         title: "Agrega más modelos",
@@ -373,7 +373,7 @@ export const content = {
       },
     },
     sentence:
-      "Descarga OpenCode, empieza con modelos gratuitos y, si quieres más, conecta tu suscripción o usa OpenCode Go.",
+      "Descarga DAK, empieza con modelos gratuitos y, si quieres más, conecta tu suscripción o usa OpenCode Go.",
   },
   byos: {
     title: "Usa tu suscripción",
@@ -1078,7 +1078,7 @@ export const content = {
       },
     },
     mini: {
-      lead: "Mini viene con OpenCode CLI. Instálala con cualquiera de estos comandos y luego ejecuta opencode mini.",
+      lead: "Mini viene con DAK CLI. Instálala con cualquiera de estos comandos y luego ejecuta dak mini.",
       commands: {
         curl: {
           name: "Script",
@@ -1097,7 +1097,7 @@ export const content = {
     title: "Conecta tu móvil",
     cardTitle: "Vincula tu móvil con un comando",
     intro:
-      "Con OpenCode Mobile puedes controlar OpenCode a distancia. Las sesiones siguen ejecutándose en tu equipo y puedes verlas y dirigirlas desde la app.",
+      "Con OpenCode Mobile puedes controlar DAK a distancia. Las sesiones siguen ejecutándose en tu equipo y puedes verlas y dirigirlas desde la app.",
     steps: {
       "get-the-app": {
         title: "Consigue la app",
@@ -1112,12 +1112,12 @@ export const content = {
         body: "Escanea el código QR con la app o pega el enlace. Las sesiones recientes de tu equipo se abrirán en el móvil.",
       },
     },
-    note: "--remote se conecta a través de una dirección de OpenTunnel, así que funciona desde cualquier red. En la misma Wi-Fi, ejecuta una vez opencode service set hostname 0.0.0.0 y luego opencode pair.",
+    note: "--remote se conecta a través de una dirección de OpenTunnel, así que funciona desde cualquier red. En la misma Wi-Fi, ejecuta una vez dak service set hostname 0.0.0.0 y luego dak pair.",
     facts: [
       "Puedes vincular tu móvil desde cualquier red, porque --remote se conecta a través de una dirección de OpenTunnel.",
       "El enlace y el código son de un solo uso y caducan en 5 minutos.",
       "Deja tu equipo encendido: el agente se ejecuta ahí, no en el móvil.",
-      "En la misma Wi-Fi, ejecuta una vez opencode service set hostname 0.0.0.0 y luego opencode pair.",
+      "En la misma Wi-Fi, ejecuta una vez dak service set hostname 0.0.0.0 y luego dak pair.",
     ],
   },
   announcements: {

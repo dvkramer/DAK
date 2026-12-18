@@ -223,9 +223,9 @@ export const content = {
   },
   getStarted: {
     title: "시작하기",
-    lead: "처음이라면 OpenCode를 다운로드해 무료 모델부터 써 보세요. 계정은 필요 없습니다. 더 많은 모델이 필요하면 기존 구독을 연결하거나 OpenCode Go를 이용하세요.",
+    lead: "처음이라면 DAK를 다운로드해 무료 모델부터 써 보세요. 계정은 필요 없습니다. 더 많은 모델이 필요하면 기존 구독을 연결하거나 OpenCode Go를 이용하세요.",
     phrases: {
-      "download-opencode": { text: "OpenCode를 다운로드" },
+      "download-opencode": { text: "DAK를 다운로드" },
       "free-models": { text: "무료 모델" },
       "your-own-subscription": { text: "기존 구독" },
       "a-subscription-you-already-have": { text: "이미 사용 중인 구독" },
@@ -236,14 +236,14 @@ export const content = {
       download: { title: "다운로드", line: "Desktop, Terminal 또는 Mobile 중에서 고르세요." },
       "use-free-models": {
         title: "무료 모델 사용",
-        line: "OpenCode는 무료 모델을 기본으로 제공합니다. 계정은 필요 없습니다.",
+        line: "DAK는 무료 모델을 기본으로 제공합니다. 계정은 필요 없습니다.",
       },
       "add-more-models": {
         title: "모델 추가",
         line: "기존 구독을 연결하거나 월 $10부터 시작하는 OpenCode Go의 엄선된 모델을 쓰세요.",
       },
     },
-    sentence: "OpenCode를 다운로드해 무료 모델로 시작하세요. 더 많은 모델이 필요하면 기존 구독을 연결하거나 OpenCode Go를 쓰세요.",
+    sentence: "DAK를 다운로드해 무료 모델로 시작하세요. 더 많은 모델이 필요하면 기존 구독을 연결하거나 OpenCode Go를 쓰세요.",
   },
   byos: {
     title: "기존 구독 연결",
@@ -639,14 +639,14 @@ export const content = {
     sdk: { more: { label: "SDK 문서 읽기" } },
     mini: {
       commands: { curl: { name: "스크립트" } },
-      lead: "Mini는 OpenCode CLI에 포함되어 있습니다. 아래 방법 중 하나로 설치한 뒤 opencode mini를 실행하세요.",
+      lead: "Mini는 DAK CLI에 포함되어 있습니다. 아래 방법 중 하나로 설치한 뒤 dak mini를 실행하세요.",
     },
   },
   pair: {
     title: "휴대폰 연결",
     cardTitle: "명령어 하나로 휴대폰 페어링",
     intro:
-      "OpenCode Mobile로 컴퓨터에서 실행 중인 OpenCode를 원격 제어할 수 있습니다. 세션은 컴퓨터에서 계속 실행되며, 앱에서 세션을 확인하고 작업을 조율할 수 있습니다.",
+      "OpenCode Mobile로 컴퓨터에서 실행 중인 DAK를 원격 제어할 수 있습니다. 세션은 컴퓨터에서 계속 실행되며, 앱에서 세션을 확인하고 작업을 조율할 수 있습니다.",
     steps: {
       "get-the-app": {
         title: "앱 받기",
@@ -661,12 +661,12 @@ export const content = {
         body: "앱으로 QR 코드를 스캔하거나 링크를 붙여 넣으세요. 컴퓨터의 최근 세션이 휴대폰에서 열립니다.",
       },
     },
-    note: "--remote는 OpenTunnel 주소를 거쳐 연결되므로 어떤 네트워크에서든 동작합니다. 같은 Wi-Fi에서는 opencode service set hostname 0.0.0.0을 한 번 실행한 뒤 opencode pair를 실행하세요.",
+    note: "--remote는 OpenTunnel 주소를 거쳐 연결되므로 어떤 네트워크에서든 동작합니다. 같은 Wi-Fi에서는 dak service set hostname 0.0.0.0을 한 번 실행한 뒤 dak pair를 실행하세요.",
     facts: [
       "--remote는 OpenTunnel 주소를 거쳐 연결되므로 어떤 네트워크에서도 페어링할 수 있습니다.",
       "링크와 코드는 한 번만 쓸 수 있고 5분 뒤 만료됩니다.",
       "컴퓨터를 켜 두세요. 에이전트는 휴대폰이 아니라 컴퓨터에서 실행됩니다.",
-      "같은 Wi-Fi라면 opencode service set hostname 0.0.0.0을 한 번 실행한 뒤 opencode pair를 실행하세요.",
+      "같은 Wi-Fi라면 dak service set hostname 0.0.0.0을 한 번 실행한 뒤 dak pair를 실행하세요.",
     ],
   },
   announcements: {

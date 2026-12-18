@@ -189,9 +189,9 @@ export const content = {
   },
   getStarted: {
     title: "ابدأ الآن",
-    lead: "أسهل طريقة للبدء هي أن تنزّل OpenCode وتستخدم النماذج المجانية. لا حاجة إلى حساب. وللمزيد، استخدم اشتراكك الخاص أو OpenCode Go.",
+    lead: "أسهل طريقة للبدء هي أن تنزّل DAK وتستخدم النماذج المجانية. لا حاجة إلى حساب. وللمزيد، استخدم اشتراكك الخاص أو OpenCode Go.",
     phrases: {
-      "download-opencode": { text: "تنزّل OpenCode" },
+      "download-opencode": { text: "تنزّل DAK" },
       "free-models": { text: "النماذج المجانية" },
       "your-own-subscription": { text: "اشتراكك الخاص" },
       "a-subscription-you-already-have": { text: "اشتراك لديك بالفعل" },
@@ -202,14 +202,14 @@ export const content = {
       download: { title: "نزّل", line: "Desktop أو Terminal أو Mobile." },
       "use-free-models": {
         title: "استخدم النماذج المجانية",
-        line: "يضم OpenCode مجموعة من النماذج المجانية. لا حاجة إلى حساب.",
+        line: "يضم DAK مجموعة من النماذج المجانية. لا حاجة إلى حساب.",
       },
       "add-more-models": {
         title: "أضف نماذج أخرى",
         line: "استخدم اشتراكك الحالي، أو اختر نماذج OpenCode Go بسعر يبدأ من \u2066$10\u2069 شهريًا.",
       },
     },
-    sentence: "نزّل OpenCode، وابدأ بالنماذج المجانية، واستخدم اشتراكك الخاص أو OpenCode Go عندما تريد المزيد.",
+    sentence: "نزّل DAK، وابدأ بالنماذج المجانية، واستخدم اشتراكك الخاص أو OpenCode Go عندما تريد المزيد.",
   },
   byos: {
     title: "استخدم اشتراكك الحالي",
@@ -599,7 +599,7 @@ export const content = {
     terminal: { commands: { curl: { name: "سكربت" } } },
     sdk: { more: { label: "اقرأ وثائق SDK" } },
     mini: {
-      lead: "يأتي Mini مع OpenCode CLI. ثبّته بأي من هذه الطرق، ثم شغّل opencode mini.",
+      lead: "يأتي Mini مع DAK CLI. ثبّته بأي من هذه الطرق، ثم شغّل dak mini.",
       commands: { curl: { name: "سكربت" } },
     },
   },
@@ -607,7 +607,7 @@ export const content = {
     title: "اربط هاتفك",
     cardTitle: "اربط هاتفك بأمر واحد",
     intro:
-      "يتيح لك OpenCode Mobile التحكّم عن بُعد في OpenCode على حاسوبك. تواصل جلساتك العمل على الحاسوب، ويعرضها التطبيق على هاتفك لتتمكّن من توجيهها.",
+      "يتيح لك OpenCode Mobile التحكّم عن بُعد في DAK على حاسوبك. تواصل جلساتك العمل على الحاسوب، ويعرضها التطبيق على هاتفك لتتمكّن من توجيهها.",
     steps: {
       "get-the-app": {
         title: "احصل على التطبيق",
@@ -622,12 +622,12 @@ export const content = {
         body: "امسح رمز QR بالتطبيق، أو الصق الرابط. تُفتح جلسات حاسوبك الأخيرة على هاتفك.",
       },
     },
-    note: "يستخدم الخيار \u2066--remote\u2069 عنوان OpenTunnel للاتصال من أي شبكة. وعلى شبكة Wi-Fi نفسها، شغّل \u2066opencode service set hostname 0.0.0.0\u2069 مرة واحدة، ثم شغّل \u2066opencode pair\u2069.",
+    note: "يستخدم الخيار \u2066--remote\u2069 عنوان OpenTunnel للاتصال من أي شبكة. وعلى شبكة Wi-Fi نفسها، شغّل \u2066dak service set hostname 0.0.0.0\u2069 مرة واحدة، ثم شغّل \u2066dak pair\u2069.",
     facts: [
       "يمكنك الربط من أي شبكة لأن الخيار \u2066--remote\u2069 يتّصل عبر عنوان OpenTunnel.",
       "يعمل الرابط والرمز مرة واحدة وتنتهي صلاحيتهما خلال 5 دقائق.",
       "أبقِ الحاسوب قيد التشغيل، لأن الوكيل يعمل عليه لا على الهاتف.",
-      "على شبكة Wi-Fi نفسها، شغّل \u2066opencode service set hostname 0.0.0.0\u2069 مرة واحدة، ثم شغّل \u2066opencode pair\u2069.",
+      "على شبكة Wi-Fi نفسها، شغّل \u2066dak service set hostname 0.0.0.0\u2069 مرة واحدة، ثم شغّل \u2066dak pair\u2069.",
     ],
   },
   announcements: {

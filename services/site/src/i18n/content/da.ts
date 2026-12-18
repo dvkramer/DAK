@@ -257,9 +257,9 @@ export const content = {
   },
   getStarted: {
     title: "Kom i gang",
-    lead: "Download OpenCode, og brug de gratis modeller. Det er den nemmeste måde at starte på, og du behøver ingen konto. Brug dit eget abonnement eller OpenCode Go, hvis du vil have mere.",
+    lead: "Download DAK, og brug de gratis modeller. Det er den nemmeste måde at starte på, og du behøver ingen konto. Brug dit eget abonnement eller OpenCode Go, hvis du vil have mere.",
     phrases: {
-      "download-opencode": { text: "downloade OpenCode" },
+      "download-opencode": { text: "downloade DAK" },
       "free-models": { text: "gratis modeller" },
       "your-own-subscription": { text: "dit eget abonnement" },
       "a-subscription-you-already-have": { text: "et abonnement, du allerede har" },
@@ -269,7 +269,7 @@ export const content = {
       download: { title: "Download", line: "Desktop, terminal eller mobil." },
       "use-free-models": {
         title: "Brug gratis modeller",
-        line: "OpenCode har gratis modeller, du kan bruge uden en konto.",
+        line: "DAK har gratis modeller, du kan bruge uden en konto.",
       },
       "add-more-models": {
         title: "Tilføj flere modeller",
@@ -277,7 +277,7 @@ export const content = {
       },
     },
     sentence:
-      "Download OpenCode, og start med de gratis modeller. Brug dit eget abonnement eller OpenCode Go, når du vil have mere.",
+      "Download DAK, og start med de gratis modeller. Brug dit eget abonnement eller OpenCode Go, når du vil have mere.",
   },
   byos: {
     title: "Brug dit eget abonnement",
@@ -673,14 +673,14 @@ export const content = {
     sdk: { more: { label: "Læs SDK-dokumentationen" } },
     mini: {
       commands: { curl: { name: "Script" } },
-      lead: "Mini følger med OpenCode CLI. Brug en af disse installationsmetoder, og kør derefter opencode mini.",
+      lead: "Mini følger med DAK CLI. Brug en af disse installationsmetoder, og kør derefter dak mini.",
     },
   },
   pair: {
     title: "Forbind din telefon",
     cardTitle: "Par telefonen med én kommando",
     intro:
-      "OpenCode Mobile er en fjernbetjening til OpenCode på din computer. Dine sessioner fortsætter på computeren, mens du følger og styrer dem fra appen.",
+      "OpenCode Mobile er en fjernbetjening til DAK på din computer. Dine sessioner fortsætter på computeren, mens du følger og styrer dem fra appen.",
     steps: {
       "get-the-app": {
         title: "Hent appen",
@@ -695,12 +695,12 @@ export const content = {
         body: "Scan QR-koden med appen, eller indsæt linket. Så vises computerens seneste sessioner på telefonen.",
       },
     },
-    note: "Med --remote går forbindelsen via en OpenTunnel-adresse og virker derfor fra ethvert netværk. Er du på samme Wi-Fi, så kør opencode service set hostname 0.0.0.0 én gang og derefter opencode pair.",
+    note: "Med --remote går forbindelsen via en OpenTunnel-adresse og virker derfor fra ethvert netværk. Er du på samme Wi-Fi, så kør dak service set hostname 0.0.0.0 én gang og derefter dak pair.",
     facts: [
       "Parringen virker fra ethvert netværk, fordi --remote forbinder via en OpenTunnel-adresse.",
       "Linket og koden virker én gang og udløber efter 5 minutter.",
       "Lad computeren være tændt, for agenten kører der og ikke på telefonen.",
-      "Er du på samme Wi-Fi, så kør opencode service set hostname 0.0.0.0 én gang og derefter opencode pair.",
+      "Er du på samme Wi-Fi, så kør dak service set hostname 0.0.0.0 én gang og derefter dak pair.",
     ],
   },
   announcements: {

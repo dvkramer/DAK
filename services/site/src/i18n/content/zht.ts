@@ -186,9 +186,9 @@ export const content = {
   },
   getStarted: {
     title: "開始使用",
-    lead: "下載 OpenCode 就能用免費模型上手，不需要帳號。想用更多模型，可沿用現有訂閱，或選擇 OpenCode Go。",
+    lead: "下載 DAK 就能用免費模型上手，不需要帳號。想用更多模型，可沿用現有訂閱，或選擇 OpenCode Go。",
     phrases: {
-      "download-opencode": { text: "下載 OpenCode" },
+      "download-opencode": { text: "下載 DAK" },
       "free-models": { text: "免費模型" },
       "your-own-subscription": { text: "現有訂閱" },
       "a-subscription-you-already-have": { text: "已有的訂閱" },
@@ -197,13 +197,13 @@ export const content = {
     subscriptions: { "chatgpt-plus-pro": { name: "ChatGPT Plus/Pro" } },
     steps: {
       download: { title: "下載", line: "可在桌面、終端機或行動裝置使用。" },
-      "use-free-models": { title: "使用免費模型", line: "OpenCode 內建一組免費模型，不需要帳號。" },
+      "use-free-models": { title: "使用免費模型", line: "DAK 內建一組免費模型，不需要帳號。" },
       "add-more-models": {
         title: "加入更多模型",
         line: "沿用現有訂閱，或選用 OpenCode Go 的精選模型，每月 $10 起。",
       },
     },
-    sentence: "下載 OpenCode，先用免費模型。想用更多模型，就沿用現有訂閱或選擇 OpenCode Go。",
+    sentence: "下載 DAK，先用免費模型。想用更多模型，就沿用現有訂閱或選擇 OpenCode Go。",
   },
   byos: {
     title: "自備訂閱",
@@ -590,14 +590,14 @@ export const content = {
     sdk: { more: { label: "閱讀 SDK 文件" } },
     mini: {
       commands: { curl: { name: "指令碼" } },
-      lead: "Mini 隨 OpenCode CLI 一起提供。用以下任一方式安裝，然後執行 opencode mini。",
+      lead: "Mini 隨 DAK CLI 一起提供。用以下任一方式安裝，然後執行 dak mini。",
     },
   },
   pair: {
     title: "連接手機",
     cardTitle: "一行指令配對手機",
     intro:
-      "用 OpenCode Mobile 遠端操作電腦上的 OpenCode。工作階段仍在電腦上執行，你可以用手機查看進度並調整方向。",
+      "用 OpenCode Mobile 遠端操作電腦上的 DAK。工作階段仍在電腦上執行，你可以用手機查看進度並調整方向。",
     steps: {
       "get-the-app": {
         title: "取得應用程式",
@@ -612,12 +612,12 @@ export const content = {
         body: "用應用程式掃描 QR 碼，或貼上連結。電腦上最近的工作階段就會在手機上開啟。",
       },
     },
-    note: "--remote 透過 OpenTunnel 位址連線，因此可在任何網路中使用。在同一個 Wi-Fi 下，先執行一次 opencode service set hostname 0.0.0.0，再執行 opencode pair。",
+    note: "--remote 透過 OpenTunnel 位址連線，因此可在任何網路中使用。在同一個 Wi-Fi 下，先執行一次 dak service set hostname 0.0.0.0，再執行 dak pair。",
     facts: [
       "--remote 透過 OpenTunnel 位址連線，因此在任何網路上都能配對。",
       "連結和 QR 碼只能使用一次，5 分鐘後失效。",
       "請讓電腦保持開機，agent 在電腦上執行，而不是在手機上。",
-      "如果在同一個 Wi-Fi 下，先執行一次 opencode service set hostname 0.0.0.0，再執行 opencode pair。",
+      "如果在同一個 Wi-Fi 下，先執行一次 dak service set hostname 0.0.0.0，再執行 dak pair。",
     ],
   },
   announcements: {

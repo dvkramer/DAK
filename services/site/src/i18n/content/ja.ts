@@ -263,9 +263,9 @@ export const content = {
   },
   getStarted: {
     title: "はじめる",
-    lead: "OpenCode をダウンロードして無料モデルを使うのが、いちばん簡単です。アカウントは不要。さらに多くのモデルを使うなら、お使いのサブスクリプションか OpenCode Go を利用できます。",
+    lead: "DAK をダウンロードして無料モデルを使うのが、いちばん簡単です。アカウントは不要。さらに多くのモデルを使うなら、お使いのサブスクリプションか OpenCode Go を利用できます。",
     phrases: {
-      "download-opencode": { text: "OpenCode をダウンロード" },
+      "download-opencode": { text: "DAK をダウンロード" },
       "free-models": { text: "無料モデル" },
       "your-own-subscription": { text: "お使いのサブスクリプション" },
       "a-subscription-you-already-have": { text: "すでにお持ちのサブスクリプション" },
@@ -276,7 +276,7 @@ export const content = {
       download: { title: "ダウンロード", line: "デスクトップ、ターミナル、モバイル。" },
       "use-free-models": {
         title: "無料モデルを使う",
-        line: "OpenCode には、アカウントなしで使える無料モデルがあります。",
+        line: "DAK には、アカウントなしで使える無料モデルがあります。",
       },
       "add-more-models": {
         title: "モデルを追加",
@@ -284,7 +284,7 @@ export const content = {
       },
     },
     sentence:
-      "OpenCode をダウンロードして、まずは無料モデルから。さらに使いたいときは、お使いのサブスクリプションか OpenCode Go を利用できます。",
+      "DAK をダウンロードして、まずは無料モデルから。さらに使いたいときは、お使いのサブスクリプションか OpenCode Go を利用できます。",
   },
   byos: {
     title: "いつものサブスクリプションで",
@@ -696,14 +696,14 @@ export const content = {
     sdk: { more: { label: "SDK のドキュメントを読む" } },
     mini: {
       commands: { curl: { name: "スクリプト" } },
-      lead: "Mini は OpenCode CLI に含まれています。次のいずれかの方法でインストールし、opencode mini を実行してください。",
+      lead: "Mini は DAK CLI に含まれています。次のいずれかの方法でインストールし、dak mini を実行してください。",
     },
   },
   pair: {
     title: "スマートフォンを接続",
     cardTitle: "コマンド 1 つでスマートフォンとペアリング",
     intro:
-      "OpenCode Mobile は、コンピューターで動く OpenCode を遠隔操作するアプリです。コンピューターで動き続けるセッションを、スマートフォンで確認しながら操作できます。",
+      "OpenCode Mobile は、コンピューターで動く DAK を遠隔操作するアプリです。コンピューターで動き続けるセッションを、スマートフォンで確認しながら操作できます。",
     steps: {
       "get-the-app": {
         title: "アプリを入手",
@@ -718,12 +718,12 @@ export const content = {
         body: "アプリで QR コードを読み取るか、リンクを貼り付けます。コンピューターの最近のセッションがスマートフォンで開きます。",
       },
     },
-    note: "--remote では OpenTunnel のアドレスを経由するため、どのネットワークからでも接続できます。同じ Wi-Fi に接続している場合は、opencode service set hostname 0.0.0.0 を 1 回実行してから、opencode pair を実行します。",
+    note: "--remote では OpenTunnel のアドレスを経由するため、どのネットワークからでも接続できます。同じ Wi-Fi に接続している場合は、dak service set hostname 0.0.0.0 を 1 回実行してから、dak pair を実行します。",
     facts: [
       "--remote は OpenTunnel のアドレスを経由するため、どのネットワークからでもペアリングできます。",
       "リンクとコードは 1 回だけ使えます。有効期限は 5 分です。",
       "エージェントはスマートフォンではなくコンピューターで動くので、コンピューターの電源は入れたままにしてください。",
-      "同じ Wi-Fi に接続している場合は、opencode service set hostname 0.0.0.0 を 1 回実行してから、opencode pair を実行します。",
+      "同じ Wi-Fi に接続している場合は、dak service set hostname 0.0.0.0 を 1 回実行してから、dak pair を実行します。",
     ],
   },
   announcements: {

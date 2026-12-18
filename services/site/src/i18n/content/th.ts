@@ -223,9 +223,9 @@ export const content = {
   },
   getStarted: {
     title: "เริ่มต้นใช้งาน",
-    lead: "เริ่มง่ายที่สุดด้วยการดาวน์โหลด OpenCode แล้วใช้โมเดลฟรีโดยไม่ต้องมีบัญชี ถ้าต้องการโมเดลเพิ่ม ใช้แพ็กเกจที่สมัครไว้อยู่แล้วหรือเลือก OpenCode Go",
+    lead: "เริ่มง่ายที่สุดด้วยการดาวน์โหลด DAK แล้วใช้โมเดลฟรีโดยไม่ต้องมีบัญชี ถ้าต้องการโมเดลเพิ่ม ใช้แพ็กเกจที่สมัครไว้อยู่แล้วหรือเลือก OpenCode Go",
     phrases: {
-      "download-opencode": { text: "ดาวน์โหลด OpenCode" },
+      "download-opencode": { text: "ดาวน์โหลด DAK" },
       "free-models": { text: "โมเดลฟรี" },
       "your-own-subscription": { text: "แพ็กเกจที่คุณสมัครไว้" },
       "a-subscription-you-already-have": { text: "แพ็กเกจที่สมัครไว้อยู่แล้ว" },
@@ -234,14 +234,14 @@ export const content = {
     subscriptions: { "chatgpt-plus-pro": { name: "ChatGPT Plus/Pro" } },
     steps: {
       download: { title: "ดาวน์โหลด", line: "เดสก์ท็อป เทอร์มินัล หรือมือถือ" },
-      "use-free-models": { title: "ใช้โมเดลฟรี", line: "OpenCode มาพร้อมชุดโมเดลฟรี ไม่ต้องมีบัญชี" },
+      "use-free-models": { title: "ใช้โมเดลฟรี", line: "DAK มาพร้อมชุดโมเดลฟรี ไม่ต้องมีบัญชี" },
       "add-more-models": {
         title: "เพิ่มโมเดล",
         line: "ใช้แพ็กเกจที่คุณสมัครไว้ หรือเลือกโมเดลคัดสรรใน OpenCode Go เริ่มที่ $10/เดือน",
       },
     },
     sentence:
-      "ดาวน์โหลด OpenCode แล้วเริ่มด้วยโมเดลฟรี ถ้าต้องการเพิ่ม ใช้แพ็กเกจที่คุณสมัครไว้หรือเลือก OpenCode Go",
+      "ดาวน์โหลด DAK แล้วเริ่มด้วยโมเดลฟรี ถ้าต้องการเพิ่ม ใช้แพ็กเกจที่คุณสมัครไว้หรือเลือก OpenCode Go",
   },
   byos: {
     title: "ใช้แพ็กเกจที่คุณสมัครไว้",
@@ -646,14 +646,14 @@ export const content = {
     sdk: { more: { label: "อ่านเอกสาร SDK" } },
     mini: {
       commands: { curl: { name: "สคริปต์" } },
-      lead: "Mini มาพร้อมกับ OpenCode CLI ติดตั้งด้วยวิธีใดก็ได้ด้านล่าง แล้วรัน opencode mini",
+      lead: "Mini มาพร้อมกับ DAK CLI ติดตั้งด้วยวิธีใดก็ได้ด้านล่าง แล้วรัน dak mini",
     },
   },
   pair: {
     title: "เชื่อมต่อโทรศัพท์ของคุณ",
     cardTitle: "จับคู่โทรศัพท์ด้วยคำสั่งเดียว",
     intro:
-      "OpenCode Mobile คือรีโมตสำหรับ OpenCode บนคอมพิวเตอร์ของคุณ เซสชันยังคงทำงานอยู่บนคอมพิวเตอร์ ส่วนแอปจะแสดงเซสชันและให้คุณสั่งงานได้",
+      "OpenCode Mobile คือรีโมตสำหรับ DAK บนคอมพิวเตอร์ของคุณ เซสชันยังคงทำงานอยู่บนคอมพิวเตอร์ ส่วนแอปจะแสดงเซสชันและให้คุณสั่งงานได้",
     steps: {
       "get-the-app": {
         title: "ติดตั้งแอป",
@@ -668,12 +668,12 @@ export const content = {
         body: "ใช้แอปสแกนโค้ด QR หรือวางลิงก์ แล้วเซสชันล่าสุดจากคอมพิวเตอร์จะเปิดบนโทรศัพท์",
       },
     },
-    note: "--remote เชื่อมต่อผ่านที่อยู่ OpenTunnel จึงใช้ได้จากทุกเครือข่าย หากอยู่ใน Wi-Fi เดียวกัน ให้รัน opencode service set hostname 0.0.0.0 หนึ่งครั้ง แล้วรัน opencode pair",
+    note: "--remote เชื่อมต่อผ่านที่อยู่ OpenTunnel จึงใช้ได้จากทุกเครือข่าย หากอยู่ใน Wi-Fi เดียวกัน ให้รัน dak service set hostname 0.0.0.0 หนึ่งครั้ง แล้วรัน dak pair",
     facts: [
       "การจับคู่ใช้ได้จากทุกเครือข่าย เพราะ --remote เชื่อมต่อผ่านที่อยู่ OpenTunnel",
       "ลิงก์และโค้ดใช้ได้ครั้งเดียวและหมดอายุใน 5 นาที",
       "เปิดคอมพิวเตอร์ไว้ เพราะเอเจนต์ทำงานบนคอมพิวเตอร์ ไม่ใช่บนโทรศัพท์",
-      "หากอยู่ใน Wi-Fi เดียวกัน ให้รัน opencode service set hostname 0.0.0.0 หนึ่งครั้ง แล้วรัน opencode pair",
+      "หากอยู่ใน Wi-Fi เดียวกัน ให้รัน dak service set hostname 0.0.0.0 หนึ่งครั้ง แล้วรัน dak pair",
     ],
   },
   announcements: {

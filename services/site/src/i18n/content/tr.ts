@@ -363,10 +363,10 @@ export const content = {
   },
   getStarted: {
     title: "Başlayın",
-    lead: "Başlamanın en kolay yolu OpenCode'u indirip ücretsiz modelleri kullanmak. Hesap gerekmez. Daha fazla model için kendi aboneliğinizi bağlayın veya OpenCode Go kullanın.",
+    lead: "Başlamanın en kolay yolu DAK'u indirip ücretsiz modelleri kullanmak. Hesap gerekmez. Daha fazla model için kendi aboneliğinizi bağlayın veya OpenCode Go kullanın.",
     phrases: {
       "download-opencode": {
-        text: "OpenCode'u indirip",
+        text: "DAK'u indirip",
       },
       "free-models": {
         text: "ücretsiz modelleri",
@@ -404,7 +404,7 @@ export const content = {
       },
       "use-free-models": {
         title: "Ücretsiz modelleri kullan",
-        line: "OpenCode bir dizi ücretsiz modelle gelir. Hesap gerekmez.",
+        line: "DAK bir dizi ücretsiz modelle gelir. Hesap gerekmez.",
       },
       "add-more-models": {
         title: "Daha fazla model ekle",
@@ -412,7 +412,7 @@ export const content = {
       },
     },
     sentence:
-      "OpenCode'u indirin ve ücretsiz modellerle başlayın. Daha fazla model istediğinizde kendi aboneliğinizi veya OpenCode Go'yu kullanın.",
+      "DAK'u indirin ve ücretsiz modellerle başlayın. Daha fazla model istediğinizde kendi aboneliğinizi veya OpenCode Go'yu kullanın.",
   },
   byos: {
     title: "Kendi aboneliğinizi bağlayın",
@@ -1139,7 +1139,7 @@ export const content = {
       },
     },
     mini: {
-      lead: "Mini, OpenCode CLI ile gelir. Bunlardan biriyle kurun, sonra opencode mini çalıştırın.",
+      lead: "Mini, DAK CLI ile gelir. Bunlardan biriyle kurun, sonra dak mini çalıştırın.",
       commands: {
         curl: {
           name: "Betik",
@@ -1158,7 +1158,7 @@ export const content = {
     title: "Telefonunuzu bağlayın",
     cardTitle: "Telefonunuzu tek komutla eşleyin",
     intro:
-      "OpenCode Mobile ile bilgisayarınızdaki OpenCode'u uzaktan yönetin. Oturumlar bilgisayarınızda çalışmaya devam eder. Uygulamadan oturumları görüp yönlendirebilirsiniz.",
+      "OpenCode Mobile ile bilgisayarınızdaki DAK'u uzaktan yönetin. Oturumlar bilgisayarınızda çalışmaya devam eder. Uygulamadan oturumları görüp yönlendirebilirsiniz.",
     steps: {
       "get-the-app": {
         title: "Uygulamayı edinin",
@@ -1173,12 +1173,12 @@ export const content = {
         body: "QR kodunu uygulamayla okutun ya da bağlantıyı yapıştırın. Bilgisayarınızın son oturumları telefonunuzda açılır.",
       },
     },
-    note: "--remote, OpenTunnel adresi üzerinden bağlandığı için eşleme her ağda çalışır. Aynı Wi-Fi ağındaysanız önce bir kez opencode service set hostname 0.0.0.0, ardından opencode pair komutunu çalıştırın.",
+    note: "--remote, OpenTunnel adresi üzerinden bağlandığı için eşleme her ağda çalışır. Aynı Wi-Fi ağındaysanız önce bir kez dak service set hostname 0.0.0.0, ardından dak pair komutunu çalıştırın.",
     facts: [
       "--remote, OpenTunnel adresi üzerinden bağlandığı için eşleme her ağda çalışır.",
       "Bağlantı ve kod tek kullanımlıktır. İkisi de 5 dakika sonra geçerliliğini yitirir.",
       "Bilgisayarı açık tutun. Agent telefonda değil, bilgisayarınızda çalışır.",
-      "Aynı Wi-Fi ağındaysanız önce bir kez opencode service set hostname 0.0.0.0, ardından opencode pair komutunu çalıştırın.",
+      "Aynı Wi-Fi ağındaysanız önce bir kez dak service set hostname 0.0.0.0, ardından dak pair komutunu çalıştırın.",
     ],
   },
 } satisfies ContentOverlay

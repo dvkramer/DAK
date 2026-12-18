@@ -513,10 +513,31 @@ built on its MIT-licensed source. The upstream LICENSE and copyright are unchang
   `lib/byos.ts` / `lib/byos-options.ts` (their OpenCode
   references are the upstream subscription service's names).
   The translated overlays of the get-started/download sections
-  follow in a later pass, like parts 9 -> 10 and 11 -> 12.
+  follow in part 15.
   Verified 2026-12-18: the full site suite passes (297 pass;
   the one `ai-hero-stills` failure fails identically on the
   pre-change tree), and `bun run check` passes.
+
+- Site get-started/download/pair translated overlays (stage
+  1f, part 15): `OpenCode` -> `DAK` in all 17 locale files
+  under `services/site/src/i18n/content`, in the `getStarted`,
+  `productDownloads`, and `pair` sections only — the sections
+  overlaying part 14's English sources (136 lines changed):
+  the get-started lead, link phrase, free-models step, and
+  summary sentence; the Mini lead (`DAK CLI`, `dak mini`); the
+  pair intro's product reference; and the `dak service` /
+  `dak pair` Wi-Fi instructions in the pair note and facts.
+  Kept, mirroring part 14: the OpenCode Go / Go Plus service
+  names, the structural keys (`download-opencode`,
+  `opencode-go`, `opencode-go-plus`), "OpenCode Mobile", and
+  the pair steps block including its store install line. The
+  `download` section needed no change (no standalone product
+  references; only structural FAQ keys in ja). Verified
+  2026-12-18: the remaining `opencode` hits in those sections
+  are exactly the kept items above, the full site suite passes
+  (297 pass; the one `ai-hero-stills` failure fails
+  identically on the pre-change tree), and `bun run check`
+  passes.
 
 ## Exceptions: upstream names that stay until a DAK replacement exists
 

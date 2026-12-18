@@ -329,10 +329,10 @@ export const content = {
   },
   getStarted: {
     title: "Zacznij",
-    lead: "Najłatwiej zacząć od pobrania OpenCode i użycia darmowych modeli. Nie potrzebujesz konta. Jeśli chcesz więcej, skorzystaj z własnej subskrypcji lub wybierz OpenCode Go.",
+    lead: "Najłatwiej zacząć od pobrania DAK i użycia darmowych modeli. Nie potrzebujesz konta. Jeśli chcesz więcej, skorzystaj z własnej subskrypcji lub wybierz OpenCode Go.",
     phrases: {
       "download-opencode": {
-        text: "pobrania OpenCode",
+        text: "pobrania DAK",
       },
       "free-models": {
         text: "darmowych modeli",
@@ -370,7 +370,7 @@ export const content = {
       },
       "use-free-models": {
         title: "Używaj darmowych modeli",
-        line: "OpenCode ma zestaw darmowych modeli. Konto nie jest potrzebne.",
+        line: "DAK ma zestaw darmowych modeli. Konto nie jest potrzebne.",
       },
       "add-more-models": {
         title: "Więcej modeli",
@@ -378,7 +378,7 @@ export const content = {
       },
     },
     sentence:
-      "Pobierz OpenCode, zacznij od darmowych modeli, a gdy zechcesz więcej, użyj własnej subskrypcji lub OpenCode Go.",
+      "Pobierz DAK, zacznij od darmowych modeli, a gdy zechcesz więcej, użyj własnej subskrypcji lub OpenCode Go.",
   },
   byos: {
     title: "Twoja subskrypcja",
@@ -1105,7 +1105,7 @@ export const content = {
       },
     },
     mini: {
-      lead: "Mini jest częścią OpenCode CLI. Zainstaluj go dowolnym z tych sposobów, a potem uruchom opencode mini.",
+      lead: "Mini jest częścią DAK CLI. Zainstaluj go dowolnym z tych sposobów, a potem uruchom dak mini.",
       commands: {
         curl: {
           name: "Skrypt",
@@ -1124,7 +1124,7 @@ export const content = {
     title: "Połącz telefon",
     cardTitle: "Sparuj telefon jednym poleceniem",
     intro:
-      "OpenCode Mobile pozwala zdalnie sterować OpenCode na Twoim komputerze. Sesje nadal działają na komputerze. W aplikacji możesz je przeglądać i nimi sterować.",
+      "OpenCode Mobile pozwala zdalnie sterować DAK na Twoim komputerze. Sesje nadal działają na komputerze. W aplikacji możesz je przeglądać i nimi sterować.",
     steps: {
       "get-the-app": {
         title: "Pobierz aplikację",
@@ -1139,12 +1139,12 @@ export const content = {
         body: "Zeskanuj kod QR w aplikacji albo wklej link. Ostatnie sesje z komputera otworzą się na telefonie.",
       },
     },
-    note: "--remote łączy się przez adres OpenTunnel, więc działa z każdej sieci. W tej samej sieci Wi-Fi uruchom raz opencode service set hostname 0.0.0.0, a potem opencode pair.",
+    note: "--remote łączy się przez adres OpenTunnel, więc działa z każdej sieci. W tej samej sieci Wi-Fi uruchom raz dak service set hostname 0.0.0.0, a potem dak pair.",
     facts: [
       "Parowanie działa z każdej sieci, bo --remote łączy się przez adres OpenTunnel.",
       "Link i kod działają raz i wygasają po 5 minutach.",
       "Komputer musi być włączony, bo agent działa na nim, a nie na telefonie.",
-      "W tej samej sieci Wi-Fi uruchom raz opencode service set hostname 0.0.0.0, a potem opencode pair.",
+      "W tej samej sieci Wi-Fi uruchom raz dak service set hostname 0.0.0.0, a potem dak pair.",
     ],
   },
 } satisfies ContentOverlay

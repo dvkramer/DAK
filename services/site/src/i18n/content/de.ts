@@ -281,9 +281,9 @@ export const content = {
   },
   getStarted: {
     title: "Loslegen",
-    lead: "Am einfachsten startest du, indem du OpenCode herunterlädst und die kostenlosen Modelle nutzt. Ohne Konto. Für mehr Modelle nutzt du dein eigenes Abo oder OpenCode Go.",
+    lead: "Am einfachsten startest du, indem du DAK herunterlädst und die kostenlosen Modelle nutzt. Ohne Konto. Für mehr Modelle nutzt du dein eigenes Abo oder OpenCode Go.",
     phrases: {
-      "download-opencode": { text: "OpenCode herunterlädst" },
+      "download-opencode": { text: "DAK herunterlädst" },
       "free-models": { text: "kostenlosen Modelle" },
       "your-own-subscription": { text: "dein eigenes Abo" },
       "a-subscription-you-already-have": { text: "ein Abo, das du schon hast" },
@@ -293,7 +293,7 @@ export const content = {
       download: { title: "Download", line: "Desktop, Terminal oder Mobile." },
       "use-free-models": {
         title: "Kostenlose Modelle nutzen",
-        line: "OpenCode bringt kostenlose Modelle mit. Ohne Konto.",
+        line: "DAK bringt kostenlose Modelle mit. Ohne Konto.",
       },
       "add-more-models": {
         title: "Mehr Modelle",
@@ -301,7 +301,7 @@ export const content = {
       },
     },
     sentence:
-      "Lade OpenCode herunter und starte mit kostenlosen Modellen. Wenn du mehr Modelle willst, nutze dein Abo oder OpenCode Go.",
+      "Lade DAK herunter und starte mit kostenlosen Modellen. Wenn du mehr Modelle willst, nutze dein Abo oder OpenCode Go.",
   },
   byos: {
     title: "Eigenes Abo nutzen",
@@ -712,14 +712,14 @@ export const content = {
     sdk: { more: { label: "SDK-Doku lesen" } },
     mini: {
       commands: { curl: { name: "Skript" } },
-      lead: "Mini ist Teil der OpenCode CLI. Installiere sie auf einem dieser Wege und führe dann opencode mini aus.",
+      lead: "Mini ist Teil der DAK CLI. Installiere sie auf einem dieser Wege und führe dann dak mini aus.",
     },
   },
   pair: {
     title: "Smartphone verbinden",
     cardTitle: "Verbinde dein Smartphone mit einem Befehl",
     intro:
-      "Mit OpenCode Mobile steuerst du OpenCode auf deinem Rechner aus der Ferne. Deine Sessions laufen dort weiter. In der App siehst und steuerst du sie.",
+      "Mit OpenCode Mobile steuerst du DAK auf deinem Rechner aus der Ferne. Deine Sessions laufen dort weiter. In der App siehst und steuerst du sie.",
     steps: {
       "get-the-app": {
         title: "App holen",
@@ -734,12 +734,12 @@ export const content = {
         body: "Scann den QR-Code mit der App oder füg den Link ein. Die letzten Sessions von deinem Rechner öffnen sich auf dem Handy.",
       },
     },
-    note: "--remote verbindet über eine OpenTunnel-Adresse und funktioniert so aus jedem Netzwerk. Im selben WLAN führst du einmal opencode service set hostname 0.0.0.0 aus und dann opencode pair.",
+    note: "--remote verbindet über eine OpenTunnel-Adresse und funktioniert so aus jedem Netzwerk. Im selben WLAN führst du einmal dak service set hostname 0.0.0.0 aus und dann dak pair.",
     facts: [
       "Die Kopplung funktioniert aus jedem Netzwerk, denn --remote verbindet über eine OpenTunnel-Adresse.",
       "Link und Code funktionieren einmal und laufen nach 5 Minuten ab.",
       "Lass den Computer an, denn der Agent läuft dort und nicht auf dem Smartphone.",
-      "Im selben WLAN führst du einmal opencode service set hostname 0.0.0.0 aus und dann opencode pair.",
+      "Im selben WLAN führst du einmal dak service set hostname 0.0.0.0 aus und dann dak pair.",
     ],
   },
   announcements: {

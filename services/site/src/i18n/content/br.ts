@@ -329,10 +329,10 @@ export const content = {
   },
   getStarted: {
     title: "Comece agora",
-    lead: "O jeito mais fácil de começar é baixar o OpenCode e usar os modelos grátis. Não precisa de conta. Para acessar mais modelos, use uma assinatura que você já tem ou use o OpenCode Go.",
+    lead: "O jeito mais fácil de começar é baixar o DAK e usar os modelos grátis. Não precisa de conta. Para acessar mais modelos, use uma assinatura que você já tem ou use o OpenCode Go.",
     phrases: {
       "download-opencode": {
-        text: "baixar o OpenCode",
+        text: "baixar o DAK",
       },
       "free-models": {
         text: "modelos grátis",
@@ -370,7 +370,7 @@ export const content = {
       },
       "use-free-models": {
         title: "Use modelos grátis",
-        line: "OpenCode já inclui modelos grátis. Não precisa de conta.",
+        line: "DAK já inclui modelos grátis. Não precisa de conta.",
       },
       "add-more-models": {
         title: "Adicione mais modelos",
@@ -378,7 +378,7 @@ export const content = {
       },
     },
     sentence:
-      "Baixe o OpenCode, comece com modelos grátis e, quando quiser mais, use sua assinatura ou o OpenCode Go.",
+      "Baixe o DAK, comece com modelos grátis e, quando quiser mais, use sua assinatura ou o OpenCode Go.",
   },
   byos: {
     title: "Use suas assinaturas",
@@ -1105,7 +1105,7 @@ export const content = {
       },
     },
     mini: {
-      lead: "Mini já vem com a OpenCode CLI. Use uma das opções de instalação e execute opencode mini.",
+      lead: "Mini já vem com a DAK CLI. Use uma das opções de instalação e execute dak mini.",
       commands: {
         curl: {
           name: "Script",
@@ -1124,7 +1124,7 @@ export const content = {
     title: "Conecte seu celular",
     cardTitle: "Pareie seu celular com um comando",
     intro:
-      "OpenCode Mobile funciona como controle remoto para OpenCode no seu computador. As sessões continuam rodando lá. Pelo app, você acompanha e conduz cada uma.",
+      "OpenCode Mobile funciona como controle remoto para DAK no seu computador. As sessões continuam rodando lá. Pelo app, você acompanha e conduz cada uma.",
     steps: {
       "get-the-app": {
         title: "Baixe o app",
@@ -1139,12 +1139,12 @@ export const content = {
         body: "Escaneie o código QR no app ou cole o link. As sessões recentes do computador abrem no celular.",
       },
     },
-    note: "--remote conecta por um endereço OpenTunnel, então funciona de qualquer rede. Na mesma rede Wi-Fi, rode opencode service set hostname 0.0.0.0 uma vez e depois opencode pair.",
+    note: "--remote conecta por um endereço OpenTunnel, então funciona de qualquer rede. Na mesma rede Wi-Fi, rode dak service set hostname 0.0.0.0 uma vez e depois dak pair.",
     facts: [
       "O pareamento funciona de qualquer rede, porque --remote conecta por um endereço OpenTunnel.",
       "O link e o código funcionam uma vez e expiram em 5 minutos.",
       "Deixe o computador ligado, porque o agente roda nele e não no celular.",
-      "Na mesma rede Wi-Fi, rode opencode service set hostname 0.0.0.0 uma vez e depois opencode pair.",
+      "Na mesma rede Wi-Fi, rode dak service set hostname 0.0.0.0 uma vez e depois dak pair.",
     ],
   },
 } satisfies ContentOverlay

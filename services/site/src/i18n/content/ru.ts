@@ -254,9 +254,9 @@ export const content = {
   },
   getStarted: {
     title: "Начало работы",
-    lead: "Проще всего скачать OpenCode и начать с бесплатных моделей. Аккаунт не нужен. Чтобы получить больше моделей, подключите свою подписку или OpenCode Go.",
+    lead: "Проще всего скачать DAK и начать с бесплатных моделей. Аккаунт не нужен. Чтобы получить больше моделей, подключите свою подписку или OpenCode Go.",
     phrases: {
-      "download-opencode": { text: "скачать OpenCode" },
+      "download-opencode": { text: "скачать DAK" },
       "free-models": { text: "бесплатными моделями" },
       "your-own-subscription": { text: "свою подписку" },
       "a-subscription-you-already-have": { text: "подписку, которая у вас уже есть" },
@@ -267,7 +267,7 @@ export const content = {
       download: { title: "Скачайте", line: "Desktop, Terminal или Mobile." },
       "use-free-models": {
         title: "Бесплатные модели",
-        line: "В OpenCode есть бесплатные модели. Аккаунт не нужен.",
+        line: "В DAK есть бесплатные модели. Аккаунт не нужен.",
       },
       "add-more-models": {
         title: "Больше моделей",
@@ -275,7 +275,7 @@ export const content = {
       },
     },
     sentence:
-      "Скачайте OpenCode, начните с бесплатных моделей и подключите свою подписку или OpenCode Go, когда понадобится больше моделей.",
+      "Скачайте DAK, начните с бесплатных моделей и подключите свою подписку или OpenCode Go, когда понадобится больше моделей.",
   },
   byos: {
     title: "Своя подписка",
@@ -671,7 +671,7 @@ export const content = {
     terminal: { commands: { curl: { name: "Скрипт" } } },
     sdk: { more: { label: "Документация SDK" } },
     mini: {
-      lead: "Mini входит в OpenCode CLI. Установите его любым из этих способов, затем запустите opencode mini.",
+      lead: "Mini входит в DAK CLI. Установите его любым из этих способов, затем запустите dak mini.",
       commands: { curl: { name: "Скрипт" } },
     },
   },
@@ -679,7 +679,7 @@ export const content = {
     title: "Подключите телефон",
     cardTitle: "Подключите телефон одной командой",
     intro:
-      "С OpenCode Mobile можно управлять OpenCode на компьютере. Сессии продолжаются на компьютере, а на телефоне за ними можно следить и управлять ими.",
+      "С OpenCode Mobile можно управлять DAK на компьютере. Сессии продолжаются на компьютере, а на телефоне за ними можно следить и управлять ими.",
     steps: {
       "get-the-app": {
         title: "Установите приложение",
@@ -694,12 +694,12 @@ export const content = {
         body: "Отсканируйте QR-код в приложении или вставьте ссылку. На телефоне откроются недавние сессии с компьютера.",
       },
     },
-    note: "--remote подключается через адрес OpenTunnel, поэтому работает из любой сети. В одной сети Wi-Fi один раз выполните opencode service set hostname 0.0.0.0, затем opencode pair.",
+    note: "--remote подключается через адрес OpenTunnel, поэтому работает из любой сети. В одной сети Wi-Fi один раз выполните dak service set hostname 0.0.0.0, затем dak pair.",
     facts: [
       "Привязка работает из любой сети, потому что --remote подключается через адрес OpenTunnel.",
       "Ссылкой и кодом можно воспользоваться один раз в течение 5 минут.",
       "Не выключайте компьютер, потому что агент работает на нём, а не на телефоне.",
-      "В одной сети Wi-Fi один раз выполните opencode service set hostname 0.0.0.0, затем opencode pair.",
+      "В одной сети Wi-Fi один раз выполните dak service set hostname 0.0.0.0, затем dak pair.",
     ],
   },
   announcements: {
