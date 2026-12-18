@@ -4,8 +4,8 @@ use std::sync::Arc;
 use std::sync::atomic::{AtomicUsize, Ordering};
 
 use bytes::Bytes;
+use dak_api::sse::{Error, events};
 use futures_util::StreamExt;
-use opencode_api::sse::{Error, events};
 use serde_json::{Value, json};
 
 /// The events of a body and how many times it signaled activity.

@@ -1,10 +1,10 @@
 //! Assistant footer, token usage, and throughput.
 
-use opencode_api::generated::{
+use dak_api::generated::{
     ModelRef, SessionMessageAssistant, SessionMessageAssistantContentItem, SessionMessageAssistantFinish,
 };
-use opencode_store::{MessageKey, Transcript};
-use opencode_tui_ui::locale::{duration, titlecase};
+use dak_store::{MessageKey, Transcript};
+use dak_tui_ui::locale::{duration, titlecase};
 
 use super::errors::StepError;
 use super::list::{Context, Switch};
@@ -353,8 +353,8 @@ pub fn cache_reuse_drop(previous: Option<&CacheUsage>, current: &CacheUsage) -> 
     (drop > 0.0).then_some(drop)
 }
 
-fn tool_summary(tool: &opencode_api::generated::SessionMessageAssistantTool) -> String {
-    use opencode_api::generated::SessionMessageAssistantToolState as State;
+fn tool_summary(tool: &dak_api::generated::SessionMessageAssistantTool) -> String {
+    use dak_api::generated::SessionMessageAssistantToolState as State;
     let input = match &tool.state {
         State::Streaming(state) => return state.input.clone(),
         State::Running(state) => &state.input,
@@ -501,7 +501,7 @@ fn input_index(messages: &[SessionMessageInfo], end: usize, legacy: bool) -> Opt
 }
 
 fn created(message: &SessionMessageInfo) -> f64 {
-    opencode_store::MessageExt::created(message)
+    dak_store::MessageExt::created(message)
 }
 
 pub fn locale(value: f64) -> String {

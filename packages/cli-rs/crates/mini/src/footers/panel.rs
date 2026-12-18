@@ -1,4 +1,4 @@
-use opencode_tui_ui::fuzzy;
+use dak_tui_ui::fuzzy;
 
 use super::menu::{self, Groups, Item, Look};
 use crate::prelude::*;

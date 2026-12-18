@@ -1,15 +1,15 @@
 # Plugins
 
-A plugin adds commands, keys, parts of the screen, pages, dialogs and renderers to `opencode-native`. This guide
+A plugin adds commands, keys, parts of the screen, pages, dialogs and renderers to `dak-native`. This guide
 covers the model, writing a plugin as a script or in TypeScript, waiting, limits, and how the client finds
-and runs plugins. [`plugin-abi.md`](plugin-abi.md) is the reference, and `cargo doc -p opencode-plugin-abi --open`
+and runs plugins. [`plugin-abi.md`](plugin-abi.md) is the reference, and `cargo doc -p dak-plugin-abi --open`
 documents every type. Paths are relative to `packages/cli-rs`.
 
 ## The model
 
 A plugin never holds a widget, the TUI or the store. It registers what it adds in a `setup` function, reads through
 a read handle, asks for effects through a host handle, and returns trees of nodes that the host draws. That interface
-is the *contract*: the crate `crates/plugin-abi` (`opencode-plugin-abi`, ABI 2.0), whose messages have one JSON
+is the *contract*: the crate `crates/plugin-abi` (`dak-plugin-abi`, ABI 2.0), whose messages have one JSON
 Schema, `crates/plugin-abi/schema/v2.json`. A *carrier* runs a plugin against it:
 
 | Carrier | A plugin is | A call crosses as | Host code |
@@ -25,8 +25,8 @@ Schema, `crates/plugin-abi/schema/v2.json`. A *carrier* runs a plugin against it
 - **A TS plugin gets the context the TypeScript client gives it** from a compatibility layer, which turns its JSX
   into contract trees. [`F16-v2-compat-layer.md`](../parity/deviations/F16-v2-compat-layer.md) lists what does not
   map.
-- **The JS host and script plugins are cargo features**, `ts` and `script` (of `opencode-cli`, `opencode-tui` and
-  `opencode-plugin`), both on by default. `DAK_PLUGIN_JS=0` and `DAK_PLUGIN_SCRIPT=0` turn them off at
+- **The JS host and script plugins are cargo features**, `ts` and `script` (of `dak-cli`, `dak-tui` and
+  `dak-plugin`), both on by default. `DAK_PLUGIN_JS=0` and `DAK_PLUGIN_SCRIPT=0` turn them off at
   run time. `--no-plugins` loads no external plugin at all for one run ([Failures](#failures)). A
   plugin whose carrier is missing or off is listed as skipped.
 - **Native plugin libraries do not load.** A `plugin.so` (`plugin.dylib`, `plugin.dll`) or a configured library is
@@ -101,7 +101,7 @@ contract = "2.0"
 description = "A command in the palette, and a line in the home footer that runs it"
 ```
 
-Copy the directory to `~/.config/opencode/plugins/hello/`. There is no build, and the files run on every platform.
+Copy the directory to `~/.config/dak/plugins/hello/`. There is no build, and the files run on every platform.
 [Script plugins](#script-plugins) has the language, modules, types and errors.
 
 ### TypeScript
@@ -142,8 +142,8 @@ export default Plugin.define({
 })
 ```
 
-Copy the file to `~/.config/opencode/plugins/hello/tui.tsx`, or publish it to npm and run
-`opencode-native plugin add <name>`. It needs Bun ([TypeScript plugins](#typescript-plugins)).
+Copy the file to `~/.config/dak/plugins/hello/tui.tsx`, or publish it to npm and run
+`dak-native plugin add <name>`. It needs Bun ([TypeScript plugins](#typescript-plugins)).
 
 ### Examples
 
@@ -300,15 +300,15 @@ export default function shout(_read, fence) {
 Types are checked, not compiled: `// @ts-check` at the top of a file makes `tsc` check it, and JSDoc gives a type
 where the checker needs one (`/** @param {Read} read */`).
 
-The client embeds both declaration files: `opencode-plugin.d.ts` (generated into
-`crates/plugin/src/script/opencode-plugin.d.ts` from `v2.json`, `openapi.json` and `operations.json`) and
+The client embeds both declaration files: `dak-plugin.d.ts` (generated into
+`crates/plugin/src/script/dak-plugin.d.ts` from `v2.json`, `openapi.json` and `operations.json`) and
 `psychoscript.d.ts` (`crates/plugin/src/script/psychoscript.d.ts`, replacing TypeScript's default libs under `noLib`,
 which a test holds to the VM's globals).
 
 | Command | What it does |
 | --- | --- |
-| `opencode-native plugin types [dir]` | Prints `opencode-plugin.d.ts`, or writes both `.d.ts` files into `dir` |
-| `opencode-native plugin check <dir>` | Validates manifest/sources, runs `tsc` (`PATH` or `DAK_TSC`), and compiles the plugin |
+| `dak-native plugin types [dir]` | Prints `dak-plugin.d.ts`, or writes both `.d.ts` files into `dir` |
+| `dak-native plugin check <dir>` | Validates manifest/sources, runs `tsc` (`PATH` or `DAK_TSC`), and compiles the plugin |
 | `bun run check:plugin-types` | In-repo: type-checks every script plugin and verifies `script/script-expect/*.ts` refusals |
 
 `plugin check` runs `tsc` with these options (use the same in a plugin's `tsconfig.json` for editor checks):
@@ -320,7 +320,7 @@ which a test holds to the VM's globals).
     "target": "es2023", "types": [],
     "module": "preserve", "moduleResolution": "bundler"
   },
-  "files": ["psychoscript.d.ts", "opencode-plugin.d.ts", "init.js"]
+  "files": ["psychoscript.d.ts", "dak-plugin.d.ts", "init.js"]
 }
 ```
 
@@ -517,7 +517,7 @@ allocation went past its 32 MiB script heap cap`), and host-side crossing refusa
 
 In the places the TypeScript client looks, in this order:
 
-1. Each subdirectory, or link to one, of the `plugins` directories: the global one (`~/.config/opencode/plugins`, or
+1. Each subdirectory, or link to one, of the `plugins` directories: the global one (`~/.config/dak/plugins`, or
    `$DAK_CONFIG_DIR/plugins`), then each `.opencode/plugins` from the project root (the nearest directory with
    `.git` or `.hg`) down to the working directory.
 2. The TUI parts of the server's active plugins (`GET /api/plugin` with `features.tui`). One whose package or path
@@ -537,7 +537,7 @@ directory goes to the JS host, which loads its TUI module if it has one.
 
 An npm spec (`name`, `name@1.2.3`, a range, a tag, `@scope/name`, a git spec) resolves to the package the TypeScript
 client installed in its cache. The client installs nothing: a spec missing from the cache is skipped with a hint to
-run `opencode-native plugin add <spec>`.
+run `dak-native plugin add <spec>`.
 
 **Enabling and disabling.** A `plugins` entry `-<id>` disables plugins by ID; `*` and `prefix.*` select several, and a
 later entry without `-` enables them again. The entries after a plugin's own (all of them, for a discovered plugin)
@@ -608,12 +608,12 @@ and routes draw empty or the host's fallback. Enabling it again in `/plugins` st
 pending or declined; `ctrl+a` shows the built-ins. Enter enables or disables a plugin, or asks about a pending one. A
 failed plugin has an `x`, and Space ("view error") shows its error (Enter, on a target that did not load). A toast
 "Plugin failed: <id>" offers "Open plugins", and the home footer counts failed plugins. The log (`opencode.log` in the
-directory `opencode-native debug paths` prints) has every failure.
+directory `dak-native debug paths` prints) has every failure.
 
 A crash of the process ends the client, and there is no crash guard. The script VM is safe Rust but for its read of
 the thread's CPU clock, so a fault in it is a panic, which fails the plugin as any panic does.
 
-If a plugin keeps the client from starting, `opencode-native --no-plugins` starts the TUI with no external plugin
+If a plugin keeps the client from starting, `dak-native --no-plugins` starts the TUI with no external plugin
 for that run: no script, TypeScript or local plugin, and the built-ins as always. It is not in the TypeScript CLI
 ([`D01-no-plugins.md`](../parity/deviations/D01-no-plugins.md)). `DAK_PLUGIN_SCRIPT=0` and
 `DAK_PLUGIN_JS=0` turn off one carrier for as long as they are set.

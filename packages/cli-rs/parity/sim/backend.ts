@@ -65,7 +65,7 @@ export async function startBackend(url: string, answer: (invocation: Invocation)
     stream(invocation, answer(invocation)).catch((error: Error) => failures.push(error.message))
   }
   await call("simulation.handshake", {
-    client: { name: "opencode-parity", version: "1" },
+    client: { name: "dak-parity", version: "1" },
     expectedRole: "backend",
     offeredVersions: [1],
     requiredCapabilities: ["llm.attach", "llm.chunk", "llm.finish"],

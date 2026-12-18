@@ -3,12 +3,12 @@
 use std::net::Ipv4Addr;
 use std::time::Duration;
 
-use opencode_api::client::Client;
-use opencode_local::service_config::Info;
-use opencode_service::delegate;
-use opencode_service::ts_command::TsCommand;
-use opencode_tui_ui::qr;
-use opencode_util::{bail, err, error};
+use dak_api::client::Client;
+use dak_local::service_config::Info;
+use dak_service::delegate;
+use dak_service::ts_command::TsCommand;
+use dak_tui_ui::qr;
+use dak_util::{bail, err, error};
 
 use super::Context;
 use super::client::block_on;
@@ -83,15 +83,15 @@ fn links(urls: &[String], code: &str, expires_in: i64) -> String {
         .iter()
         .map(|url| {
             // `new URL(`/auth/connect/${code}`, url).href`.
-            opencode_api::js::parse_url(url)
-                .and_then(|base| opencode_api::js::join_url(&base, &format!("/auth/connect/{code}")))
+            dak_api::js::parse_url(url)
+                .and_then(|base| dak_api::js::join_url(&base, &format!("/auth/connect/{code}")))
                 .map_or_else(|_| format!("{url}/auth/connect/{code}"), String::from)
         })
         .collect();
     // Loopback URLs are useless to the scanning device, so the QR code only carries reachable addresses.
     let remote: Vec<&String> = urls
         .iter()
-        .filter(|url| !opencode_api::js::parse_url(url).is_ok_and(|url| is_loopback(url.host_str().unwrap_or(""))))
+        .filter(|url| !dak_api::js::parse_url(url).is_ok_and(|url| is_loopback(url.host_str().unwrap_or(""))))
         .collect();
     let mut lines = vec![
         String::new(),
@@ -122,7 +122,7 @@ fn links(urls: &[String], code: &str, expires_in: i64) -> String {
 
 /// The SSH port-forwarding hint for a service on a loopback address, for stderr.
 fn ssh_hint(endpoint: &str) -> Option<String> {
-    let url = opencode_api::js::parse_url(endpoint).ok()?;
+    let url = dak_api::js::parse_url(endpoint).ok()?;
     let host = url.host_str()?;
     if !["localhost", "127.0.0.1", "[::1]"].contains(&host) {
         return None;
@@ -185,7 +185,7 @@ async fn remote_url(local: &Local, client: &Client) -> error::Result<String> {
         let hostname = delegate::tunnel_hostname(&local.paths, &route).ok()??;
         let info = client.server_info().await.ok()?;
         info.urls.into_iter().find(|candidate| {
-            opencode_api::js::parse_url(candidate).is_ok_and(|url| url.host_str() == Some(hostname.as_str()))
+            dak_api::js::parse_url(candidate).is_ok_and(|url| url.host_str() == Some(hostname.as_str()))
         })
     };
     let poll = async {
@@ -243,7 +243,7 @@ mod tests {
     #[test]
     fn server_urls_with_non_ascii_hosts_do_not_panic() {
         let url = "https://Bücher.example";
-        assert!(matches!(opencode_api::js::parse_url(url), Err(opencode_api::js::UrlError::NonAsciiHost(_))));
+        assert!(matches!(dak_api::js::parse_url(url), Err(dak_api::js::UrlError::NonAsciiHost(_))));
         assert!(links(&[url.into()], "abc", 600).contains("  https://Bücher.example/auth/connect/abc\n\n  ████"));
         assert_eq!(ssh_hint(url), None);
     }

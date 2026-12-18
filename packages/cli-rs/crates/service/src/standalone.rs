@@ -182,7 +182,7 @@ mod tests {
         assert!(started.elapsed() < FORCE_KILL_AFTER, "taskkill did not end the server");
         // `TerminateProcess` returns before the process has exited.
         let deadline = std::time::Instant::now() + Duration::from_secs(5);
-        while opencode_util::win::process_alive(ping) {
+        while dak_util::win::process_alive(ping) {
             assert!(std::time::Instant::now() < deadline, "the server's child survived");
             tokio::time::sleep(Duration::from_millis(50)).await;
         }

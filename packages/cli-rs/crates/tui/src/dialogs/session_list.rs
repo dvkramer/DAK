@@ -4,19 +4,19 @@ use std::borrow::Cow;
 use std::collections::HashSet;
 use std::path::PathBuf;
 
-use opencode_api::client::Client;
-use opencode_api::generated::{
+use dak_api::client::Client;
+use dak_api::generated::{
     LocationPublicInfo, Project, SessionGetInput, SessionInfo, SessionListInput, SessionListInputOrder,
     SessionRemoveInput,
 };
-use opencode_local::cli_config::TabsScope;
-use opencode_store::state::State as Store;
-use opencode_store::{Location, SessionStatus};
-use opencode_tui_ui::dialog::DIALOG_LIST_INSET;
-use opencode_tui_ui::motion::Spinner;
-use opencode_tui_ui::path::{Flavor, relative};
-use opencode_tui_ui::select::{FooterHint, Gutter, Select, SelectAction};
-use opencode_util::time::{self, Zone};
+use dak_local::cli_config::TabsScope;
+use dak_store::state::State as Store;
+use dak_store::{Location, SessionStatus};
+use dak_tui_ui::dialog::DIALOG_LIST_INSET;
+use dak_tui_ui::motion::Spinner;
+use dak_tui_ui::path::{Flavor, relative};
+use dak_tui_ui::select::{FooterHint, Gutter, Select, SelectAction};
+use dak_util::time::{self, Zone};
 
 use crate::prelude::*;
 
@@ -521,7 +521,7 @@ impl List {
 }
 
 pub fn dialog_theme(tui: &Tui) -> Theme {
-    tui.page().surface(opencode_tui_ui::theme::Surface::Dialog)
+    tui.page().surface(dak_tui_ui::theme::Surface::Dialog)
 }
 
 fn local_sessions(
@@ -716,7 +716,7 @@ fn resolve_up(flavor: Flavor, directory: &str, ups: usize) -> String {
 pub mod pins {
     use std::sync::OnceLock;
 
-    use opencode_local::serial::Serial;
+    use dak_local::serial::Serial;
 
     use super::*;
 
@@ -731,12 +731,7 @@ pub mod pins {
             pins.borrow_mut()
                 .entry(key.clone())
                 .or_insert_with(|| {
-                    key.as_deref()
-                        .map(opencode_local::pins::load)
-                        .unwrap_or_default()
-                        .into_iter()
-                        .map(SessionID)
-                        .collect()
+                    key.as_deref().map(dak_local::pins::load).unwrap_or_default().into_iter().map(SessionID).collect()
                 })
                 .clone()
         })
@@ -775,7 +770,7 @@ pub mod pins {
         let id = id.0.clone();
         static WRITER: OnceLock<Serial> = OnceLock::new();
         WRITER.get_or_init(|| Serial::new("session.json")).run(move || {
-            if let Err(error) = opencode_local::pins::set(&state, &id, pinned) {
+            if let Err(error) = dak_local::pins::set(&state, &id, pinned) {
                 log::warn!("failed to save session.json: {error}");
             }
         });

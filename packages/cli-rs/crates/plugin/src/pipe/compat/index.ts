@@ -52,7 +52,7 @@ const opentuiSolid = exports("solid", {
   Portal,
   RendererContext: solid.createContext(),
   extend() {
-    throw new Error("extend is not supported by opencode-native's JS host")
+    throw new Error("extend is not supported by dak-native's JS host")
   },
 })
 

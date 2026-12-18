@@ -3,8 +3,8 @@
 use std::sync::Arc;
 use std::time::Duration;
 
+use dak_api::generated::*;
 use indexmap::IndexMap;
-use opencode_api::generated::*;
 
 use crate::changes::Parts;
 use crate::core::{CatalogRead, Effect, LocationRead, Ticket};

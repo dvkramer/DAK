@@ -6,9 +6,9 @@ use std::path::PathBuf;
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 
+use dak_api::transport::Transport;
+use dak_local::registration::{self, Registration};
 use futures_util::future::join_all;
-use opencode_api::transport::Transport;
-use opencode_local::registration::{self, Registration};
 
 use crate::contender::{Delays, Pool};
 use crate::discover;

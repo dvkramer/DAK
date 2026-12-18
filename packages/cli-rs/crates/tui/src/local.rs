@@ -6,18 +6,18 @@ use std::path::PathBuf;
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::{Arc, mpsc};
 
-use opencode_api::client::Client;
-use opencode_api::generated::{
+use dak_api::client::Client;
+use dak_api::generated::{
     AgentInfo, AgentInfoMode, IntegrationInfo, LocationQueryInput, ModelInfo, ModelInfoStatus, ModelRef, ProviderInfo,
     SessionInfo, UsageLimitsInfo,
 };
-use opencode_local::model_pref::{self, Model, ModelPreferences, Preference};
-use opencode_local::storage::Storage;
-use opencode_local::watch::Watch;
-use opencode_store::location::{Catalog, Location, LocationData};
-use opencode_store::{Data, Parts, Selected};
-use opencode_tui_ui::dialog::Dialogs;
-use opencode_tui_ui::toast::Toasts;
+use dak_local::model_pref::{self, Model, ModelPreferences, Preference};
+use dak_local::storage::Storage;
+use dak_local::watch::Watch;
+use dak_store::location::{Catalog, Location, LocationData};
+use dak_store::{Data, Parts, Selected};
+use dak_tui_ui::dialog::Dialogs;
+use dak_tui_ui::toast::Toasts;
 
 use crate::prelude::*;
 
@@ -246,10 +246,7 @@ impl Local {
         );
     }
 
-    pub(crate) fn reload(
-        &self,
-        catalog: Catalog,
-    ) -> impl Future<Output = Result<(), opencode_store::Error>> + Send + use<> {
+    pub(crate) fn reload(&self, catalog: Catalog) -> impl Future<Output = Result<(), dak_store::Error>> + Send + use<> {
         let remote = self.data.remote();
         let location = self.catalog_location();
         async move {
@@ -361,7 +358,7 @@ impl Local {
     }
 
     // `model.json` writes, in order, off the UI thread.
-    fn write(&self, job: impl FnOnce(&ModelPreferences) -> Result<(), opencode_local::lock::Error> + Send + 'static) {
+    fn write(&self, job: impl FnOnce(&ModelPreferences) -> Result<(), dak_local::lock::Error> + Send + 'static) {
         let (Some(writer), Some(preferences)) = (&self.writer, self.preferences.clone()) else { return };
         self.writes.set(self.writes.get() + 1);
         let written = self.written.clone();

@@ -14,12 +14,12 @@
 
 use std::collections::HashSet;
 
-use opencode_api::generated::{
+use dak_api::generated::{
     JobInfo, LocationQueryInput, SessionMessageAssistantContentItem, SessionMessageAssistantToolState,
     SessionMessageShellStatus, ShellRemoveInput,
 };
-use opencode_tui_ui::dialog::{DIALOG_INSET, DIALOG_LIST_INSET, DialogCx};
-use opencode_tui_ui::motion::{SPINNER_FRAMES_LOW, SPINNER_INTERVAL};
+use dak_tui_ui::dialog::{DIALOG_INSET, DIALOG_LIST_INSET, DialogCx};
+use dak_tui_ui::motion::{SPINNER_FRAMES_LOW, SPINNER_INTERVAL};
 use opentui::widget::Input;
 
 use super::tree::{Key, Row, Show, Tone, Tree};
@@ -365,7 +365,7 @@ impl Popup {
             })
             .collect();
         let footer = View::new(app);
-        let root = opencode_tui_ui::dialog::layout_view(cx, &head, &body, Some(&footer), DIALOG_INSET, 1);
+        let root = dak_tui_ui::dialog::layout_view(cx, &head, &body, Some(&footer), DIALOG_INSET, 1);
         self.register(cx);
         *self.view.borrow_mut() = Some(Widgets {
             cx: cx.clone(),
@@ -783,7 +783,7 @@ impl Popup {
         let Some(view) = view.as_ref() else { return };
         let theme = &view.cx.theme;
         let cap = self.cap();
-        let animations = opencode_tui_ui::motion::enabled(tui.config().info.animations);
+        let animations = dak_tui_ui::motion::enabled(tui.config().info.animations);
         // The low frames sit on the text's line, where the usual ones float above it.
         let frames = SPINNER_FRAMES_LOW;
         // Held still, `⋯` as the footer's pill and the child strip show.
@@ -1105,7 +1105,7 @@ fn footer_parts(state: &State, tab: Tab, width: usize) -> FooterParts {
 }
 
 /// The session's running shells, newest last.
-fn shell_rows(state: &opencode_store::State, session: &SessionID) -> Vec<Row> {
+fn shell_rows(state: &dak_store::State, session: &SessionID) -> Vec<Row> {
     state
         .session_shells(session)
         .into_iter()
@@ -1137,13 +1137,13 @@ fn kill(tui: &Tui, session: &SessionID, id: &str) {
 }
 
 /// The Code Mode scripts the session runs in the background.
-fn scripts(state: &opencode_store::State, session: &SessionID) -> Vec<JobInfo> {
+fn scripts(state: &dak_store::State, session: &SessionID) -> Vec<JobInfo> {
     let jobs = state.jobs(session);
     jobs.into_iter().filter(|job| crate::plugins::host::is_script(job, session)).cloned().collect()
 }
 
 /// A script's row: the first line of its code once it moved to the background, else the job's title.
-fn script_rows(state: &opencode_store::State, session: &SessionID, scripts: &[JobInfo]) -> Vec<Row> {
+fn script_rows(state: &dak_store::State, session: &SessionID, scripts: &[JobInfo]) -> Vec<Row> {
     let messages = state.messages(session);
     scripts
         .iter()

@@ -40,7 +40,7 @@ mod tests {
         let real = |path: &Path| realpath(path).unwrap();
         let install = dir.path().join("lib");
         std::fs::create_dir_all(&install).unwrap();
-        let client = install.join(if cfg!(windows) { "opencode-native.exe" } else { "opencode-native" });
+        let client = install.join(if cfg!(windows) { "dak-native.exe" } else { "dak-native" });
         std::fs::write(&client, "client").unwrap();
         assert_eq!(beside(&client), None, "no server yet");
         std::fs::create_dir(install.join(SERVER)).unwrap();
@@ -54,9 +54,9 @@ mod tests {
         {
             let bin = dir.path().join("bin");
             std::fs::create_dir_all(&bin).unwrap();
-            std::os::unix::fs::symlink(&client, bin.join("opencode-native")).unwrap();
+            std::os::unix::fs::symlink(&client, bin.join("dak-native")).unwrap();
             std::fs::write(bin.join(SERVER), "someone else's").unwrap();
-            assert_eq!(beside(&bin.join("opencode-native")), Some(real(&install.join(SERVER))), "through the link");
+            assert_eq!(beside(&bin.join("dak-native")), Some(real(&install.join(SERVER))), "through the link");
         }
     }
 }

@@ -3,14 +3,14 @@
 use std::collections::{HashMap, HashSet};
 use std::time::Instant;
 
-use opencode_api::generated::{ModelInfo, ModelInfoStatus, ProviderInfo};
-use opencode_api::js::locale_compare;
-use opencode_local::model_pref::Model;
-use opencode_tui_ui::dialog::DIALOG_LIST_INSET;
-use opencode_tui_ui::fuzzy;
-use opencode_tui_ui::keymap::Slash;
-use opencode_tui_ui::motion::Spinner;
-use opencode_tui_ui::select::{ActionRun, SelectAction};
+use dak_api::generated::{ModelInfo, ModelInfoStatus, ProviderInfo};
+use dak_api::js::locale_compare;
+use dak_local::model_pref::Model;
+use dak_tui_ui::dialog::DIALOG_LIST_INSET;
+use dak_tui_ui::fuzzy;
+use dak_tui_ui::keymap::Slash;
+use dak_tui_ui::motion::Spinner;
+use dak_tui_ui::select::{ActionRun, SelectAction};
 
 use crate::local::{Local, ModelIndex};
 use crate::prelude::*;
@@ -147,7 +147,7 @@ fn open(local: &Rc<Local>, integration: Option<String>, filter: String, discover
 }
 
 fn build(
-    cx: &Rc<opencode_tui_ui::dialog::DialogCx>,
+    cx: &Rc<dak_tui_ui::dialog::DialogCx>,
     local: &Rc<Local>,
     integration: Option<String>,
     filter: &str,
@@ -620,8 +620,8 @@ fn facts(model: &ModelInfo) -> String {
     // Release dates are days, so the month is read in UTC.
     let released = model.time.released as i64;
     let month = (released > 0).then(|| {
-        let date = opencode_util::time::Date::from_days(released.div_euclid(86_400_000));
-        format!("{} {}", opencode_util::time::MONTHS[date.month as usize - 1], date.year)
+        let date = dak_util::time::Date::from_days(released.div_euclid(86_400_000));
+        format!("{} {}", dak_util::time::MONTHS[date.month as usize - 1], date.year)
     });
     let tag = match model.status {
         ModelInfoStatus::Beta => Some("beta".to_owned()),

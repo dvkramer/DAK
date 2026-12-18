@@ -11,7 +11,7 @@ use std::cell::RefCell;
 use std::collections::HashMap;
 use std::rc::Rc;
 
-use opencode_plugin_abi::{Color, Fence, Fenced, Line, Plugin, Rgba, Setup, Span};
+use dak_plugin_abi::{Color, Fence, Fenced, Line, Plugin, Rgba, Setup, Span};
 
 pub use layout::{Layout, Options};
 pub use parse::{Mode, ParseError};

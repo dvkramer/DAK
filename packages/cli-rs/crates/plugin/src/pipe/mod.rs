@@ -16,7 +16,7 @@ use std::path::{Path, PathBuf};
 use std::rc::{Rc, Weak};
 use std::time::{Duration, Instant};
 
-use opencode_plugin_abi::{HostRequest, Request};
+use dak_plugin_abi::{HostRequest, Request};
 use opentui::keymap::Disposer;
 use opentui::prelude::*;
 
@@ -119,7 +119,7 @@ impl Config {
         }
         let server = server.clone();
         let find = Find(Rc::new(move || {
-            let bundled = opencode_util::bundle::server();
+            let bundled = dak_util::bundle::server();
             Self::find(|name| std::env::var_os(name), std::env::current_dir().unwrap_or_default(), &server, bundled)
         }));
         Some(Self { find: Some(find), ..Self::new(PathBuf::new()) })
@@ -134,7 +134,7 @@ impl Config {
         if turned_off(var("DAK_PLUGIN_JS").as_deref()) {
             return None;
         }
-        Self::find(var, directory, server, opencode_util::bundle::server())
+        Self::find(var, directory, server, dak_util::bundle::server())
     }
 
     /// Bun for the JS host, over the environment `var` reads, for a client in `directory`. The runtime is
@@ -348,10 +348,7 @@ fn inherited(name: &std::ffi::OsStr) -> bool {
         "PROGRAMDATA",
         "SYSTEMDRIVE",
     ];
-    NAMES.contains(&name.as_str())
-        || name.starts_with("LC_")
-        || name.starts_with("XDG_")
-        || name.starts_with("DAK_")
+    NAMES.contains(&name.as_str()) || name.starts_with("LC_") || name.starts_with("XDG_") || name.starts_with("DAK_")
 }
 
 /// What crossed the pipe, counted outside any plugin and any mount.
@@ -494,7 +491,7 @@ struct Call {
     export: &'static str,
     /// It answers the user's input.
     user: bool,
-    request: opencode_plugin_abi::Request,
+    request: dak_plugin_abi::Request,
     /// The input owner of a handler's event: its effects are that mount's, as in process.
     owner: Option<Weak<crate::interact::Owner>>,
     /// The mount the call's requests belong to: a route command's, or the input owner's, which outlives the owner.
@@ -526,7 +523,7 @@ fn settles(message: &Down) -> bool {
 
 /// Large replies, read snapshots and effect results can be split across frames.
 enum Parted<'a> {
-    Reply { activation: u64, request: opencode_plugin_abi::RequestId, result: &'a Result<serde_json::Value, String> },
+    Reply { activation: u64, request: dak_plugin_abi::RequestId, result: &'a Result<serde_json::Value, String> },
     Snapshot { id: &'a str, activation: u64, key: &'a str, value: &'a serde_json::Value },
     Answered { id: &'a str, activation: u64, key: &'a str, results: &'a [serde_json::Value] },
 }
@@ -707,7 +704,7 @@ pub struct Scripts {
     /// The end of the JS host scheduled while it has no work ([`Scripts::end_when_idle`]).
     idle_end: Cell<Option<TimerId>>,
     /// The directory of the written script, while the JS host may run.
-    script: RefCell<Option<opencode_util::temp::TempDir>>,
+    script: RefCell<Option<dak_util::temp::TempDir>>,
     seq: Cell<u64>,
     /// The bytes read from the running JS host, and of them in trees, as last counted.
     read: Cell<(u64, u64)>,
@@ -730,7 +727,7 @@ pub struct Scripts {
     /// When each plugin's registrations changed after setup, within the last [`RELOAD_WINDOW`] ([`Scripts::reloaded`]).
     reloads: RefCell<HashMap<String, VecDeque<Instant>>>,
     /// The theme's mode and the theme the JS host was told last.
-    theme: RefCell<Option<(String, opencode_tui_ui::theme::Theme)>>,
+    theme: RefCell<Option<(String, dak_tui_ui::theme::Theme)>>,
     /// The plugin whose code the JS host said it runs outside any sequenced work.
     entered: RefCell<Option<String>>,
     reconcile: RefCell<Option<Rc<dyn Fn()>>>,
@@ -1241,7 +1238,7 @@ impl Scripts {
             confined: load.confined,
             options: load.options.clone(),
             seq: 0,
-            manifest: opencode_plugin_abi::Manifest { id: id.clone(), ..Default::default() },
+            manifest: dak_plugin_abi::Manifest { id: id.clone(), ..Default::default() },
             holds: Vec::new(),
             effects: RefCell::new(None),
             watches: RefCell::default(),
@@ -1572,7 +1569,7 @@ impl Scripts {
         tests::SPLITS.set(tests::SPLITS.get() + 1);
         let json = parted.json()?;
         let mut parts: Vec<Down> =
-            json.chunks(chunk).map(|bytes| parted.part(opencode_plugin_abi::base64::encode(bytes))).collect();
+            json.chunks(chunk).map(|bytes| parted.part(dak_plugin_abi::base64::encode(bytes))).collect();
         parts.push(parted.closing(message));
         Some(parts)
     }
@@ -1732,7 +1729,7 @@ impl Scripts {
             return Err(std::io::Error::new(std::io::ErrorKind::NotFound, crate::SKIPPED_NO_BUN));
         };
         if self.script.borrow().is_none() {
-            let dir = opencode_util::temp::tempdir()?;
+            let dir = dak_util::temp::tempdir()?;
             std::fs::write(dir.path().join("host.ts"), SOURCE)?;
             std::fs::write(dir.path().join("compat.js"), COMPAT)?;
             std::fs::write(dir.path().join("bunfig.toml"), BUNFIG)?;
@@ -1921,10 +1918,10 @@ impl Scripts {
             }
             Up::Log { id, level, message } => {
                 let level = match level {
-                    opencode_plugin_abi::Level::Debug => log::Level::Debug,
-                    opencode_plugin_abi::Level::Info => log::Level::Info,
-                    opencode_plugin_abi::Level::Warn => log::Level::Warn,
-                    opencode_plugin_abi::Level::Error => log::Level::Error,
+                    dak_plugin_abi::Level::Debug => log::Level::Debug,
+                    dak_plugin_abi::Level::Info => log::Level::Info,
+                    dak_plugin_abi::Level::Warn => log::Level::Warn,
+                    dak_plugin_abi::Level::Error => log::Level::Error,
                 };
                 log::log!(level, "plugin {}: {message}", id.as_deref().unwrap_or("(js host)"));
             }
@@ -2256,7 +2253,7 @@ impl Scripts {
         self: &Rc<Self>,
         guest: &Rc<Guest>,
         export: &'static str,
-        request: opencode_plugin_abi::Request,
+        request: dak_plugin_abi::Request,
         hold: bool,
         owner: Owning,
         key: Option<Keyed>,
@@ -2270,7 +2267,7 @@ impl Scripts {
         self: &Rc<Self>,
         guest: &Rc<Guest>,
         export: &'static str,
-        request: opencode_plugin_abi::Request,
+        request: dak_plugin_abi::Request,
         hold: bool,
         user: bool,
         (owner, mount): Owning,
@@ -2685,8 +2682,8 @@ impl Scripts {
 /// `hue.<name>.<step>` and `categorical.<index>.<step>`, which the context's `theme.hue` and `theme.categorical` are.
 fn palette(host: &dyn Host) -> proto::Palette {
     let theme = host.theme();
-    let steps = |name: String, scale: &opencode_tui_ui::theme::Scale| {
-        let steps = opencode_tui_ui::theme::STEPS.into_iter().zip(scale.0);
+    let steps = |name: String, scale: &dak_tui_ui::theme::Scale| {
+        let steps = dak_tui_ui::theme::STEPS.into_iter().zip(scale.0);
         steps.map(move |(step, color)| (format!("{name}.{step}"), color)).collect::<Vec<_>>()
     };
     let hues = theme.hues().iter().flat_map(|(name, scale)| steps(format!("hue.{name}"), scale));
@@ -2695,18 +2692,16 @@ fn palette(host: &dyn Host) -> proto::Palette {
     // The raised surfaces' tokens that differ from the page's, as `@dialog.<token>` and `@dialog.footer.<token>`,
     // which the context's `theme.surface(name)` answers.
     let page = theme.list();
-    let raised = [
-        (opencode_tui_ui::theme::Surface::Dialog, "@dialog"),
-        (opencode_tui_ui::theme::Surface::DialogFooter, "@dialog.footer"),
-    ]
-    .into_iter()
-    .flat_map(|(surface, prefix)| {
-        let page = page.clone();
-        let tokens = theme.surface(surface).list().into_iter().zip(page);
-        tokens
-            .filter(|((_, color), (_, base))| color != base)
-            .map(move |((token, color), _)| (format!("{prefix}.{token}"), color))
-    });
+    let raised =
+        [(dak_tui_ui::theme::Surface::Dialog, "@dialog"), (dak_tui_ui::theme::Surface::DialogFooter, "@dialog.footer")]
+            .into_iter()
+            .flat_map(|(surface, prefix)| {
+                let page = page.clone();
+                let tokens = theme.surface(surface).list().into_iter().zip(page);
+                tokens
+                    .filter(|((_, color), (_, base))| color != base)
+                    .map(move |((token, color), _)| (format!("{prefix}.{token}"), color))
+            });
     let colors = (page.clone().into_iter().chain(hues).chain(categorical).chain(raised))
         .map(|(token, color)| (token, format!("#{:02x}{:02x}{:02x}{:02x}", color.r, color.g, color.b, color.a)))
         .collect();
@@ -2779,10 +2774,7 @@ mod tests {
             seq: 1,
             id: "p".into(),
             activation: 1,
-            call: Request::Reply {
-                id: opencode_plugin_abi::RequestId(3),
-                result: Ok(serde_json::json!("r".repeat(bytes))),
-            },
+            call: Request::Reply { id: dak_plugin_abi::RequestId(3), result: Ok(serde_json::json!("r".repeat(bytes))) },
             route: None,
             parted: false,
         };
@@ -2801,7 +2793,7 @@ mod tests {
         let host: Rc<dyn Host> = crate::tests::host();
         let scripts = Scripts::new(Config::new("bun".into()), &host);
         silent(&scripts, &host);
-        let dir = opencode_util::temp::tempdir().unwrap();
+        let dir = dak_util::temp::tempdir().unwrap();
         let _ = scripts.trees.light(dir.path());
         while scripts.walking() {
             std::thread::sleep(Duration::from_millis(1));
@@ -2839,7 +2831,7 @@ mod tests {
             confined: false,
             options: None,
             seq,
-            manifest: opencode_plugin_abi::Manifest { id: "p".into(), ..Default::default() },
+            manifest: dak_plugin_abi::Manifest { id: "p".into(), ..Default::default() },
             holds: Vec::new(),
             effects: RefCell::new(None),
             watches: RefCell::default(),
@@ -2891,7 +2883,7 @@ mod tests {
             id: "p".into(),
             activation: 1,
             call: Request::Reply {
-                id: opencode_plugin_abi::RequestId(3),
+                id: dak_plugin_abi::RequestId(3),
                 result: Ok(serde_json::json!("r".repeat(json - 9))),
             },
             route: None,
@@ -2952,7 +2944,7 @@ mod tests {
         let bytes = |message: &Down| serde_json::to_vec(message).unwrap().len();
         let held = Down::Ping { seq: 1 };
         scripts.overflowed(held.clone(), 512);
-        let cancelled = Down::Cancelled { activation: 1, request: opencode_plugin_abi::RequestId(5) };
+        let cancelled = Down::Cancelled { activation: 1, request: dak_plugin_abi::RequestId(5) };
         let answered = Down::Answered {
             id: "p".into(),
             activation: 1,
@@ -2979,7 +2971,7 @@ mod tests {
             parted: false,
         };
         // A tree's adoption and its refusal settle what the JS host holds in flight.
-        let mount = opencode_plugin_abi::v2::MountId { surface: "s".into(), key: "k".into(), generation: 1 };
+        let mount = dak_plugin_abi::v2::MountId { surface: "s".into(), key: "k".into(), generation: 1 };
         let adopted = Down::Adopted { id: "p".into(), mount: mount.clone(), rev: 1 };
         let refused = Down::Refused { id: "p".into(), mount, rev: 2, adopted: 1, error: "refused".into() };
         scripts.overflowed(cancelled.clone(), bytes(&cancelled));
@@ -3020,8 +3012,8 @@ mod tests {
 
     /// A JS host that says hello and reads all it gets, answering nothing, for `scripts`; and its file.
     #[cfg(unix)]
-    fn quiet(scripts: &Rc<Scripts>, host: &Rc<crate::tests::TestHost>) -> opencode_util::temp::TempDir {
-        let dir = opencode_util::temp::tempdir().unwrap();
+    fn quiet(scripts: &Rc<Scripts>, host: &Rc<crate::tests::TestHost>) -> dak_util::temp::TempDir {
+        let dir = dak_util::temp::tempdir().unwrap();
         let file = dir.path().join("hello");
         let hello = Up::Hello { magic: proto::MAGIC.to_owned(), version: proto::VERSION, pid: 0 };
         std::fs::write(&file, wire::encode(wire::CONTROL, &serde_json::to_vec(&hello).unwrap())).unwrap();
@@ -3179,11 +3171,11 @@ mod tests {
             seq,
             id: "p".into(),
             activation: 1,
-            call: Request::Reply { id: opencode_plugin_abi::RequestId(id), result: Ok(read(bytes)) },
+            call: Request::Reply { id: dak_plugin_abi::RequestId(id), result: Ok(read(bytes)) },
             route: None,
             parted: false,
         };
-        let cancelled = |id: u64| Down::Cancelled { activation: 1, request: opencode_plugin_abi::RequestId(id) };
+        let cancelled = |id: u64| Down::Cancelled { activation: 1, request: dak_plugin_abi::RequestId(id) };
         let mut failed = Vec::new();
         for queued in [4 << 10, 1 << 20] {
             let mut config = Config::new("sh".into());
@@ -3191,7 +3183,7 @@ mod tests {
             let host = crate::tests::host();
             let dynamic: Rc<dyn Host> = host.clone();
             let scripts = Scripts::new(config, &dynamic);
-            let dir = opencode_util::temp::tempdir().unwrap();
+            let dir = dak_util::temp::tempdir().unwrap();
             recorder(&scripts, &host, dir.path());
             // A backlog first, as large as the OS pipe and the queue hold and more; then the stream behind it.
             let mut sent: Vec<Down> = (1..=80).map(|seq| call(seq, 2 << 10)).collect();
@@ -3286,7 +3278,7 @@ mod tests {
             let joined: Vec<u8> = got
                 .iter()
                 .filter_map(|message| match message {
-                    Down::Part { request, data, .. } if request.0 == 8 => opencode_plugin_abi::base64::decode(data),
+                    Down::Part { request, data, .. } if request.0 == 8 => dak_plugin_abi::base64::decode(data),
                     _ => None,
                 })
                 .flatten()
@@ -3300,7 +3292,7 @@ mod tests {
             let joined: Vec<u8> = got
                 .iter()
                 .filter_map(|message| match message {
-                    Down::SnapshotPart { key, data, .. } if key == "k2" => opencode_plugin_abi::base64::decode(data),
+                    Down::SnapshotPart { key, data, .. } if key == "k2" => dak_plugin_abi::base64::decode(data),
                     _ => None,
                 })
                 .flatten()
@@ -3328,7 +3320,7 @@ mod tests {
 
     #[test]
     fn bun_is_never_the_projects_own() {
-        let root = opencode_util::temp::tempdir().unwrap();
+        let root = dak_util::temp::tempdir().unwrap();
         let (project, tools) = (root.path().join("work"), root.path().join("tools"));
         let file = format!("bun{}", std::env::consts::EXE_SUFFIX);
         for dir in [project.join("bin"), tools.clone()] {
@@ -3416,7 +3408,7 @@ mod tests {
     #[cfg(unix)]
     #[test]
     fn the_js_host_runs_on_the_servers_opencode_else_bun() {
-        let root = opencode_util::temp::tempdir().unwrap();
+        let root = dak_util::temp::tempdir().unwrap();
         let root = std::fs::canonicalize(root.path()).unwrap();
         let script = |path: &Path, text: &str| {
             std::fs::create_dir_all(path.parent().unwrap()).unwrap();
@@ -3564,7 +3556,7 @@ mod tests {
         assert_eq!(scripts.stalled.get(), Some(1));
         // The host begins the handler that stalls it, and says so: its entry, and a log line from it.
         scripts.up(Up::Entered { id: Some("p".into()) });
-        scripts.up(Up::Log { id: Some("p".into()), level: opencode_plugin_abi::Level::Info, message: "x".into() });
+        scripts.up(Up::Log { id: Some("p".into()), level: dak_plugin_abi::Level::Info, message: "x".into() });
         assert_eq!(scripts.stalled.get(), Some(1), "a message that is not its answer ended the stall");
         // Another call's answer is not its own.
         scripts.up(Up::Done { seq: 2, effects: Vec::new(), mounts: Vec::new(), error: None, declined: false });
@@ -3659,7 +3651,7 @@ mod tests {
         let (host, scripts, seen) = holding();
         let ran = Rc::new(Cell::new(0));
         let (counted, weak) = (ran.clone(), Rc::downgrade(&scripts));
-        let command = opencode_tui_ui::keymap::TuiCommand::new("p.escape", move |_, _| {
+        let command = dak_tui_ui::keymap::TuiCommand::new("p.escape", move |_, _| {
             let Some(scripts) = weak.upgrade() else { return false };
             if scripts.stepped_aside("p\0escape") {
                 return false;
@@ -3667,8 +3659,8 @@ mod tests {
             counted.set(counted.get() + 1);
             true
         })
-        .bind(opencode_tui_ui::keymap::Bind::Key("escape".into()));
-        let _layer = host.keymap().layer(opencode_tui_ui::keymap::KeymapLayer::global(vec![command])).unwrap();
+        .bind(dak_tui_ui::keymap::Bind::Key("escape".into()));
+        let _layer = host.keymap().layer(dak_tui_ui::keymap::KeymapLayer::global(vec![command])).unwrap();
         let key = Keyed::new(stroke("escape"), &scripts, Vec::new(), None, Some("p"));
         scripts.hold_for(1, Some(key));
         scripts.answered(1, true);
@@ -3707,9 +3699,9 @@ mod tests {
         let (host, scripts, seen) = holding();
         let below = Rc::new(Cell::new(0));
         let (ran, weak) = (below.clone(), Rc::downgrade(&scripts));
-        fn command(id: &str, run: impl Fn(Option<&KeyEvent>) -> bool + 'static) -> opencode_tui_ui::keymap::TuiCommand {
-            opencode_tui_ui::keymap::TuiCommand::new(id, move |_, key| run(key))
-                .bind(opencode_tui_ui::keymap::Bind::Key("<leader>n".into()))
+        fn command(id: &str, run: impl Fn(Option<&KeyEvent>) -> bool + 'static) -> dak_tui_ui::keymap::TuiCommand {
+            dak_tui_ui::keymap::TuiCommand::new(id, move |_, key| run(key))
+                .bind(dak_tui_ui::keymap::Bind::Key("<leader>n".into()))
         }
         let taking = command("js.chord", move |key| {
             let Some(scripts) = weak.upgrade() else { return false };
@@ -3724,8 +3716,8 @@ mod tests {
             true
         });
         let keymap = host.keymap();
-        let _lower = keymap.layer(opencode_tui_ui::keymap::KeymapLayer::global(vec![lower])).unwrap();
-        let _taking = keymap.layer(opencode_tui_ui::keymap::KeymapLayer::global(vec![taking]).priority(10)).unwrap();
+        let _lower = keymap.layer(dak_tui_ui::keymap::KeymapLayer::global(vec![lower])).unwrap();
+        let _taking = keymap.layer(dak_tui_ui::keymap::KeymapLayer::global(vec![taking]).priority(10)).unwrap();
         host.app.press("ctrl+x");
         host.app.press("n");
         assert_eq!(below.get(), 0, "the chord's command did not take it first");

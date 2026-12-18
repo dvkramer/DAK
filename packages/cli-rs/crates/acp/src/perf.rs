@@ -61,10 +61,8 @@ fn acp_stream() {
     runtime.block_on(tokio::task::yield_now());
     let probe = Probe::start();
     let (terminal, sent) = runtime.block_on(async {
-        let mut events = std::pin::pin!(opencode_api::sse::events::<translate::Event, _, _>(
-            futures_util::stream::iter(chunks),
-            || {}
-        ));
+        let mut events =
+            std::pin::pin!(dak_api::sse::events::<translate::Event, _, _>(futures_util::stream::iter(chunks), || {}));
         let (mut state, mut terminal, mut sent) = (TurnState::default(), None, 0);
         while let Some(event) = events.next().await {
             let event = event.unwrap();

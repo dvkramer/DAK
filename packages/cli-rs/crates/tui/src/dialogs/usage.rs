@@ -1,13 +1,13 @@
 //! Workspace usage limits and account status.
 
-use opencode_api::generated::{
+use dak_api::generated::{
     ModelInfo, ProviderInfo, UsageLimitsBudget, UsageLimitsBudgetCoverage, UsageLimitsBudgetPer,
     UsageLimitsBudgetScope, UsageLimitsInfo,
 };
-use opencode_api::js::locale_compare;
-use opencode_tui_ui::dialog::{DIALOG_LIST_INSET, DialogCx, layout};
-use opencode_tui_ui::select::Select;
-use opencode_util::time::{self, Zone};
+use dak_api::js::locale_compare;
+use dak_tui_ui::dialog::{DIALOG_LIST_INSET, DialogCx, layout};
+use dak_tui_ui::select::Select;
+use dak_util::time::{self, Zone};
 
 use crate::local::Local;
 use crate::prelude::*;

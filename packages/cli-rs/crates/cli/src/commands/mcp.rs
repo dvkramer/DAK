@@ -1,12 +1,12 @@
 use std::path::{Path, PathBuf};
 
-use opencode_api::generated::{
+use dak_api::generated::{
     ConnectionInfo, CredentialRemoveInput, IntegrationGetInput, IntegrationInfo, IntegrationMethod, McpListInput,
     McpServer, McpServerStatus,
 };
-use opencode_local::jsonc::{self, Segment};
-use opencode_local::paths::Paths;
-use opencode_util::{bail, error};
+use dak_local::jsonc::{self, Segment};
+use dak_local::paths::Paths;
+use dak_util::{bail, error};
 use serde_json::{Map, Value, json};
 
 use super::Context;
@@ -56,7 +56,7 @@ fn list(context: &Context) -> error::Result<()> {
             format!("{icon} {}  {description}", pad_end(&server.name, width))
         })
         .collect();
-    print(&opencode_tui_ui::terminal_text(&(lines.join("\n") + "\n")))
+    print(&dak_tui_ui::terminal_text(&(lines.join("\n") + "\n")))
 }
 
 fn add(args: &McpAddArgs) -> error::Result<()> {
@@ -69,8 +69,8 @@ fn add(args: &McpAddArgs) -> error::Result<()> {
         bail!("Provide either --url <url> or a command after --");
     }
     if let Some(url) = url {
-        match opencode_api::js::parse_url(url) {
-            Err(error @ opencode_api::js::UrlError::NonAsciiHost(_)) => bail!("{error}"),
+        match dak_api::js::parse_url(url) {
+            Err(error @ dak_api::js::UrlError::NonAsciiHost(_)) => bail!("{error}"),
             Err(_) => bail!("Invalid URL: {url}"),
             Ok(_) => {}
         }

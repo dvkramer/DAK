@@ -3,11 +3,9 @@ pub mod patch;
 use std::borrow::Cow;
 use std::sync::{Arc, LazyLock};
 
+use dak_api::generated::ToolContent;
+use dak_api::tool::{ExternalDirectoryInput, Field, PatchInput, ShellInput, ToolInput, ToolKind, read_display_text};
 use indexmap::IndexSet;
-use opencode_api::generated::ToolContent;
-use opencode_api::tool::{
-    ExternalDirectoryInput, Field, PatchInput, ShellInput, ToolInput, ToolKind, read_display_text,
-};
 use regex::Regex;
 use serde_json::{Value, json};
 

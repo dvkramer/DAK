@@ -1,9 +1,9 @@
 //! The built-in diff viewer, shown as a route or a docked panel.
 
-use opencode_api::generated::{SessionExecutionInterruptedDataReason, V2Event};
-use opencode_plugin::abi::interact::{Button, Event, Handled, OpenPanel, PointerKind};
-use opencode_plugin::abi::v2::{Geometry, Notify, Place, ScrollEvent, Surface};
-use opencode_plugin::abi::{self, Command, Dialog, Host, RequestId};
+use dak_api::generated::{SessionExecutionInterruptedDataReason, V2Event};
+use dak_plugin::abi::interact::{Button, Event, Handled, OpenPanel, PointerKind};
+use dak_plugin::abi::v2::{Geometry, Notify, Place, ScrollEvent, Surface};
+use dak_plugin::abi::{self, Command, Dialog, Host, RequestId};
 
 pub mod base_branch;
 pub mod file_menu;

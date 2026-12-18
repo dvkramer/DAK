@@ -9,7 +9,7 @@ use serde_json::{Value, json};
 /// `packages/protocol/src/simulation/terminal.ts`.
 pub const SURFACE: &str = "terminal";
 
-/// Core then terminal capabilities, in protocol order. opencode-drive requires `ui.focus` and `ui.click`, so they are
+/// Core then terminal capabilities, in protocol order. dak-drive requires `ui.focus` and `ui.click`, so they are
 /// offered, but with no renderable numbers they always fail; `ui.state` lists no elements.
 pub const CAPABILITIES: &[&str] = &[
     "ui.type",

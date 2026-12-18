@@ -1,10 +1,10 @@
-use opencode_parity::assert_fixture;
-use opencode_tui_ui::dialog::{DialogKeymap, Dialogs, route_keys};
-use opencode_tui_ui::keymap::{Keybinds, Options};
-use opencode_tui_ui::keymap::{KeymapLayer, TuiCommand};
-use opencode_tui_ui::select::{self, SelectAction, SelectOption, SelectProps};
-use opencode_tui_ui::theme::{Catalog, Theme, ThemeError, ThemeMode};
-use opencode_tui_ui::{alert, confirm, fuzzy, help, palette, path, prompt, toast};
+use dak_parity::assert_fixture;
+use dak_tui_ui::dialog::{DialogKeymap, Dialogs, route_keys};
+use dak_tui_ui::keymap::{Keybinds, Options};
+use dak_tui_ui::keymap::{KeymapLayer, TuiCommand};
+use dak_tui_ui::select::{self, SelectAction, SelectOption, SelectProps};
+use dak_tui_ui::theme::{Catalog, Theme, ThemeError, ThemeMode};
+use dak_tui_ui::{alert, confirm, fuzzy, help, palette, path, prompt, toast};
 use opentui::prelude::*;
 use opentui::testing::TestApp;
 use std::cell::RefCell;

@@ -6,12 +6,12 @@ use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
 use bytes::Bytes;
+use dak_api::client::Client;
+use dak_api::generated::V2Event;
+use dak_api::transport::{Request, Response, Transport};
+use dak_store::{Changes, Data, Dirty, Options};
 use futures_util::future::BoxFuture;
 use futures_util::{FutureExt, StreamExt};
-use opencode_api::client::Client;
-use opencode_api::generated::V2Event;
-use opencode_api::transport::{Request, Response, Transport};
-use opencode_store::{Changes, Data, Dirty, Options};
 use serde_json::Value;
 use tokio::sync::watch;
 
@@ -65,7 +65,7 @@ struct Fake {
 }
 
 impl Transport for Fake {
-    fn send(&self, request: Request) -> opencode_api::transport::BoxFuture<'_, Result<Response, String>> {
+    fn send(&self, request: Request) -> dak_api::transport::BoxFuture<'_, Result<Response, String>> {
         let req = Req {
             method: request.method.to_owned(),
             path: request.url.path().to_owned(),

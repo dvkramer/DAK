@@ -1,8 +1,8 @@
 //! Status of services at the default location.
 
-use opencode_api::generated::{McpServer, McpServerStatus};
-use opencode_store::Catalog;
-use opencode_tui_ui::dialog::{DialogCx, layout};
+use dak_api::generated::{McpServer, McpServerStatus};
+use dak_store::Catalog;
+use dak_tui_ui::dialog::{DialogCx, layout};
 
 use crate::prelude::*;
 

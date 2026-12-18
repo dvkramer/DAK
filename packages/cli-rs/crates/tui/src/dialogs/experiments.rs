@@ -1,7 +1,7 @@
 //! Opt-in feature settings.
 
-use opencode_local::flag::Source;
-use opencode_tui_ui::select::select;
+use dak_local::flag::Source;
+use dak_tui_ui::select::select;
 
 use super::settings::{self, set_path};
 
@@ -53,7 +53,7 @@ fn enabled(tui: &Tui, experiment: &Experiment) -> bool {
 
 fn flag_state(tui: &Tui, flag: &str) -> (bool, Source) {
     let experimental = tui.settings.config().info.experimental.clone();
-    opencode_local::flag::state(flag, experimental.as_ref(), tui.flag_channel(), tui.flag_overrides())
+    dak_local::flag::state(flag, experimental.as_ref(), tui.flag_channel(), tui.flag_overrides())
 }
 
 fn options(tui: &Tui) -> Vec<SelectOption<&'static str>> {

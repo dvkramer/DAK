@@ -1,5 +1,5 @@
 [package]
-name = "opencode-drive"
+name = "dak-drive"
 description = "The simulation UI endpoint, DAK_DRIVE (H.4)."
 version.workspace = true
 edition.workspace = true
@@ -12,8 +12,8 @@ workspace = true
 [dependencies]
 base64.workspace = true
 log.workspace = true
-opencode-api-types.workspace = true
-opencode-util.workspace = true
+dak-api-types.workspace = true
+dak-util.workspace = true
 opentui.workspace = true
 serde.workspace = true
 serde_json.workspace = true

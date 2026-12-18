@@ -4,7 +4,7 @@
 use std::path::PathBuf;
 use std::process::{Command, Output};
 
-use opencode_service::ts_command::write_script;
+use dak_service::ts_command::write_script;
 
 const SERVICE: &str = r#"
 import { appendFile, rename, writeFile } from "node:fs/promises"
@@ -33,7 +33,7 @@ await rename(registration + ".tmp", registration)
 "#;
 
 struct Sandbox {
-    root: opencode_util::temp::TempDir,
+    root: dak_util::temp::TempDir,
 }
 
 impl Sandbox {
@@ -46,7 +46,7 @@ impl Sandbox {
             eprintln!("skipped: bun is not on PATH");
             return None;
         }
-        let sandbox = Self { root: opencode_util::temp::tempdir().unwrap() };
+        let sandbox = Self { root: dak_util::temp::tempdir().unwrap() };
         for dir in ["home", "state/opencode", "config/opencode", "data", "cache", "work"] {
             std::fs::create_dir_all(sandbox.path(dir)).unwrap();
         }
@@ -84,7 +84,7 @@ esac
     }
 
     fn run(&self, args: &[&str], env: &[(&str, &str)]) -> Output {
-        let mut command = Command::new(env!("CARGO_BIN_EXE_opencode-native"));
+        let mut command = Command::new(env!("CARGO_BIN_EXE_dak-native"));
         command
             .args(args)
             .env_clear()
@@ -102,7 +102,7 @@ esac
         for (name, value) in env {
             command.env(name, value);
         }
-        command.output().unwrap_or_else(|error| panic!("opencode-native {args:?}: {error}"))
+        command.output().unwrap_or_else(|error| panic!("dak-native {args:?}: {error}"))
     }
 
     fn log(&self) -> String {

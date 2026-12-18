@@ -1,18 +1,18 @@
 [package]
-name = "opencode-cli"
-description = "The opencode-native binary."
+name = "dak-cli"
+description = "The dak-native binary."
 version.workspace = true
 edition.workspace = true
 license.workspace = true
 publish.workspace = true
 
 [[bin]]
-name = "opencode-native"
+name = "dak-native"
 path = "src/main.rs"
 
 # Runs the prompt kit's parity scripts (parity/oracle/C.p-prompts.ts); not shipped.
 [[bin]]
-name = "opencode-prompt-demo"
+name = "dak-prompt-demo"
 path = "src/prompt/demo.rs"
 test = false
 
@@ -35,18 +35,18 @@ unicode-width.workspace = true
 url.workspace = true
 # The terminal size and raw reads of the prompt kit.
 opentui.workspace = true
-opencode-acp.workspace = true
-opencode-api.workspace = true
-opencode-latex.workspace = true
-opencode-local.workspace = true
-opencode-mermaid.workspace = true
-opencode-mini.workspace = true
-opencode-plugin.workspace = true
-opencode-service.workspace = true
-opencode-store.workspace = true
-opencode-tui.workspace = true
-opencode-tui-ui.workspace = true
-opencode-util = { workspace = true, features = ["ring"] }
+dak-acp.workspace = true
+dak-api.workspace = true
+dak-latex.workspace = true
+dak-local.workspace = true
+dak-mermaid.workspace = true
+dak-mini.workspace = true
+dak-plugin.workspace = true
+dak-service.workspace = true
+dak-store.workspace = true
+dak-tui.workspace = true
+dak-tui-ui.workspace = true
+dak-util = { workspace = true, features = ["ring"] }
 
 [target.'cfg(unix)'.dependencies]
 rustix = { workspace = true, features = ["termios", "event", "pty"] }
@@ -56,9 +56,9 @@ libc.workspace = true
 # TypeScript TUI plugins on the JS host: the pipe carrier, the JS host and its embedded `host.ts` and `compat.js`
 # (ts-feature). On by default; `DAK_PLUGIN_JS=0` still turns the host off at run time.
 default = ["ts", "script"]
-ts = ["opencode-tui/ts", "opencode-plugin/ts"]
+ts = ["dak-tui/ts", "dak-plugin/ts"]
 # Script plugins, in process. On by default; `DAK_PLUGIN_SCRIPT=0` turns them off at run time.
-script = ["opencode-tui/script"]
+script = ["dak-tui/script"]
 
 [dev-dependencies]
 serde_json.workspace = true

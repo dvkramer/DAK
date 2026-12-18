@@ -6,17 +6,17 @@ use std::collections::HashMap;
 use std::io::IsTerminal;
 use std::rc::Rc;
 
+use dak_api::client::{Call, Client};
+use dak_api::error::Error as ApiError;
+use dak_api::generated::*;
+use dak_api::js::{is_whitespace, truthy};
+use dak_api::transport::SseResponse;
+use dak_tui_ui::terminal_text;
+use dak_tui_ui::tool_info::{tool_inline_info, tool_output_text};
+use dak_util::json_object;
 use futures_util::StreamExt;
 use futures_util::future::join_all;
 use futures_util::stream::LocalBoxStream;
-use opencode_api::client::{Call, Client};
-use opencode_api::error::Error as ApiError;
-use opencode_api::generated::*;
-use opencode_api::js::{is_whitespace, truthy};
-use opencode_api::transport::SseResponse;
-use opencode_tui_ui::terminal_text;
-use opencode_tui_ui::tool_info::{tool_inline_info, tool_output_text};
-use opencode_util::json_object;
 use serde_json::value::RawValue;
 use serde_json::{Value, json};
 use tokio::sync::watch;
@@ -121,7 +121,7 @@ pub async fn run(input: Input) -> Result<(), String> {
     };
     let run = Rc::new(Run {
         input,
-        message_id: opencode_api::id::message(),
+        message_id: dak_api::id::message(),
         phase: Cell::new(Phase::Running),
         promoted: Cell::new(false),
         admission: watch::channel(Admission::NotSent).0,
@@ -616,7 +616,7 @@ impl Run {
             })?;
             // A global form is found through its location.
             if session == "global" {
-                call.header("x-opencode-directory", &opencode_api::js::encode_component(&self.input.directory))?;
+                call.header("x-opencode-directory", &dak_api::js::encode_component(&self.input.directory))?;
             }
             self.input.client.empty(call).await
         };
@@ -713,7 +713,7 @@ fn final_error(run: &Settled, failure: Option<Value>, outcomes: &[Outcome]) -> O
 }
 
 async fn interrupt(client: &Client, session: &str) {
-    let _ = opencode_mini::replay::interrupt(client, session, None).await;
+    let _ = dak_mini::replay::interrupt(client, session, None).await;
 }
 
 fn terminal_outcome(event: &Value) -> Option<Outcome> {
@@ -1080,7 +1080,7 @@ impl Renderer {
 
 /// `toolInlineInfo` over the JSON part, its text without control characters. The generated type needs `metadata`
 /// and `content`, which the TS summary reads as optional.
-fn inline(part: &Value, directory: &str) -> Option<opencode_tui_ui::tool_info::ToolInline> {
+fn inline(part: &Value, directory: &str) -> Option<dak_tui_ui::tool_info::ToolInline> {
     let mut part = part.clone();
     if let Some(state) = part["state"].as_object_mut() {
         state.entry("metadata").or_insert_with(|| json!({}));
@@ -1161,7 +1161,7 @@ fn part_id(event_id: &str) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use opencode_api::memory::Route;
+    use dak_api::memory::Route;
 
     fn idle(id: &str, outcome: &str, error: Option<Value>) -> Value {
         json_object! { "id": id, "type": "idle", "outcome": outcome, "error"?: error }
@@ -1228,7 +1228,7 @@ mod tests {
     fn auto_approves_ordinary_permissions_and_rejects_required_ones() {
         use std::sync::Arc;
 
-        use opencode_api::memory::{Memory, Route};
+        use dak_api::memory::{Memory, Route};
 
         let memory =
             Memory::new(vec![Route::body("POST", "/api/session/:session/permission/:request/reply", 204, None, "")]);
@@ -1359,7 +1359,7 @@ mod tests {
     fn persistent_shells_do_not_hold_a_run_open() {
         use std::sync::Arc;
 
-        use opencode_api::memory::{Memory, Route};
+        use dak_api::memory::{Memory, Route};
 
         let routes = |jobs: Value| {
             Memory::new(vec![
@@ -1416,7 +1416,7 @@ mod tests {
         })
     }
 
-    fn cancelled_paths(memory: &opencode_api::memory::Memory) -> Vec<String> {
+    fn cancelled_paths(memory: &dak_api::memory::Memory) -> Vec<String> {
         let mut paths: Vec<_> = memory
             .requests()
             .into_iter()
@@ -1456,7 +1456,7 @@ mod tests {
     fn persistent_shell_cleanup_cancels_only_this_runs_shells_in_its_tree() {
         use std::sync::Arc;
 
-        use opencode_api::memory::{Memory, Route};
+        use dak_api::memory::{Memory, Route};
 
         let jobs = json!([
             shell_job("sh_old", "ses_1", 0.0, true),
@@ -1485,7 +1485,7 @@ mod tests {
     fn a_normal_exit_cancels_persistent_shells_including_descendants() {
         use std::sync::Arc;
 
-        use opencode_api::memory::Memory;
+        use dak_api::memory::Memory;
 
         let jobs =
             json!([shell_job("sh_serve", "ses_1", 2.0, true), shell_job("sh_child_serve", "ses_child", 2.0, true),]);
@@ -1512,7 +1512,7 @@ mod tests {
         use std::sync::Arc;
         use std::time::Duration;
 
-        use opencode_api::memory::Memory;
+        use dak_api::memory::Memory;
 
         let jobs =
             json!([shell_job("sh_serve", "ses_1", 2.0, true), shell_job("sh_child_serve", "ses_child", 2.0, true),]);

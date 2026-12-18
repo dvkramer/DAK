@@ -1,8 +1,8 @@
 use std::time::{Duration, Instant};
 
-use opencode_mermaid::{Palette, Rendered, render};
-use opencode_plugin::node::Reader;
-use opencode_tui_ui::theme::{Catalog, ThemeMode};
+use dak_mermaid::{Palette, Rendered, render};
+use dak_plugin::node::Reader;
+use dak_tui_ui::theme::{Catalog, ThemeMode};
 
 /// Diagrams that once overflowed the stack, looped or froze draw, or fail as a syntax error, within seconds.
 #[test]

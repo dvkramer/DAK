@@ -10,7 +10,7 @@ use crate::parse::{self, Outcome};
 use crate::prompt::wrap::strip;
 use crate::{completions, tests::lines_diff};
 
-const PROGRAM: &str = "opencode";
+const PROGRAM: &str = "dak";
 
 fn fixtures() -> &'static Path {
     Path::new(concat!(env!("CARGO_MANIFEST_DIR"), "/tests/fixtures/cli"))
@@ -28,7 +28,7 @@ fn every_command() -> Vec<Vec<&'static Spec>> {
     out
 }
 
-/// `help` without the lines of opencode-native's own flags (`Flag::own`) and subcommands (`Spec::own`), which the
+/// `help` without the lines of dak-native's own flags (`Flag::own`) and subcommands (`Spec::own`), which the
 /// TypeScript CLI does not have (`D01-no-plugins`). Each is no wider than its siblings, so the other lines keep their
 /// columns.
 fn typescript_view(help: &str) -> String {
@@ -52,7 +52,7 @@ fn help_matches_the_typescript_cli() {
         let name = parse::command_path(&path, PROGRAM).join(" ");
         // The writer joins the names below the root with "." (`auth.export.txt`); the root is `opencode.txt`.
         let file = if path.len() == 1 {
-            PROGRAM.to_string()
+            "opencode".to_string()
         } else {
             path[1..].iter().map(|spec| spec.name).collect::<Vec<_>>().join(".")
         };
@@ -71,10 +71,10 @@ fn help_flag_selects_the_command() {
         Outcome::Help(path) => parse::command_path(&path, PROGRAM).join(" "),
         _ => panic!("{line:?} is not help"),
     };
-    assert_eq!(help(&["session", "list", "--help"]), "opencode session list");
-    assert_eq!(help(&["-h", "update"]), "opencode upgrade");
-    assert_eq!(help(&["run", "--bogus", "-h", "false"]), "opencode run");
-    assert_eq!(help(&["--wizard", "--help"]), "opencode");
+    assert_eq!(help(&["session", "list", "--help"]), "dak session list");
+    assert_eq!(help(&["-h", "update"]), "dak upgrade");
+    assert_eq!(help(&["run", "--bogus", "-h", "false"]), "dak run");
+    assert_eq!(help(&["--wizard", "--help"]), "dak");
 }
 
 /// login-alias.test.ts: `login` stays out of the root's help and completions, and helps like `auth login`.
@@ -85,7 +85,7 @@ fn login_is_hidden_but_helps_like_auth_login() {
     assert!(root.contains("\n  auth "), "{root}");
     assert!(!root.contains("\n  login "), "{root}");
     let login = help(&["login"]);
-    assert!(login.contains("opencode login [flags] [<target>]"), "{login}");
+    assert!(login.contains("dak login [flags] [<target>]"), "{login}");
     let sections = |help: &str| help[help.find("ARGUMENTS").unwrap()..].to_string();
     assert_eq!(sections(&login), sections(&help(&["auth", "login"])));
     for shell in [Shell::Bash, Shell::Zsh, Shell::Fish, Shell::Powershell] {

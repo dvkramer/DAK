@@ -1,14 +1,14 @@
-use opencode_api::client::Client;
-use opencode_api::error::Error as ApiError;
-use opencode_api::generated::types::{AgentListInput, ConfigGetInput, DebugHeapDumpInput};
-use opencode_api::transport::{Reqwest, Transport};
-use opencode_local::channel::Channels;
-use opencode_local::paths::Paths;
-use opencode_service::connect::{self, Env, Options};
-use opencode_service::discover;
-use opencode_service::probe::Endpoint;
-use opencode_util::path::{Flavor, strip_verbatim};
-use opencode_util::{bail, err, error};
+use dak_api::client::Client;
+use dak_api::error::Error as ApiError;
+use dak_api::generated::types::{AgentListInput, ConfigGetInput, DebugHeapDumpInput};
+use dak_api::transport::{Reqwest, Transport};
+use dak_local::channel::Channels;
+use dak_local::paths::Paths;
+use dak_service::connect::{self, Env, Options};
+use dak_service::discover;
+use dak_service::probe::Endpoint;
+use dak_util::path::{Flavor, strip_verbatim};
+use dak_util::{bail, err, error};
 use regex::Regex;
 use serde_json::Value;
 use std::path::Path;
@@ -74,7 +74,7 @@ fn redact_entry(key: &str, item: &Value, headers: bool) -> Value {
         }
         let lower = text.get(..8).unwrap_or(text).to_ascii_lowercase();
         if lower.starts_with("http://") || lower.starts_with("https://") {
-            let Ok(url) = opencode_api::js::parse_url(text) else { return hidden() };
+            let Ok(url) = dak_api::js::parse_url(text) else { return hidden() };
             if !url.username().is_empty()
                 || url.password().is_some()
                 || url.query_pairs().any(|(name, _)| SECRET_NAME.is_match(&name))

@@ -1,11 +1,11 @@
 //! One-line tool summaries shared by `run`, mini and the full TUI.
 
 use crate::locale::{string_width, truncate_width};
+use dak_api_types::js::{is_whitespace, js_string};
+pub use dak_api_types::tool::*;
+use dak_api_types::{SessionMessageAssistantTool, SessionMessageAssistantToolState, ToolContent};
+use dak_util::json_object;
 use indexmap::IndexMap;
-use opencode_api_types::js::{is_whitespace, js_string};
-pub use opencode_api_types::tool::*;
-use opencode_api_types::{SessionMessageAssistantTool, SessionMessageAssistantToolState, ToolContent};
-use opencode_util::json_object;
 use serde_json::{Map, Value};
 
 /// The summary of one tool call.
@@ -205,7 +205,7 @@ fn parse_http_url(value: &str) -> Option<HttpUrl> {
         .find(|scheme| trimmed.get(..scheme.len()).is_some_and(|start| start.eq_ignore_ascii_case(scheme)))?
         .len();
     let authority = trimmed[scheme..].find(['/', '?', '#', '\\']).unwrap_or(trimmed.len() - scheme);
-    let url = opencode_api_types::js::parse_url(trimmed).ok()?;
+    let url = dak_api_types::js::parse_url(trimmed).ok()?;
     if authority == 0 || !matches!(url.scheme(), "http" | "https") || url.host_str().is_none_or(str::is_empty) {
         return None;
     }

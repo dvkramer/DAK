@@ -117,7 +117,7 @@ export const PluginContext = createContext<unknown>()
 
 export function context(base: Base, carrier: Carrier) {
   const id = base.id
-  const unsupported = (feature: string, message = `${id}: ${feature} is not supported by opencode-native yet`) => {
+  const unsupported = (feature: string, message = `${id}: ${feature} is not supported by dak-native yet`) => {
     const seen = reported.get(id) ?? new Set()
     reported.set(id, seen)
     if (seen.has(feature)) return

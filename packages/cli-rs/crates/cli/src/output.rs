@@ -1,6 +1,6 @@
 //! Writing to stdout, and how errors end the process.
 
-use opencode_util::error;
+use dak_util::error;
 use std::io::{ErrorKind, Write};
 
 /// Writes to stdout. A downstream reader closing its pipe is a successful exit.
@@ -30,12 +30,10 @@ pub fn fail(error: error::Error) -> u8 {
     if let Some(exit) = error.downcast_ref::<Exit>() {
         return exit.0;
     }
-    let tag = match error.downcast_ref::<opencode_local::service_config::Error>() {
-        Some(opencode_local::service_config::Error::InvalidConfig { .. }) => {
-            opencode_local::service_config::INVALID_ERROR_TAG
-        }
-        _ => error.downcast_ref::<opencode_service::connect::Error>().and_then(|error| error.tag).unwrap_or("Error"),
+    let tag = match error.downcast_ref::<dak_local::service_config::Error>() {
+        Some(dak_local::service_config::Error::InvalidConfig { .. }) => dak_local::service_config::INVALID_ERROR_TAG,
+        _ => error.downcast_ref::<dak_service::connect::Error>().and_then(|error| error.tag).unwrap_or("Error"),
     };
-    eprintln!("{tag}: {}", opencode_tui_ui::terminal_text(&format!("{error:#}")));
+    eprintln!("{tag}: {}", dak_tui_ui::terminal_text(&format!("{error:#}")));
     1
 }

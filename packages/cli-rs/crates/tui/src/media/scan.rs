@@ -5,12 +5,12 @@
 
 use std::collections::HashSet;
 
+use dak_api::client::Client;
+use dak_api::error::Error;
+use dak_api::generated::LocationRef;
+use dak_store::State;
+use dak_tui_ui::prompt_input::attach::data_uri;
 use futures_util::StreamExt;
-use opencode_api::client::Client;
-use opencode_api::error::Error;
-use opencode_api::generated::LocationRef;
-use opencode_store::State;
-use opencode_tui_ui::prompt_input::attach::data_uri;
 use opentui::app::TaskHandle;
 
 use super::model::{self, MediaItem};

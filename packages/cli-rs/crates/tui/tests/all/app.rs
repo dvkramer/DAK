@@ -10,15 +10,15 @@ use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
 use base64::Engine;
-use opencode_api::generated::SessionID;
-use opencode_api::memory::{Memory, Route as MemoryRoute};
-use opencode_api::pty;
-use opencode_local::cli_config;
-use opencode_parity::Fixture;
-use opencode_parity::app::{self, Recording, Sent, Step};
-use opencode_plugin::abi::{self, Node, Placement, Render, Span};
-use opencode_plugin::slot;
-use opencode_tui::{Args, Deps, Route};
+use dak_api::generated::SessionID;
+use dak_api::memory::{Memory, Route as MemoryRoute};
+use dak_api::pty;
+use dak_local::cli_config;
+use dak_parity::Fixture;
+use dak_parity::app::{self, Recording, Sent, Step};
+use dak_plugin::abi::{self, Node, Placement, Render, Span};
+use dak_plugin::slot;
+use dak_tui::{Args, Deps, Route};
 use opentui::prelude::*;
 use opentui::testing::TestApp;
 
@@ -78,7 +78,7 @@ fn run(recording: &Recording) -> (bool, String) {
     let config = cli_config::decode_text(&config_text).unwrap_or_default();
     let args = &recording.args;
     let session = args.session_id.clone().map(SessionID);
-    let tui = opencode_tui::mount_with(
+    let tui = dak_tui::mount_with(
         &app,
         Deps {
             directory: recording.directory.clone(),
@@ -88,7 +88,7 @@ fn run(recording: &Recording) -> (bool, String) {
                 _ => recording
                     .env
                     .get("DAK_ROUTE")
-                    .and_then(|value| opencode_tui::features::startup::env_route(value))
+                    .and_then(|value| dak_tui::features::startup::env_route(value))
                     .unwrap_or(Route::Home),
             },
             continue_: args.continue_,
@@ -120,43 +120,41 @@ fn run(recording: &Recording) -> (bool, String) {
     let still = std::time::Instant::now();
     tui.plugins.monitor().set_clock(move || still);
     match recording.env.get("DAK_PARITY_PLUGIN").map(String::as_str) {
-        Some("slot") => opencode_tui::plugins::host::add(&tui, slot_plugin().into()),
-        Some("app") => opencode_tui::plugins::host::add(&tui, app_plugin().into()),
-        Some("p0a") => opencode_tui::plugins::host::add(&tui, p0a_plugin().into()),
-        Some("p0b") => opencode_tui::plugins::host::add(&tui, p0b_plugin().into()),
-        Some("fence-margin") => opencode_tui::plugins::host::add(&tui, fence_margin_plugin().into()),
-        Some("fence") => opencode_tui::plugins::host::add(&tui, fence_plugin().into()),
+        Some("slot") => dak_tui::plugins::host::add(&tui, slot_plugin().into()),
+        Some("app") => dak_tui::plugins::host::add(&tui, app_plugin().into()),
+        Some("p0a") => dak_tui::plugins::host::add(&tui, p0a_plugin().into()),
+        Some("p0b") => dak_tui::plugins::host::add(&tui, p0b_plugin().into()),
+        Some("fence-margin") => dak_tui::plugins::host::add(&tui, fence_margin_plugin().into()),
+        Some("fence") => dak_tui::plugins::host::add(&tui, fence_plugin().into()),
         _ => {}
     }
     #[cfg(feature = "ts")]
     let _plugins = npm.then(|| {
         let bun = crate::plugin_pipe::bun().expect("an npm scenario needs bun (DAK_BUN or bun on the path)");
-        let config = opencode_plugin::pipe::Config {
+        let config = dak_plugin::pipe::Config {
             version: "test".to_owned(),
             channel: "test".to_owned(),
             // Match the recorder's UTC time zone for plugin-local timestamps.
             env: vec![("TZ".to_owned(), "UTC".to_owned())],
-            ..opencode_plugin::pipe::Config::new(bun)
+            ..dak_plugin::pipe::Config::new(bun)
         };
-        let root = opencode_util::temp::tempdir().expect("plugin root");
-        let external = opencode_tui::plugins::host::External {
-            config_dir: root.path().join("config"),
-            cwd: root.path().to_path_buf(),
-        };
-        opencode_tui::plugins::host::external_with(&tui, external, Some(config));
+        let root = dak_util::temp::tempdir().expect("plugin root");
+        let external =
+            dak_tui::plugins::host::External { config_dir: root.path().join("config"), cwd: root.path().to_path_buf() };
+        dak_tui::plugins::host::external_with(&tui, external, Some(config));
         root
     });
     let ide = recording.ide.as_ref().map(|_| ide::Ide::start());
     let zed = recording.zed.as_ref().map(|zed| {
-        let directory = opencode_util::temp::tempdir().expect("zed directory");
+        let directory = dak_util::temp::tempdir().expect("zed directory");
         let db = directory.path().join("db.sqlite");
-        opencode_tui::prompt::editor_context::zed::exec(&db, &zed.sql).expect("zed database");
+        dak_tui::prompt::editor_context::zed::exec(&db, &zed.sql).expect("zed database");
         (directory, db)
     });
     if ide.is_some() || zed.is_some() {
-        opencode_tui::prompt::editor_context::start(
+        dak_tui::prompt::editor_context::start(
             &tui,
-            opencode_tui::prompt::editor_context::Source {
+            dak_tui::prompt::editor_context::Source {
                 port: ide.as_ref().map(|ide| ide.port),
                 zed_terminal: zed.is_some(),
                 zed_db: zed.iter().map(|(_, db)| db.clone()).collect(),
@@ -170,12 +168,12 @@ fn run(recording: &Recording) -> (bool, String) {
     // Wait for plugin registration before replaying keys. The recorder's first frame already has the plugin's commands.
     let starting = || {
         tui.plugins.entries().iter().any(|entry| match &entry.status {
-            opencode_plugin::Status::Skipped(reason) => {
+            dak_plugin::Status::Skipped(reason) => {
                 #[cfg(script)]
-                let script = reason == opencode_plugin::script::STARTING;
+                let script = reason == dak_plugin::script::STARTING;
                 #[cfg(not(script))]
                 let script = false;
-                script || reason == opencode_plugin::loader::STARTING
+                script || reason == dak_plugin::loader::STARTING
             }
             _ => false,
         })
@@ -245,7 +243,7 @@ fn run(recording: &Recording) -> (bool, String) {
                     let _ = writeln!(report, "  checkpoint {}: {line}", checkpoint.checkpoint);
                     continue;
                 }
-                let path = std::env::temp_dir().join("opencode-parity").join(format!("{}.json", checkpoint.fixture));
+                let path = std::env::temp_dir().join("dak-parity").join(format!("{}.json", checkpoint.fixture));
                 let written = path
                     .parent()
                     .map_or(Ok(()), std::fs::create_dir_all)
@@ -313,7 +311,7 @@ fn run(recording: &Recording) -> (bool, String) {
     }
     // A plugin that failed says why, which the frames only show as its toast.
     for entry in tui.plugins.entries() {
-        if let opencode_plugin::Status::Failed(error) = &entry.status {
+        if let dak_plugin::Status::Failed(error) = &entry.status {
             let _ = writeln!(report, "  plugin {} failed: {error}", entry.id);
         }
     }
@@ -350,7 +348,7 @@ fn with_allowance(checkpoint: &app::Checkpoint, cells: usize) -> app::Checkpoint
 fn footer_masked(
     checkpoint: &app::Checkpoint,
     scenario: &str,
-    tui: &opencode_tui::Tui,
+    tui: &dak_tui::Tui,
     capture: &Fixture,
 ) -> app::Checkpoint {
     let mut checkpoint = checkpoint.clone();
@@ -678,7 +676,7 @@ fn verdict(equal: bool, allowed: bool, deviation: &[String]) -> (bool, String) {
     }
 }
 
-fn sent(logged: &opencode_api::memory::Logged) -> Sent {
+fn sent(logged: &dak_api::memory::Logged) -> Sent {
     Sent {
         method: logged.method.clone(),
         path: logged.path.clone(),

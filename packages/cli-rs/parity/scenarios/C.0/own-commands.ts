@@ -1,4 +1,4 @@
-// opencode-native's own subcommand, `plugin types`, which the TypeScript CLI does not have
+// dak-native's own subcommand, `plugin types`, which the TypeScript CLI does not have
 // (`parity/deviations/F16-script-plugins.md`): each shell's completion script lists it under `plugin` and defines its
 // handler, which these masks take out of both sides before they are compared. Every other command keeps its place.
 export const ownCommands = {

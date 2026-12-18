@@ -1,6 +1,6 @@
 //! Help, version, completions and usage-error output.
 
-use opencode_util::error;
+use dak_util::error;
 use std::io::IsTerminal;
 
 use crate::args::{Flag, Shell, Spec};
@@ -23,7 +23,7 @@ pub fn name() -> String {
     std::env::var("DAK_CLI_NAME")
         .ok()
         .filter(|name| !name.is_empty())
-        .map_or_else(|| "opencode-native".into(), |name| opencode_tui_ui::terminal_text(&name).into_owned())
+        .map_or_else(|| "dak-native".into(), |name| dak_tui_ui::terminal_text(&name).into_owned())
 }
 
 /// `TerminalCapabilities.canColor`: never for `TERM=dumb` or with `NO_COLOR`, always with `FORCE_COLOR`, else when

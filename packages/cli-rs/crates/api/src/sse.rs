@@ -5,8 +5,8 @@ use std::collections::VecDeque;
 use std::fmt;
 
 use bytes::Bytes;
+use dak_api_types::de::well_formed;
 use futures_util::{Stream, StreamExt};
-use opencode_api_types::de::well_formed;
 use serde::de::DeserializeOwned;
 
 /// The largest buffered event, as `maxSseEventBytes` in the TypeScript client.

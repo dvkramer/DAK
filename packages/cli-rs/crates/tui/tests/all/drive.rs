@@ -6,7 +6,7 @@ use std::net::SocketAddr;
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 
-use opencode_api::memory::{Memory, Route as MemoryRoute};
+use dak_api::memory::{Memory, Route as MemoryRoute};
 use opentui::app::HeadlessOptions;
 use opentui::prelude::*;
 use serde_json::{Value, json};
@@ -65,11 +65,10 @@ fn rows(frame: &Value) -> Vec<String> {
 fn a_driver_types_into_the_headless_tui_and_captures_it() {
     let options = AppOptions { exit_on_ctrl_c: false, suspend_on_ctrl_z: false, ..AppOptions::default() };
     let app = App::headless(HeadlessOptions { width: 100, height: 30, app: options }).unwrap();
-    let deps =
-        opencode_tui::Deps { route: opencode_tui::Route::Home, ..support::deps(Arc::new(Memory::new(routes()))) };
-    let tui = opencode_tui::mount_with(&app, deps, opencode_tui::Args::default());
+    let deps = dak_tui::Deps { route: dak_tui::Route::Home, ..support::deps(Arc::new(Memory::new(routes()))) };
+    let tui = dak_tui::mount_with(&app, deps, dak_tui::Args::default());
     let server =
-        opencode_tui::features::drive::start(&tui, SocketAddr::from(([127, 0, 0, 1], 0)), "0.0.0-test".into(), None)
+        dak_tui::features::drive::start(&tui, SocketAddr::from(([127, 0, 0, 1], 0)), "0.0.0-test".into(), None)
             .unwrap();
     let proxy = app.proxy();
     let url = server.url();

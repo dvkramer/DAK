@@ -6,22 +6,22 @@ use std::rc::Rc;
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
-use opencode_api::client::Client;
-use opencode_api::transport::{BoxFuture, Request, Response, Transport};
-use opencode_local::model_pref::Model;
-use opencode_local::storage::Storage;
-use opencode_parity::fixtures_dir;
-use opencode_store::{Data, Options as StoreOptions};
-use opencode_tui::dialogs::go_upsell::{self, Offer};
-use opencode_tui::dialogs::model;
-use opencode_tui::dialogs::{agent, usage, usage_model, variant};
-use opencode_tui::local::{Files, Local};
-use opencode_tui::{Deps, Route};
-use opencode_tui_ui::dialog::{DialogKeymap, Dialogs, route_keys};
-use opencode_tui_ui::keymap::{Keybinds, Options};
-use opencode_tui_ui::select;
-use opencode_tui_ui::theme::{Catalog, Theme, ThemeMode};
-use opencode_tui_ui::toast::Toasts;
+use dak_api::client::Client;
+use dak_api::transport::{BoxFuture, Request, Response, Transport};
+use dak_local::model_pref::Model;
+use dak_local::storage::Storage;
+use dak_parity::fixtures_dir;
+use dak_store::{Data, Options as StoreOptions};
+use dak_tui::dialogs::go_upsell::{self, Offer};
+use dak_tui::dialogs::model;
+use dak_tui::dialogs::{agent, usage, usage_model, variant};
+use dak_tui::local::{Files, Local};
+use dak_tui::{Deps, Route};
+use dak_tui_ui::dialog::{DialogKeymap, Dialogs, route_keys};
+use dak_tui_ui::keymap::{Keybinds, Options};
+use dak_tui_ui::select;
+use dak_tui_ui::theme::{Catalog, Theme, ThemeMode};
+use dak_tui_ui::toast::Toasts;
 use opentui::prelude::*;
 use opentui::testing::TestApp;
 use serde_json::{Value, json};
@@ -100,7 +100,7 @@ fn shift_resets(value: &mut Value) {
     match value {
         Value::Object(fields) => fields.iter_mut().for_each(|(key, field)| match field.as_i64() {
             Some(at) if key == "resetsAt" => {
-                *field = json!(at - i64::from(opencode_util::time::Zone::Local.offset(at)) * 1000)
+                *field = json!(at - i64::from(dak_util::time::Zone::Local.offset(at)) * 1000)
             }
             _ => shift_resets(field),
         }),
@@ -119,8 +119,8 @@ fn theme() -> Theme {
 }
 
 /// A temporary state directory holding the fixture's `model.json`.
-fn state() -> opencode_util::temp::TempDir {
-    let dir = opencode_util::temp::tempdir().unwrap();
+fn state() -> dak_util::temp::TempDir {
+    let dir = dak_util::temp::tempdir().unwrap();
     std::fs::write(dir.path().join("model.json"), preferences().to_string()).unwrap();
     dir
 }
@@ -130,7 +130,7 @@ struct Kit {
     local: Rc<Local>,
     data: Data,
     fixture: Arc<Server>,
-    _state: opencode_util::temp::TempDir,
+    _state: dak_util::temp::TempDir,
 }
 
 fn kit(width: u16, height: u16) -> Kit {
@@ -187,7 +187,7 @@ fn a_connection_reads_the_catalogs_again_after_the_server_answered_before_its_pr
     assert!(kit.local.current().is_none());
 
     fixture.models_empty.store(false, std::sync::atomic::Ordering::SeqCst);
-    kit.local.sync(&opencode_store::Changes::everything(&kit.data));
+    kit.local.sync(&dak_store::Changes::everything(&kit.data));
     let loaded = kit.app.wait_until(WAIT, || !kit.local.models(|models| models.is_empty()));
     assert!(loaded, "the catalogs were not read again: {:?}", fixture.seen());
     let reads =
@@ -208,7 +208,7 @@ fn says_the_models_are_loading_right_after_a_sign_in() {
         assert!(!kit.app.text().contains("No items available"), "{}", kit.app.text());
         if discovered {
             fixture.models_empty.store(false, std::sync::atomic::Ordering::SeqCst);
-            kit.local.sync(&opencode_store::Changes::everything(&kit.data));
+            kit.local.sync(&dak_store::Changes::everything(&kit.data));
             kit.wait_for("Big Pickle");
         } else {
             kit.app.advance(Duration::from_secs(10));
@@ -316,30 +316,30 @@ fn go_upsell_art_moves_while_animations_run() {
     let kit = kit(90, 34);
     go_upsell::show(&kit.local, Offer { can_continue: Rc::new(|| true), on_subscribe: Rc::new(|| {}) });
     kit.wait_for("subscribe");
-    let first = opencode_parity::Fixture::from_capture(&kit.app.render());
+    let first = dak_parity::Fixture::from_capture(&kit.app.render());
     kit.app.advance(Duration::from_millis(500));
-    let later = opencode_parity::Fixture::from_capture(&kit.app.render());
-    assert!(!opencode_parity::compare(&first, &later).is_equal());
+    let later = dak_parity::Fixture::from_capture(&kit.app.render());
+    assert!(!dak_parity::compare(&first, &later).is_equal());
 }
 
 #[test]
 fn go_upsell_art_matches_typescript_when_still() {
     let kit = kit(90, 34);
-    opencode_tui_ui::motion::set_running(&kit.app, false);
+    dak_tui_ui::motion::set_running(&kit.app, false);
     go_upsell::show(&kit.local, Offer { can_continue: Rc::new(|| true), on_subscribe: Rc::new(|| {}) });
     kit.wait_for("subscribe");
     support::wait_fixture(&kit.app, "E.16/go-upsell-art");
     // Without truecolor the reference uses full blocks for the logo; this renderer keeps its half blocks.
-    let fixtures = opencode_parity::fixtures_dir();
-    let expected = opencode_parity::Fixture::load(fixtures.join("E.16/go-upsell-art-256.json")).unwrap();
-    let comparison = opencode_parity::compare(&expected, &opencode_parity::Fixture::from_capture(&kit.app.render()));
+    let fixtures = dak_parity::fixtures_dir();
+    let expected = dak_parity::Fixture::load(fixtures.join("E.16/go-upsell-art-256.json")).unwrap();
+    let comparison = dak_parity::compare(&expected, &dak_parity::Fixture::from_capture(&kit.app.render()));
     assert!(fixtures.join("../deviations/DLG07-go-upsell-art.md").exists());
     assert_eq!(comparison.differences.len(), 7, "{comparison}");
     assert!(
         comparison.differences.iter().all(|&(x, y)| expected.cell(x, y).is_some_and(|cell| cell.symbol == "█")),
         "{comparison}"
     );
-    opencode_tui_ui::motion::set_running(&kit.app, true);
+    dak_tui_ui::motion::set_running(&kit.app, true);
 }
 
 #[test]
@@ -374,13 +374,13 @@ struct Models {
     harness: Harness,
     fixture: Arc<Server>,
     state: PathBuf,
-    _home: opencode_util::temp::TempDir,
+    _home: dak_util::temp::TempDir,
 }
 
 deref_harness!(Models);
 
 fn mount() -> Models {
-    let home = opencode_util::temp::tempdir().unwrap();
+    let home = dak_util::temp::tempdir().unwrap();
     let paths = support::home_paths(home.path());
     std::fs::create_dir_all(&paths.state).unwrap();
     std::fs::write(paths.state.join("model.json"), preferences().to_string()).unwrap();
@@ -530,12 +530,9 @@ fn a_reload_that_read_the_file_before_a_pending_write_keeps_the_change() {
     let local = h.tui.local.clone();
     // Holding the lock keeps the variant's write from landing.
     let file = h.state.join("model.json");
-    let lock = opencode_local::lock::acquire(
-        &h.state.join("locks"),
-        &file.to_string_lossy(),
-        &opencode_local::lock::Options::default(),
-    )
-    .unwrap();
+    let lock =
+        dak_local::lock::acquire(&h.state.join("locks"), &file.to_string_lossy(), &dak_local::lock::Options::default())
+            .unwrap();
     h.app.press("ctrl+t");
     assert_eq!(local.variant(), None);
     // Another writer touches the file: the watcher reloads it, without the variant.
@@ -555,7 +552,7 @@ fn a_reload_that_read_the_file_before_a_pending_write_keeps_the_change() {
 
 #[test]
 fn a_session_switched_to_a_hidden_agent_reports_it_as_current_without_listing_it() {
-    use opencode_api::memory::{Memory, Route as MemoryRoute};
+    use dak_api::memory::{Memory, Route as MemoryRoute};
     let dir = "/project";
     let location = json!({ "directory": dir, "project": { "id": "p", "directory": dir, "canonical": dir } });
     let list = |data: Value| json!({ "location": location, "data": data });
@@ -728,7 +725,7 @@ fn lists_every_provider_of_the_integration_just_connected() {
         ),
         _ => support::base(seen, dir),
     });
-    let home = opencode_util::temp::tempdir().unwrap();
+    let home = dak_util::temp::tempdir().unwrap();
     let deps = Deps {
         directory: dir.into(),
         roots: support::roots(support::home_paths(home.path()), "test"),
@@ -781,7 +778,7 @@ fn lists_models_of_a_provider_declared_only_in_config() {
         ("GET", "/api/model") => (200, support::list(dir, json!([free.clone(), local_model.clone()]))),
         _ => support::base(seen, dir),
     });
-    let home = opencode_util::temp::tempdir().unwrap();
+    let home = dak_util::temp::tempdir().unwrap();
     let deps = Deps {
         directory: dir.into(),
         roots: support::roots(support::home_paths(home.path()), "test"),
@@ -870,8 +867,8 @@ fn the_detail_line_lists_the_facts_of_each_model() {
     let (h, _home) = serve(providers, models.clone());
     for info in models.as_array().unwrap() {
         let value = Model::new(info["providerID"].as_str().unwrap(), info["id"].as_str().unwrap());
-        let date = opencode_util::time::Date::from_days(info["time"]["released"].as_i64().unwrap() / 86_400_000);
-        let month = format!("{} {}", opencode_util::time::MONTHS[date.month as usize - 1], date.year);
+        let date = dak_util::time::Date::from_days(info["time"]["released"].as_i64().unwrap() / 86_400_000);
+        let month = format!("{} {}", dak_util::time::MONTHS[date.month as usize - 1], date.year);
         // The catalog's models have a 1K context, no price unless free, and no status tag.
         let free = (value.provider_id == "opencode").then_some("Free");
         let facts = ["1K context"].into_iter().chain(free).chain([month.as_str()]).collect::<Vec<_>>().join(" · ");
@@ -1013,7 +1010,7 @@ fn corpus_catalog() -> (Value, Value) {
     let models: Vec<Value> = models
         .iter()
         .map(|&(provider, id, name, date)| {
-            let released = opencode_util::time::Date::parse(date).unwrap().days() * 86_400_000;
+            let released = dak_util::time::Date::parse(date).unwrap().days() * 86_400_000;
             let mut extra = json!({ "time": { "released": released }, "family": provider });
             if provider == "opencode" {
                 extra["cost"] = json!([{ "input": 0, "output": 0, "cache": { "read": 0, "write": 0 } }]);
@@ -1031,7 +1028,7 @@ fn corpus_catalog() -> (Value, Value) {
     (json!(providers), json!(models))
 }
 /// Opens the model picker on a server with one provider and `models` in server order. The directory is the home.
-fn picker(provider: Value, models: Value) -> (support::Harness, opencode_util::temp::TempDir) {
+fn picker(provider: Value, models: Value) -> (support::Harness, dak_util::temp::TempDir) {
     let (h, home) = serve(json!([provider]), models);
     model::show(&h.tui.local, None);
     h.wait_for("esc");
@@ -1039,7 +1036,7 @@ fn picker(provider: Value, models: Value) -> (support::Harness, opencode_util::t
 }
 
 /// Mounts the TUI on a server with `providers` and `models` in server order. The directory is the home.
-fn serve(providers: Value, models: Value) -> (support::Harness, opencode_util::temp::TempDir) {
+fn serve(providers: Value, models: Value) -> (support::Harness, dak_util::temp::TempDir) {
     let dir = "/tmp/opencode/app";
     let fake = support::Fake::new(move |seen| match (seen.method.as_str(), seen.path.as_str()) {
         ("GET", "/api/location") => (200, support::location(dir)),
@@ -1048,7 +1045,7 @@ fn serve(providers: Value, models: Value) -> (support::Harness, opencode_util::t
         ("GET", "/api/model") => (200, support::list(dir, models.clone())),
         _ => support::base(seen, dir),
     });
-    let home = opencode_util::temp::tempdir().unwrap();
+    let home = dak_util::temp::tempdir().unwrap();
     let deps = Deps {
         directory: dir.into(),
         roots: support::roots(support::home_paths(home.path()), "test"),
@@ -1082,7 +1079,7 @@ fn opens_the_free_models_list_without_a_connection_or_a_configured_provider() {
         ("GET", "/api/model") => (200, support::list(dir, json!([free.clone()]))),
         _ => support::base(seen, dir),
     });
-    let home = opencode_util::temp::tempdir().unwrap();
+    let home = dak_util::temp::tempdir().unwrap();
     let deps = Deps {
         directory: dir.into(),
         roots: support::roots(support::home_paths(home.path()), "test"),

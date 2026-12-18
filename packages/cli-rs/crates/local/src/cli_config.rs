@@ -7,8 +7,8 @@ use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
+use dak_api_types::js::truthy;
 use indexmap::IndexMap;
-use opencode_api_types::js::truthy;
 use serde::{Serialize, Serializer};
 use serde_json::{Map, Value};
 
@@ -658,7 +658,7 @@ pub(crate) fn write_private(file: &Path, temp: &Path, text: &str) -> io::Result<
     options.write(true).create(true).truncate(true);
     #[cfg(unix)]
     std::os::unix::fs::OpenOptionsExt::mode(&mut options, 0o600);
-    opencode_util::busy::replace(file, temp, &options, text.as_bytes())
+    dak_util::busy::replace(file, temp, &options, text.as_bytes())
 }
 
 /// `Config.Resolved`: the config with the TUI's defaults.

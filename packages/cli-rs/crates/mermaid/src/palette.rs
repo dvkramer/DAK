@@ -1,4 +1,4 @@
-use opencode_plugin_abi::{Read, Rgba, ThemeMode};
+use dak_plugin_abi::{Read, Rgba, ThemeMode};
 
 use crate::core::color::{blend, with_alpha};
 

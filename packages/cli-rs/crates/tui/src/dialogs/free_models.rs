@@ -1,9 +1,9 @@
 //! Model picker for users without a connected provider.
 
-use opencode_api::generated::ModelInfoStatus;
-use opencode_local::model_pref::Model;
-use opencode_tui_ui::fuzzy;
-use opencode_tui_ui::select::{ActionRun, SelectAction};
+use dak_api::generated::ModelInfoStatus;
+use dak_local::model_pref::Model;
+use dak_tui_ui::fuzzy;
+use dak_tui_ui::select::{ActionRun, SelectAction};
 
 use crate::dialogs::model::{self, is_free};
 use crate::local::Local;

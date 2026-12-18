@@ -4,7 +4,7 @@ TypeScript: before it removes the credential, `opencode auth logout` waits for t
 Location at `Global.Path.config` (`packages/cli/src/commands/handlers/auth/logout.ts:38`). That path ignores
 `DAK_CONFIG_DIR`, so with the variable set TS waits for a Location the server does not remove from.
 
-Rust: `opencode-native auth logout` waits for the plugins of the config directory from `Paths::from_env`, which
+Rust: `dak-native auth logout` waits for the plugins of the config directory from `Paths::from_env`, which
 honors `DAK_CONFIG_DIR`. That is the directory of the server's `Global.Service.config`, the Location that
 runs the removal and its remote revoke.
 

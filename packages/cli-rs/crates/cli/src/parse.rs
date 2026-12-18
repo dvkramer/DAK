@@ -753,8 +753,8 @@ fn parse_int(text: &str) -> Result<i64, &'static str> {
 // `search` and `hash` are then empty.
 fn server_url(value: &str) -> Result<String, &'static str> {
     let error = "Expected an HTTP(S) server URL without credentials, query parameters, or a fragment";
-    let url = opencode_api::js::parse_url(value).map_err(|parse| match parse {
-        opencode_api::js::UrlError::NonAsciiHost(_) => opencode_api::js::ASCII_HOST,
+    let url = dak_api::js::parse_url(value).map_err(|parse| match parse {
+        dak_api::js::UrlError::NonAsciiHost(_) => dak_api::js::ASCII_HOST,
         _ => error,
     })?;
     let plain = matches!(url.scheme(), "http" | "https")
@@ -773,8 +773,8 @@ fn server_url(value: &str) -> Result<String, &'static str> {
 fn server_host(value: &str) -> Result<String, &'static str> {
     let error = "Expected an http(s) server URL or a host such as example.com";
     let parse = |url: &str| {
-        opencode_api::js::parse_url(url).map_err(|parse| match parse {
-            opencode_api::js::UrlError::NonAsciiHost(_) => opencode_api::js::ASCII_HOST,
+        dak_api::js::parse_url(url).map_err(|parse| match parse {
+            dak_api::js::UrlError::NonAsciiHost(_) => dak_api::js::ASCII_HOST,
             _ => error,
         })
     };

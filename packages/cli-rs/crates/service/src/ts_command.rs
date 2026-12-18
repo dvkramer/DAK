@@ -20,11 +20,11 @@ impl TsCommand {
     }
 
     /// `DAK_TS_BIN` (one executable path; an empty value counts as unset), else the `opencode`
-    /// installed beside this executable ([`opencode_util::bundle::server`]), else `opencode`, found on
+    /// installed beside this executable ([`dak_util::bundle::server`]), else `opencode`, found on
     /// `PATH` when it runs. On Windows `opencode` is looked up here, through `PATHEXT`, because
     /// `Command` finds only `opencode.exe` and npm installs an `opencode.cmd` shim.
     pub fn from_vars(var: impl Fn(&str) -> Option<OsString>) -> Self {
-        Self::resolve(var, cfg!(windows), opencode_util::bundle::server())
+        Self::resolve(var, cfg!(windows), dak_util::bundle::server())
     }
 
     /// `from_vars` as it runs on Windows when `windows` is set, so tests on other systems reach the lookup,
@@ -232,7 +232,7 @@ mod tests {
     #[cfg(windows)]
     #[test]
     fn a_found_cmd_shim_spawns_with_its_arguments() {
-        let dir = opencode_util::temp::tempdir().unwrap();
+        let dir = dak_util::temp::tempdir().unwrap();
         std::fs::write(dir.path().join("opencode"), "#!/bin/sh\n").unwrap();
         std::fs::write(dir.path().join("opencode.cmd"), "@ECHO off\r\nECHO %*\r\n").unwrap();
         let ts = TsCommand::resolve(

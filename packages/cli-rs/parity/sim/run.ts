@@ -306,7 +306,7 @@ async function runSide(box: Sandbox, side: Side, label: string, scenario: SimSce
     }
     Schema.decodeUnknownSync(Handshake.Response)(
       await result("simulation.handshake", {
-        client: { name: "opencode-parity", version: "1" },
+        client: { name: "dak-parity", version: "1" },
         expectedRole: "ui",
         offeredVersions: [1],
         requiredCapabilities: ["ui.type", "ui.press", "ui.enter", "ui.mouse", "ui.matches", "ui.capture"],
@@ -442,7 +442,7 @@ async function createSessions(server: string, directory: string, sessions: NonNu
   return ids
 }
 
-// The simulation provider of `opencode-drive`'s default config: an OpenAI-compatible provider at the default
+// The simulation provider of `dak-drive`'s default config: an OpenAI-compatible provider at the default
 // OpenAI URL, which the simulated network routes to the backend driver.
 function serverConfig(scenario: SimScenario) {
   return {

@@ -1,7 +1,7 @@
 //! Session export options and result dialogs.
 
-use opencode_tui_ui::dialog::{FooterAction, FooterProps, layout};
-use opencode_tui_ui::select::{ActionRun, FooterHint, Group, SelectAction};
+use dak_tui_ui::dialog::{FooterAction, FooterProps, layout};
+use dak_tui_ui::select::{ActionRun, FooterHint, Group, SelectAction};
 
 use crate::prelude::*;
 

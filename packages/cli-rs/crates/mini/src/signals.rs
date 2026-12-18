@@ -3,7 +3,7 @@ use std::io::Write;
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex};
 
-use opencode_util::time;
+use dak_util::time;
 use opentui::prelude::*;
 use serde_json::{Value, json};
 
@@ -108,7 +108,7 @@ mod tests {
 
     #[test]
     fn a_trace_writes_latest_and_records() {
-        let dir = opencode_util::temp::tempdir().unwrap();
+        let dir = dak_util::temp::tempdir().unwrap();
         let trace = Trace::start(dir.path(), 42, "/work", &["mini".into()]).unwrap();
         trace.write("send.prompt", json!({ "sessionID": "ses_1" }));
         trace.write("ui.idle", Value::Null);

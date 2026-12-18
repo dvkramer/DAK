@@ -6,7 +6,7 @@ use std::io;
 use std::path::Path;
 use std::process::{Child, Command, ExitStatus};
 
-use opencode_local::paths::Paths;
+use dak_local::paths::Paths;
 
 use crate::ts_command::TsCommand;
 
@@ -38,7 +38,7 @@ pub fn exec(command: &TsCommand, args: impl IntoIterator<Item = OsString>) -> St
     #[cfg(windows)]
     {
         // Children do not inherit the handler, so it can go first and leave no gap before the wait.
-        let _ = opencode_util::win::ignore_interrupts();
+        let _ = dak_util::win::ignore_interrupts();
         match process.status() {
             Ok(status) => std::process::exit(exit_code(status)),
             Err(source) => start_error(command, source),
@@ -126,7 +126,7 @@ mod tests {
 
     #[test]
     fn the_child_gets_the_arguments_and_reports_its_exit_code() {
-        let dir = opencode_util::temp::tempdir().unwrap();
+        let dir = dak_util::temp::tempdir().unwrap();
         let log = dir.path().join("args");
         let command = script(dir.path(), &format!("printf '%s\\n' \"$@\" > '{}'\nexit 3", log.display()));
         let status = enable_remote(&command).unwrap().wait().unwrap();
@@ -144,16 +144,14 @@ mod tests {
             error.to_string().starts_with("Failed to start /nonexistent/opencode: No such file or directory"),
             "{error}"
         );
-        assert!(
-            error.to_string().ends_with("Install opencode or set DAK_TS_BIN to the TypeScript opencode binary.")
-        );
+        assert!(error.to_string().ends_with("Install opencode or set DAK_TS_BIN to the TypeScript opencode binary."));
         let error = exec(&TsCommand::new("/nonexistent/opencode"), []);
         assert!(error.to_string().starts_with("Failed to start"));
     }
 
     #[test]
     fn the_tunnel_hostname_needs_a_complete_identity() {
-        let dir = opencode_util::temp::tempdir().unwrap();
+        let dir = dak_util::temp::tempdir().unwrap();
         let paths = Paths::from_vars(|name| match name {
             "HOME" => Some(dir.path().into()),
             _ => None,

@@ -1,6 +1,6 @@
 # Architecture
 
-`opencode-native` is a client of the OpenCode server. It finds or starts the TypeScript `opencode` server and talks
+`dak-native` is a client of the OpenCode server. It finds or starts the TypeScript `opencode` server and talks
 to it over HTTP. It is held to the behavior of the TypeScript client (`packages/cli`, `packages/tui`): most modules
 port a TypeScript module and name it in their documentation, a deliberate difference is a file in
 `parity/deviations/`, and [`testing.md`](testing.md) describes how the two are compared. Paths are relative to
@@ -8,7 +8,7 @@ port a TypeScript module and name it in their documentation, a deliberate differ
 
 ## Crates
 
-Crate `opencode-<name>` is in `crates/<name>`. A crate depends only on crates above it in this list:
+Crate `dak-<name>` is in `crates/<name>`. A crate depends only on crates above it in this list:
 
 - `util`: small shared helpers: temporary directories, `dlopen`, process jobs, time, hashing.
 - `api-types`: the generated API types and request builders, with no transport. The plugin SDK uses it too.
@@ -25,7 +25,7 @@ Crate `opencode-<name>` is in `crates/<name>`. A crate depends only on crates ab
 - `acp`: the ACP agent.
 - `drive`: the simulation UI endpoint, which drives a headless TUI.
 - `parity`: cell fixtures and comparison, for tests only.
-- `cli`: the `opencode-native` binary.
+- `cli`: the `dak-native` binary.
 
 Third-party crates are declared once, in `[workspace.dependencies]`. The [README](../README.md#build-and-run)
 describes the OpenTUI pin and its native library.
@@ -253,21 +253,21 @@ Every built-in uses the contract external plugins use ([`plugins.md`](plugins.md
 the TUI does not rebuild when they change. Both are ports rather than libraries, because the tests compare their
 cells with the TypeScript client's:
 
-- **`opencode-latex`** (`opencode.latex`) ports `packages/latex`, with opentui-tex's layout. It draws `latex`, `math`
+- **`dak-latex`** (`opencode.latex`) ports `packages/latex`, with opentui-tex's layout. It draws `latex`, `math`
   and `tex` fences, and Markdown math (`$…$`, `\(…\)`, `$$…$$`, `\[…\]`), as Unicode in terminal cells.
   [`P2-latex-inline.md`](../parity/deviations/P2-latex-inline.md) and
   [`P2-latex-opentui-tex.md`](../parity/deviations/P2-latex-opentui-tex.md) list where it differs.
-- **`opencode-mermaid`** (`opencode.merman`) ports `packages/merman` module for module. It draws `mermaid` fences:
+- **`dak-mermaid`** (`opencode.merman`) ports `packages/merman` module for module. It draws `mermaid` fences:
   flowcharts, sequence, state, gantt, gitgraph and timeline diagrams. Its streaming fallback depends on the
   TypeScript parser's errors.
 
 ## `mini`, ACP and the simulation endpoint
 
-- **`opencode-mini`**: the app lives in a footer at the bottom of the main screen, and the transcript goes to the
+- **`dak-mini`**: the app lives in a footer at the bottom of the main screen, and the transcript goes to the
   terminal's scrollback above it.
-- **`opencode-acp`** (`opencode-native acp`): the Agent Client Protocol over JSON-RPC on standard input and output,
+- **`dak-acp`** (`dak-native acp`): the Agent Client Protocol over JSON-RPC on standard input and output,
   against a standalone server.
-- **`opencode-drive`** (`DAK_DRIVE`): a WebSocket server that drives a headless TUI with keys and mouse events
+- **`dak-drive`** (`DAK_DRIVE`): a WebSocket server that drives a headless TUI with keys and mouse events
   and captures its screen, for [P-TUI](testing.md#p-tui-the-simulated-server).
 
 ## Generated files
@@ -282,7 +282,7 @@ Generated files are committed. `bun run generate` runs every generator in `scrip
 | `flags.ts` | The feature flags, and which are opt-in-only or local-only |
 | `themes.ts` | The built-in themes |
 | `grammars.ts` | The highlight queries (`assets/queries/`) |
-| `plugin-schema.ts`, `plugin-types-ts.ts` | The plugin contract's JSON Schema, and from it the type stubs of script plugins (`opencode-plugin.d.ts`, with psychoscript's `psychoscript.d.ts` copied beside it) |
+| `plugin-schema.ts`, `plugin-types-ts.ts` | The plugin contract's JSON Schema, and from it the type stubs of script plugins (`dak-plugin.d.ts`, with psychoscript's `psychoscript.d.ts` copied beside it) |
 | `js-host.ts` | `compat.js`, the JS host's compatibility layer |
 | `accents.ts`, `entities.ts`, `mime.ts`, `structured-patch.ts`, `time.ts` | Tables and known-answer cases from the TypeScript client's libraries |
 

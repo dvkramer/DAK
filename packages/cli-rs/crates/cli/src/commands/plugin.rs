@@ -4,12 +4,12 @@ use std::path::Path;
 #[cfg(script)]
 use std::path::{Component, PathBuf};
 
-use opencode_local::cli_config::{self, CliConfig, Plugin};
-use opencode_local::paths::Paths;
-use opencode_plugin::source::is_plugin;
-use opencode_service::delegate;
-use opencode_service::ts_command::TsCommand;
-use opencode_util::error;
+use dak_local::cli_config::{self, CliConfig, Plugin};
+use dak_local::paths::Paths;
+use dak_plugin::source::is_plugin;
+use dak_service::delegate;
+use dak_service::ts_command::TsCommand;
+use dak_util::error;
 
 use super::Context;
 use crate::args::{PluginArgs, PluginCommand};
@@ -56,16 +56,16 @@ fn check(_dir: &Path) -> error::Result<()> {
 }
 
 #[cfg(script)]
-const STUB_FILE: &str = "opencode-plugin.d.ts";
+const STUB_FILE: &str = "dak-plugin.d.ts";
 #[cfg(script)]
 const GLOBALS_FILE: &str = "psychoscript.d.ts";
 
-/// Prints the embedded `opencode:plugin` TypeScript declarations to stdout, or writes `opencode-plugin.d.ts` and
+/// Prints the embedded `opencode:plugin` TypeScript declarations to stdout, or writes `dak-plugin.d.ts` and
 /// `psychoscript.d.ts` into `dir`.
 #[cfg(script)]
 fn types(dir: Option<&str>) -> error::Result<()> {
     let Some(target) = dir else {
-        return crate::output::print(opencode_plugin::SCRIPT_TYPES);
+        return crate::output::print(dak_plugin::SCRIPT_TYPES);
     };
     let path = Path::new(target);
     if !path.is_dir() {
@@ -73,8 +73,8 @@ fn types(dir: Option<&str>) -> error::Result<()> {
     }
     let stub = path.join(STUB_FILE);
     let globals = path.join(GLOBALS_FILE);
-    std::fs::write(&stub, opencode_plugin::SCRIPT_TYPES)?;
-    std::fs::write(&globals, opencode_plugin::SCRIPT_GLOBALS)?;
+    std::fs::write(&stub, dak_plugin::SCRIPT_TYPES)?;
+    std::fs::write(&globals, dak_plugin::SCRIPT_GLOBALS)?;
     crate::output::print(&format!("wrote {}\nwrote {}\n", stub.display(), globals.display()))
 }
 
@@ -86,21 +86,21 @@ fn check(dir: &Path) -> error::Result<()> {
         return Err(error::Error::msg(format!("{}: not a directory", dir.display())));
     }
     if !is_plugin(dir) {
-        return Err(error::Error::msg(format!("{}: no {}", dir.display(), opencode_plugin::source::MANIFEST)));
+        return Err(error::Error::msg(format!("{}: no {}", dir.display(), dak_plugin::source::MANIFEST)));
     }
-    let sources = opencode_plugin::script::read(dir).map_err(error::Error::msg)?;
-    let manifest = opencode_plugin::script::parse_manifest(&sources).map_err(error::Error::msg)?;
+    let sources = dak_plugin::script::read(dir).map_err(error::Error::msg)?;
+    let manifest = dak_plugin::script::parse_manifest(&sources).map_err(error::Error::msg)?;
     sources.text(&manifest.entry).map_err(error::Error::msg)?;
     // The build first: its refusals (a .ts import) are the loader's, worded the same, where tsc would report them its
     // own way.
-    opencode_plugin::script::Built::new(&sources).map_err(error::Error::msg)?;
+    dak_plugin::script::Built::new(&sources).map_err(error::Error::msg)?;
 
     // Without Windows' verbatim prefix (`\\?\`): TypeScript 7 refuses such a path, and 5 prints it in its errors.
-    let root = opencode_util::path::realpath(dir)
+    let root = dak_util::path::realpath(dir)
         .ok_or_else(|| error::Error::msg(format!("{}: cannot be resolved", dir.display())))?;
     typecheck(&root, &root.join(&manifest.entry))?;
 
-    let count = sources.files().filter(|(path, _)| *path != opencode_plugin::source::MANIFEST).count();
+    let count = sources.files().filter(|(path, _)| *path != dak_plugin::source::MANIFEST).count();
     crate::output::print(&format!("ok: {} ({count} file(s))\n", manifest.id))
 }
 
@@ -108,12 +108,12 @@ fn check(dir: &Path) -> error::Result<()> {
 fn typecheck(root: &Path, entry: &Path) -> error::Result<()> {
     use std::io::{ErrorKind, Write};
 
-    let temp = opencode_util::temp::tempdir()?;
-    let temp_root = opencode_util::path::realpath(temp.path()).unwrap_or_else(|| temp.path().to_path_buf());
+    let temp = dak_util::temp::tempdir()?;
+    let temp_root = dak_util::path::realpath(temp.path()).unwrap_or_else(|| temp.path().to_path_buf());
     let globals = temp_root.join(GLOBALS_FILE);
     let stub = temp_root.join(STUB_FILE);
-    std::fs::write(&globals, opencode_plugin::SCRIPT_GLOBALS)?;
-    std::fs::write(&stub, opencode_plugin::SCRIPT_TYPES)?;
+    std::fs::write(&globals, dak_plugin::SCRIPT_GLOBALS)?;
+    std::fs::write(&stub, dak_plugin::SCRIPT_TYPES)?;
     let config = temp_root.join("tsconfig.json");
     let tsconfig = serde_json::json!({
         "compilerOptions": {
@@ -162,7 +162,7 @@ fn tsc_on_path() -> Option<PathBuf> {
     if !cfg!(windows) {
         return None;
     }
-    opencode_service::ts_command::search(
+    dak_service::ts_command::search(
         &std::env::var_os("PATH")?,
         std::env::var_os("PATHEXT").as_deref(),
         "tsc",
@@ -239,18 +239,18 @@ fn add() -> error::Result<()> {
     Ok(())
 }
 
-/// What `plugin add` says of the TUI package `added` when `opencode-native` will not load it: this build has no JS host
+/// What `plugin add` says of the TUI package `added` when `dak-native` will not load it: this build has no JS host
 /// (ts-feature), or `DAK_PLUGIN_JS` turns it off. With the JS host on it says nothing more, as TS.
 fn not_loaded(added: &str) -> Option<String> {
     #[cfg(not(feature = "ts"))]
     return Some(format!(
-        "opencode-native will not load TUI plugin \"{added}\": this build has no TypeScript plugin support (built \
+        "dak-native will not load TUI plugin \"{added}\": this build has no TypeScript plugin support (built \
          without the ts feature). The TypeScript client (opencode) loads it as it is."
     ));
     #[cfg(feature = "ts")]
-    return opencode_plugin::pipe::turned_off(std::env::var_os("DAK_PLUGIN_JS").as_deref()).then(|| {
+    return dak_plugin::pipe::turned_off(std::env::var_os("DAK_PLUGIN_JS").as_deref()).then(|| {
         format!(
-            "opencode-native loads TUI plugin \"{added}\" on its JS host, which DAK_PLUGIN_JS turns off: unset it \
+            "dak-native loads TUI plugin \"{added}\" on its JS host, which DAK_PLUGIN_JS turns off: unset it \
              to load it. The TypeScript client (opencode) loads it as it is."
         )
     });

@@ -1,14 +1,14 @@
 //! Submit, queue, and steer prompts. Restore the snapshot on failure only if the user has not started a new draft.
 
-use indexmap::IndexMap;
-use opencode_api::client::Client;
-use opencode_api::generated::{
+use dak_api::client::Client;
+use dak_api::generated::{
     AbsolutePath, AgentID, LocationPublicRef, ModelRef, SessionCommandInput, SessionInboxDelivery, SessionInboxInfo,
     SessionPromptInput, SessionRevertCommitInput, SessionShellInput, SessionSwitchAgentInput, SessionSwitchModelInput,
     SessionSyntheticInput,
 };
-use opencode_store::Gate;
-use opencode_store::{CreateSession, Error, Prompt};
+use dak_store::Gate;
+use dak_store::{CreateSession, Error, Prompt};
+use indexmap::IndexMap;
 
 use super::autocomplete::parts;
 use super::draft::Draft;
@@ -238,7 +238,7 @@ fn run(tui: &Tui, prompt: &Rc<Inner>, delivery: SessionInboxDelivery) -> bool {
                         creation.await?;
                     }
                     if let Some(variables) = environment {
-                        opencode_store::environment::upload(&client, &input.session_id, variables)
+                        dak_store::environment::upload(&client, &input.session_id, variables)
                             .await
                             .map_err(Error::new)?;
                     }
@@ -365,16 +365,17 @@ impl Commit {
     async fn run(self) -> Result<(), Error> {
         self.interrupted.await;
         if let Some(variables) = self.environment {
-            opencode_store::environment::upload(&self.client, &self.session, variables).await.map_err(Error::new)?;
+            dak_store::environment::upload(&self.client, &self.session, variables).await.map_err(Error::new)?;
         }
         if let Some(agent) = self.switch_agent {
             let input = SessionSwitchAgentInput { session_id: self.session.clone(), agent };
             self.client.session_switch_agent(&input).await.map_err(Error::new)?;
         }
         let input = SessionSwitchModelInput { session_id: self.session, model: self.model };
-        self.client.session_switch_model(&input).await.map_err(|error| {
-            Error::new(opencode_api::error::Error::Transport(format!("Failed to switch model: {error}")))
-        })
+        self.client
+            .session_switch_model(&input)
+            .await
+            .map_err(|error| Error::new(dak_api::error::Error::Transport(format!("Failed to switch model: {error}"))))
     }
 }
 

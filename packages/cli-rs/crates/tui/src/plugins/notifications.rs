@@ -3,8 +3,8 @@
 use std::cell::RefCell;
 use std::collections::HashSet;
 
-use opencode_api::generated::V2Event;
-use opencode_plugin::abi::{self, Attention, Sound, SoundName, Toast, Variant, When};
+use dak_api::generated::V2Event;
+use dak_plugin::abi::{self, Attention, Sound, SoundName, Toast, Variant, When};
 
 pub const ID: &str = "opencode.notifications";
 

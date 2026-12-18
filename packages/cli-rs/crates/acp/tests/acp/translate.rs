@@ -1,4 +1,4 @@
-use opencode_acp::translate::{self, Event, Output, StartKind, Terminal, TurnContext, TurnStart, TurnState};
+use dak_acp::translate::{self, Event, Output, StartKind, Terminal, TurnContext, TurnStart, TurnState};
 use serde_json::{Value, json};
 
 use crate::wire::{
@@ -730,15 +730,12 @@ fn replay_rows() {
         ),
     ];
     for (name, compaction, messages, expected) in rows {
-        let capabilities = opencode_acp::capabilities::Capabilities {
-            child_session_updates: false,
-            form_elicitation: false,
-            compaction,
-        };
+        let capabilities =
+            dak_acp::capabilities::Capabilities { child_session_updates: false, form_elicitation: false, compaction };
         let actual = json!(
             messages
                 .iter()
-                .flat_map(|message| opencode_acp::replay::updates(message, "/workspace", &capabilities))
+                .flat_map(|message| dak_acp::replay::updates(message, "/workspace", &capabilities))
                 .map(|(update, _)| json!(update))
                 .collect::<Vec<_>>()
         );

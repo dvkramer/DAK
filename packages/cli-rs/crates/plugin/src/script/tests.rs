@@ -1179,7 +1179,7 @@ fn an_uncaught_host_error_ends_the_task_without_failing_the_plugin() {
 
 #[test]
 fn no_vm_is_made_without_a_script_plugin() {
-    let temp = opencode_util::temp::tempdir().unwrap();
+    let temp = dak_util::temp::tempdir().unwrap();
     let config = temp.path().join("config");
     fs::create_dir_all(config.join("plugins").join("not-script")).unwrap();
     fs::write(config.join("plugins").join("not-script").join("package.json"), "{}").unwrap();
@@ -1398,7 +1398,7 @@ fn a_plugin_that_allocates_past_its_cap_fails() {
 
 #[test]
 fn a_big_plugin_compiles_off_the_ui_thread() {
-    let temp = opencode_util::temp::tempdir().unwrap();
+    let temp = dak_util::temp::tempdir().unwrap();
     let config = temp.path().join("config");
     let dir = config.join("plugins").join("big");
     big_plugin(&dir, (SOURCES as usize - 1024) / 2);
@@ -1418,7 +1418,7 @@ fn a_big_plugin_compiles_off_the_ui_thread() {
 
 #[test]
 fn a_plugin_past_the_source_limit_is_refused() {
-    let temp = opencode_util::temp::tempdir().unwrap();
+    let temp = dak_util::temp::tempdir().unwrap();
     let config = temp.path().join("config");
     let dir = config.join("plugins").join("big");
     big_plugin(&dir, SOURCES as usize / 2 + 1);
@@ -1431,7 +1431,7 @@ fn a_plugin_past_the_source_limit_is_refused() {
 
 #[test]
 fn one_thread_compiles_a_plugin_and_the_newest_save_wins() {
-    let temp = opencode_util::temp::tempdir().unwrap();
+    let temp = dak_util::temp::tempdir().unwrap();
     let dir = temp.path().join("big");
     big_plugin(&dir, 200_000);
     let builds = Builds::new(std::sync::Arc::new(|| {}));
@@ -1450,7 +1450,7 @@ fn one_thread_compiles_a_plugin_and_the_newest_save_wins() {
 
 #[test]
 fn a_build_holds_the_files_its_key_names() {
-    let temp = opencode_util::temp::tempdir().unwrap();
+    let temp = dak_util::temp::tempdir().unwrap();
     let dir = temp.path().join("plugin");
     install_script("hello", &dir);
     let good = fs::read(dir.join("init.js")).unwrap();
@@ -1475,7 +1475,7 @@ fn a_build_holds_the_files_its_key_names() {
 
 #[test]
 fn a_build_for_a_plugin_that_went_is_dropped() {
-    let temp = opencode_util::temp::tempdir().unwrap();
+    let temp = dak_util::temp::tempdir().unwrap();
     let config = temp.path().join("config");
     let dir = config.join("plugins").join("big");
     big_plugin(&dir, (SOURCES as usize - 1024) / 2);
@@ -1583,7 +1583,7 @@ export default define((setup) => {
 
 #[test]
 fn imports_resolve_and_refuse_cycles() {
-    let temp = opencode_util::temp::tempdir().unwrap();
+    let temp = dak_util::temp::tempdir().unwrap();
     let dir = temp.path().join("plugin");
     let init = r#"
 import { contract, define } from "opencode:plugin"
@@ -1768,7 +1768,7 @@ fn every_operation_is_one_request_in_script_rust_and_the_generated_client() {
     };
     let mut refused = Vec::new();
     for (name, input) in &samples {
-        let rust = opencode_api_types::client::probe(name, input).unwrap_or_else(|| panic!("the client has no {name}"));
+        let rust = dak_api_types::client::probe(name, input).unwrap_or_else(|| panic!("the client has no {name}"));
         let script = client::request(name, input).map(|(fetch, _)| fetch);
         let Ok(rust) = rust else {
             assert!(script.is_err(), "{name}: Rust has no request for it, Script sends {script:?}");
@@ -1781,7 +1781,7 @@ fn every_operation_is_one_request_in_script_rust_and_the_generated_client() {
             (Ok(sdk), Ok(script)) => {
                 let generated = (rust.method.to_owned(), rust.path.clone(), sorted(rust.query.clone()));
                 let generated_body = match &rust.body {
-                    Some(opencode_api_types::call::Body::Json(value)) => Some(value.clone()),
+                    Some(dak_api_types::call::Body::Json(value)) => Some(value.clone()),
                     _ => None,
                 };
                 for (column, fetch) in [("Rust", &sdk), ("Script", &script)] {

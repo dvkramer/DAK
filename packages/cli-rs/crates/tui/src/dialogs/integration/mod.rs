@@ -2,8 +2,8 @@
 
 mod form;
 
-use opencode_api::error::Error;
-use opencode_api::generated::{
+use dak_api::error::Error;
+use dak_api::generated::{
     ConnectionCredentialInfo, ConnectionInfo, CredentialActivateInput, CredentialID, CredentialRemoveInput,
     CredentialUpdateInput, FormAnswer, IntegrationAttempt, IntegrationAttemptMode, IntegrationAttemptStatus,
     IntegrationAttemptTime, IntegrationCommandAttempt, IntegrationCommandAttemptStatus, IntegrationCommandCancelInput,
@@ -13,14 +13,14 @@ use opencode_api::generated::{
     IntegrationOauthCancelInput, IntegrationOauthCompleteInput, IntegrationOauthConnectInput,
     IntegrationOauthStatusInput, LocationQueryInput,
 };
-use opencode_api::js::locale_compare;
-use opencode_store::Catalog;
-use opencode_tui_ui::dialog::{
+use dak_api::js::locale_compare;
+use dak_store::Catalog;
+use dak_tui_ui::dialog::{
     DIALOG_INSET, DIALOG_LIST_INSET, DialogCx, DialogSize, FooterAction, FooterProps, footer, layout_view,
 };
-use opencode_tui_ui::keymap::Slash;
-use opencode_tui_ui::prompt::{PromptAction, PromptProps, prompt};
-use opencode_tui_ui::select::{Gutter, SelectAction, truncate};
+use dak_tui_ui::keymap::Slash;
+use dak_tui_ui::prompt::{PromptAction, PromptProps, prompt};
+use dak_tui_ui::select::{Gutter, SelectAction, truncate};
 
 use crate::local::Local;
 use crate::prelude::*;
@@ -341,7 +341,7 @@ fn build_list(cx: &Rc<DialogCx>, flow: Flow, only: Option<IntegrationID>) -> Vie
 fn list_options(
     local: &Local,
     only: Option<&IntegrationID>,
-    theme: &opencode_tui_ui::theme::Theme,
+    theme: &dak_tui_ui::theme::Theme,
 ) -> Vec<SelectOption<IntegrationID>> {
     let success = theme.text.feedback.success.base;
     let warning = theme.text.feedback.warning.base;
@@ -410,7 +410,7 @@ struct Manage {
     select: RefCell<Option<select::Select<Account>>>,
     built: (bool, Vec<CredentialID>),
     reopened: Cell<bool>,
-    theme: opencode_tui_ui::theme::Theme,
+    theme: dak_tui_ui::theme::Theme,
 }
 
 fn manage(flow: &Flow, members: Vec<IntegrationInfo>, choices: Vec<Choice>) {
@@ -563,7 +563,7 @@ impl Manage {
         select.and_then(|select| select.selected()).map(|option| option.value)
     }
 
-    fn options(&self, theme: &opencode_tui_ui::theme::Theme) -> Vec<SelectOption<Account>> {
+    fn options(&self, theme: &dak_tui_ui::theme::Theme) -> Vec<SelectOption<Account>> {
         let delete_key = self.flow.local.dialogs.keymap().shortcut("dialog.integration.delete").unwrap_or_default();
         let deleting = self.deleting.borrow().clone();
         let current = self.current();
@@ -796,7 +796,7 @@ fn open_method(flow: &Flow, integration: IntegrationInfo, method: Method) {
 fn with_form(
     flow: &Flow,
     title: String,
-    fields: Option<Vec<opencode_api::generated::FormField>>,
+    fields: Option<Vec<dak_api::generated::FormField>>,
     then: impl FnOnce(Option<FormAnswer>) + 'static,
 ) {
     match fields {
@@ -961,7 +961,7 @@ struct Oauth {
 /// registration, which is missing while plugins load or reload. Nothing waits past the attempt's expiry.
 fn unloaded(error: &Error, time: &IntegrationAttemptTime) -> bool {
     error.declared().is_some_and(|error| error.is::<IntegrationNotFoundError>())
-        && (opencode_util::time::now_ms() as f64) < time.expires
+        && (dak_util::time::now_ms() as f64) < time.expires
 }
 
 /// A pending device flow keeps polling; an unrecognized status expires it.

@@ -6,9 +6,9 @@ use std::cell::RefCell;
 use std::rc::Rc;
 use std::sync::Arc;
 
-use opencode_api::generated::{SessionID, V2Event};
-use opencode_plugin::abi;
-use opencode_tui::{Deps, Route};
+use dak_api::generated::{SessionID, V2Event};
+use dak_plugin::abi;
+use dak_tui::{Deps, Route};
 use opentui::prelude::*;
 use serde_json::json;
 
@@ -28,7 +28,7 @@ fn status(setup: &mut abi::Setup) -> Result<(), String> {
     Ok(())
 }
 
-fn mount(width: u16, plugins: &[&str], builtins: Vec<opencode_plugin::Builtin>) -> Harness {
+fn mount(width: u16, plugins: &[&str], builtins: Vec<dak_plugin::Builtin>) -> Harness {
     let servers = json!([
         { "name": "github", "status": { "status": "connected" } },
         { "name": "linear", "status": { "status": "connected" } },
@@ -105,7 +105,7 @@ thread_local! {
 /// A 2.0 surface in `home.footer` whose box holds a label and the `home.footer.status` slot, shown or hidden by its
 /// command `toggle.flip`, which changes nothing else.
 fn toggle(setup: &mut abi::Setup) -> Result<(), String> {
-    use opencode_plugin::abi::v2::{Node, Place, Surface};
+    use dak_plugin::abi::v2::{Node, Place, Surface};
     setup.command(abi::Command::new("toggle.flip"), |_, _| {
         SHOWN.set(!SHOWN.get());
     });
@@ -218,10 +218,7 @@ fn a_session_toast_without_a_title_takes_the_sessions() {
     let known = || h.tui.data.read(|state| state.session(&SessionID("ses_a".to_owned())).is_some());
     h.wait("the session", known);
     h.tui.navigate(Route::Home);
-    opencode_plugin::Host::toast(
-        &*h.tui,
-        &abi::Toast::new(abi::Variant::Info, "Finished background job").session("ses_a"),
-    );
+    dak_plugin::Host::toast(&*h.tui, &abi::Toast::new(abi::Variant::Info, "Finished background job").session("ses_a"));
     let screen = h.wait_for("Finished background job");
     let line = screen.lines().find(|line| line.contains("› Open")).unwrap_or_default();
     assert!(line.contains("Fix the parser"), "{screen}");

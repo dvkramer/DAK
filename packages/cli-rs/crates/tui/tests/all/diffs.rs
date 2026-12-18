@@ -7,11 +7,11 @@ use std::rc::Rc;
 use std::sync::Arc;
 use std::time::Duration;
 
-use opencode_api::generated::SessionID;
-use opencode_api::memory::{Memory, Route as MemoryRoute};
-use opencode_plugin::reconcile;
-use opencode_store::SessionStatus;
-use opencode_tui::{Deps, Route};
+use dak_api::generated::SessionID;
+use dak_api::memory::{Memory, Route as MemoryRoute};
+use dak_plugin::reconcile;
+use dak_store::SessionStatus;
+use dak_tui::{Deps, Route};
 use opentui::prelude::{MouseButton, MouseEventKind};
 use serde_json::{Value, json};
 
@@ -107,14 +107,14 @@ impl Diffs {
         self.app.mouse(MouseEventKind::Down(MouseButton::Right), x, y as u16);
         self.wait_for("Mark complete");
         // The menu is the plugin's overlay, which holds the focus: the viewer's keys wait.
-        assert_ne!(opencode_plugin::interact::ledger(&*opencode_tui::plugins::host::host(&self.tui)).overlays, 0);
+        assert_ne!(dak_plugin::interact::ledger(&*dak_tui::plugins::host::host(&self.tui)).overlays, 0);
     }
 
     fn assert_menu_closed(&self) {
         self.app.advance(Duration::from_millis(1));
         let screen = self.app.text();
         assert!(!screen.contains("Mark complete"), "the menu stayed:\n{screen}");
-        assert_eq!(opencode_plugin::interact::ledger(&*opencode_tui::plugins::host::host(&self.tui)).overlays, 0);
+        assert_eq!(dak_plugin::interact::ledger(&*dak_tui::plugins::host::host(&self.tui)).overlays, 0);
     }
 
     fn diff_reads(&self) -> usize {
@@ -151,7 +151,7 @@ impl Diffs {
     /// Wait for the requested diff to become visible; observing a request alone does not guarantee the reply has
     /// rendered.
     fn reloaded(&self, before: usize) {
-        let held = || opencode_plugin::surface::ledger_of("opencode.diffs").content_bytes;
+        let held = || dak_plugin::surface::ledger_of("opencode.diffs").content_bytes;
         let landed = self
             .app
             .wait_until(support::WAIT, || self.diff_reads() > before && self.memory.in_flight() == 0 && held() > 0);
@@ -648,8 +648,8 @@ fn a_setting_saves_only_what_it_takes() {
     let h = route(2, 4, 140, 30);
     h.keys(&["v"]);
     h.wait("the view was not saved", || diffs_setting(&h)["view"] == "unified");
-    let setup = |setup: &mut opencode_plugin::abi::Setup| {
-        let command = opencode_plugin::abi::Command::new("probe.set");
+    let setup = |setup: &mut dak_plugin::abi::Setup| {
+        let command = dak_plugin::abi::Command::new("probe.set");
         setup.command(command, |host, _| {
             host.set_setting("diffs.view", json!("sideways"));
             host.set_setting("diffs.tree", json!("yes"));
@@ -657,7 +657,7 @@ fn a_setting_saves_only_what_it_takes() {
         });
         Ok(())
     };
-    opencode_tui::plugins::host::add(&h.tui, opencode_plugin::abi::Plugin { id: "probe", setup }.into());
+    dak_tui::plugins::host::add(&h.tui, dak_plugin::abi::Plugin { id: "probe", setup }.into());
     h.dispatch("probe.set");
     h.settle();
     assert_eq!(diffs_setting(&h)["view"], "unified");
@@ -851,7 +851,7 @@ fn a_turn_too_short_to_see_running_loads_the_diff_again() {
 #[test]
 fn a_mark_after_a_wheel_step_keeps_the_other_cards() {
     let h = route(100, 4, 120, 30);
-    let entries = || opencode_plugin::surface::ledger_of("opencode.diffs").memo_entries;
+    let entries = || dak_plugin::surface::ledger_of("opencode.diffs").memo_entries;
     let before = entries();
     h.app.scroll(80, 10, true);
     h.settle();
@@ -936,7 +936,7 @@ fn an_image_the_host_cannot_decode_says_so() {
 
 #[test]
 fn the_image_preview_ends_with_the_viewer() {
-    let png = opencode_plugin::abi::base64::decode(
+    let png = dak_plugin::abi::base64::decode(
         "iVBORw0KGgoAAAANSUhEUgAAAAgAAAAECAIAAAA8r+mnAAAAFUlEQVR42mO4Y2MDRzZRd+CIgXoSAKBcLGFZ7ECVAAAAAElFTkSuQmCC",
     )
     .unwrap();
@@ -953,7 +953,7 @@ fn the_image_preview_ends_with_the_viewer() {
             h.wait("help did not replace the preview", || h.tui.dialogs.key() != preview);
         }
         let open = h.tui.dialogs.key();
-        let host = opencode_tui::plugins::host::host(&h.tui);
+        let host = dak_tui::plugins::host::host(&h.tui);
         assert!(h.tui.plugins.set_active(&host, "opencode.diffs", false));
         h.settle();
         assert_eq!(h.tui.dialogs.is_open(), replaced);
@@ -965,7 +965,7 @@ fn the_image_preview_ends_with_the_viewer() {
 fn an_image_card_reads_its_bytes_only_near_the_view() {
     let png =
         "iVBORw0KGgoAAAANSUhEUgAAAAgAAAAECAIAAAA8r+mnAAAAFUlEQVR42mO4Y2MDRzZRd+CIgXoSAKBcLGFZ7ECVAAAAAElFTkSuQmCC";
-    let h = image_after(60, opencode_plugin::abi::base64::decode(png).unwrap());
+    let h = image_after(60, dak_plugin::abi::base64::decode(png).unwrap());
     let read = || h.memory.requests().iter().any(|logged| logged.path == "/api/fs/read/zz/logo.png");
     h.settle();
     assert!(!read(), "an image far below the view was read when the diff opened");
@@ -1039,7 +1039,7 @@ fn a_remount_keeps_the_viewer_and_its_way_back() {
     h.wait_for("≡ f0000.rs");
     h.keys(&["m"]);
     h.wait_for("1/1");
-    opencode_plugin::Host::remount(&*h.tui);
+    dak_plugin::Host::remount(&*h.tui);
     h.wait_for("≡ f0000.rs");
     assert!(h.settle().contains("1/1"), "the remount lost the mark:\n{}", h.app.text());
     h.keys(&["q"]);
@@ -1065,26 +1065,25 @@ fn the_viewers_dialogs_end_with_it() {
 #[test]
 fn a_plugin_image_preview_is_bounded_and_keyed() {
     let h = route(1, 4, 120, 30);
-    let setup = |setup: &mut opencode_plugin::abi::Setup| {
-        let command = |name: &str| opencode_plugin::abi::Command::new(name);
-        let images = |data: String| {
-            abi_dialog_images(opencode_plugin::abi::Images::new(vec![opencode_plugin::abi::Image::new(data)]))
-        };
+    let setup = |setup: &mut dak_plugin::abi::Setup| {
+        let command = |name: &str| dak_plugin::abi::Command::new(name);
+        let images =
+            |data: String| abi_dialog_images(dak_plugin::abi::Images::new(vec![dak_plugin::abi::Image::new(data)]));
         setup.command(command("probe.huge"), move |host, _| {
             let mut huge = b"\x89PNG\r\n\x1a\n\0\0\0\x0dIHDR".to_vec();
             huge.extend(5000u32.to_be_bytes().into_iter().chain(5000u32.to_be_bytes()));
-            host.dialog(images(opencode_plugin::abi::base64::encode(&huge)))
+            host.dialog(images(dak_plugin::abi::base64::encode(&huge)))
         });
         setup.command(command("probe.png"), move |host, _| {
             let png = "iVBORw0KGgoAAAANSUhEUgAAAAgAAAAECAIAAAA8r+mnAAAAFUlEQVR42mO4Y2MDRzZRd+CIgXoSAKBcLGFZ7ECVAAAAAElFTkSuQmCC";
             host.dialog(images(png.to_owned()))
         });
         setup.command(command("probe.close"), |host, _| {
-            host.dialog(opencode_plugin::abi::Dialog::Close { key: "images".into() })
+            host.dialog(dak_plugin::abi::Dialog::Close { key: "images".into() })
         });
         Ok(())
     };
-    opencode_tui::plugins::host::add(&h.tui, opencode_plugin::abi::Plugin { id: "probe", setup }.into());
+    dak_tui::plugins::host::add(&h.tui, dak_plugin::abi::Plugin { id: "probe", setup }.into());
     h.dispatch("probe.huge");
     h.settle();
     assert!(!h.tui.dialogs.is_open(), "an image past the host's bounds opened a preview");
@@ -1094,8 +1093,8 @@ fn a_plugin_image_preview_is_bounded_and_keyed() {
     h.wait("Dialog::Close did not close the preview", || !h.tui.dialogs.is_open());
 }
 
-fn abi_dialog_images(images: opencode_plugin::abi::Images) -> opencode_plugin::abi::Dialog {
-    opencode_plugin::abi::Dialog::Images(images)
+fn abi_dialog_images(images: dak_plugin::abi::Images) -> dak_plugin::abi::Dialog {
+    dak_plugin::abi::Dialog::Images(images)
 }
 
 thread_local! {
@@ -1104,10 +1103,10 @@ thread_local! {
 
 #[test]
 fn a_plugins_binds_take_what_they_may() {
-    use opencode_plugin::abi::interact::{Bind, Handled, Layer, LayerScope};
+    use dak_plugin::abi::interact::{Bind, Handled, Layer, LayerScope};
     let h = mount_config(Route::Home, json!({ "keybinds": { "diff.next_hunk": "none" } }));
     h.wait_for("/project");
-    let setup = |setup: &mut opencode_plugin::abi::Setup| {
+    let setup = |setup: &mut dak_plugin::abi::Setup| {
         let keys = vec![
             Bind::command("diff.next_hunk", "none").key("f8"),
             Bind::command("plugins.list", "steal"),
@@ -1115,14 +1114,14 @@ fn a_plugins_binds_take_what_they_may() {
             Bind::new("f9", "kept"),
         ];
         setup.layer(Layer::default().scope(LayerScope::Global).priority(10).keys(keys), |_, event| {
-            if let opencode_plugin::abi::interact::Event::Key(key) = event {
+            if let dak_plugin::abi::interact::Event::Key(key) = event {
                 HEARD.with(|heard| heard.borrow_mut().push(key.bind.clone().unwrap_or_default()));
             }
             Handled::Consume
         });
         Ok(())
     };
-    opencode_tui::plugins::host::add(&h.tui, opencode_plugin::abi::Plugin { id: "probe", setup }.into());
+    dak_tui::plugins::host::add(&h.tui, dak_plugin::abi::Plugin { id: "probe", setup }.into());
     h.settle();
     h.keys(&["f8", "f9"]);
     h.tui.keymap.dispatch("plugins.list", None);
@@ -1137,10 +1136,10 @@ thread_local! {
 
 #[test]
 fn a_select_and_a_panel_shown_again_show_their_new_fields() {
-    use opencode_plugin::abi::{Action, Dialog, Panel, PanelSize, Select, SelectOption, Span};
+    use dak_plugin::abi::{Action, Dialog, Panel, PanelSize, Select, SelectOption, Span};
     let h = route(1, 4, 120, 30);
-    let setup = |setup: &mut opencode_plugin::abi::Setup| {
-        let command = |name: &str| opencode_plugin::abi::Command::new(name);
+    let setup = |setup: &mut dak_plugin::abi::Setup| {
+        let command = |name: &str| dak_plugin::abi::Command::new(name);
         setup.command(command("probe.select"), |host, _| {
             let second = SECOND.with(Cell::get);
             let options = if second { Vec::new() } else { vec![SelectOption::new("row one", "one")] };
@@ -1155,14 +1154,14 @@ fn a_select_and_a_panel_shown_again_show_their_new_fields() {
         setup.command(command("probe.panel"), |host, _| {
             let second = SECOND.with(Cell::get);
             host.dialog(Dialog::Panel(
-                Panel::new("info", vec![Span::new("Info")], opencode_plugin::abi::Node::text([Span::new("body")]))
+                Panel::new("info", vec![Span::new("Info")], dak_plugin::abi::Node::text([Span::new("body")]))
                     .size(PanelSize::Medium)
                     .close(if second { "shut B" } else { "shut A" }),
             ));
         });
         Ok(())
     };
-    opencode_tui::plugins::host::add(&h.tui, opencode_plugin::abi::Plugin { id: "probe", setup }.into());
+    dak_tui::plugins::host::add(&h.tui, dak_plugin::abi::Plugin { id: "probe", setup }.into());
     SECOND.with(|second| second.set(false));
     h.dispatch("probe.select");
     h.wait_for("row one");
@@ -1295,7 +1294,7 @@ fn reloads_release_the_content_of_the_load_before() {
     h.wait_for("Review");
     h.tui.keymap.dispatch("diff.open", None);
     h.wait_for("src/main.rs");
-    let held = || opencode_plugin::surface::ledger_of("opencode.diffs").content_bytes;
+    let held = || dak_plugin::surface::ledger_of("opencode.diffs").content_bytes;
     let reads = h.diff_reads();
     h.turn();
     h.reloaded(reads);
@@ -1321,7 +1320,7 @@ fn a_reload_holds_no_content_until_its_reply_lands() {
     h.wait_for("Review");
     h.tui.keymap.dispatch("diff.open", None);
     h.wait_for("src/main.rs");
-    let held = || opencode_plugin::surface::ledger_of("opencode.diffs").content_bytes;
+    let held = || dak_plugin::surface::ledger_of("opencode.diffs").content_bytes;
     h.reloaded(0);
     let first = held();
     assert!(first > 0, "the first load holds no content");

@@ -1,8 +1,8 @@
 //! Sidebar warning for the selected model's remaining workspace allowance.
 
-use opencode_plugin::abi::v2::{Node, Place, Surface};
-use opencode_plugin::abi::{self, Placement, Span};
-use opencode_plugin::slot;
+use dak_plugin::abi::v2::{Node, Place, Surface};
+use dak_plugin::abi::{self, Placement, Span};
+use dak_plugin::slot;
 
 use super::{hidden, kept};
 use crate::dialogs::usage::{Level, format_dollars, level, model_usage};

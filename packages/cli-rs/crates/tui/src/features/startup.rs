@@ -1,9 +1,9 @@
 //! Resolve the initial route, model, agent, and prompt. An unknown `--session` ID becomes the ID of the first session
 //! created from home.
 
+use dak_api::generated::{SessionForkInput, SessionInfo, SessionListInput, SessionListInputOrder};
+use dak_local::model_pref::Model;
 use indexmap::IndexMap;
-use opencode_api::generated::{SessionForkInput, SessionInfo, SessionListInput, SessionListInputOrder};
-use opencode_local::model_pref::Model;
 
 use crate::prelude::*;
 

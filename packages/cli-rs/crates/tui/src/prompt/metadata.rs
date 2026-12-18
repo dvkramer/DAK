@@ -3,12 +3,12 @@
 use std::cell::Cell;
 use std::sync::Arc;
 
-use opencode_api::generated::{
+use dak_api::generated::{
     AgentInfo, CommandInfo, ConfigEntry, ConfigEntryDocumentInfoModel, ModelInfo, ModelRef, ProviderID, ProviderInfo,
 };
-use opencode_store::location::{Catalog as Read, Location};
-use opencode_store::{Data, Parts, State, Task};
-use opencode_tui_ui::theme::Theme;
+use dak_store::location::{Catalog as Read, Location};
+use dak_store::{Data, Parts, State, Task};
+use dak_tui_ui::theme::Theme;
 use opentui::prelude::*;
 use unicode_width::UnicodeWidthStr;
 

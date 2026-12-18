@@ -1,4 +1,4 @@
-// Emits, per endpoint: the request builder in `opencode-api-types` (`client::<name>`, typed by
+// Emits, per endpoint: the request builder in `dak-api-types` (`client::<name>`, typed by
 // its output, with no transport), the `Client` method that sends it, the endpoint's row of the operations table the
 // script carrier's `client` builds requests from, and a probe that builds the request from JSON, for the table test
 // (`typed-client`).

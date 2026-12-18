@@ -9,12 +9,12 @@ use std::rc::{Rc, Weak};
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
+use dak_api::client::Client;
+use dak_api::generated::{EventKind, SessionInboxCompaction, V2Event};
+use dak_api::kinds::EventKinds;
+use dak_util::lock;
 use futures_util::FutureExt;
 use futures_util::future::{BoxFuture, Shared};
-use opencode_api::client::Client;
-use opencode_api::generated::{EventKind, SessionInboxCompaction, V2Event};
-use opencode_api::kinds::EventKinds;
-use opencode_util::lock;
 use tokio::runtime::Handle;
 use tokio::sync::{Notify, Semaphore, TryAcquireError, oneshot};
 use tokio::task::AbortHandle;
@@ -322,7 +322,7 @@ impl Data {
         let handle = self.runtime().spawn(future);
         async move {
             handle.await.unwrap_or_else(|error| {
-                Err(Arc::new(opencode_api::error::Error::Transport(format!("store task failed: {error}"))))
+                Err(Arc::new(dak_api::error::Error::Transport(format!("store task failed: {error}"))))
             })
         }
         .boxed()
@@ -739,9 +739,7 @@ impl Remote {
         });
         async move {
             posted.await;
-            answer
-                .await
-                .map_err(|_| Arc::new(opencode_api::error::Error::Transport("store task failed: store gone".into())))
+            answer.await.map_err(|_| Arc::new(dak_api::error::Error::Transport("store task failed: store gone".into())))
         }
     }
 }

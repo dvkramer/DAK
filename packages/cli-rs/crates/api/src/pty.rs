@@ -56,7 +56,7 @@ pub enum Message {
 pub fn decode(text: &str) -> Option<Message> {
     let value: Value = serde_json::from_str(text)
         .ok()
-        .or_else(|| serde_json::from_slice(&opencode_api_types::de::well_formed(text.as_bytes())?).ok())?;
+        .or_else(|| serde_json::from_slice(&dak_api_types::de::well_formed(text.as_bytes())?).ok())?;
     let field = |name: &str| value.get(name);
     let optional = |name: &str| match field(name) {
         None => Some(None),

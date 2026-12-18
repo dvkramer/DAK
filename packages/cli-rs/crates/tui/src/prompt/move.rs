@@ -1,8 +1,8 @@
 //! Move the current session to a worktree or stage one for the next session.
 
-use opencode_api::generated::{LocationGetInput, LocationQueryInput, ProjectID, SessionInfo, WorktreeCreateInput};
-use opencode_store::Location;
-use opencode_tui_ui::motion::Spinner;
+use dak_api::generated::{LocationGetInput, LocationQueryInput, ProjectID, SessionInfo, WorktreeCreateInput};
+use dak_store::Location;
+use dak_tui_ui::motion::Spinner;
 
 use super::editor::Inner;
 use crate::dialogs::worktrees::{self, Selection};

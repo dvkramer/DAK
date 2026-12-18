@@ -5,12 +5,12 @@ use crate::support;
 use std::sync::Arc;
 use std::time::Duration;
 
-use opencode_api::generated::SessionID;
-use opencode_api::memory::{Memory, Route as MemoryRoute};
-use opencode_store::SessionStatus;
-use opencode_tui::Deps;
-use opencode_tui::dialogs::settings;
-use opencode_tui_ui::motion::{SPINNER_FRAMES, SPINNER_INTERVAL};
+use dak_api::generated::SessionID;
+use dak_api::memory::{Memory, Route as MemoryRoute};
+use dak_store::SessionStatus;
+use dak_tui::Deps;
+use dak_tui::dialogs::settings;
+use dak_tui_ui::motion::{SPINNER_FRAMES, SPINNER_INTERVAL};
 use opentui::prelude::Color;
 use serde_json::{Value, json};
 

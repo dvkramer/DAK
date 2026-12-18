@@ -736,7 +736,7 @@ pub(crate) fn thread_cpu() -> Option<Duration> {
 
 #[cfg(windows)]
 pub(crate) fn thread_cpu() -> Option<Duration> {
-    opencode_util::win::thread_cpu_time()
+    dak_util::win::thread_cpu_time()
 }
 
 #[cfg(not(any(unix, windows)))]

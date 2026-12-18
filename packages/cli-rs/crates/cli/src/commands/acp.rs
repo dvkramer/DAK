@@ -1,5 +1,5 @@
-use opencode_service::ts_command::TsCommand;
-use opencode_util::error;
+use dak_service::ts_command::TsCommand;
+use dak_util::error;
 
 use super::Context;
 use crate::args::{AcpArgs, AuthArgs, AuthCommand, AuthLoginArgs, Cli, Command};
@@ -24,7 +24,7 @@ pub fn run(context: &Context, args: &AcpArgs) -> error::Result<()> {
         return super::auth::run(context, &AuthArgs { command: Some(AuthCommand::Login(login)) });
     }
     let print_logs = std::env::var("DAK_PRINT_LOGS").as_deref() == Ok("1");
-    let failure = opencode_acp::run(&TsCommand::from_env().standalone(), print_logs, crate::help::VERSION)?;
+    let failure = dak_acp::run(&TsCommand::from_env().standalone(), print_logs, crate::help::VERSION)?;
     let Some(failure) = failure else { return Ok(()) };
     eprintln!("opencode acp: {failure}");
     Err(Exit(1).into())

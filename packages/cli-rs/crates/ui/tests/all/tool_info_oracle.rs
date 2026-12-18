@@ -1,5 +1,5 @@
-use opencode_api_types::{SessionMessageAssistantTool, ToolContent};
-use opencode_tui_ui::tool_info::{
+use dak_api_types::{SessionMessageAssistantTool, ToolContent};
+use dak_tui_ui::tool_info::{
     ExecuteCall, ExecuteStatus, ToolInline, execute_call_summary, execute_calls, fit_execute_call_summary,
     primitive_input_summary, read_display_text, tool_inline_info, tool_output_text, tool_path,
     web_search_provider_label,

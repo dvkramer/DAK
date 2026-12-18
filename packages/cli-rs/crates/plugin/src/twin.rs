@@ -7,7 +7,7 @@ use std::collections::{HashMap, HashSet};
 use std::sync::Arc;
 use std::time::Duration;
 
-use opencode_plugin_abi::{self as abi, interact, v2};
+use dak_plugin_abi::{self as abi, interact, v2};
 use serde::Deserialize;
 use serde_json::{Value, json};
 
@@ -1102,8 +1102,7 @@ mod tests {
 
     #[test]
     fn ports_twins_produce_equal_traces() {
-        let Some(root) = std::env::var_os("DAK_PORTS_DIR").filter(|value| !value.is_empty()).map(PathBuf::from)
-        else {
+        let Some(root) = std::env::var_os("DAK_PORTS_DIR").filter(|value| !value.is_empty()).map(PathBuf::from) else {
             eprintln!("skipped: DAK_PORTS_DIR is not set");
             return;
         };
@@ -1121,7 +1120,7 @@ mod tests {
         assert!(TwinFile::parse(r#"{"steps":[{"type":"timer","id":1}],"cases":[{"name":"c","steps":[]}]}"#).is_err());
         assert!(TwinFile::parse(r#"{"steps":[{"type":"reply","id":1,"ok":1,"error":"no"}]}"#).is_err());
 
-        let root = opencode_util::temp::tempdir().unwrap();
+        let root = dak_util::temp::tempdir().unwrap();
         let plugin = root.path().join("mini");
         std::fs::create_dir_all(plugin.join("script")).unwrap();
         let toml = "id = \"test.mini\"\nname = \"Mini\"\nversion = \"0.1.0\"\ncontract = \"2.0\"\n";

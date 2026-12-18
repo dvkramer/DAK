@@ -81,7 +81,7 @@ fn remaining(deadline: Instant) -> Option<Duration> {
 /// `Schema.NumberFromString` with an integer in 1..=65535: JavaScript's `Number(text)`, which trims
 /// whitespace and accepts `0x`, `0o`, `0b`, exponents, and fractions that are whole.
 fn parse_port(text: &str) -> Option<u16> {
-    let number = opencode_api::js::parse_number(text)?;
+    let number = dak_api::js::parse_number(text)?;
     (number.fract() == 0.0 && number > 0.0 && number <= 65535.0).then_some(number as u16)
 }
 

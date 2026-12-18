@@ -2,8 +2,8 @@
 
 use std::collections::HashSet;
 
+use dak_api::generated::*;
 use indexmap::IndexMap;
-use opencode_api::generated::*;
 
 use crate::changes::Touched;
 use crate::core::{Effect, List, Ticket};
@@ -350,7 +350,7 @@ fn optimistic_files(files: Option<&Vec<PromptInputFileAttachment>>) -> Option<Ve
 
 /// `Date.now()`, on the sim's clock when it sets one.
 pub(crate) fn now() -> f64 {
-    opencode_util::time::now_ms() as f64
+    dak_util::time::now_ms() as f64
 }
 
 impl State {

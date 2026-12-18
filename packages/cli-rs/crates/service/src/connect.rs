@@ -1,12 +1,12 @@
 //! Resolves an explicit server, standalone process, or shared service. Only the client's own channel is eligible for
 //! version replacement.
 
-use opencode_api::error::Error as ApiError;
-use opencode_api::transport::Transport;
-use opencode_local::channel::Channels;
-use opencode_local::paths::Paths;
-use opencode_local::registration;
-use opencode_local::service_config::{self, ServiceConfig};
+use dak_api::error::Error as ApiError;
+use dak_api::transport::Transport;
+use dak_local::channel::Channels;
+use dak_local::paths::Paths;
+use dak_local::registration;
+use dak_local::service_config::{self, ServiceConfig};
 use std::path::PathBuf;
 use std::sync::Arc;
 use std::time::Duration;
@@ -79,7 +79,7 @@ impl Env {
     }
 
     fn ts(&self) -> TsCommand {
-        self.ts_with(|name| std::env::var_os(name), cfg!(windows), opencode_util::bundle::server())
+        self.ts_with(|name| std::env::var_os(name), cfg!(windows), dak_util::bundle::server())
     }
 
     /// `ts_bin` stands in for `DAK_TS_BIN`; `PATH` and `PATHEXT` come from `var`; `bundled` is the binary
@@ -407,7 +407,7 @@ mod tests {
     const HEALTH: &str = r#"{"version":"2.0.0","pid":9,"urls":[],"paths":{"tmp":"/tmp"}}"#;
 
     async fn run(server: Server, env: Env, options: Options) -> (Result<Connection, Error>, Arc<Server>) {
-        let dir = opencode_util::temp::tempdir().unwrap();
+        let dir = dak_util::temp::tempdir().unwrap();
         let paths = paths(dir.path());
         let server = Arc::new(server);
         let result = resolve(server.clone(), &paths, &env, &options).await;
@@ -434,7 +434,7 @@ mod tests {
         );
         assert_eq!(
             server.requests()[0].1.as_deref(),
-            Some(format!("Basic {}", opencode_api::client::Auth::password("pw").token()).as_str())
+            Some(format!("Basic {}", dak_api::client::Auth::password("pw").token()).as_str())
         );
         assert!(!format!("{connection:?}").contains("pw"));
     }
@@ -476,7 +476,7 @@ mod tests {
 
     #[tokio::test]
     async fn a_registered_service_is_used_without_flags() {
-        let dir = opencode_util::temp::tempdir().unwrap();
+        let dir = dak_util::temp::tempdir().unwrap();
         let paths = paths(dir.path());
         std::fs::write(
             paths.state.join("service-oc-x.json"),
@@ -523,7 +523,7 @@ mod tests {
     // the `.cmd` when it names none.
     #[test]
     fn without_the_variable_windows_finds_the_npm_shim_on_path() {
-        let dir = opencode_util::temp::tempdir().unwrap();
+        let dir = dak_util::temp::tempdir().unwrap();
         let prefix = dir.path();
         // The shim's `\` separators become the host's: what `cmd.exe` runs, not a `/` path.
         let exe = prefix.join(["node_modules", "@dak", "cli", "bin", "opencode.exe"].iter().collect::<PathBuf>());
@@ -563,7 +563,7 @@ mod tests {
 
     // `other_channel` for the process `pid`; also whether the registration is still there afterwards.
     async fn registered(pid: u32, replies: Vec<Reply>) -> (Result<Connection, Error>, bool) {
-        let dir = opencode_util::temp::tempdir().unwrap();
+        let dir = dak_util::temp::tempdir().unwrap();
         let paths = paths(dir.path());
         let file = paths.state.join("service-oc-x.json");
         std::fs::write(&file, format!(r#"{{"url":"http://127.0.0.1:4097","pid":{pid},"password":"p"}}"#)).unwrap();
@@ -631,7 +631,7 @@ mod tests {
 
     #[tokio::test]
     async fn invalid_service_config_fails_resolve_while_server_and_standalone_ignore_it() {
-        let dir = opencode_util::temp::tempdir().unwrap();
+        let dir = dak_util::temp::tempdir().unwrap();
         let paths = paths(dir.path());
         let file = paths.config.join("service.json");
         let raw = r#"{"port":"4096"}"#;

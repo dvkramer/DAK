@@ -4,10 +4,10 @@
 use std::future::Future;
 use std::ops::ControlFlow;
 
-use opencode_api::client::Client;
-use opencode_api::error::Error;
-use opencode_api::generated::{MessageListInput, MessageListInputType, MessageListOutput};
-use opencode_store::State;
+use dak_api::client::Client;
+use dak_api::error::Error;
+use dak_api::generated::{MessageListInput, MessageListInputType, MessageListOutput};
+use dak_store::State;
 
 use crate::prelude::*;
 
@@ -67,7 +67,7 @@ pub fn reaches_tail(state: &State, session: &SessionID) -> bool {
 
 /// The prompts waiting in the inbox of `session`, as the rows they show as at the tail, oldest first.
 pub fn pending_rows(state: &State, session: &SessionID) -> Vec<SessionMessageInfo> {
-    state.pending(session).iter().filter_map(opencode_store::inbox::row).collect()
+    state.pending(session).iter().filter_map(dak_store::inbox::row).collect()
 }
 
 impl<T> Scan<T> {
@@ -208,8 +208,8 @@ pub async fn page(
 
 #[cfg(test)]
 mod tests {
+    use dak_api::generated::SessionMessagesResponseCursor;
     use futures_util::FutureExt;
-    use opencode_api::generated::SessionMessagesResponseCursor;
 
     use super::super::actions::{prompt, reply};
     use super::*;

@@ -1,13 +1,13 @@
 //! OpenCode Go subscription offer and device sign-in.
 
-use opencode_api::generated::{
+use dak_api::generated::{
     ConnectionInfo, IntegrationAttempt, IntegrationAttemptID, IntegrationID, IntegrationMethod, IntegrationMethodID,
     IntegrationOauthCancelInput, IntegrationOauthConnectInput, IntegrationOauthStatusInput, LocationQueryInput,
     ModelInfoStatus,
 };
-use opencode_local::model_pref::Model;
-use opencode_store::Catalog;
-use opencode_tui_ui::dialog::{DIALOG_INSET, DialogCx, FooterAction, FooterProps, footer, layout_view};
+use dak_local::model_pref::Model;
+use dak_store::Catalog;
+use dak_tui_ui::dialog::{DIALOG_INSET, DialogCx, FooterAction, FooterProps, footer, layout_view};
 
 use super::{go_upsell_art, integration};
 use crate::local::Local;
@@ -297,7 +297,7 @@ fn build(cx: &Rc<DialogCx>, local: &Rc<Local>, offer: Offer) -> View {
         let colors = go_upsell_art::Colors {
             background: base,
             primary,
-            logo_base: opencode_tui_ui::theme::tint(base, theme.text.base, 0.62),
+            logo_base: dak_tui_ui::theme::tint(base, theme.text.base, 0.62),
         };
         art = Some(go_upsell_art::new(app, colors, &anchor));
     }

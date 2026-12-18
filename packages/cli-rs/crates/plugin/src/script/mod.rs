@@ -95,7 +95,7 @@ pub fn define_with(sources: &Sources, options: Option<&str>, memory: usize) -> R
 /// Live reachable heap bytes an idle activation of `sources` holds once setup ran.
 pub fn idle_memory(sources: &Sources) -> Result<u64, String> {
     let built = Built::new(sources)?;
-    let mut registered = opencode_plugin_abi::Registered::new(&built.manifest.id, None);
+    let mut registered = dak_plugin_abi::Registered::new(&built.manifest.id, None);
     let limit = crate::contain::Limits::default().overrun;
     let plugin =
         vm::measuring_idle_heap(|| bind::setup(&built.compiled, &mut registered.setup(), limit, MEMORY, None))?;

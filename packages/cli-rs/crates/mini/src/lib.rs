@@ -3,10 +3,10 @@
 use std::path::PathBuf;
 use std::time::Instant;
 
-use opencode_api::client::Client;
-use opencode_local::cli_config::Info;
-use opencode_store::target::TargetInput;
-use opencode_util::error;
+use dak_api::client::Client;
+use dak_local::cli_config::Info;
+use dak_store::target::TargetInput;
+use dak_util::error;
 
 pub mod footers;
 mod prelude;
@@ -46,7 +46,7 @@ pub struct Input {
     pub replay_limit: Option<u32>,
     pub config: Info,
     /// The global paths: `cli.json` for `/settings` and `model.json` for saved variants.
-    pub paths: opencode_local::paths::Paths,
+    pub paths: dak_local::paths::Paths,
     pub version: String,
     pub trace: Option<signals::Trace>,
     /// When the command started, for `DAK_SHOW_TTFD`.

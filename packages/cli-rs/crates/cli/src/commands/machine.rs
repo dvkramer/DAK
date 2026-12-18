@@ -6,18 +6,18 @@ use std::collections::HashMap;
 use std::io::IsTerminal;
 use std::time::Duration;
 
-use futures_util::stream::{self, StreamExt};
-use indexmap::IndexMap;
-use opencode_api::client::Client;
-use opencode_api::error::Error as ApiError;
-use opencode_api::generated::{
+use dak_api::client::Client;
+use dak_api::error::Error as ApiError;
+use dak_api::generated::{
     ConflictError, ExperimentalMachineAddInput, ExperimentalMachineRemoveInput, ExperimentalMachineUpdateInput,
     ForbiddenError, InvalidRequestError, MachineInfo, MachineInvite, MachineInviteReachItem, MachineNotFoundError,
     MachineReach, MachineRefusal, MachineStatus, MachineTransport, MachineUpdateMode, MachineUpdateResult,
     MachineUpdateState, ServiceUnavailableError, tag,
 };
-use opencode_util::time::{Zone, now_ms};
-use opencode_util::{bail, error};
+use dak_util::time::{Zone, now_ms};
+use dak_util::{bail, error};
+use futures_util::stream::{self, StreamExt};
+use indexmap::IndexMap;
 use serde::Deserialize;
 
 use super::Context;
@@ -243,7 +243,7 @@ fn reach(urls: &[String]) -> Vec<MachineReach> {
     let parsed: Vec<(String, bool)> = urls
         .iter()
         .filter_map(|raw| {
-            let mut url = opencode_api::js::join_url(&opencode_api::js::parse_url(raw).ok()?, LINK_PATH).ok()?;
+            let mut url = dak_api::js::join_url(&dak_api::js::parse_url(raw).ok()?, LINK_PATH).ok()?;
             // As `url.protocol = ...`, a scheme the URL cannot take leaves it as it was.
             let _ = url.set_scheme(if url.scheme() == "https" { "wss" } else { "ws" });
             let loopback = is_loopback(url.host_str().unwrap_or(""));
@@ -271,7 +271,7 @@ fn add_text(invite: &MachineInvite, tty: bool, now: i64, zone: Zone) -> String {
     };
     let reachable = |entry: &MachineInviteReachItem| match entry {
         MachineInviteReachItem::Url(entry) => {
-            opencode_api::js::parse_url(&entry.url).is_ok_and(|url| !is_loopback(url.host_str().unwrap_or("")))
+            dak_api::js::parse_url(&entry.url).is_ok_and(|url| !is_loopback(url.host_str().unwrap_or("")))
         }
         _ => false,
     };
@@ -438,7 +438,7 @@ fn api_message(api: &ApiError, name: Option<&str>) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use opencode_api::error::DeclaredError;
+    use dak_api::error::DeclaredError;
     use serde_json::json;
 
     fn urls(reach: &[MachineReach]) -> Vec<&str> {
@@ -631,7 +631,7 @@ mod tests {
         assert!(message(&anonymous, None).starts_with("This machine is already paired."));
         let missing = declared(404, json!({ "_tag": "MachineNotFoundError", "machine": "x", "message": "missing" }));
         assert_eq!(message(&missing, Some("x")), "No machine named \"x\".");
-        assert_eq!(message(&opencode_util::err!("plain failure"), None), "plain failure");
+        assert_eq!(message(&dak_util::err!("plain failure"), None), "plain failure");
         for (status, suffix) in [
             (None, ""),
             (Some(json!({ "type": "online", "os": "linux", "arch": "x64", "version": "0.2.0" })), "; it runs 0.2.0"),

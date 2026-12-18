@@ -4,7 +4,7 @@ use std::ffi::OsString;
 use std::io;
 use std::path::{Path, PathBuf};
 
-use opencode_util::path::Flavor;
+use dak_util::path::Flavor;
 
 /// The application directory name under each XDG root.
 pub const APP: &str = "dak";
@@ -129,9 +129,9 @@ pub fn enter(root: &Path) -> io::Result<PathBuf> {
 /// without the verbatim prefix, which names it as the file system does; one that cannot become that stays as it is.
 pub fn current_dir() -> io::Result<PathBuf> {
     let dir = std::env::current_dir()?;
-    let real = std::fs::canonicalize(&dir).ok().and_then(|real| {
-        real.to_str().map(|text| PathBuf::from(opencode_util::path::strip_verbatim(text).into_owned()))
-    });
+    let real = std::fs::canonicalize(&dir)
+        .ok()
+        .and_then(|real| real.to_str().map(|text| PathBuf::from(dak_util::path::strip_verbatim(text).into_owned())));
     match real.filter(|real| *real == dir || std::env::set_current_dir(real).is_ok()) {
         Some(real) => Ok(real),
         None => Ok(dir),
@@ -238,7 +238,7 @@ mod tests {
 
     #[test]
     fn enter_resolves_symlinks_and_reports_failures() {
-        let dir = opencode_util::temp::tempdir().unwrap();
+        let dir = dak_util::temp::tempdir().unwrap();
         let real = dir.path().join("real");
         std::fs::create_dir(&real).unwrap();
         #[cfg(unix)]
@@ -256,8 +256,7 @@ mod tests {
         {
             let sibling = dir.path().join("Real2");
             std::fs::create_dir(&sibling).unwrap();
-            let named =
-                opencode_util::path::strip_verbatim(real.canonicalize().unwrap().to_str().unwrap()).into_owned();
+            let named = dak_util::path::strip_verbatim(real.canonicalize().unwrap().to_str().unwrap()).into_owned();
             let before = std::env::current_dir().unwrap();
             let spellings = [named.clone(), named.to_uppercase(), named.to_lowercase(), format!(r"\\?\{named}")];
             let entered: Vec<PathBuf> = spellings.iter().map(|spelling| enter(Path::new(spelling)).unwrap()).collect();

@@ -2,7 +2,7 @@
 // Generated from crates/plugin-abi/schema/v2.json by `bun run generate` (script/gen/plugin-types-ts.ts). Do not edit.
 //
 // The host registers the real module; this file only types it for `tsc` and editors. Place it beside your plugin
-// (or run `opencode-native plugin types <dir>`) and check with `opencode-native plugin check <dir>`.
+// (or run `dak-native plugin types <dir>`) and check with `dak-native plugin check <dir>`.
 //
 // Handlers that act may be `async`: `await host.confirm({ ... })` and `await host.fetch({ ... })` wait in a
 // straight line, and the plugin goes on with other calls meanwhile. A failed wait rejects with an `Error` named
@@ -1490,7 +1490,7 @@ declare module "opencode:plugin" {
       machines?: boolean
       home_memory?: boolean
       project_overlay?: boolean
-      opencode_api?: boolean
+      dak_api?: boolean
       idle_compaction?: boolean
       compaction_jobs?: boolean
       sqlite_fts?: boolean

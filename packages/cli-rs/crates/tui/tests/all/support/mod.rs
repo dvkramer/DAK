@@ -12,14 +12,14 @@ use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
 use bytes::Bytes;
-use opencode_api::client::Client;
-use opencode_api::generated::SessionID;
-use opencode_api::memory;
-use opencode_api::transport::{BoxFuture, Request, Response, Transport};
-use opencode_local::cli_config::{self, Info, Resolved};
-use opencode_local::paths::Paths;
-use opencode_tui::app::Roots;
-use opencode_tui::{Args, Deps, Route, Tui};
+use dak_api::client::Client;
+use dak_api::generated::SessionID;
+use dak_api::memory;
+use dak_api::transport::{BoxFuture, Request, Response, Transport};
+use dak_local::cli_config::{self, Info, Resolved};
+use dak_local::paths::Paths;
+use dak_tui::app::Roots;
+use dak_tui::{Args, Deps, Route, Tui};
 use opentui::AppOptions;
 use opentui::prelude::*;
 use opentui::testing::TestApp;
@@ -192,7 +192,7 @@ pub fn location(directory: &str) -> Value {
 }
 
 /// The durable event `kind` of `session`, number `seq` in its aggregate.
-pub fn event(session: &str, kind: &str, seq: u64, data: Value) -> opencode_api::generated::V2Event {
+pub fn event(session: &str, kind: &str, seq: u64, data: Value) -> dak_api::generated::V2Event {
     serde_json::from_value(json!({
         "id": format!("evt_{seq}"), "created": 10_000 + seq, "type": kind,
         "durable": { "aggregateID": session, "seq": seq, "version": 1 },
@@ -264,7 +264,7 @@ pub fn deps(transport: Arc<dyn Transport>) -> Deps {
         route: session_route("ses_a"),
         continue_: false,
         events: false,
-        builtins: vec![opencode_mermaid::plugin().into(), opencode_latex::plugin().into()],
+        builtins: vec![dak_mermaid::plugin().into(), dak_latex::plugin().into()],
     }
 }
 
@@ -328,13 +328,13 @@ pub fn roots(paths: Paths, channel: &str) -> Option<Roots> {
 
 /// Clear with the dark page background so dialog backdrop blending matches the fixture.
 /// A store the thread of `app` owns, drained in `app`'s turns.
-pub fn store(app: &App, client: Client, options: opencode_store::Options) -> opencode_store::Data {
+pub fn store(app: &App, client: Client, options: dak_store::Options) -> dak_store::Data {
     struct Mail;
     let proxy = app.proxy();
-    let data = opencode_store::Data::new(client, options, app.runtime(), move || match proxy.send(Mail) {
+    let data = dak_store::Data::new(client, options, app.runtime(), move || match proxy.send(Mail) {
         Ok(()) => Ok(()),
-        Err(opentui::app::ProxyError::Full) => Err(opencode_store::Unwoken::Busy),
-        Err(opentui::app::ProxyError::Closed) => Err(opencode_store::Unwoken::Gone),
+        Err(opentui::app::ProxyError::Full) => Err(dak_store::Unwoken::Busy),
+        Err(opentui::app::ProxyError::Closed) => Err(dak_store::Unwoken::Gone),
     });
     let owner = data.clone();
     app.on_message(move |_, _: &Mail| owner.drain());
@@ -342,10 +342,8 @@ pub fn store(app: &App, client: Client, options: opencode_store::Options) -> ope
 }
 
 pub fn dark_app(width: u16, height: u16) -> TestApp {
-    let theme = opencode_tui_ui::theme::Catalog::default()
-        .load("opencode", opencode_tui_ui::theme::ThemeMode::Dark)
-        .unwrap()
-        .theme;
+    let theme =
+        dak_tui_ui::theme::Catalog::default().load("opencode", dak_tui_ui::theme::ThemeMode::Dark).unwrap().theme;
     TestApp::with_options(
         width,
         height,
@@ -434,14 +432,14 @@ pub fn xdg_paths(home: &Path) -> Paths {
 }
 
 /// Compares the screen with the P-COMP fixture `name` inside the bounding box of the fixture cells `inside` picks; the
-/// cells outside it are taken from the fixture. A mismatch writes the screen to `<temp>/opencode-parity/<name>.json`.
+/// cells outside it are taken from the fixture. A mismatch writes the screen to `<temp>/dak-parity/<name>.json`.
 pub fn panel_diff(
     app: &TestApp,
     name: &str,
-    expected: &opencode_parity::Fixture,
+    expected: &dak_parity::Fixture,
     inside: impl Fn(&opentui::native::Cell) -> bool,
 ) -> Result<(), String> {
-    let mut actual = opencode_parity::Fixture::from_capture(&app.render());
+    let mut actual = dak_parity::Fixture::from_capture(&app.render());
     let inside: Vec<(u32, u32)> = (0..expected.height)
         .flat_map(|y| (0..expected.width).map(move |x| (x, y)))
         .filter(|&(x, y)| inside(expected.cell(x, y).unwrap()))
@@ -455,11 +453,11 @@ pub fn panel_diff(
             }
         }
     }
-    let comparison = opencode_parity::compare(expected, &actual);
+    let comparison = dak_parity::compare(expected, &actual);
     if comparison.is_equal() {
         return Ok(());
     }
-    let path = std::env::temp_dir().join("opencode-parity").join(format!("{name}.json"));
+    let path = std::env::temp_dir().join("dak-parity").join(format!("{name}.json"));
     std::fs::create_dir_all(path.parent().unwrap()).unwrap();
     std::fs::write(&path, actual.to_json()).unwrap();
     Err(format!("P-COMP {name} (panel {left}..={right} x {top}..={bottom}): {comparison}"))
@@ -504,11 +502,11 @@ pub fn mount_still(width: u16, height: u16, deps: Deps) -> Harness {
 }
 
 pub fn mount_empty(app: &TestApp, info: Info, roots: Option<Roots>) -> Rc<Tui> {
-    opencode_tui::mount(app, Deps { config: config(info), roots, route: Route::Home, ..deps(Arc::new(empty())) })
+    dak_tui::mount(app, Deps { config: config(info), roots, route: Route::Home, ..deps(Arc::new(empty())) })
 }
 
 pub fn mount_on(app: TestApp, deps: Deps, args: Args) -> Harness {
-    let tui = opencode_tui::mount_with(&app, deps, args);
+    let tui = dak_tui::mount_with(&app, deps, args);
     Harness { app, tui }
 }
 
@@ -646,12 +644,12 @@ pub fn wait_for_all(app: &TestApp, texts: &[&str]) -> String {
 /// for can still lack rows that land later.
 #[track_caller]
 pub fn wait_fixture(app: &TestApp, name: &str) {
-    let expected = opencode_parity::Fixture::load(opencode_parity::fixtures_dir().join(format!("{name}.json")))
+    let expected = dak_parity::Fixture::load(dak_parity::fixtures_dir().join(format!("{name}.json")))
         .unwrap_or_else(|error| panic!("{error}"));
     app.wait_until(WAIT, || {
-        opencode_parity::compare(&expected, &opencode_parity::Fixture::from_capture(&app.render())).is_equal()
+        dak_parity::compare(&expected, &dak_parity::Fixture::from_capture(&app.render())).is_equal()
     });
-    opencode_parity::assert_fixture(&app.render(), name);
+    dak_parity::assert_fixture(&app.render(), name);
 }
 
 const SWITCHED: &str = "tokyonight";
@@ -719,9 +717,9 @@ pub fn at(screen: &str, needle: &str) -> Option<(u16, u16)> {
 }
 
 /// Temporarily lift host limits for fixtures that measure work above the default limits.
-pub fn unlimited() -> opencode_plugin::limits::Restore {
+pub fn unlimited() -> dak_plugin::limits::Restore {
     let most = u64::MAX;
-    opencode_plugin::limits::set(opencode_plugin::limits::Limits {
+    dak_plugin::limits::set(dak_plugin::limits::Limits {
         nodes: most,
         rows: most,
         text: most,

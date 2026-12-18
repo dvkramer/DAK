@@ -7,10 +7,10 @@ use std::path::{Path, PathBuf};
 use std::process::{Child, Command};
 use std::time::{Duration, SystemTime};
 
-use opencode_api::transport::Reqwest;
-use opencode_local::paths::Paths;
-use opencode_service::discover::{self, Owner, process_executable};
-use opencode_service::ts_command::TsCommand;
+use dak_api::transport::Reqwest;
+use dak_local::paths::Paths;
+use dak_service::discover::{self, Owner, process_executable};
+use dak_service::ts_command::TsCommand;
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
 use tokio::net::TcpListener;
 
@@ -66,7 +66,7 @@ fn sleep_binary() -> PathBuf {
 
 #[tokio::test(flavor = "multi_thread")]
 async fn prefers_the_service_of_the_typescript_binary_over_a_newer_one() {
-    let dir = opencode_util::temp::tempdir().unwrap();
+    let dir = dak_util::temp::tempdir().unwrap();
     let state = dir.path().join("state");
     std::fs::create_dir_all(dir.path().join("install")).unwrap();
     let sleep = sleep_binary();
@@ -100,7 +100,7 @@ async fn prefers_the_service_of_the_typescript_binary_over_a_newer_one() {
 // path, and not the command's binary, so the client restarts it.
 #[test]
 fn a_process_does_not_run_the_binary_that_replaced_its_own() {
-    let dir = opencode_util::temp::tempdir().unwrap();
+    let dir = dak_util::temp::tempdir().unwrap();
     let path = dir.path().join("opencode");
     let service = start(&sleep_binary(), &path);
     let command = TsCommand::new(&path);

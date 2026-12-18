@@ -1,8 +1,8 @@
 //! Sidebar footer with the session location and dismissible getting-started card.
 
-use opencode_plugin::abi::v2::{Node, Place, Surface};
-use opencode_plugin::abi::{self, Click, Command, Justify, Layout, Placement, Span, Wrap};
-use opencode_plugin::slot;
+use dak_plugin::abi::v2::{Node, Place, Surface};
+use dak_plugin::abi::{self, Click, Command, Justify, Layout, Placement, Span, Wrap};
+use dak_plugin::slot;
 use serde_json::json;
 
 use super::kept;
@@ -45,8 +45,8 @@ fn view(read: &dyn abi::Read, session: &str) -> Node {
     if info.size.1 >= 22 && !dismissed && !connected(read, &location).unwrap_or(true) {
         children.push(card());
     }
-    let home = opencode_local::paths::home();
-    let directory = opencode_tui_ui::path::abbreviate_home(&location.directory, &home);
+    let home = dak_local::paths::home();
+    let directory = dak_tui_ui::path::abbreviate_home(&location.directory, &home);
     let value = match branch {
         Some(branch) => format!("{directory}:{branch}"),
         None => directory,

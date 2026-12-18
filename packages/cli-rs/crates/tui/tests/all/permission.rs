@@ -4,10 +4,10 @@ use crate::support::{self, Fake, Harness, WAIT, deref_harness};
 
 use std::sync::{Arc, Mutex};
 
-use opencode_api::generated::SessionInfo;
-use opencode_local::cli_config::Permissions;
-use opencode_tui::Deps;
-use opencode_tui::routes::session::permission::{always_lines, presentation};
+use dak_api::generated::SessionInfo;
+use dak_local::cli_config::Permissions;
+use dak_tui::Deps;
+use dak_tui::routes::session::permission::{always_lines, presentation};
 use serde_json::{Value, json};
 
 #[derive(Debug, PartialEq)]
@@ -62,7 +62,7 @@ deref_harness!(Prompt);
 
 fn mount(fixture: Fixture, permissions: Permissions) -> Prompt {
     let sent = Arc::default();
-    let mut config = support::config(opencode_local::cli_config::Info::default());
+    let mut config = support::config(dak_local::cli_config::Info::default());
     config.permissions = permissions;
     let deps = Deps {
         config,
@@ -125,7 +125,7 @@ fn always_shows_the_saved_patterns_and_replies_always() {
 
 #[test]
 fn a_newer_root_permission_does_not_replace_the_shown_subagent_permission() {
-    use opencode_api::memory::{Memory, Route as MemoryRoute};
+    use dak_api::memory::{Memory, Route as MemoryRoute};
     let root = session("ses_permission_root", None);
     let child = session("ses_permission_child", Some("ses_permission_root"));
     let child_req = request("per_child", "ses_permission_child", "shell", &["echo CHILD_FIRST"], &[]);
@@ -294,8 +294,8 @@ fn turning_on_autoaccept_answers_and_hides_the_shown_request() {
         Permissions::Prompt,
     );
     harness.wait_for("Permission required");
-    opencode_tui::dialogs::settings::update(&harness.tui, |draft| {
-        opencode_tui::dialogs::settings::set_path(draft, &["session", "permissions"], json!("autoaccept"))
+    dak_tui::dialogs::settings::update(&harness.tui, |draft| {
+        dak_tui::dialogs::settings::set_path(draft, &["session", "permissions"], json!("autoaccept"))
     });
     assert_eq!(harness.replies(1), [reply("per_1", "ses_root", json!({ "decision": "once" }))]);
     let screen = harness.wait_for("╹▀");
@@ -319,10 +319,10 @@ fn autoaccept_prompts_for_required_requests_and_approves_ordinary_ones() {
     assert_eq!(harness.replies(1), [reply("per_1", "ses_root", json!({ "decision": "once" }))]);
     let screen = harness.wait_for("Permission required");
     assert!(screen.contains("- git push"), "{screen}");
-    let session = opencode_api::generated::SessionID("ses_root".into());
+    let session = dak_api::generated::SessionID("ses_root".into());
     harness.tui.data.read(|state| {
-        assert!(!opencode_tui::routes::session::permission::tool_pending(&harness.tui, state, &session, "call_1"));
-        assert!(opencode_tui::routes::session::permission::tool_pending(&harness.tui, state, &session, "call_2"));
+        assert!(!dak_tui::routes::session::permission::tool_pending(&harness.tui, state, &session, "call_1"));
+        assert!(dak_tui::routes::session::permission::tool_pending(&harness.tui, state, &session, "call_2"));
     });
     harness.app.press("enter");
     assert_eq!(harness.replies(1), [reply("per_2", "ses_root", json!({ "decision": "once" }))]);
@@ -338,8 +338,8 @@ fn turning_on_autoaccept_keeps_a_required_request_shown() {
     let harness = mount(Fixture { root: vec![required, ordinary], ..Fixture::default() }, Permissions::Prompt);
     let screen = harness.wait_for("Permission required");
     assert!(screen.contains("- git push"), "{screen}");
-    opencode_tui::dialogs::settings::update(&harness.tui, |draft| {
-        opencode_tui::dialogs::settings::set_path(draft, &["session", "permissions"], json!("autoaccept"))
+    dak_tui::dialogs::settings::update(&harness.tui, |draft| {
+        dak_tui::dialogs::settings::set_path(draft, &["session", "permissions"], json!("autoaccept"))
     });
     assert_eq!(harness.replies(1), [reply("per_2", "ses_root", json!({ "decision": "once" }))]);
     let screen = harness.wait_for("- git push");
@@ -453,10 +453,10 @@ mod model {
     use std::sync::{Arc, Mutex};
     use std::time::Duration;
 
-    use opencode_api::generated::{PermissionRequestListInput, SessionInfo};
-    use opencode_api::memory::{Memory, Route as MemoryRoute};
-    use opencode_api::transport::{BoxFuture, Request, Response, Transport};
-    use opencode_tui::{Deps, Tui};
+    use dak_api::generated::{PermissionRequestListInput, SessionInfo};
+    use dak_api::memory::{Memory, Route as MemoryRoute};
+    use dak_api::transport::{BoxFuture, Request, Response, Transport};
+    use dak_tui::{Deps, Tui};
     use opentui::prelude::{Event, KeyEvent};
     use opentui::testing::TestApp;
     use opentui::widget::Widget;
@@ -775,7 +775,7 @@ mod model {
     fn observe(app: &TestApp, tui: &Tui) -> Observation {
         let screen = app.text();
         let commands = tui.keymap.commands();
-        let count = |found: &dyn Fn(&opencode_tui_ui::keymap::CommandView) -> bool| {
+        let count = |found: &dyn Fn(&dak_tui_ui::keymap::CommandView) -> bool| {
             commands.iter().filter(|command| found(command)).count()
         };
         let prompt = tui.textarea.borrow().as_ref().map(Widget::id);
@@ -888,8 +888,8 @@ mod model {
                 }
                 Step::Autoaccept(on) => {
                     let value = if *on { "autoaccept" } else { "prompt" };
-                    opencode_tui::dialogs::settings::update(&self.tui, move |draft| {
-                        opencode_tui::dialogs::settings::set_path(draft, &["session", "permissions"], json!(value))
+                    dak_tui::dialogs::settings::update(&self.tui, move |draft| {
+                        dak_tui::dialogs::settings::set_path(draft, &["session", "permissions"], json!(value))
                     });
                     model.auto = *on;
                     model.settle()

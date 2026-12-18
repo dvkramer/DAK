@@ -57,13 +57,7 @@ mod tests {
     #[test]
     fn config_directories_lists_config_then_each_ancestor() {
         let directories = config_directories(Path::new("/home/u/.config/dak"), Path::new("/home/u/project"));
-        let expected = [
-            "/home/u/.config/dak",
-            "/.dak",
-            "/home/.dak",
-            "/home/u/.dak",
-            "/home/u/project/.dak",
-        ];
+        let expected = ["/home/u/.config/dak", "/.dak", "/home/.dak", "/home/u/.dak", "/home/u/project/.dak"];
         assert_eq!(directories, expected.map(PathBuf::from));
         let repeated = config_directories(Path::new("/a/.dak"), Path::new("/a"));
         assert_eq!(repeated, ["/a/.dak", "/.dak"].map(PathBuf::from));
@@ -71,7 +65,7 @@ mod tests {
 
     #[test]
     fn discover_reads_sorted_json_files_and_later_directories_override() {
-        let root = opencode_util::temp::tempdir().unwrap();
+        let root = dak_util::temp::tempdir().unwrap();
         let (first, second) = (root.path().join("one"), root.path().join("two"));
         for (directory, files) in
             [(&first, ["b.json", "a.json", "notes.txt"]), (&second, ["b.json", "c.json", "skip.md"])]

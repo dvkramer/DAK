@@ -5,9 +5,9 @@ use crate::support::{self, DIRECTORY, Harness};
 use std::sync::Arc;
 use std::sync::atomic::{AtomicUsize, Ordering};
 
-use opencode_api::memory::{Memory, Route as MemoryRoute};
-use opencode_api::transport::{BoxFuture, Request, Response, Transport};
-use opencode_tui::Deps;
+use dak_api::memory::{Memory, Route as MemoryRoute};
+use dak_api::transport::{BoxFuture, Request, Response, Transport};
+use dak_tui::Deps;
 use opentui::prelude::MousePointer;
 use serde_json::{Value, json};
 
@@ -35,7 +35,7 @@ impl Gated {
         self.reads.load(Ordering::SeqCst)
     }
 
-    fn sent(&self, path: &str) -> Vec<opencode_api::memory::Logged> {
+    fn sent(&self, path: &str) -> Vec<dak_api::memory::Logged> {
         self.memory.requests().into_iter().filter(|logged| logged.path == path).collect()
     }
 

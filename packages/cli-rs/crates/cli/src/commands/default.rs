@@ -1,16 +1,16 @@
 use std::sync::Arc;
 
-use opencode_api::client::Client;
-use opencode_api::generated::{FileListInput, LocationGetInput, LocationQueryInput, SessionID};
-use opencode_api::transport::Reqwest;
-use opencode_local::channel::{self, Channels};
-use opencode_local::cli_config::{CliConfig, Resolved};
-use opencode_local::paths::{self, Paths};
-use opencode_local::registration;
-use opencode_service::connect::{self, Env, Options, Source};
-use opencode_tui::plugins::host::External;
-use opencode_tui::{Args, Deps, Launch, Route, app::Roots};
-use opencode_util::{err, error};
+use dak_api::client::Client;
+use dak_api::generated::{FileListInput, LocationGetInput, LocationQueryInput, SessionID};
+use dak_api::transport::Reqwest;
+use dak_local::channel::{self, Channels};
+use dak_local::cli_config::{CliConfig, Resolved};
+use dak_local::paths::{self, Paths};
+use dak_local::registration;
+use dak_service::connect::{self, Env, Options, Source};
+use dak_tui::plugins::host::External;
+use dak_tui::{Args, Deps, Launch, Route, app::Roots};
+use dak_util::{err, error};
 
 use super::Context;
 use crate::args::RootArgs;
@@ -27,11 +27,8 @@ pub fn run(context: &Context, args: &RootArgs) -> error::Result<()> {
     };
     let paths = Paths::from_env()?;
     crate::panic::install();
-    let runtime = tokio::runtime::Builder::new_multi_thread()
-        .worker_threads(2)
-        .enable_all()
-        .thread_name("opencode-tui")
-        .build()?;
+    let runtime =
+        tokio::runtime::Builder::new_multi_thread().worker_threads(2).enable_all().thread_name("dak-tui").build()?;
     let transport = Arc::new(Reqwest::default());
     let env = Env::from_env();
     let connection = runtime.block_on(connect::resolve(
@@ -60,13 +57,13 @@ pub fn run(context: &Context, args: &RootArgs) -> error::Result<()> {
         },
     ))?;
     // A managed service's client follows the service when it restarts on a new port or password.
-    let client = opencode_service::follow::client(transport, &connection, &paths, &env)?;
+    let client = dak_service::follow::client(transport, &connection, &paths, &env)?;
     // A `--session` ID the server does not know becomes the ID of the session the first prompt creates.
     let session = match &args.session {
         Some(id) => {
             let id = SessionID(id.clone());
             let found = runtime
-                .block_on(opencode_store::target::find_session(&client, &id))
+                .block_on(dak_store::target::find_session(&client, &id))
                 .map_err(|error| err!(error.error_message()))?;
             Some((id, found.is_some()))
         }
@@ -83,7 +80,7 @@ pub fn run(context: &Context, args: &RootArgs) -> error::Result<()> {
         Some((id, true)) => Route::Session { id: id.clone() },
         _ => std::env::var("DAK_ROUTE")
             .ok()
-            .and_then(|value| opencode_tui::features::startup::env_route(&value))
+            .and_then(|value| dak_tui::features::startup::env_route(&value))
             .unwrap_or(Route::Home),
     };
     // Managed and standalone servers run here; an explicit `--server` may be on another machine.
@@ -100,7 +97,7 @@ pub fn run(context: &Context, args: &RootArgs) -> error::Result<()> {
         managed: matches!(connection.source, Source::Service { .. }),
         server_executable: connection.executable(),
         auto: args.permissions.auto(),
-        environment: local.then(opencode_store::environment::session_environment),
+        environment: local.then(dak_store::environment::session_environment),
         no_plugins: args.no_plugins,
         flags: std::env::var("DAK_FLAGS").ok(),
         storage_key: context
@@ -113,7 +110,7 @@ pub fn run(context: &Context, args: &RootArgs) -> error::Result<()> {
     let plugins = External { config_dir: paths.config.clone(), cwd: directory.clone() };
     // The TUI's tasks run on this runtime: `App::runtime` uses the multi-threaded runtime it starts in.
     let _guard = runtime.enter();
-    opencode_tui::run(Launch {
+    dak_tui::run(Launch {
         deps: Deps {
             client,
             directory: location,
@@ -123,7 +120,7 @@ pub fn run(context: &Context, args: &RootArgs) -> error::Result<()> {
             // The TUI skips it when `--session` names a session, known or new.
             continue_: args.continue_,
             events: true,
-            builtins: vec![opencode_mermaid::plugin().into(), opencode_latex::plugin().into()],
+            builtins: vec![dak_mermaid::plugin().into(), dak_latex::plugin().into()],
         },
         args: tui_args,
         keep: Box::new(connection),
@@ -144,13 +141,13 @@ fn not_a_directory(directory: &str) -> error::Result<()> {
 /// `ServiceConfig.storageKey`: the key that stores an explicit server's tabs apart, by its origin and base path. The
 /// registered service (`dev:live` too) has none, so it shares the managed TUI's layout.
 fn storage_key(state: &std::path::Path, channel: &str, server: &str) -> Option<String> {
-    let url = opencode_api::js::parse_url(server).ok()?;
+    let url = dak_api::js::parse_url(server).ok()?;
     let address = url.origin().ascii_serialization() + url.path().trim_end_matches('/');
     let registered = registration::read(&state.join(channel::filename(channel)));
     if registered.is_some_and(|registered| registered.url.trim_end_matches('/') == address) {
         return None;
     }
-    Some(opencode_util::hash::sha256_hex(address.as_bytes()))
+    Some(dak_util::hash::sha256_hex(address.as_bytes()))
 }
 
 /// A remote server may not see the client's working directory; fall back to the server's directory.
@@ -168,8 +165,8 @@ async fn server_directory(client: &Client, directory: &str) -> error::Result<Str
 mod tests {
     use std::sync::Arc;
 
-    use opencode_api::client::Client;
-    use opencode_api::memory::{Memory, Route};
+    use dak_api::client::Client;
+    use dak_api::memory::{Memory, Route};
     use serde_json::json;
 
     fn directory(routes: Vec<Route>) -> String {
@@ -181,14 +178,14 @@ mod tests {
     // An explicit server keeps its own layout, by origin and base path, unless it is the registered service.
     #[test]
     fn storage_key_separates_explicit_servers_but_not_the_service() {
-        let state = opencode_util::temp::tempdir().unwrap();
+        let state = dak_util::temp::tempdir().unwrap();
         let local = "http://127.0.0.1:49374";
         std::fs::write(state.path().join("service.json"), json!({ "url": local, "pid": 1 }).to_string()).unwrap();
         let key = |server: &str| super::storage_key(state.path(), "dev", server);
         assert_eq!(key(&format!("{local}/")), None);
         let first = key("https://EXAMPLE.com:443/first/");
         // `Hash.sha256(url.origin + pathname)` as TypeScript names the file.
-        assert_eq!(first, Some(opencode_util::hash::sha256_hex(b"https://example.com/first")));
+        assert_eq!(first, Some(dak_util::hash::sha256_hex(b"https://example.com/first")));
         assert_eq!(key("https://example.com/first"), first);
         assert_ne!(key("https://example.com/second"), first);
         assert!(key("http://127.0.0.1:5000").is_some());

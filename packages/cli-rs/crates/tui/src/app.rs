@@ -1,16 +1,16 @@
 //! The TUI shell, route lifecycle, and application keymap.
 
-use opencode_api::client::Client;
-use opencode_api::events::{self, Connection};
-use opencode_local::cli_config::{CliConfig, Info, Resolved, ThemeMode as ConfigMode};
-use opencode_local::paths::Paths;
-use opencode_local::storage::Storage;
-use opencode_store::{Data, Options, Unwoken};
-use opencode_tui_ui::dialog::{DialogKeymap, Dialogs, focus_path};
-use opencode_tui_ui::help;
-use opencode_tui_ui::keymap::{COMMAND_PALETTE_COMMAND, Keybinds, Slash};
-use opencode_tui_ui::theme::{Effect, ModeSetting, TerminalColors, ThemeMode, ThemeState, ThemeStateOptions};
-use opencode_tui_ui::toast::Toasts;
+use dak_api::client::Client;
+use dak_api::events::{self, Connection};
+use dak_local::cli_config::{CliConfig, Info, Resolved, ThemeMode as ConfigMode};
+use dak_local::paths::Paths;
+use dak_local::storage::Storage;
+use dak_store::{Data, Options, Unwoken};
+use dak_tui_ui::dialog::{DialogKeymap, Dialogs, focus_path};
+use dak_tui_ui::help;
+use dak_tui_ui::keymap::{COMMAND_PALETTE_COMMAND, Keybinds, Slash};
+use dak_tui_ui::theme::{Effect, ModeSetting, TerminalColors, ThemeMode, ThemeState, ThemeStateOptions};
+use dak_tui_ui::toast::Toasts;
 use opentui::app::ProxyError;
 use opentui::widget::Textarea;
 
@@ -28,7 +28,7 @@ pub struct Deps {
     pub events: bool,
     /// Renderer plugins in registration order: Mermaid, then LaTeX. The shell receives them from the caller to avoid
     /// depending on the renderers.
-    pub builtins: Vec<opencode_plugin::Builtin>,
+    pub builtins: Vec<dak_plugin::Builtin>,
 }
 
 pub struct Roots {
@@ -49,7 +49,7 @@ pub struct Launch {
 /// The shared context. Held as `Rc<Tui>`; widget callbacks keep a [`Weak`].
 pub struct Tui {
     pub app: App,
-    pub router: opencode_plugin::interact::Router,
+    pub router: dak_plugin::interact::Router,
     pub plugin_overlays: View,
     pub data: Data,
     pub keymap: Rc<DialogKeymap>,
@@ -108,7 +108,7 @@ pub struct Tui {
     /// A sync of the store's changes is deferred to the end of this turn.
     sync_due: Cell<bool>,
     /// The store's changes this sync took, kept for their buffers.
-    dirty: Cell<opencode_store::Dirty>,
+    dirty: Cell<dak_store::Dirty>,
     /// [`Tui::hold_sync`].
     held: Cell<bool>,
     followers: RefCell<Vec<Follower>>,
@@ -278,7 +278,7 @@ impl Tui {
         let view = routes::mount(self, &route);
         drop(old);
         self.frame.main().add(&view.root());
-        view.sync(self, &opencode_store::Changes::everything(&self.data));
+        view.sync(self, &dak_store::Changes::everything(&self.data));
         crate::frame::mount_app(self, remount);
         // A remount under an open dialog (a theme change, a plugin toggled in `/plugins`) must not take the dialog's
         // focus; the new view takes it once the dialog closes, as the old one would have.
@@ -362,7 +362,7 @@ impl Tui {
             crate::features::events::deltas(self);
             let changes = Changes::new(&dirty, &self.data);
             if !changes.is_empty() {
-                opencode_plugin::ticking(true, || self.sync_changes(&changes));
+                dak_plugin::ticking(true, || self.sync_changes(&changes));
             }
             self.dirty.set(dirty);
         }
@@ -417,18 +417,18 @@ impl Tui {
     /// Syncs the route view with everything, after state outside the store changed.
     pub(crate) fn resync(&self) {
         if let Some(view) = self.view.borrow().as_ref() {
-            view.sync(self, &opencode_store::Changes::everything(&self.data));
+            view.sync(self, &dak_store::Changes::everything(&self.data));
         }
-        crate::frame::sync_app(self, &opencode_store::Changes::everything(&self.data));
+        crate::frame::sync_app(self, &dak_store::Changes::everything(&self.data));
         self.app.request_redraw();
     }
 
     /// Refresh the route for a view change outside the store.
     pub(crate) fn sync_view(&self) {
         if let Some(view) = self.view.borrow().as_ref() {
-            view.sync(self, &opencode_store::Changes::nothing(&self.data));
+            view.sync(self, &dak_store::Changes::nothing(&self.data));
         }
-        crate::frame::sync_app(self, &opencode_store::Changes::nothing(&self.data));
+        crate::frame::sync_app(self, &dak_store::Changes::nothing(&self.data));
         self.app.request_redraw();
     }
 
@@ -503,7 +503,7 @@ impl Drop for Tui {
     }
 }
 
-impl opencode_tui_ui::bind::WeakRef for Tui {
+impl dak_tui_ui::bind::WeakRef for Tui {
     type Target = Tui;
     fn weak_ref(&self) -> Weak<Tui> {
         self.weak()
@@ -559,7 +559,7 @@ pub fn mount_with(app: &App, deps: Deps, args: Args) -> Rc<Tui> {
     });
     let keymap = Rc::new(DialogKeymap::new(
         keybinds,
-        opencode_tui_ui::keymap::Options {
+        dak_tui_ui::keymap::Options {
             leader_timeout: deps.config.leader_timeout,
             textarea_enabled: textarea_focused(app, &textarea),
             textarea_run: {
@@ -575,7 +575,7 @@ pub fn mount_with(app: &App, deps: Deps, args: Args) -> Rc<Tui> {
         },
     ));
 
-    opencode_tui_ui::motion::set_running(app, opencode_tui_ui::motion::enabled(deps.config.info.animations));
+    dak_tui_ui::motion::set_running(app, dak_tui_ui::motion::enabled(deps.config.info.animations));
     let page = theme.theme().page();
     app.set_theme(app_theme(&page));
     let shell = View::new(app).column().grow(1.0).basis(Length::Auto);
@@ -590,7 +590,7 @@ pub fn mount_with(app: &App, deps: Deps, args: Args) -> Rc<Tui> {
         .height(Length::percent(100.0))
         .visible(false);
     // Before the plugin behaviors' hook, which stays the root's last child.
-    opencode_tui_ui::root::add(app, &plugin_overlays);
+    dak_tui_ui::root::add(app, &plugin_overlays);
     let local_files = deps.roots.as_ref().map(|roots| crate::local::Files {
         state: roots.paths.state.clone(),
         storage: files.as_ref().and_then(|files| files.storage.clone()),
@@ -737,7 +737,7 @@ pub fn run(mut launch: Launch) -> opentui::Result<()> {
     }
     // Around the hook `App::new` installed, which restores the terminal: a plugin's panic its catch stops is not the
     // end of the app.
-    opencode_plugin::contain::filter_panics();
+    dak_plugin::contain::filter_panics();
     // Only the TUI on the real terminal plays sounds out loud; tests and harnesses mix them without a device.
     run_on(app, launch, |tui| {
         tui.attention.sound.set_output(crate::features::attention::sound::Output::Device);
@@ -781,7 +781,7 @@ fn route_keys(tui: &Rc<Tui>) {
         if result.handled || result.stop_propagation {
             cx.stop_propagation();
         }
-        opencode_plugin::flush();
+        dak_plugin::flush();
     });
 }
 
@@ -799,8 +799,8 @@ fn close_plugin_surface(tui: &Tui) -> bool {
     }
     // The reserved chord returns focus from a plugin field to the composer without clearing its draft or exiting.
     if tui.router.surface_focused(tui) && !matches!(&*tui.route(), Route::Plugin { .. }) {
-        opencode_plugin::Host::focus_composer(tui);
-        if opencode_plugin::Host::composer_focused(tui) {
+        dak_plugin::Host::focus_composer(tui);
+        if dak_plugin::Host::composer_focused(tui) {
             // The plugins' layers stop holding at the composer too, until the focus moves again.
             tui.router.escape(tui);
             return true;
@@ -824,7 +824,7 @@ fn install_keys(tui: &Rc<Tui>) {
     let weak = tui.weak();
     tui.app.on_key_capture(move |cx, key| {
         let Some(tui) = weak.upgrade() else { return };
-        if !key.matches(opencode_plugin::abi::interact::RESERVED) {
+        if !key.matches(dak_plugin::abi::interact::RESERVED) {
             return;
         }
         tui.router.escape(&*tui);
@@ -840,7 +840,7 @@ fn install_keys(tui: &Rc<Tui>) {
     crate::features::selection::install(tui);
     crate::terminal::install_keys(tui);
     route_keys(tui);
-    tui.layers.borrow_mut().push(opencode_tui_ui::dialog::expire_leader(&tui.app, &tui.keymap));
+    tui.layers.borrow_mut().push(dak_tui_ui::dialog::expire_leader(&tui.app, &tui.keymap));
 
     tui.keymap.set_first_layer(app_commands());
     // Keep commands globally available to the palette over dialogs; bind their keys in separate layers.
@@ -1003,19 +1003,19 @@ fn install_theme(tui: &Rc<Tui>) {
 /// then applies them. One worker runs every `prepare` (a theme's write) and scan in the order asked, and only the
 /// last scan asked for applies, so an earlier one that finishes later does not drop a theme a later write added.
 pub(crate) fn discover_themes(tui: &Tui, prepare: impl FnOnce(&std::path::Path) + Send + 'static) {
-    static WORKER: std::sync::OnceLock<opencode_local::serial::Serial> = std::sync::OnceLock::new();
+    static WORKER: std::sync::OnceLock<dak_local::serial::Serial> = std::sync::OnceLock::new();
     let Some(files) = &tui.files else {
         tui.theme_changed();
         return;
     };
     let config = files.config.path().parent().unwrap_or(files.config.path()).to_path_buf();
-    let directories = opencode_tui_ui::theme::config_directories(&config, std::path::Path::new(&tui.directory));
+    let directories = dak_tui_ui::theme::config_directories(&config, std::path::Path::new(&tui.directory));
     let scan = tui.theme_scans.get() + 1;
     tui.theme_scans.set(scan);
     let (send, scanned) = tokio::sync::oneshot::channel();
-    WORKER.get_or_init(|| opencode_local::serial::Serial::new("themes")).run(move || {
+    WORKER.get_or_init(|| dak_local::serial::Serial::new("themes")).run(move || {
         prepare(&config);
-        let _ = send.send(opencode_tui_ui::theme::discover(&directories).ok());
+        let _ = send.send(dak_tui_ui::theme::discover(&directories).ok());
     });
     tui.app.spawn(
         async move { scanned.await.ok().flatten() },
@@ -1077,7 +1077,7 @@ async fn post<M: Clone + Send + 'static>(proxy: &AppProxy, message: M) -> bool {
 }
 
 fn connect(tui: &Rc<Tui>) -> tokio::sync::watch::Receiver<events::State> {
-    let (connection, _task) = opencode_store::connection::connect(&tui.data, events::Options::default());
+    let (connection, _task) = dak_store::connection::connect(&tui.data, events::Options::default());
     let state = connection.watch();
     *tui.connection.borrow_mut() = Some(connection);
     state

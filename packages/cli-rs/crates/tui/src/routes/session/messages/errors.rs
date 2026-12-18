@@ -2,8 +2,8 @@
 
 use std::collections::HashSet;
 
-use opencode_api::generated::{SessionMessageAssistant, SessionMessageAssistantRetry, SessionStructuredError};
-use opencode_util::time::{self, Zone};
+use dak_api::generated::{SessionMessageAssistant, SessionMessageAssistantRetry, SessionStructuredError};
+use dak_util::time::{self, Zone};
 
 use super::list::Context;
 use crate::dialogs::{go_upsell, usage};
@@ -494,7 +494,7 @@ impl Refusal {
 fn console_action(value: Option<&serde_json::Value>) -> Option<GoAction> {
     let value = value?;
     let kind = GoActionKind::parse(value.get("kind")?.as_str()?)?;
-    let url = opencode_api::js::parse_url(value.get("url")?.as_str()?).ok()?;
+    let url = dak_api::js::parse_url(value.get("url")?.as_str()?).ok()?;
     if url.scheme() != "https" || !url.username().is_empty() || url.password().is_some() {
         return None;
     }
@@ -629,7 +629,7 @@ fn stopped(tui: &Tui, recalled: Option<String>, offer: bool) {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use opencode_api::generated::SessionStructuredErrorResponse;
+    use dak_api::generated::SessionStructuredErrorResponse;
 
     fn refusal(r#type: &str, status: i64, body: &str) -> SessionStructuredError {
         SessionStructuredError {

@@ -127,6 +127,34 @@ built on its MIT-licensed source. The upstream LICENSE and copyright are unchang
   the `oc-2` interactive icon tinted the same blue. The theme id
   `oc-2` itself stays (a saved-settings identifier, not branding).
 
+- cli-rs workspace (`packages/cli-rs`): every workspace crate is
+  renamed `opencode-*` → `dak-*` (17 crates: `dak-acp`, `dak-api`,
+  `dak-api-types`, `dak-cli`, `dak-drive`, `dak-latex`, `dak-local`,
+  `dak-mermaid`, `dak-mini`, `dak-parity`, `dak-plugin`,
+  `dak-plugin-abi`, `dak-service`, `dak-store`, `dak-tui`,
+  `dak-tui-ui`, `dak-util`), including their Rust module paths,
+  `Cargo.lock`, clippy config, parity harness, and scripts. The
+  native binary is `dak-native` (was `opencode-native`), the demo
+  binary is `dak-prompt-demo`, the plugin type stub file is
+  `dak-plugin.d.ts`, and the upgrade staging/backup names follow
+  (`dak-native-<version>-<target>` archives, `.dak-native-old`,
+  `.dak-upgrade-*`). The Rust CLI's command tree now matches the
+  TypeScript CLI's DAK presentation: root spec name `dak`,
+  "DAK command line interface", and the upgrade/uninstall/run and
+  directory descriptions say DAK (the help/tree/usage parity tests
+  against the TypeScript fixtures pass). The ACP service mirrors
+  the TypeScript ACP: `agentInfo` name `DAK`, terminal-auth command
+  `dak` / label "DAK Login" (the auth method id `opencode-login`
+  and its "Login with opencode" name/description stay, exactly as
+  the TypeScript ACP keeps them). Log files are `dak.log` /
+  `dak-<channel>.log`. Verified 2026-12-17: `cargo metadata`
+  resolves 17 `dak-*` packages, `cargo check --workspace` passes,
+  `cargo fmt --check` passes, `bun run check:drift` passes, and the
+  workspace test suite passes except one pre-existing
+  environment-sensitive test (tar unpack modes assume umask 022;
+  it passes under umask 022 and fails under this sandbox's 0007
+  regardless of the rename).
+
 ## Exceptions: upstream names that stay until a DAK replacement exists
 
 Renaming these today would break installs or point users at packages and
@@ -242,6 +270,27 @@ references, not branding.
   opencode-named config fixtures). Plugin-directory discovery is the
   next removal pass after config discovery; the loader's many fixture
   tests move with it.
+- cli-rs protocol and parity identifiers that mirror the TypeScript
+  side byte for byte: the `opencode/` ACP meta keys and
+  `rpc.opencode.*` event names, the `x-opencode-ticket` header (and
+  its generated `x_opencode_ticket` field), the `__opencode_host`
+  script-plugin global and the `opencode:plugin` module specifier,
+  the `_opencode_plugin_types` shell-completion helper the parity
+  scenarios strip from TypeScript output, the `opencode` /
+  `opencode-go` provider and integration ids, the `opencode` and
+  `opencode-classic` theme ids, the telemetry attribute keys
+  (`opencode.client`, `opencode.run`, OTEL service name default
+  `opencode`), and the ACP auth method id `opencode-login`. These
+  change only together with the TypeScript side.
+- The cli-rs bundled-server lookup still expects the TypeScript
+  server file named `opencode` (plus `opencode.version`) beside
+  `dak-native` (`dak-util` `SERVER`, `dak-service` `ts_command`
+  fallback and version-file discovery), while the renamed builds
+  produce a server file named `dak` (the release workflow extracts
+  `package/bin/dak`). Aligning the lookup, the release bundle
+  layout, and their tests is the next cli-rs pass; renaming only
+  one side today would break the bundled layout the upgrade and
+  service tests exercise.
 - `opencode.ai` links throughout the docs and the translated READMEs
 - Install channels (Homebrew tap, the opencode.ai installer) — the README
   install section still installs upstream opencode until DAK publishes

@@ -1,13 +1,13 @@
 //! Session statistics poster.
 
-use opencode_api::client::Client;
-use opencode_api::generated::{ExperimentalSessionStatsInput, ExperimentalSessionStatsInputTools, SessionStatsInfo};
-use opencode_plugin::abi::interact::{Event, Handled};
-use opencode_plugin::abi::v2::{Node, Place, Surface};
-use opencode_plugin::abi::{self, Align, Command, Justify, Layout, Read, RequestId, Rgba, Scope, Span, Width, Wrap};
-use opencode_tui_ui::activity_calendar::{activity_calendar, time_zone};
-use opencode_tui_ui::theme::tint;
-use opencode_util::time::{self, Date, Zone};
+use dak_api::client::Client;
+use dak_api::generated::{ExperimentalSessionStatsInput, ExperimentalSessionStatsInputTools, SessionStatsInfo};
+use dak_plugin::abi::interact::{Event, Handled};
+use dak_plugin::abi::v2::{Node, Place, Surface};
+use dak_plugin::abi::{self, Align, Command, Justify, Layout, Read, RequestId, Rgba, Scope, Span, Width, Wrap};
+use dak_tui_ui::activity_calendar::{activity_calendar, time_zone};
+use dak_tui_ui::theme::tint;
+use dak_util::time::{self, Date, Zone};
 use opentui::style::Color;
 
 use super::fetch::{data, fetch_of};

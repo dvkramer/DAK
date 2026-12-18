@@ -3,14 +3,14 @@
 
 use std::collections::VecDeque;
 
-use indexmap::{IndexMap, IndexSet};
-use opencode_api::generated::{
+use dak_api::generated::{
     FormInfo, PromptFileAttachment, SessionInboxInfo, SessionInboxItem, SessionInfo,
     SessionMessageAssistantContentItem as ContentItem, SessionMessageAssistantToolState as ToolPartState,
     SessionMessageAssistantToolTime, SessionMessageToolStateCompleted, SessionMessageToolStateError,
     SessionMessageToolStateRunning, SessionMessageToolStateStreaming, tag,
 };
-use opencode_tui_ui::tool_info::{ToolKind, titlecase, tool_display_content, tool_output_text};
+use dak_tui_ui::tool_info::{ToolKind, titlecase, tool_display_content, tool_output_text};
+use indexmap::{IndexMap, IndexSet};
 
 use crate::footers::permission::Request;
 use crate::prelude::*;

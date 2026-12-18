@@ -1,4 +1,4 @@
-// Writes crates/plugin/src/script/opencode-plugin.d.ts: the ambient declaration of `opencode:plugin`.
+// Writes crates/plugin/src/script/dak-plugin.d.ts: the ambient declaration of `opencode:plugin`.
 // Emits only the contract definitions (crates/plugin-abi/schema/v2.json) and HTTP API schemas (openapi.json)
 // reachable from the script plugin surface; `Setup`, `Read`, `Host` and `View` match crates/plugin/src/bindings.rs.
 type Schema = {
@@ -658,7 +658,7 @@ const header = `// OpenCode plugin contract ${schema["x-abi"].major}.${schema["x
 // Generated from crates/plugin-abi/schema/v2.json by \`bun run generate\` (script/gen/plugin-types-ts.ts). Do not edit.
 //
 // The host registers the real module; this file only types it for \`tsc\` and editors. Place it beside your plugin
-// (or run \`opencode-native plugin types <dir>\`) and check with \`opencode-native plugin check <dir>\`.
+// (or run \`dak-native plugin types <dir>\`) and check with \`dak-native plugin check <dir>\`.
 //
 // Handlers that act may be \`async\`: \`await host.confirm({ ... })\` and \`await host.fetch({ ... })\` wait in a
 // straight line, and the plugin goes on with other calls meanwhile. A failed wait rejects with an \`Error\` named
@@ -671,7 +671,7 @@ declare module "opencode:plugin" {
 `
 
 await Bun.write(
-  `${root}crates/plugin/src/script/opencode-plugin.d.ts`,
+  `${root}crates/plugin/src/script/dak-plugin.d.ts`,
   `${header}\n${generated.join("\n")}\n  // The HTTP API's types (packages/protocol/openapi.json) ${"-".repeat(55)}\n\n${served.join("\n")}\n${api}}\n`,
 )
 console.log(`plugin-types-ts: ${writtenDefs.size} definitions, ${written.size} of the API's schemas`)

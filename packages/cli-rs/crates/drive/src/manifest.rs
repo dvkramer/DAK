@@ -1,6 +1,6 @@
 //! Resolves the drive manifest from `DAK_DRIVE`.
 
-use opencode_util::path::Flavor;
+use dak_util::path::Flavor;
 use serde::Deserialize;
 use std::net::SocketAddr;
 use std::path::{Path, PathBuf};
@@ -65,7 +65,7 @@ fn resolve_name(name: &str, env: impl Fn(&str) -> Option<String>) -> Result<Mani
     let directory = set("DRIVE_REGISTRY_DIR").unwrap_or_else(|| {
         let state = set("XDG_STATE_HOME")
             .unwrap_or_else(|| Path::new(&env("HOME").unwrap_or_default()).join(".local").join("state"));
-        state.join("opencode-drive").join("instances")
+        state.join("dak-drive").join("instances")
     });
     let file = directory.join(format!("{name}.json"));
     let contents = std::fs::read_to_string(&file).map_err(|error| {
@@ -140,7 +140,7 @@ fn decode(contents: &str) -> Result<Manifest, String> {
 
 /// Accepts only a loopback WebSocket endpoint.
 fn endpoint(value: &str) -> Option<SocketAddr> {
-    let url = opencode_api_types::js::parse_url(value).ok()?;
+    let url = dak_api_types::js::parse_url(value).ok()?;
     // An explicit 0 asks the endpoint for a port of its own; a URL with no port has none to ask about.
     let port = url.port()?;
     (url.scheme() == "ws" && url.host_str() == Some("127.0.0.1")).then(|| SocketAddr::from(([127, 0, 0, 1], port)))
@@ -169,8 +169,8 @@ mod tests {
             let error = resolve(env(&[("DAK_DRIVE", name)])).unwrap().unwrap_err();
             assert!(error.0.starts_with("Invalid Drive configuration"), "{name}: {error}");
         }
-        let directory = opencode_util::temp::tempdir().unwrap();
-        let instances = directory.path().join("opencode-drive").join("instances");
+        let directory = dak_util::temp::tempdir().unwrap();
+        let instances = directory.path().join("dak-drive").join("instances");
         std::fs::create_dir_all(&instances).unwrap();
         let state = directory.path().to_str().unwrap();
         let write = |name: &str, body: &str| std::fs::write(instances.join(format!("{name}.json")), body).unwrap();
@@ -201,8 +201,8 @@ mod tests {
         let registry = resolve(env(&[("DAK_DRIVE", "good"), ("DRIVE_REGISTRY_DIR", instances.to_str().unwrap())]));
         assert_eq!(registry.unwrap().unwrap(), good);
 
-        let home = opencode_util::temp::tempdir().unwrap();
-        let home_instances = home.path().join(".local").join("state").join("opencode-drive").join("instances");
+        let home = dak_util::temp::tempdir().unwrap();
+        let home_instances = home.path().join(".local").join("state").join("dak-drive").join("instances");
         std::fs::create_dir_all(&home_instances).unwrap();
         std::fs::write(
             home_instances.join("good.json"),

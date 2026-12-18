@@ -1,10 +1,10 @@
 //! Slash completion combines built-ins and server commands. Mentions list agents, files and references; files keep
 //! the server's ranking.
 
-use opencode_api::js::locale_compare;
-use opencode_tui_ui::fuzzy;
-use opencode_tui_ui::path::Flavor;
-use opencode_tui_ui::prompt_input::parse::{self, LineRange};
+use dak_api::js::locale_compare;
+use dak_tui_ui::fuzzy;
+use dak_tui_ui::path::Flavor;
+use dak_tui_ui::prompt_input::parse::{self, LineRange};
 use unicode_width::UnicodeWidthStr;
 
 use super::menu::Item;

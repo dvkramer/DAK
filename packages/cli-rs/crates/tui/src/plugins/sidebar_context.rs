@@ -2,10 +2,10 @@
 
 use std::cell::RefCell;
 
-use opencode_api::generated::{ModelInfo, SessionMessageCompaction, SessionMessageInfo};
-use opencode_plugin::abi::v2::{Node, Place, Surface};
-use opencode_plugin::abi::{self, Changed, Placement, Span};
-use opencode_plugin::slot;
+use dak_api::generated::{ModelInfo, SessionMessageCompaction, SessionMessageInfo};
+use dak_plugin::abi::v2::{Node, Place, Surface};
+use dak_plugin::abi::{self, Changed, Placement, Span};
+use dak_plugin::slot;
 
 use super::{hidden, kept, recent};
 

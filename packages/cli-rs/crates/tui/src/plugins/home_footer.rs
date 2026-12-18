@@ -1,8 +1,8 @@
 //! Built-in home footer.
 
-use opencode_plugin::abi::v2::{Node, Place, Surface};
-use opencode_plugin::abi::{self, Click, Layout, Placement, Span, Width};
-use opencode_plugin::slot;
+use dak_plugin::abi::v2::{Node, Place, Surface};
+use dak_plugin::abi::{self, Click, Layout, Placement, Span, Width};
+use dak_plugin::slot;
 
 use super::{hidden, kept};
 

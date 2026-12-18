@@ -43,9 +43,9 @@ pub fn no_proxy(upper: Option<&str>, lower: Option<&str>) -> String {
     entries.join(",")
 }
 
-/// `DAK_CLIENT` defaults to `opencode-native`. An explicitly empty value is retained.
+/// `DAK_CLIENT` defaults to `dak-native`. An explicitly empty value is retained.
 pub fn client() -> String {
-    std::env::var("DAK_CLIENT").unwrap_or_else(|_| "opencode-native".to_owned())
+    std::env::var("DAK_CLIENT").unwrap_or_else(|_| "dak-native".to_owned())
 }
 
 #[cfg(test)]

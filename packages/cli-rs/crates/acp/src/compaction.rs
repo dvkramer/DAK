@@ -1,9 +1,7 @@
 use std::borrow::Cow;
 use std::collections::HashMap;
 
-use opencode_api::generated::{
-    SessionCompactionEnded, SessionCompactionFailed, SessionCompactionStarted, SessionMessageID,
-};
+use dak_api::generated::{SessionCompactionEnded, SessionCompactionFailed, SessionCompactionStarted, SessionMessageID};
 use serde::Serialize;
 use serde_json::{Value, json};
 

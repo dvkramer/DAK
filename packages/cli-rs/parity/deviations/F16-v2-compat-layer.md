@@ -170,7 +170,7 @@ Solid's universal renderer into plain nodes, which each view reads into a contra
   as TS's `<Slot>` is a fragment; OpenTUI's Rust layout has no way back, so the box stays absolute if a later render
   of the claim is in the flow.
 - **Not mapped**, each reported once a plugin in the client's log, by the plugin's name (`plugin <id>: <id>: <feature>
-  is not supported by opencode-native yet`), and doing nothing (a list answers empty). The report is no toast: a toast
+  is not supported by dak-native yet`), and doing nothing (a list answers empty). The report is no toast: a toast
   covered the plugin's own surface until it timed out, which TS never shows and a checkpoint saw or not by the machine's speed. Not mapped: `data.project.permission`, the location's `mcp.resource` list, `renderer` members other than
   `requestRender`, `width`, `height` and `keyInput` (a method of OpenTUI's `CliRenderer` does nothing, an emitter's
   returns the renderer and an async one a resolved promise),

@@ -1,14 +1,14 @@
 use std::collections::HashSet;
 use std::sync::{Arc, Mutex};
 
-use futures_util::future::BoxFuture;
-use opencode_api::client::Client;
-use opencode_api::generated::{
+use dak_api::client::Client;
+use dak_api::generated::{
     AbsolutePath, LocationGetInput, LocationPublicRef, LocationQueryInput, MessageListInput, SessionCreateInput,
     SessionForkInput, SessionGetInput, SessionID, SessionInfo, SessionListInput, SessionListInputOrder,
     SessionRemoveInput, SessionsCursor,
 };
-use opencode_util::{json_object, lock};
+use dak_util::{json_object, lock};
+use futures_util::future::BoxFuture;
 use serde_json::{Value, json};
 
 use crate::capabilities::{self, CHILD_SESSION_UPDATES, Capabilities};
@@ -67,7 +67,7 @@ impl Service {
             "type"?: terminal.then_some("terminal"),
             "args"?: terminal.then_some(["--login"]),
             "_meta"?: terminal_auth.then(|| json!({
-                "terminal-auth": { "command": "opencode", "args": ["auth", "login"], "label": "OpenCode Login" },
+                "terminal-auth": { "command": "dak", "args": ["auth", "login"], "label": "DAK Login" },
             })),
         };
         json!({
@@ -88,7 +88,7 @@ impl Service {
             },
             "authMethods": [auth],
             "_meta": { "steering": { "supported": true } },
-            "agentInfo": { "name": "OpenCode", "version": self.version },
+            "agentInfo": { "name": "DAK", "version": self.version },
         })
     }
 
@@ -365,5 +365,5 @@ fn title(session: &SessionInfo) -> String {
 /// `Date.prototype.toISOString`.
 fn iso(millis: f64) -> String {
     #[allow(clippy::cast_possible_truncation)]
-    opencode_util::time::iso(millis as i64).unwrap_or_default()
+    dak_util::time::iso(millis as i64).unwrap_or_default()
 }

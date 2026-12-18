@@ -6,9 +6,9 @@ use std::sync::{Arc, Mutex, MutexGuard};
 use std::time::Duration;
 
 use bytes::Bytes;
+use dak_api::client::Client;
+use dak_api::transport::{Request, Response, Transport};
 use futures_util::future::BoxFuture;
-use opencode_api::client::Client;
-use opencode_api::transport::{Request, Response, Transport};
 use serde_json::{Value, json};
 use tokio::io::{AsyncBufReadExt, AsyncWriteExt, BufReader};
 use tokio::sync::{Notify, mpsc, oneshot};
@@ -783,7 +783,7 @@ pub struct Wire {
     pub elicitations: Arc<Mutex<Vec<Value>>>,
     next_id: AtomicU64,
     changed: Arc<Notify>,
-    agent: tokio::task::JoinHandle<opencode_acp::Closed>,
+    agent: tokio::task::JoinHandle<dak_acp::Closed>,
     pub session_id: String,
 }
 
@@ -799,11 +799,11 @@ pub async fn start_wire(options: WireOptions) -> Wire {
     let client = Client::with_transport("http://fake.test", Arc::new(FakeTransport(server.clone()))).expect("client");
     let (client_end, agent_end) = tokio::io::duplex(1 << 22);
     let (agent_read, agent_write) = tokio::io::split(agent_end);
-    let mut acp_options = opencode_acp::Options::new("test");
+    let mut acp_options = dak_acp::Options::new("test");
     if let Some(timeout) = options.drain_timeout {
         acp_options.drain_timeout = timeout;
     }
-    let agent = tokio::spawn(opencode_acp::serve(client, agent_read, agent_write, acp_options));
+    let agent = tokio::spawn(dak_acp::serve(client, agent_read, agent_write, acp_options));
     let (client_read, mut client_write) = tokio::io::split(client_end);
     let (outbox, mut outgoing) = mpsc::unbounded_channel::<Value>();
     tokio::spawn(async move {

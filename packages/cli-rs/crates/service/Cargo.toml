@@ -1,5 +1,5 @@
 [package]
-name = "opencode-service"
+name = "dak-service"
 description = "Finding, probing, and starting the OpenCode server."
 version.workspace = true
 edition.workspace = true
@@ -10,12 +10,12 @@ publish.workspace = true
 workspace = true
 
 [dependencies]
-opencode-api.workspace = true
-opencode-local.workspace = true
+dak-api.workspace = true
+dak-local.workspace = true
 base64.workspace = true
 futures-util.workspace = true
 log.workspace = true
-opencode-util.workspace = true
+dak-util.workspace = true
 rand.workspace = true
 serde_json.workspace = true
 thiserror.workspace = true

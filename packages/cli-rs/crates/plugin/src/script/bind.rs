@@ -13,8 +13,8 @@ use std::rc::Rc;
 use std::sync::{OnceLock, mpsc};
 use std::time::Duration;
 
-use opencode_plugin_abi::interact::{self, Handled};
-use opencode_plugin_abi::{self as abi, v2};
+use dak_plugin_abi::interact::{self, Handled};
+use dak_plugin_abi::{self as abi, v2};
 use psychoscript::{HostError, HostFunction, HostResult, HostString, HostValue, Val};
 use serde::Serialize;
 use serde::de::DeserializeOwned;
@@ -976,7 +976,7 @@ mod tests {
 
     #[test]
     fn script_stub_matches_bindings() {
-        let stub = include_str!("opencode-plugin.d.ts");
+        let stub = include_str!("dak-plugin.d.ts");
         let reads = ts_interface_methods(stub, "export interface Read {");
         let host = ts_interface_methods(stub, "export interface Host extends Read {");
 
@@ -985,13 +985,13 @@ mod tests {
             EFFECTS.iter().map(|&(name, _)| name).chain(WAITS.iter().copied()).collect();
         assert_eq!(expected_reads.len(), READS.len(), "duplicate name in READS");
         assert_eq!(expected_host.len(), EFFECTS.len() + WAITS.len(), "duplicate name in EFFECTS + WAITS");
-        assert_eq!(reads, expected_reads, "Read interface in opencode-plugin.d.ts drifted from READS");
-        assert_eq!(host, expected_host, "Host interface in opencode-plugin.d.ts drifted from EFFECTS + WAITS");
+        assert_eq!(reads, expected_reads, "Read interface in dak-plugin.d.ts drifted from READS");
+        assert_eq!(host, expected_host, "Host interface in dak-plugin.d.ts drifted from EFFECTS + WAITS");
     }
 
     fn ts_interface_methods<'a>(stub: &'a str, header: &str) -> BTreeSet<&'a str> {
         let mut lines = stub.lines();
-        assert!(lines.any(|line| line.trim() == header), "missing `{header}` in opencode-plugin.d.ts");
+        assert!(lines.any(|line| line.trim() == header), "missing `{header}` in dak-plugin.d.ts");
         let mut names = BTreeSet::new();
         for line in lines {
             if line == "  }" {

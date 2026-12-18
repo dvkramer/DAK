@@ -3,11 +3,11 @@
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 
-use opencode_local::jsonl::{self, MAX_STASH_ENTRIES};
-use opencode_local::lock;
-use opencode_local::serial::Serial;
-use opencode_local::watch::{self, Watch};
-use opencode_tui_ui::dialog::FocusId;
+use dak_local::jsonl::{self, MAX_STASH_ENTRIES};
+use dak_local::lock;
+use dak_local::serial::Serial;
+use dak_local::watch::{self, Watch};
+use dak_tui_ui::dialog::FocusId;
 use opentui::app::AppProxy;
 use tokio::sync::oneshot;
 
@@ -81,7 +81,7 @@ impl Stash {
 
     /// Timestamps and saves a prompt with its videos kept as files, then calls `done`.
     pub fn push(&self, tui: &Tui, prompt: Value, done: impl FnOnce(Result<(), String>) + 'static) {
-        let entry = jsonl::stash_entry(prompt, opencode_util::time::now_ms());
+        let entry = jsonl::stash_entry(prompt, dak_util::time::now_ms());
         let server = super::media::prompt_server(tui.data.client().base_url());
         let memory = entry.clone();
         let save = move |state: &Path| {

@@ -1,6 +1,6 @@
 //! System commands and settings toggles. Restart is unavailable because the client shares its background service.
 
-use opencode_local::cli_config::{CursorStyle, DiffWrap, Info, PromptPaste, Resolved};
+use dak_local::cli_config::{CursorStyle, DiffWrap, Info, PromptPaste, Resolved};
 use opentui::native::{Control, MouseTracking};
 
 use crate::dialogs::settings::{set_path, update};
@@ -30,7 +30,7 @@ pub fn install(tui: &Rc<Tui>) -> Vec<Disposer> {
         })
         .palette(),
         command("terminal.suspend", "Suspend terminal", |tui| {
-            opencode_plugin::canvas::handover(&tui.app);
+            dak_plugin::canvas::handover(&tui.app);
             tui.app.suspend();
         })
         .enabled(if cfg!(windows) { Condition::Never } else { Condition::Always }),

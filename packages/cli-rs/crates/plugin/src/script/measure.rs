@@ -4,7 +4,7 @@
 //! allocates for a run of the plugin's modules (`AllocatedBytes`), which a run of the pump cannot report.
 //!
 //! Run on tux with:
-//! `cargo test --release -p opencode-plugin --lib script::measure:: -- --ignored --nocapture --test-threads=1`
+//! `cargo test --release -p dak-plugin --lib script::measure:: -- --ignored --nocapture --test-threads=1`
 
 use std::path::PathBuf;
 use std::time::{Duration, Instant};

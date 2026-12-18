@@ -1,6 +1,6 @@
 # The plugin contract
 
-This is the reference for the contract between `opencode-native` and its plugins: its messages, what a plugin
+This is the reference for the contract between `dak-native` and its plugins: its messages, what a plugin
 registers and draws, what each callback may do, and how the host runs a plugin on each carrier. Read [`plugins.md`](plugins.md)
 first. The contract is the crate `crates/plugin-abi`, whose rustdoc documents every type; the host side is
 `crates/plugin`. Paths are relative to `packages/cli-rs`.
@@ -28,7 +28,7 @@ A linked plugin is an `abi::Plugin { id, setup }`, and `setup` is `fn(&mut Setup
 
 Setup registers everything as data, as the same registrations cross to the JS host and come from a script VM:
 
-| TypeScript plugin API | `opencode_plugin_abi::Setup` |
+| TypeScript plugin API | `dak_plugin_abi::Setup` |
 | --- | --- |
 | A keymap layer's commands | `command(Command, run(&dyn Host, input))` ([Commands](#commands)) |
 | A code block renderer | `code_block(language, render(&dyn Read, &Fence) -> Fenced)` |
@@ -184,7 +184,7 @@ the terminal, runs the program, waits, and sets the terminal up again.
 - One program has the terminal at a time, shared with `$EDITOR`. A request while one waits or runs is refused, and so
   is one in a headless TUI or from a plugin disabled before the program started.
 - The program gets the terminal's three standard streams, standard error included, and the signals of the terminal's
-  keys; the TUI gets none (`opencode_util::job`; [`F16-plugin-foreground.md`](../parity/deviations/F16-plugin-foreground.md)).
+  keys; the TUI gets none (`dak_util::job`; [`F16-plugin-foreground.md`](../parity/deviations/F16-plugin-foreground.md)).
   On Linux and macOS it runs in its own process group, the terminal's foreground group. Ctrl+C and Ctrl+\ signal it
   alone, and Ctrl+Z stops it, which the TUI continues at once, having no shell to hand it to. On Windows the TUI
   ignores Ctrl+C and Ctrl+Break while the program runs, and its standard error is `CONOUT$`. Input it leaves unread
@@ -247,7 +247,7 @@ number of 0 or more, is not drawn, and the claim keeps what it showed.
 
 ## Surfaces
 
-`Setup::surface(v2::Surface)` registers a surface (`opencode_plugin_abi::v2`): a route that fills the page, a slot
+`Setup::surface(v2::Surface)` registers a surface (`dak_plugin_abi::v2`): a route that fills the page, a slot
 claim that takes its root's layout, a panel, an overlay, or a dialog's body.
 
 **The tree.** A view returns a keyed tree of `v2::Node`: box, text, slot, Markdown, spinner, scroll, diff, input,
@@ -302,7 +302,7 @@ The plugin answers the tree, the content it gave and released, and its memo tabl
 
 ## Panels, overlays and input
 
-Module `opencode_plugin_abi::interact`.
+Module `dak_plugin_abi::interact`.
 
 - **`Place::Panel(name)`**: `Host::open_panel` shows it beside the session, or full screen. Its view gets
   `SurfaceInput::panel`: its width, whether it is full screen, whether it has the input, and `forced` when the room is
@@ -546,8 +546,8 @@ every clone of the waker, waiting for wakes in progress, before `on_dispose` run
 ## The JS host
 
 The JS host (`crates/plugin/src/pipe`) is one Bun process for every TypeScript TUI plugin, found and started as
-[TypeScript plugins](plugins.md#typescript-plugins) describes. The cargo feature `ts` (of `opencode-plugin`,
-`opencode-tui` and `opencode-cli`) gates it, with the compatibility layer and the embedded `host.ts` and `compat.js`.
+[TypeScript plugins](plugins.md#typescript-plugins) describes. The cargo feature `ts` (of `dak-plugin`,
+`dak-tui` and `dak-cli`) gates it, with the compatibility layer and the embedded `host.ts` and `compat.js`.
 
 Bun's `bunfig.toml` holds only `[install] auto = "disable"`, and `--no-install` wins over a user's bunfig. The
 environment allowlist keeps what locates the user, the language, the proxy, the terminal (`TERM`, `TERM_PROGRAM`,
@@ -562,7 +562,7 @@ The JS host loads a directory's TUI module as the TypeScript client does (`packa
 - Each load imports the plugin's modules afresh. A reload's setup runs on a candidate, and the running version answers
   until the candidate's setup returns, and stays if it throws.
 - A missing package fails the load: "it imports the package '<name>', which is not installed with the plugin, and
-  opencode-native installs nothing".
+  dak-native installs nothing".
 - An npm entry resolves as the TypeScript client's `Npm.resolve` does (`crates/plugin/src/loader/npm.rs`):
   `<cache>/npm/<key>/<newest generation>/node_modules/<name>`, keyed by the spec's text (`name@latest` for a bare
   name). It is not watched.
@@ -695,7 +695,7 @@ Its `Host` trait is what every carrier's adapter calls. The TUI implements it on
 `crates/tui/src/plugins/host.rs`, the only code of the crate that sees the TUI.
 
 - **Built-ins.** `Registry::new` takes `Builtin::Plugin(abi::Plugin)`. The TUI's built-ins are in the TypeScript
-  client's order, the diff viewer last. Mermaid and LaTeX come from the binary crate, so `opencode-tui` does not depend
+  client's order, the diff viewer last. Mermaid and LaTeX come from the binary crate, so `dak-tui` does not depend
   on them, and none of them depends on OpenTUI. The linked host serves every optional feature (`abi::FEATURES`).
 - **Mounts.** `host::slot(tui, parent, path, input, content)` mounts a slot: before, prepend, the host's own content
   (skipped when a claim replaces it), append, after. A `SlotMount` or `RouteMount` syncs with `abi::Changed`, built

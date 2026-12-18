@@ -1,13 +1,13 @@
 //! `/btw` asks a side question with session context and shows the answer without interrupting the session.
 
-use opencode_api::client::Client;
-use opencode_api::generated::{SessionGenerateInput, SessionGenerateOutput};
-use opencode_plugin::abi::v2::{self, Place, Surface};
-use opencode_plugin::abi::{
+use dak_api::client::Client;
+use dak_api::generated::{SessionGenerateInput, SessionGenerateOutput};
+use dak_plugin::abi::v2::{self, Place, Surface};
+use dak_plugin::abi::{
     self, Action, Command, Dialog, Host, Layout, Node, Panel, PanelAction, PanelBind, PanelSize, Placement, Prompt,
     RequestId, Span, Toast, Variant,
 };
-use opencode_plugin::slot;
+use dak_plugin::slot;
 
 use super::fetch::{data, fetch_of};
 use super::kept;

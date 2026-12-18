@@ -3,23 +3,23 @@
 use std::path::PathBuf;
 use std::sync::Arc;
 
-use opencode_api::client::Client;
-use opencode_api::generated::{
+use dak_api::client::Client;
+use dak_api::generated::{
     ConfigEntry, ConfigEntryDocumentInfoPoliciesItemAction, ConfigEntryDocumentInfoPoliciesItemEffect, ConfigGetInput,
     LocationQueryInput,
 };
-use opencode_api::transport::{Reqwest, Transport};
-use opencode_local::channel::Channels;
-use opencode_local::paths::Paths;
-use opencode_local::registration;
-use opencode_local::service_config::{Edit, ServiceConfig};
-use opencode_service::connect::{self, Env};
-use opencode_service::delegate;
-use opencode_service::discover::{self, Found};
-use opencode_service::probe::{self, Decision};
-use opencode_service::stop::{self, Poll, Pty};
-use opencode_service::ts_command::TsCommand;
-use opencode_util::{bail, error};
+use dak_api::transport::{Reqwest, Transport};
+use dak_local::channel::Channels;
+use dak_local::paths::Paths;
+use dak_local::registration;
+use dak_local::service_config::{Edit, ServiceConfig};
+use dak_service::connect::{self, Env};
+use dak_service::delegate;
+use dak_service::discover::{self, Found};
+use dak_service::probe::{self, Decision};
+use dak_service::stop::{self, Poll, Pty};
+use dak_service::ts_command::TsCommand;
+use dak_util::{bail, error};
 
 use super::Context;
 use super::client::block_on;

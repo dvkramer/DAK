@@ -294,7 +294,7 @@ impl Edit {
             Key::Remote => Edit::Remote(flag("Remote")?),
             Key::Hostname => Edit::Hostname(value.to_string()),
             Key::Port => Edit::Port(
-                opencode_api_types::js::parse_number(value)
+                dak_api_types::js::parse_number(value)
                     .filter(|port| port.fract() == 0.0 && (1.0..=65_535.0).contains(port))
                     .ok_or_else(|| invalid("Port must be between 1 and 65535"))? as u16,
             ),
@@ -344,7 +344,7 @@ impl Edit {
 
 // `URL.parse(origin)` is an http or https URL whose origin is exactly the input.
 fn is_origin(origin: &str) -> bool {
-    opencode_api_types::js::parse_url(origin)
+    dak_api_types::js::parse_url(origin)
         .is_ok_and(|url| matches!(url.scheme(), "http" | "https") && url.origin().ascii_serialization() == origin)
 }
 
@@ -417,7 +417,7 @@ impl ServiceConfig {
         std::os::unix::fs::OpenOptionsExt::mode(&mut options, 0o600);
         let body = serde_json::to_string_pretty(map).expect("config serializes") + "\n";
         // Windows fails a rename onto a file another process has open; retry as TypeScript does.
-        opencode_util::busy::replace(&self.file, &temp, &options, body.as_bytes())
+        dak_util::busy::replace(&self.file, &temp, &options, body.as_bytes())
     }
 
     /// The private credential, created once and kept across restarts; `Some` replaces it.
@@ -600,7 +600,7 @@ mod tests {
 
     #[test]
     fn repairs_legacy_remote_and_migrates_legacy_names() {
-        let dir = opencode_util::temp::tempdir().unwrap();
+        let dir = dak_util::temp::tempdir().unwrap();
         let config = config(dir.path(), "latest");
         fs::create_dir_all(config.file.parent().unwrap()).unwrap();
         fs::write(&config.file, r#"{"remote":true,"port":5}"#).unwrap();
@@ -630,7 +630,7 @@ mod tests {
 
     #[test]
     fn corrupt_or_unreadable_config_fails_without_overwriting() {
-        let dir = opencode_util::temp::tempdir().unwrap();
+        let dir = dak_util::temp::tempdir().unwrap();
         let config = config(dir.path(), "latest");
         fs::create_dir_all(config.file.parent().unwrap()).unwrap();
         let samples = [

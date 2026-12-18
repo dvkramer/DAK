@@ -1,8 +1,8 @@
 //! Only clients connected to a local server upload their terminal environment for shells and tools.
 
+use dak_api::client::Client;
+use dak_api::generated::{SessionEnvironmentInput, SessionID};
 use indexmap::IndexMap;
-use opencode_api::client::Client;
-use opencode_api::generated::{SessionEnvironmentInput, SessionID};
 
 /// Variables that never leave the client: the server password, under both names.
 const PRIVATE: [&str; 2] = ["DAK_PASSWORD", "DAK_SERVER_PASSWORD"];
@@ -23,7 +23,7 @@ pub async fn upload(
     client: &Client,
     session: &SessionID,
     variables: IndexMap<String, String>,
-) -> Result<(), opencode_api::error::Error> {
+) -> Result<(), dak_api::error::Error> {
     client.session_environment(&SessionEnvironmentInput { session_id: session.clone(), variables }).await
 }
 
