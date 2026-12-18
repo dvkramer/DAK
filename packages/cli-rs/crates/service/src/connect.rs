@@ -497,7 +497,7 @@ mod tests {
         assert_eq!(mismatch(&Env::default(), &endpoint, "2.0.0", &same), None);
 
         // A release's server has its own version: only an older one is worth a warning.
-        std::fs::write(dir.path().join("opencode.version"), "2.4.5\n").unwrap();
+        std::fs::write(dir.path().join("dak.version"), "2.4.5\n").unwrap();
         let release =
             Env { ts_bin: Some(dir.path().join("opencode").to_string_lossy().into_owned()), ..Env::default() };
         for (version, warns) in [("2.4.4", true), ("2.4.5", false), ("2.5.0", false), ("0.0.0-dev-1413", false)] {
@@ -518,7 +518,7 @@ mod tests {
         assert!(text.contains("DAK_TS_BIN"), "{text}");
     }
 
-    // The Windows runner after `npm install -g`: its prefix holds the sh shim `opencode` and `opencode.cmd`, which
+    // The Windows runner after `npm install -g`: its prefix holds the sh shim `dak` and `dak.cmd`, which
     // runs the package's `.exe`. Without `DAK_TS_BIN` the service and standalone server start that `.exe`, or
     // the `.cmd` when it names none.
     #[test]
@@ -526,15 +526,12 @@ mod tests {
         let dir = dak_util::temp::tempdir().unwrap();
         let prefix = dir.path();
         // The shim's `\` separators become the host's: what `cmd.exe` runs, not a `/` path.
-        let exe = prefix.join(["node_modules", "@dak", "cli", "bin", "opencode.exe"].iter().collect::<PathBuf>());
+        let exe = prefix.join(["node_modules", "@dak", "cli", "bin", "dak.exe"].iter().collect::<PathBuf>());
         std::fs::create_dir_all(exe.parent().unwrap()).unwrap();
         std::fs::write(&exe, "MZ").unwrap();
-        std::fs::write(
-            prefix.join("opencode"),
-            "#!/bin/sh\nexec \"$basedir/node_modules/@dak/cli/bin/opencode.exe\" \"$@\"\n",
-        )
-        .unwrap();
-        std::fs::write(prefix.join("opencode.cmd"), "@ECHO off\r\nGOTO start\r\n:find_dp0\r\nSET dp0=%~dp0\r\nEXIT /b\r\n:start\r\nSETLOCAL\r\nCALL :find_dp0\r\n\"%dp0%\\node_modules\\@opencode\\cli\\bin\\opencode.exe\"   %*\r\n").unwrap();
+        std::fs::write(prefix.join("dak"), "#!/bin/sh\nexec \"$basedir/node_modules/@dak/cli/bin/dak.exe\" \"$@\"\n")
+            .unwrap();
+        std::fs::write(prefix.join("dak.cmd"), "@ECHO off\r\nGOTO start\r\n:find_dp0\r\nSET dp0=%~dp0\r\nEXIT /b\r\n:start\r\nSETLOCAL\r\nCALL :find_dp0\r\n\"%dp0%\\node_modules\\@dak\\cli\\bin\\dak.exe\"   %*\r\n").unwrap();
         let path = format!("C:\\Windows\\system32;{}", prefix.display());
         let var = |name: &str| match name {
             "PATH" => Some(path.clone().into()),
@@ -544,12 +541,12 @@ mod tests {
         let ts = |env: &Env| env.ts_with(var, true, None).program;
         assert_eq!(ts(&Env::default()), exe.as_os_str());
         std::fs::remove_file(&exe).unwrap();
-        assert_eq!(ts(&Env::default()), prefix.join("opencode.cmd").as_os_str());
+        assert_eq!(ts(&Env::default()), prefix.join("dak.cmd").as_os_str());
         assert_eq!(ts(&missing_ts()), "/nonexistent/opencode-ts");
-        assert_eq!(Env::default().ts_with(var, false, None).program, "opencode");
+        assert_eq!(Env::default().ts_with(var, false, None).program, "dak");
         // Expected (the bundled layout): the binary beside the client wins over the shim on `PATH`, not over the variable.
-        let bundled = || Some(PathBuf::from("C:\\oc\\opencode.exe"));
-        assert_eq!(Env::default().ts_with(var, true, bundled()).program, "C:\\oc\\opencode.exe");
+        let bundled = || Some(PathBuf::from("C:\\oc\\dak.exe"));
+        assert_eq!(Env::default().ts_with(var, true, bundled()).program, "C:\\oc\\dak.exe");
         assert_eq!(missing_ts().ts_with(var, true, bundled()).program, "/nonexistent/opencode-ts");
     }
 
@@ -596,7 +593,7 @@ mod tests {
         assert_eq!(
             message(result),
             format!(
-                "Background service at http://127.0.0.1:4097 (pid {pid}) is not responding. Stop it with `opencode service stop`, or pass --server."
+                "Background service at http://127.0.0.1:4097 (pid {pid}) is not responding. Stop it with `dak service stop`, or pass --server."
             )
         );
         assert!(kept);

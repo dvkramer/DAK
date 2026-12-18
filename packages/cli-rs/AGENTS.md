@@ -21,9 +21,9 @@ CI (`.github/workflows/check-cli-rs.yml`) runs:
 - `bun run cargo test --locked --workspace --no-fail-fast`
 - `bun run check:drift`
 
-CI has no `opencode` binary, so a few tests that need one skip. Before merging, also run these locally:
+CI has no `dak` binary, so a few tests that need one skip. Before merging, also run these locally:
 
-- `DAK_RS_REQUIRE_TS=1 bun run cargo test --locked --workspace --no-fail-fast`, with an `opencode` binary on
+- `DAK_RS_REQUIRE_TS=1 bun run cargo test --locked --workspace --no-fail-fast`, with a `dak` binary on
   `PATH`. Then the TypeScript interop tests fail instead of skipping.
 - `bun run parity:machines`
 

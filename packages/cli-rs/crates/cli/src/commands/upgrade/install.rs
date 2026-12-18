@@ -19,7 +19,7 @@ use super::INTERRUPTED;
 const CLIENT: &str = if cfg!(windows) { "dak-native.exe" } else { "dak-native" };
 
 /// The server's version, which a release ships beside it.
-const SERVER_VERSION: &str = "opencode.version";
+const SERVER_VERSION: &str = "dak.version";
 
 /// How a staging folder's name starts. Only an upgrade makes these, so [`sweep`] deletes any it finds.
 pub const STAGING: &str = ".dak-upgrade-";
@@ -234,7 +234,7 @@ impl fmt::Display for Failure {
 impl std::error::Error for Failure {}
 
 /// Refuses an install `upgrade` must not replace: one a package manager owns, or any folder but a release's, such as
-/// `~/.local/bin`, where the `opencode` the upgrade adds could hide another install.
+/// `~/.local/bin`, where the `dak` the upgrade adds could hide another install.
 pub fn check_dir(executable: &Path, dir: &Path) -> error::Result<()> {
     let text = executable.to_string_lossy();
     if text.contains("/Cellar/") || text.contains("/nix/store/") {
@@ -243,7 +243,7 @@ pub fn check_dir(executable: &Path, dir: &Path) -> error::Result<()> {
     let server = fs::symlink_metadata(dir.join(SERVER)).is_ok_and(|meta| meta.is_file());
     if !server || !dir.join(SERVER_VERSION).is_file() {
         bail!(
-            "{} is not an dak-native release folder, which has its own opencode and opencode.version beside \
+            "{} is not an dak-native release folder, which has its own dak and dak.version beside \
              dak-native. Unpack a release into a folder of its own and link dak-native from there",
             dir.display()
         );
@@ -372,7 +372,7 @@ mod tests {
         let dir = tempdir().unwrap();
         let incomplete: Vec<Entry> = release().into_iter().filter(|entry| !entry.0.ends_with(SERVER_VERSION)).collect();
         let error = unpack_in(dir.path(), &incomplete, None, false).unwrap_err();
-        assert!(error.to_string().contains("has no opencode.version"), "{error}");
+        assert!(error.to_string().contains("has no dak.version"), "{error}");
     }
 
     #[test]
@@ -428,7 +428,7 @@ mod tests {
         let refused = |dir: &Path| check_dir(&client, dir).unwrap_err().to_string().contains("not an dak-native");
         assert!(refused(dir.path()), "a lone dak-native, as in ~/.local/bin");
         write(dir.path(), &[(SERVER, "a separate TypeScript install")]);
-        assert!(refused(dir.path()), "no opencode.version");
+        assert!(refused(dir.path()), "no dak.version");
         write(dir.path(), &[(SERVER_VERSION, "1.0.0")]);
         check_dir(&client, dir.path()).unwrap();
         #[cfg(unix)]

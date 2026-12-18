@@ -1,5 +1,5 @@
 //! Looks first in `DAK_CHANNEL`, then the client's default channel, then other registrations. Among scanned
-//! services, prefer one owned by the resolved `opencode` binary; otherwise prefer the newest. Discovery never
+//! services, prefer one owned by the resolved `dak` binary; otherwise prefer the newest. Discovery never
 //! modifies a registration or stops a service.
 
 use std::path::{Path, PathBuf};
@@ -151,15 +151,15 @@ pub fn older(running: &str, bundled: &str) -> bool {
     matches!((release(running), release(bundled)), (Some(running), Some(bundled)) if running < bundled)
 }
 
-/// The version in the `opencode.version` a release archive ships beside its server, which spares starting the server to
+/// The version in the `dak.version` a release archive ships beside its server, which spares starting the server to
 /// ask, as Desktop's `dak-cli.version` does.
 pub fn shipped_version(ts: &TsCommand) -> Option<String> {
     let program = Path::new(&ts.program);
-    let file = (ts.args.is_empty() && program.is_absolute()).then(|| program.with_file_name("opencode.version"))?;
+    let file = (ts.args.is_empty() && program.is_absolute()).then(|| program.with_file_name("dak.version"))?;
     Some(std::fs::read_to_string(file).ok()?.trim().to_owned()).filter(|version| !version.is_empty())
 }
 
-/// [`shipped_version`], else what `<binary> --version` prints: `opencode v1.2.3` gives `1.2.3`, as Desktop's
+/// [`shipped_version`], else what `<binary> --version` prints: `dak v1.2.3` gives `1.2.3`, as Desktop's
 /// `parseCliVersion` reads it, and a bare version stays. `None` when it does not run or print within the probe timeout.
 pub async fn binary_version(ts: &TsCommand) -> Option<String> {
     if let Some(version) = shipped_version(ts) {
@@ -416,7 +416,7 @@ mod tests {
         let owner = Owner::with_lookup(printing("1.2.3"), fake_proc);
         assert_eq!(discover_with(&live, &paths, None, &owner).await.unwrap().channel, "oc-next");
         // As the TS binary prints it (the bundled binary on macOS, whose executable is unknown).
-        let owner = Owner::with_lookup(printing("opencode v1.2.3"), fake_proc);
+        let owner = Owner::with_lookup(printing("dak v1.2.3"), fake_proc);
         assert_eq!(discover_with(&live, &paths, None, &owner).await.unwrap().channel, "oc-next");
         // One answering registration is taken without asking the binary.
         let owner = Owner::with_lookup(TsCommand::new("sh"), |_| panic!("looked up"));

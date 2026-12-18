@@ -16,12 +16,12 @@ separate TypeScript install, and `upgrade` never runs it.
 - `--check` is dak-native's own: it reports the release it would install and downloads nothing.
 - Before downloading, it refuses a development build (`local`, `0.0.0-…`), a target without release archives, a
   folder a package manager owns (`/Cellar/`, `/nix/store/`), a folder it cannot write, and any folder but a release's,
-  which has its own `opencode` (not a link) and `opencode.version` beside `dak-native`: `~/.local/bin` with a
+  which has its own `dak` (not a link) and `dak.version` beside `dak-native`: `~/.local/bin` with a
   lone `dak-native` is refused. It updates the folder of its real path, so a link on `PATH` to a release's
   `dak-native` updates that release. One upgrade runs at a time.
 - It checks the archive's SHA-256 against the release's `SHA256SUMS` before opening it, unpacks only files and folders
-  inside the archive's one folder, at most 1 GiB, syncs them to disk, and moves `dak-native`, `opencode`,
-  `opencode.version` and the notices in by renames inside the folder, putting the old ones back when a move fails.
+  inside the archive's one folder, at most 1 GiB, syncs them to disk, and moves `dak-native`, `dak`,
+  `dak.version` and the notices in by renames inside the folder, putting the old ones back when a move fails.
   The old files go to `.dak-native-old`, marked `.sweep` once the swap is done; then the upgrade deletes them,
   but on Windows the programs that still run, which a later start deletes while no upgrade runs. Old files it cannot
   put back stay unmarked, moved to an `dak-native-backup-…` folder when they can be, and the error names where;
@@ -29,12 +29,12 @@ separate TypeScript install, and `upgrade` never runs it.
 - Ctrl+C or SIGTERM stops a download or an unpack and removes the staging folder (`.dak-upgrade-…`); a swap
   that has started finishes or is undone first. The next upgrade deletes the staging folder a killed one left.
 
-After an upgrade the background service may still run the older `opencode`. The next `dak-native` (TUI) or
+After an upgrade the background service may still run the older `dak`. The next `dak-native` (TUI) or
 `dak-native mini` restarts it on the new one when it is older, as TS's client does after `opencode upgrade`
 (`S03-never-replace`); on Linux the replaced file no longer counts as the binary it runs. A client that was already
-open keeps the folder it started from, so it too starts the new `opencode`, never one on `PATH`.
+open keeps the folder it started from, so it too starts the new `dak`, never one on `PATH`.
 
 Reason: the user decided (native-upgrade, after U8 of dx-fresh) that `dak-native upgrade` must not upgrade
 something else. Delegating to an `opencode` on `PATH` or in `DAK_TS_BIN` would update a separate install, and the
-bundled `opencode`'s updater neither recognises a folder unpacked from a release archive nor knows its releases. So
+bundled `dak`'s updater neither recognises a folder unpacked from a release archive nor knows its releases. So
 dak-native updates the folder itself, from the releases that tested the two programs together.

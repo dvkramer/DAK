@@ -160,9 +160,9 @@ impl Config {
             }
             .or_else(|| bundled.as_deref().and_then(opencode))
             .or_else(|| match server {
-                Server::Local(None) => found_in("opencode", &path, &directory, home.as_deref())
-                    .iter()
-                    .find_map(|found| Self::opencode(found)),
+                Server::Local(None) => {
+                    found_in("dak", &path, &directory, home.as_deref()).iter().find_map(|found| Self::opencode(found))
+                }
                 Server::Local(Some(_)) | Server::Remote => None,
             })
             .or_else(|| {
@@ -171,9 +171,7 @@ impl Config {
             }),
         };
         let Some(config) = config else {
-            log::warn!(
-                "neither the server's opencode nor bun on the path runs the JS host: TypeScript plugins are skipped"
-            );
+            log::warn!("neither the server's dak nor bun on the path runs the JS host: TypeScript plugins are skipped");
             return None;
         };
         let kind = if config.opencode { "opencode's Bun" } else { "Bun" };
@@ -3427,19 +3425,19 @@ mod tests {
         let (server, old, tools, shims) =
             (root.join("server"), root.join("old"), root.join("tools"), root.join("shims"));
         let work = root.join("work");
-        script(&server.join("opencode"), &opencode("1.4.4"));
-        script(&old.join("opencode"), &opencode("1.3.9"));
+        script(&server.join("dak"), &opencode("1.4.4"));
+        script(&old.join("dak"), &opencode("1.3.9"));
         let failing = root.join("failing");
-        script(&failing.join("opencode"), "#!/bin/sh\necho 1.4.4\nexit 1\n");
-        script(&work.join("bin/opencode"), &opencode("1.4.4"));
+        script(&failing.join("dak"), "#!/bin/sh\necho 1.4.4\nexit 1\n");
+        script(&work.join("bin/dak"), &opencode("1.4.4"));
         script(&work.join("bin/bun"), "#!/bin/sh\necho 1.4.4\n");
         script(&tools.join("bun"), "#!/bin/sh\necho 1.4.2\n");
         // `mise`'s shims are links to it: run by the shim's name it runs the tool, by its own it answers for itself.
         let mise =
-            "#!/bin/sh\ncase \"$0\" in */opencode) echo 1.4.4 ;; *) echo '2026.10.19 linux-x64 (2026-10-24)' ;; esac\n";
+            "#!/bin/sh\ncase \"$0\" in */dak) echo 1.4.4 ;; *) echo '2026.10.19 linux-x64 (2026-10-24)' ;; esac\n";
         script(&root.join("mise/mise"), mise);
         std::fs::create_dir_all(&shims).unwrap();
-        std::os::unix::fs::symlink(root.join("mise/mise"), shims.join("opencode")).unwrap();
+        std::os::unix::fs::symlink(root.join("mise/mise"), shims.join("dak")).unwrap();
         let with = |server: Server, entries: &[&Path], bun: Option<&str>, bundled: Option<PathBuf>| {
             let path = std::env::join_paths(entries).unwrap();
             let var = |name: &str| match name {
@@ -3456,42 +3454,39 @@ mod tests {
             |bun: &Path, opencode, version: &str| Some((bun.to_path_buf(), opencode, Some(version.to_owned())));
         let all = [&relative[..], &[&shims, &old, &failing, &server, &tools]].concat();
         // The server's binary is known.
-        let known = Server::Local(Some(server.join("opencode")));
-        assert_eq!(from(known, &all, None), chosen(&server.join("opencode"), true, "1.4.4"));
-        let too_old = Server::Local(Some(old.join("opencode")));
+        let known = Server::Local(Some(server.join("dak")));
+        assert_eq!(from(known, &all, None), chosen(&server.join("dak"), true, "1.4.4"));
+        let too_old = Server::Local(Some(old.join("dak")));
         assert_eq!(from(too_old, &all, None), chosen(&tools.join("bun"), false, "1.4.2"));
-        let projects = Server::Local(Some(work.join("bin/opencode")));
+        let projects = Server::Local(Some(work.join("bin/dak")));
         assert_eq!(from(projects, &all, None), chosen(&tools.join("bun"), false, "1.4.2"));
-        // It is not: the path's first `opencode` that answers, past the shim, the old one and one that fails.
-        assert_eq!(from(Server::Local(None), &all, None), chosen(&server.join("opencode"), true, "1.4.4"));
+        // It is not: the path's first `dak` that answers, past the shim, the old one and one that fails.
+        assert_eq!(from(Server::Local(None), &all, None), chosen(&server.join("dak"), true, "1.4.4"));
         // A remote server's binary is not this machine's.
         assert_eq!(from(Server::Remote, &all, None), chosen(&tools.join("bun"), false, "1.4.2"));
         // Nothing outside the project.
         assert_eq!(from(Server::Local(None), &[&relative[..], &[&shims, &old]].concat(), None), None);
         // `DAK_BUN` wins, unasked.
-        let named = from(Server::Local(Some(server.join("opencode"))), &all, Some("/opt/bun/bin/bun"));
+        let named = from(Server::Local(Some(server.join("dak"))), &all, Some("/opt/bun/bin/bun"));
         assert_eq!(named, Some((PathBuf::from("/opt/bun/bin/bun"), false, None)));
-        // Expected (the bundled layout): the opencode installed beside the client comes after the server's binary and before
+        // Expected (the bundled layout): the dak installed beside the client comes after the server's binary and before
         // the path, for a remote server too; an old one, or one inside the project, is passed over.
         let bundle = root.join("bundle");
-        script(&bundle.join("opencode"), &opencode("1.4.5"));
-        let bundled = || Some(bundle.join("opencode"));
-        let ours = chosen(&bundle.join("opencode"), true, "1.4.5");
+        script(&bundle.join("dak"), &opencode("1.4.5"));
+        let bundled = || Some(bundle.join("dak"));
+        let ours = chosen(&bundle.join("dak"), true, "1.4.5");
         assert_eq!(
-            with(Server::Local(Some(server.join("opencode"))), &all, None, bundled()),
-            chosen(&server.join("opencode"), true, "1.4.4")
+            with(Server::Local(Some(server.join("dak"))), &all, None, bundled()),
+            chosen(&server.join("dak"), true, "1.4.4")
         );
-        assert_eq!(with(Server::Local(Some(old.join("opencode"))), &all, None, bundled()), ours);
+        assert_eq!(with(Server::Local(Some(old.join("dak"))), &all, None, bundled()), ours);
         assert_eq!(with(Server::Local(None), &all, None, bundled()), ours);
         assert_eq!(with(Server::Remote, &all, None, bundled()), ours);
         assert_eq!(with(Server::Remote, &[], None, bundled()), ours, "a fresh box: nothing on the path");
+        assert_eq!(with(Server::Remote, &all, None, Some(old.join("dak"))), chosen(&tools.join("bun"), false, "1.4.2"));
         assert_eq!(
-            with(Server::Remote, &all, None, Some(old.join("opencode"))),
-            chosen(&tools.join("bun"), false, "1.4.2")
-        );
-        assert_eq!(
-            with(Server::Local(None), &all, None, Some(work.join("bin/opencode"))),
-            chosen(&server.join("opencode"), true, "1.4.4")
+            with(Server::Local(None), &all, None, Some(work.join("bin/dak"))),
+            chosen(&server.join("dak"), true, "1.4.4")
         );
         assert_eq!(with(Server::Local(None), &all, Some("/opt/bun/bin/bun"), bundled()), named);
     }

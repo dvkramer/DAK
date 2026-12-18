@@ -155,6 +155,35 @@ built on its MIT-licensed source. The upstream LICENSE and copyright are unchang
   it passes under umask 022 and fails under this sandbox's 0007
   regardless of the rename).
 
+- cli-rs bundled-server lookup: the bundled TypeScript server file
+  beside `dak-native` is now `dak` / `dak.exe` (`dak-util` `SERVER`),
+  matching what the renamed builds produce (the release workflow
+  extracts `package/bin/dak`). The `dak-service` `TsCommand`
+  fallback on `PATH` is `dak` (including the Windows npm-shim
+  search), its shipped-version file is `dak.version` (was
+  `opencode.version`; `dak-service` discovery and the upgrade
+  installer's `SERVER_VERSION` read it, and
+  `.github/workflows/release-cli-rs.yml` now writes
+  `server/dak.version`), the plugin pipe's `PATH` fallback for the
+  server binary is `dak`, and the "not responding" message now says
+  `dak service stop`. The same workflow's stale native-binary
+  names are fixed: it builds `--bin dak-native` and packages
+  `dak-native-<version>-<target>` (it still said `opencode-native`).
+  The workflow still packs the published `@opencode/cli-<target>`
+  npm package for the server binary (documented exception below:
+  DAK publishes no CLI binaries yet); only the extracted file's
+  name, which is already `dak`, is used. Verified 2026-12-17:
+  `cargo fmt --check` passes and the `dak-util`, `dak-service`,
+  `dak-plugin`, `dak-api`, and `dak-cli` test suites pass, except
+  the pre-existing umask-sensitive tests (plugin-loader entry
+  permissions and upgrade unpack modes), which pass under
+  umask 022. `bun run check:drift` passes after committing the
+  two files it regenerated that were stale from earlier stages
+  (the plugin type stub `dak-plugin.d.ts`, whose TypeScript
+  source still names the `opencode_api` flag field, and the
+  U.5 tool-info parity fixture, whose expected label is now
+  "Web Search via DAK").
+
 ## Exceptions: upstream names that stay until a DAK replacement exists
 
 Renaming these today would break installs or point users at packages and
@@ -311,15 +340,6 @@ references, not branding.
   (`opencode.client`, `opencode.run`, OTEL service name default
   `opencode`), and the ACP auth method id `opencode-login`. These
   change only together with the TypeScript side.
-- The cli-rs bundled-server lookup still expects the TypeScript
-  server file named `opencode` (plus `opencode.version`) beside
-  `dak-native` (`dak-util` `SERVER`, `dak-service` `ts_command`
-  fallback and version-file discovery), while the renamed builds
-  produce a server file named `dak` (the release workflow extracts
-  `package/bin/dak`). Aligning the lookup, the release bundle
-  layout, and their tests is the next cli-rs pass; renaming only
-  one side today would break the bundled layout the upgrade and
-  service tests exercise.
 - `opencode.ai` links throughout the docs and the translated READMEs
 - Install channels (Homebrew tap, the opencode.ai installer) — the README
   install section still installs upstream opencode until DAK publishes

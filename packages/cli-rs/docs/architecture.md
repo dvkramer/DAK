@@ -79,16 +79,16 @@ on which the client serves MCP tools to the server.
    password, run as `<opencode> serve --stdio --port 0`. Its standard input is the lease: it exits when the client
    does.
 3. The first ready, compatible service among the registrations in the state directory (`discover.rs`, `probe.rs`).
-4. Otherwise `ensure` starts the background service, `<opencode> serve --service`, and waits for it.
+4. Otherwise `ensure` starts the background service, `<dak> serve --service`, and waits for it.
 
-`<opencode>` is `DAK_TS_BIN`, else the `opencode` beside the client, else `opencode` on `PATH`
+`<dak>` is `DAK_TS_BIN`, else the `dak` beside the client, else `dak` on `PATH`
 (`ts_command.rs`). The rules of `ensure.rs`:
 
 - **It starts a service only when none runs,** and waits for one that is starting.
 - **It never stops a service it did not start,** with one exception: the TUI and `mini` restart a service that is
-  older than `<opencode>` and registered in the client's own channel, and hand its terminals over (`handoff.rs`). A
+  older than `<dak>` and registered in the client's own channel, and hand its terminals over (`handoff.rs`). A
   service of the same or a newer version is used as it is. The client's own version plays no part: a release ships a
-  published `opencode` under its own version, which `opencode.version` beside it names. With `--server` they only warn.
+  published `dak` under its own version, which `dak.version` beside it names. With `--server` they only warn.
   [`parity/deviations/S03-never-replace.md`](../parity/deviations/S03-never-replace.md) has the differences from
   TypeScript.
 - **An unresponsive service is left running.** Three failed probes in a row fail the command with a message that

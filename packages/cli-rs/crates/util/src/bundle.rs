@@ -6,7 +6,7 @@ use std::sync::OnceLock;
 use crate::path::realpath;
 
 /// The bundled TypeScript binary's file name.
-pub const SERVER: &str = if cfg!(windows) { "opencode.exe" } else { "opencode" };
+pub const SERVER: &str = if cfg!(windows) { "dak.exe" } else { "dak" };
 
 /// This executable's real path, as it was when first asked (at startup). An upgrade moves the running file away, and
 /// Linux's `current_exe` follows it there, so a client already open keeps the folder it was installed in.
@@ -48,7 +48,7 @@ mod tests {
         std::fs::remove_dir(install.join(SERVER)).unwrap();
         std::fs::write(install.join(SERVER), "server").unwrap();
         assert_eq!(beside(&client), Some(real(&install.join(SERVER))));
-        assert_eq!(beside(&install.join(SERVER)), None, "the client named opencode");
+        assert_eq!(beside(&install.join(SERVER)), None, "the client named dak");
         assert_eq!(beside(&dir.path().join("missing")), None);
         #[cfg(unix)]
         {

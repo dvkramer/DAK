@@ -39,7 +39,7 @@ impl Report {
 }
 
 fn command(args: &[&str]) -> String {
-    let output = std::process::Command::new("opencode").args(args).output().expect("opencode runs");
+    let output = std::process::Command::new("dak").args(args).output().expect("dak runs");
     assert!(output.status.success(), "opencode {args:?} failed");
     String::from_utf8(output.stdout).unwrap().trim().to_owned()
 }
