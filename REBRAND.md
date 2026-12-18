@@ -215,6 +215,16 @@ references, not branding.
   localStorage keys. DAK has no signing identity of its own yet;
   renaming these now would orphan existing data and break the
   migration paths. They change when DAK ships its own signed builds.
+- The desktop sidecar's CLI resolution candidate names
+  (`opencode-cli`, `opencode-cli-dev`, `opencode`, the
+  `share/opencode*` install paths, `~/.opencode/bin`, and the
+  official OpenCode Desktop app's staged/bundled CLI paths in
+  `apps/desktop/src/workspace/servers/sidecar/cli.rs`): they locate
+  the upstream CLI binaries and installs that exist today. The
+  user-visible strings around them (the no-server screen's serve
+  command, the CLI-not-found error) already say DAK / `dak serve
+  --service`; the candidate names change when DAK bundles and
+  publishes its own CLI.
 - `rune-theme-opencode`: an external crate from the upstream
   `anomalyco/rune` git dependency, not a DAK workspace crate.
 - The generated plugin records
@@ -248,8 +258,27 @@ references, not branding.
   its zig toolchain cannot fetch ghostty dependencies from
   deps.files.ghostty.org (zig's HTTP client ignores the egress
   proxy; curl reaches the same URLs fine). That failure is
-  environmental and pre-dates the rename; the full desktop build
-  and launch verification remains for the GUI build stage.
+  environmental and pre-dates the rename. GUI build verified
+  2026-12-17 (stage 4): the zig package cache was seeded offline
+  (curl + `zig fetch <dir>`, which verifies each pinned multihash)
+  for every ghostty lazy dependency — uucode, translate_c, the
+  tarball deps from deps.files.ghostty.org, `arocc` at the pinned
+  commit d0c8c4d9 from the GitHub fork network (Codeberg IP-blocks
+  this machine; the seeded hash matches the pin exactly), and
+  vaxis's `zigimg` at its pinned commit — after which
+  `cargo check -p dak-desktop` and `cargo build -p dak-desktop`
+  pass, `scripts/guardrails.sh` passes 14/14, and the built
+  `dak-desktop` binary reports `dak 0.0.1 (local)` for `--version`
+  and renders a headless snapshot (`--scene no-server --snap`,
+  Mesa lavapipe Vulkan) showing the DAK-branded "No DAK server
+  found / Start DAK Desktop" home. That snapshot caught one
+  user-visible string the prose passes missed: the no-server
+  screen's serve command now reads `dak serve --service`, and the
+  sidecar's CLI-not-found error now says DAK / `dak serve
+  --service`. The sidecar's CLI *resolution* candidate names
+  (`opencode-cli`, `opencode`, the official app's staged paths)
+  stay as a documented exception below: they locate the upstream
+  CLI installs that exist today, and DAK ships no bundled CLI yet.
 
 - `opencode-worker`: the machine worker binary referenced by
   `packages/core/src/machine/*` and `packages/cli` machine handlers.
