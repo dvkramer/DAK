@@ -35,9 +35,9 @@ export const extensionPages: readonly Extension[] = [
     slug: "browse",
     name: "Browse",
     body: "Let agents use your real browser.",
-    title: "OpenCode | Browse, your real browser for coding agents",
+    title: "DAK | Browse, your real browser for AI coding agents",
     description:
-      "Browse lets OpenCode and other MCP clients use your real browser. Agents read, click, type, take screenshots, record tabs and hand logins and 2FA back to you.",
+      "Browse lets DAK and other MCP clients use your real browser. Agents read, click, type, take screenshots, record tabs and hand logins and 2FA back to you.",
     intro:
       "An MCP server and a Chromium extension that let your agents use your real browser, with your tabs, your logins and your extensions. They open tabs in the background, grouped out of your way, and read pages, click, type, take screenshots and record tabs. When it's your turn, for a login, a 2FA prompt or a payment, they hand the tab back to you and continue once you click Continue.",
     features: [
@@ -46,7 +46,7 @@ export const extensionPages: readonly Extension[] = [
       { title: "Handoffs", body: "Do the login or 2FA step yourself, then click Continue." },
       { title: "Lend a tab", body: "Click the toolbar button to hand an agent a tab you have open." },
       { title: "Record and capture", body: "Screenshots, tab recordings and network traffic." },
-      { title: "Any MCP client", body: "OpenCode, Claude Code, Cursor, Codex, Zed and many more." },
+      { title: "Any MCP client", body: "DAK, Claude Code, Cursor, Codex, Zed and many more." },
       { title: "All your logins", body: "Agents use the sites you're already signed into. No keys, no setup." },
       { title: "Allowed sites", body: "Keep an agent's tab on the sites you name." },
     ],

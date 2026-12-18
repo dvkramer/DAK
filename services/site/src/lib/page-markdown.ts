@@ -38,10 +38,10 @@ type PageMarkdown = {
  * negotiation, llms.txt and llms-full.txt all read this list.
  */
 export const pageMarkdown: Record<string, PageMarkdown> = {
-  "/": { title: "Home", description: "What OpenCode is, its apps and features", markdown: homeMarkdown },
+  "/": { title: "Home", description: "What DAK is, its apps and features", markdown: homeMarkdown },
   "/product": {
     title: "Product",
-    description: "Every OpenCode product and extension, more open source from Anomaly, and every download",
+    description: "Every DAK product and extension, more open source from Anomaly, and every download",
     markdown: productsMarkdown,
   },
   ...Object.fromEntries(
@@ -68,7 +68,7 @@ export const pageMarkdown: Record<string, PageMarkdown> = {
   ),
   "/changelog": {
     title: "Changelog",
-    description: "Release notes for every OpenCode release",
+    description: "Release notes for every DAK release",
     markdown: changelogMarkdown,
     changelog: (releases, query) =>
       changelogView(releases, { page: Number(query.get("page") ?? 1) || 1, filter: areaKeys(query.getAll("area")) }),
@@ -120,7 +120,7 @@ export function findPageMarkdown(path: string): PageMarkdown | undefined {
   if (!tag) return
   return {
     title: `Changelog ${tag}`,
-    description: `Release notes for OpenCode ${tag}`,
+    description: `Release notes for DAK ${tag}`,
     markdown: changelogEntryPageMarkdown,
     changelog: (releases) => changelogEntryView(releases, tag),
   }

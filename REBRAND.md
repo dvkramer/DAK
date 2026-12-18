@@ -567,6 +567,37 @@ built on its MIT-licensed source. The upstream LICENSE and copyright are unchang
   fails identically on the pre-change tree), and
   `bun run check` passes.
 
+- Site extension pages and page-markdown descriptions (stage 1f,
+  part 17): `OpenCode` -> `DAK` in the active Browse entry in
+  `services/site/src/component/site/extension-data.ts` (the page
+  title, the description, and the "Any MCP client" feature list;
+  the title gains "AI" — "DAK | Browse, your real browser for AI
+  coding agents" — to stay inside the 50–60 character length the
+  browse test enforces), in the structured-data software name in
+  `extension-page.tsx` (`DAK <extension>`), and in the
+  home / product / changelog descriptions in
+  `services/site/src/lib/page-markdown.ts` (including the
+  per-release changelog description). Kept as documented
+  exceptions below: the Browse install commands and the
+  `@opencode/browse` package (the functional upstream install
+  route), the commented-out SSH/WSL entries in extension-data.ts
+  (inactive copy for extensions that are not listed, with their
+  upstream source URLs), the header comment naming the upstream
+  `anomalyco/opencode` gui-extensions path, and the
+  page-markdown descriptions for the font and legal pages: the
+  font page describes the upstream OpenCode typeface cut from
+  the wordmark, and the privacy / refund / terms descriptions
+  describe Anomaly's legal documents for the upstream hosted
+  services (the refund one names the Go and Models services).
+  The translated overlays of the Browse copy
+  (`services/site/src/i18n/content/<locale>.ts`, the extensions
+  sections) follow in a later pass, like parts 9 -> 10.
+  Verified 2026-12-18: the remaining `opencode` hits in those
+  three files are exactly the kept items above, the full site
+  suite passes (297 pass; the one `ai-hero-stills` failure
+  fails identically on the pre-change tree), and
+  `bun run check` passes.
+
 ## Exceptions: upstream names that stay until a DAK replacement exists
 
 Renaming these today would break installs or point users at packages and
