@@ -322,12 +322,17 @@ references, not branding.
 
 ## Deliberately still upstream naming (later passes)
 
-- The Rust plugin loader's project plugin directories
-  (`packages/cli-rs/crates/plugin`: it still searches `.opencode/`
-  directories for plugins, and the cli-rs parity scenarios still use
-  opencode-named config fixtures). Plugin-directory discovery is the
-  next removal pass after config discovery; the loader's many fixture
-  tests move with it.
+- (Done 2026-12-17) The Rust plugin loader's project plugin
+  directories: `packages/cli-rs/crates/plugin` now searches `.dak/`
+  directories for plugins (matching the TypeScript config discovery),
+  and the cli-rs fixture tests that place plugins in a project
+  directory (`dak-plugin` loader tests, and the `dak-tui`
+  plugin_compat / plugin_machines / plugin_pipe fixtures)
+  use `.dak/` too. (The `dak-tui` system parity snapshot still
+  feeds a `.opencode/plugins/audit.ts` source path as display
+  input, because its TypeScript-recorded golden echoes that exact
+  string; it is not a discovery path.) The loader's stale comments now name the DAK
+  config (`dak.json` / `dak.jsonc`, `~/.cache/dak`).
 - cli-rs protocol and parity identifiers that mirror the TypeScript
   side byte for byte: the `opencode/` ACP meta keys and
   `rpc.opencode.*` event names, the `x-opencode-ticket` header (and

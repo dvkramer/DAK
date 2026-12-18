@@ -136,10 +136,10 @@ pub struct Loader {
     /// The JS host, which runs the targets that have no native build.
     #[cfg(feature = "ts")]
     scripts: Option<Rc<Scripts>>,
-    /// The global cache directory TS installs packages into (`~/.cache/opencode`), where a target named by npm
+    /// The global cache directory TS installs packages into (`~/.cache/dak`), where a target named by npm
     /// package is found ([`npm::resolve`]), and nothing installed.
     npm: Option<PathBuf>,
-    /// The TUI parts of the active server plugins, and the `plugins` entries of the user's global opencode config,
+    /// The TUI parts of the active server plugins, and the `plugins` entries of the user's global DAK config,
     /// which vouch for the parts they name.
     server: RefCell<(Vec<ServerPart>, Vec<String>)>,
     /// Cache the resolved entry while the spec remains configured. Installing a newer generation must not move a
@@ -268,8 +268,8 @@ impl Loader {
     }
 
     /// Replaces the TUI parts of the server's plugins, after the server listed its plugins, and the `plugins` entries
-    /// of the user's own configuration as written, in order and removals included: the global opencode config's
-    /// (`opencode.json`, then `opencode.jsonc`, in the config directory), then `cli.json`'s;
+    /// of the user's own configuration as written, in order and removals included: the global DAK config's
+    /// (`dak.json`, then `dak.jsonc`, in the config directory), then `cli.json`'s;
     /// the next [`Loader::reconcile`] applies them. They load on the JS host only. Whether either changed.
     pub fn set_server(&self, parts: Vec<ServerPart>, user: Vec<String>) -> bool {
         let next = (parts, user);
@@ -279,12 +279,12 @@ impl Loader {
     }
 
     /// Replaces the `plugins` entries of the user's own configuration ([`Loader::set_server`]), after `cli.json` or the
-    /// global opencode config changed.
+    /// global DAK config changed.
     pub fn set_user(&self, user: Vec<String>) {
         self.server.borrow_mut().1 = user;
     }
 
-    /// The global config directory, which holds `cli.json` and the global opencode config.
+    /// The global config directory, which holds `cli.json` and the global DAK config.
     pub fn config_dir(&self) -> &Path {
         &self.config_dir
     }
@@ -486,12 +486,12 @@ impl Loader {
     }
 
     /// The directories whose changes can change the targets: the `plugins` directories and `cwd`'s (or, while
-    /// one is missing, the nearest of its `.opencode` directory and the one above that exists), each local
+    /// one is missing, the nearest of its `.dak` directory and the one above that exists), each local
     /// target's directory,
     /// and the directory of each configured library. Missing ones are left out.
     pub fn watch_dirs(&self) -> Vec<PathBuf> {
         let mut directories = plugin_directories(&self.config_dir, &self.cwd);
-        directories.push(self.cwd.join(".opencode/plugins"));
+        directories.push(self.cwd.join(".dak/plugins"));
         let mut dirs: Vec<PathBuf> = directories
             .iter()
             .filter_map(|dir| dir.ancestors().take(3).find(|dir| dir.is_dir()).map(Path::to_path_buf))
@@ -1074,7 +1074,7 @@ fn identity(file: &Path) -> Option<(u64, u64)> {
     }
 }
 
-/// The `plugins` directories to search: the global config directory's, then each `.opencode` directory from the
+/// The `plugins` directories to search: the global config directory's, then each `.dak` directory from the
 /// project root ([`project_root`]) down to `cwd`. Directories other than the global one and the project's that do not
 /// exist are left out.
 pub fn plugin_directories(config_dir: &Path, cwd: &Path) -> Vec<PathBuf> {
@@ -1085,13 +1085,13 @@ pub fn plugin_directories(config_dir: &Path, cwd: &Path) -> Vec<PathBuf> {
     };
     let root = project_root(cwd);
     let project = ancestors.iter().position(|dir| *dir == root).unwrap_or(ancestors.len().saturating_sub(1));
-    let project_config = ancestors.get(project).map(|dir| dir.join(".opencode"));
+    let project_config = ancestors.get(project).map(|dir| dir.join(".dak"));
     let mut directories = vec![config_dir.to_path_buf()];
     directories.extend(
         ancestors
             .iter()
             .skip(project)
-            .map(|dir| dir.join(".opencode"))
+            .map(|dir| dir.join(".dak"))
             .filter(|dir| Some(dir) == project_config.as_ref() || dir.is_dir()),
     );
     let mut unique: Vec<PathBuf> = Vec::new();
