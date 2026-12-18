@@ -456,6 +456,37 @@ built on its MIT-licensed source. The upstream LICENSE and copyright are unchang
   (297 pass; the one `ai-hero-stills` failure fails identically
   on the pre-change tree), and `bun run check` passes.
 
+- Site voice answers (stage 1f, part 13): `OpenCode` -> `DAK`
+  in the voice assistant's own voice in
+  `services/site/src/lib/voice-answers.ts`: the answer texts
+  and spoken variants (what DAK is, models, cost, SDK, privacy,
+  extensions, enterprise, changelog, the demo greeting and the
+  fallback), with the OpenCode Go / OpenCode Models service
+  names kept, as in every earlier pass. The `asks` / `keys`
+  matching lists gain the DAK forms and keep the `opencode`
+  forms as legacy aliases, so people who still ask for
+  OpenCode (or Zen) get the same answers — the same treatment
+  the product-name test already gives the `opencode zen` ask.
+  Every answer whose spoken text changed is flagged
+  `unrecorded: true`, the file's own convention, because its
+  pre-generated recording still reads the OpenCode name. Two
+  answers needed more than a rename: `who` now gives the
+  factual fork statement (DAK is a rebrand of OpenCode, which
+  is made by Anomaly) instead of transferring the maker claim,
+  and `open-source` drops the upstream star/contributor counts
+  and points at dvkramer/DAK instead of anomalyco/opencode,
+  because those numbers and that repo are upstream's, not
+  DAK's. The install answer's spoken `opencode.ai` address
+  stays (functional upstream endpoint, already `unrecorded`).
+  Verified 2026-12-18: no `OpenCode` remains in the file
+  outside those service names, legacy matching aliases, the
+  factual Anomaly line, and the recording-staleness comments;
+  the site voice/product-name tests pass (9 pass), a matcher
+  check confirms DAK and legacy OpenCode questions land on
+  the same answers, the full site suite passes (297 pass; the
+  one `ai-hero-stills` failure fails identically on the
+  pre-change tree), and `bun run check` passes.
+
 ## Exceptions: upstream names that stay until a DAK replacement exists
 
 Renaming these today would break installs or point users at packages and

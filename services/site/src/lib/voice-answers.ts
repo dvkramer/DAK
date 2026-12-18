@@ -5,7 +5,9 @@ import { installs } from "~/lib/install-commands"
 // The voice assistant's curated answers, written from the site's own pages (index.md, the product
 // pages, /console/go, /console/models, the press facts). Each has a pre-generated ElevenLabs reading in
 // public/voice/<id>.mp3 (script/voice-audio.md). `speech` is what is read out when the shown text
-// has symbols or commands that read badly.
+// has symbols or commands that read badly. Answers renamed OpenCode -> DAK (REBRAND.md, stage 1f
+// part 13) are flagged `unrecorded` until their recordings are re-made: the current ones still
+// read the OpenCode name.
 
 export type VoiceLink = { label: string; href: string }
 export type VoiceAnswer = {
@@ -26,17 +28,28 @@ export const hexUrl = "https://anoma.ly/hex"
 export const voiceAnswers: VoiceAnswer[] = [
   {
     id: "what-is",
-    asks: ["what is opencode", "what does opencode do", "tell me about opencode", "what is this", "explain opencode"],
-    keys: ["what", "opencode", "about", "explain", "overview"],
-    text: "OpenCode is an open source coding agent. It runs on your computer, works with any model, and you can use it from the desktop app, the terminal, your phone or your own code with the SDK.",
+    asks: [
+      "what is dak",
+      "what does dak do",
+      "tell me about dak",
+      "explain dak",
+      "what is opencode",
+      "what does opencode do",
+      "tell me about opencode",
+      "what is this",
+      "explain opencode",
+    ],
+    keys: ["what", "dak", "opencode", "about", "explain", "overview"],
+    text: "DAK is an open source coding agent. It runs on your computer, works with any model, and you can use it from the desktop app, the terminal, your phone or your own code with the SDK.",
     links: [
       { label: "Home", href: "/" },
       { label: "Docs", href: docsUrl("/") },
     ],
+    unrecorded: true,
   },
   {
     id: "install",
-    asks: ["how do i install opencode", "how do i get started", "how do i download it", "install command", "set it up"],
+    asks: ["how do i install dak", "how do i install opencode", "how do i get started", "how do i download it", "install command", "set it up"],
     keys: ["install", "download", "setup", "started", "start", "get", "curl", "npm", "brew", "homebrew"],
     text: `In a terminal, run ${installs[0].command}. You can also install with npm, bun or Homebrew, or download the desktop app.`,
     speech:
@@ -71,19 +84,20 @@ export const voiceAnswers: VoiceAnswer[] = [
       "ollama",
       "local",
     ],
-    text: "Any model you like. OpenCode connects to more than 200 providers through Models.dev, including Anthropic, OpenAI, Google and xAI, and to local models with Ollama or LM Studio. It also includes free models.",
+    text: "Any model you like. DAK connects to more than 200 providers through Models.dev, including Anthropic, OpenAI, Google and xAI, and to local models with Ollama or LM Studio. It also includes free models.",
     links: [
       { label: "Models", href: docsUrl("/models/") },
       { label: "Providers", href: docsUrl("/providers/") },
     ],
+    unrecorded: true,
   },
   {
     id: "cost",
-    asks: ["how much does it cost", "is opencode free", "what is the price", "do i have to pay", "pricing"],
+    asks: ["how much does it cost", "is dak free", "is opencode free", "what is the price", "do i have to pay", "pricing"],
     keys: ["cost", "free", "price", "pricing", "pay", "money", "expensive", "cheap"],
-    text: "OpenCode is free and MIT licensed, and it comes with free models you can use without an account. If you connect another provider, you pay that provider. OpenCode Go is from $10/month, and OpenCode Models are pay as you go.",
+    text: "DAK is free and MIT licensed, and it comes with free models you can use without an account. If you connect another provider, you pay that provider. OpenCode Go is from $10/month, and OpenCode Models are pay as you go.",
     speech:
-      "OpenCode is free and MIT licensed, and it comes with free models you can use without an account. If you connect another provider, you pay that provider. OpenCode Go is from ten dollars a month, and OpenCode Models are pay as you go.",
+      "DAK is free and MIT licensed, and it comes with free models you can use without an account. If you connect another provider, you pay that provider. OpenCode Go is from ten dollars a month, and OpenCode Models are pay as you go.",
     // public/voice/cost.mp3 still says Zen, the old name of OpenCode Models.
     unrecorded: true,
     links: [
@@ -96,10 +110,11 @@ export const voiceAnswers: VoiceAnswer[] = [
     id: "go",
     asks: ["what is opencode go", "tell me about go", "go subscription", "what do i get with go"],
     keys: ["go", "subscription", "subscribe", "plan", "monthly"],
-    text: "OpenCode Go is a low cost subscription from $10/month, with generous limits and reliable access to capable open source coding models. You can use it with OpenCode or any agent, and cancel any time.",
+    text: "OpenCode Go is a low cost subscription from $10/month, with generous limits and reliable access to capable open source coding models. You can use it with DAK or any agent, and cancel any time.",
     speech:
-      "OpenCode Go is a low cost subscription from ten dollars a month, with generous limits and reliable access to capable open source coding models. You can use it with OpenCode or any agent, and cancel any time.",
+      "OpenCode Go is a low cost subscription from ten dollars a month, with generous limits and reliable access to capable open source coding models. You can use it with DAK or any agent, and cancel any time.",
     links: [{ label: "OpenCode Go", href: "/console/go" }],
+    unrecorded: true,
   },
   {
     id: "zen",
@@ -150,52 +165,57 @@ export const voiceAnswers: VoiceAnswer[] = [
       "can i use it on my phone",
       "iphone app",
       "android app",
+      "can i talk to dak from my phone",
       "can i talk to opencode from my phone",
     ],
     keys: ["mobile", "phone", "iphone", "android", "ios", "pocket", "call"],
     // public/voice/mobile.mp3 reads the "available" text, so it is left out while Android is coming soon.
     text: androidSoon
-      ? "Yes. With the mobile app for iPhone, now on the App Store, you can start, steer and approve sessions from your phone. You can even call a session and talk to the agent. It connects to OpenCode on your own computer. The Android app is coming soon."
-      : "Yes. With the mobile app for iPhone and Android, you can start, steer and approve sessions from your phone. You can even call a session and talk to the agent. It connects to OpenCode on your own computer.",
+      ? "Yes. With the mobile app for iPhone, now on the App Store, you can start, steer and approve sessions from your phone. You can even call a session and talk to the agent. It connects to DAK on your own computer. The Android app is coming soon."
+      : "Yes. With the mobile app for iPhone and Android, you can start, steer and approve sessions from your phone. You can even call a session and talk to the agent. It connects to DAK on your own computer.",
     links: [{ label: "Mobile", href: "/mobile" }],
     unrecorded: androidSoon,
   },
   {
     id: "sdk",
-    asks: ["is there an sdk", "can i use it from code", "api", "automate opencode", "ci"],
+    asks: ["is there an sdk", "can i use it from code", "api", "automate dak", "automate opencode", "ci"],
     keys: ["sdk", "api", "code", "script", "scripts", "automate", "ci", "javascript", "typescript", "programmatic"],
-    text: "Yes. The SDK lets you drive OpenCode from your own scripts, CI jobs and tools. Create a session, send a prompt, and read the result from JavaScript or TypeScript.",
+    text: "Yes. The SDK lets you drive DAK from your own scripts, CI jobs and tools. Create a session, send a prompt, and read the result from JavaScript or TypeScript.",
     links: [
       { label: "SDK", href: "/sdk" },
       { label: "SDK docs", href: docsUrl("/build/sdk/") },
     ],
+    unrecorded: true,
   },
   {
     id: "privacy",
     asks: ["is my code private", "what about privacy", "do you store my code", "data privacy", "is it secure"],
     keys: ["privacy", "private", "data", "store", "secure", "security", "safe", "train", "training"],
-    text: "OpenCode runs on your computer and doesn't store your code or context data, so it works in privacy sensitive environments. Your code goes to the model provider you choose. If you use OpenCode's own models, their data terms are in the docs.",
+    text: "DAK runs on your computer and doesn't store your code or context data, so it works in privacy sensitive environments. Your code goes to the model provider you choose. If you use OpenCode Models, their data terms are in the docs.",
     links: [
       { label: "Privacy", href: docsUrl("/policies/") },
       { label: "Model data terms", href: docsUrl("/console/models/#privacy") },
     ],
+    unrecorded: true,
   },
   {
     id: "open-source",
-    asks: ["is opencode open source", "where is the source code", "github", "license", "can i contribute"],
+    asks: ["is dak open source", "is opencode open source", "where is the source code", "github", "license", "can i contribute"],
     keys: ["open", "source", "github", "license", "mit", "contribute", "stars", "repo"],
-    text: "Yes. OpenCode is fully open source under the MIT license. It has over 220,000 GitHub stars and more than 1,000 contributors, and anyone can file issues or send pull requests.",
-    links: [{ label: "GitHub", href: "https://github.com/anomalyco/opencode" }],
+    text: "Yes. DAK is fully open source under the MIT license, and anyone can file issues or send pull requests.",
+    links: [{ label: "GitHub", href: "https://github.com/dvkramer/DAK" }],
+    unrecorded: true,
   },
   {
     id: "extensions",
     asks: ["does it support mcp", "plugins", "can i add tools", "skills", "extensions"],
     keys: ["mcp", "plugin", "plugins", "skill", "skills", "extension", "extensions", "tools", "lsp", "integrations"],
-    text: "Yes. Connect MCP servers for services like GitHub, Linear and Figma, hook into OpenCode with plugins, and teach agents your workflows with skills. In the desktop app you manage them all from the Extensions menu.",
+    text: "Yes. Connect MCP servers for services like GitHub, Linear and Figma, hook into DAK with plugins, and teach agents your workflows with skills. In the desktop app you manage them all from the Extensions menu.",
     links: [
       { label: "Extensions", href: "/extensions" },
       { label: "MCP servers", href: docsUrl("/mcp-servers/") },
     ],
+    unrecorded: true,
   },
   {
     id: "agents",
@@ -216,10 +236,11 @@ export const voiceAnswers: VoiceAnswer[] = [
   },
   {
     id: "who",
-    asks: ["who makes opencode", "who is behind opencode", "what is anomaly", "which company"],
+    asks: ["who makes dak", "who is behind dak", "who makes opencode", "who is behind opencode", "what is anomaly", "which company"],
     keys: ["who", "company", "anomaly", "team", "behind", "makes", "made", "built"],
-    text: "OpenCode is made by Anomaly, a company that builds open source tools for developers. Anomaly also makes Hex, a voice dictation app.",
+    text: "DAK is a rebrand of OpenCode, which is made by Anomaly, a company that builds open source tools for developers. Anomaly also makes Hex, a voice dictation app.",
     links: [{ label: "Press", href: "/press" }],
+    unrecorded: true,
   },
   {
     id: "hex",
@@ -232,29 +253,33 @@ export const voiceAnswers: VoiceAnswer[] = [
     id: "enterprise",
     asks: ["enterprise", "can my company use it", "teams", "business"],
     keys: ["enterprise", "company", "teams", "team", "business", "organization", "sso"],
-    text: "Yes. OpenCode works for teams and companies, with organizational controls in the Console when you need them. For an enterprise plan, contact the team from the enterprise page.",
+    text: "Yes. DAK works for teams and companies, with organizational controls in the Console when you need them. For an enterprise plan, contact the team from the enterprise page.",
     links: [{ label: "Enterprise", href: "/console/enterprise" }],
+    unrecorded: true,
   },
   {
     id: "changelog",
     asks: ["what's new", "latest release", "changelog", "release notes", "updates"],
     keys: ["new", "latest", "release", "changelog", "updates", "version", "changes"],
-    text: "OpenCode ships often. The changelog has the notes for every release, for the desktop app, the terminal and the SDK.",
+    text: "DAK ships often. The changelog has the notes for every release, for the desktop app, the terminal and the SDK.",
     links: [{ label: "Changelog", href: "/changelog" }],
+    unrecorded: true,
   },
   {
     id: "demo",
     asks: ["how does this work", "how does this voice assistant work", "who am i talking to", "are you an ai"],
     keys: ["this", "work", "works", "assistant", "demo", "you", "orb"],
-    text: "I'm a small voice demo on the OpenCode website. Your browser turns your speech into text, I answer from the site's own pages, and an ElevenLabs voice reads the answer out loud.",
+    text: "I'm a small voice demo on the DAK website. Your browser turns your speech into text, I answer from the site's own pages, and an ElevenLabs voice reads the answer out loud.",
     links: [{ label: "llms.txt", href: "/llms.txt" }],
+    unrecorded: true,
   },
   {
     id: "hello",
     asks: ["hello", "hi there", "hey", "good morning", "thanks", "thank you"],
     keys: ["hello", "hi", "hey", "thanks", "thank", "morning"],
-    text: "Hi! Ask me anything about OpenCode: what it is, which models it works with, how to install it, or what it costs.",
+    text: "Hi! Ask me anything about DAK: what it is, which models it works with, how to install it, or what it costs.",
     links: [],
+    unrecorded: true,
   },
 ]
 
@@ -262,8 +287,9 @@ export const fallbackAnswer: VoiceAnswer = {
   id: "fallback",
   asks: [],
   keys: [],
-  text: "I'm not sure about that one. I can tell you what OpenCode is, which models it works with, how to install it, what it costs, and about the desktop, terminal and mobile apps.",
+  text: "I'm not sure about that one. I can tell you what DAK is, which models it works with, how to install it, what it costs, and about the desktop, terminal and mobile apps.",
   links: [{ label: "Docs", href: docsUrl("/") }],
+  unrecorded: true,
 }
 
 const stop = new Set(
