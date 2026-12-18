@@ -49,7 +49,7 @@ permissions:
 
 env:
   CARGO_INCREMENTAL: "0"
-  OPENCODE_CHANNEL: ${{ inputs.channel }}
+  DAK_CHANNEL: ${{ inputs.channel }}
 
 jobs:
   build:
@@ -183,7 +183,7 @@ jobs:
           CEF_VERSION: ${{ inputs.cef_version }}
           BROWSER_VERSION: ${{ inputs.browser_version }}
           OFFICE_VERSION: ${{ inputs.office_version }}
-          OPENCODE_RUNE_MAX_GLIBC: "2.31"
+          DAK_RUNE_MAX_GLIBC: "2.31"
         run: |
           mkdir -p "$RUNNER_TEMP/out"
           if [ "$BUILD_CEF" = true ]; then

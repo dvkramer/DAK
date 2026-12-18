@@ -80,10 +80,10 @@ permissions:
 
 env:
   CARGO_INCREMENTAL: "0"
-  OPENCODE_VERSION: ${{ inputs.version }}
-  OPENCODE_CHANNEL: ${{ inputs.channel }}
-  OPENCODE_RUNE_VERSION: ${{ inputs.version }}
-  OPENCODE_RUNE_BUILD_CHANNEL: ${{ inputs.channel == 'latest' && 'stable' || 'dev' }}
+  DAK_VERSION: ${{ inputs.version }}
+  DAK_CHANNEL: ${{ inputs.channel }}
+  DAK_RUNE_VERSION: ${{ inputs.version }}
+  DAK_RUNE_BUILD_CHANNEL: ${{ inputs.channel == 'latest' && 'stable' || 'dev' }}
 
 jobs:
   build:
@@ -170,17 +170,17 @@ jobs:
             [ -n "$o_sha" ] || o_sha=$(sed -n 's/^office_sha256=//p' <<< "$pins")
           fi
           for h in "$b_sha" "$c_sha" "$o_sha"; do [[ "$h" =~ ^[0-9a-f]{64}$ ]] || { echo "::error::Invalid Linux engine pin: $h" >&2; exit 1; }; done
-          export OPENCODE_BROWSER_ENGINE_TRUST="sha256:$b_sha"
-          export OPENCODE_BROWSER_CEF_TRUST="sha256:$c_sha"
-          export OPENCODE_OFFICE_ENGINE_TRUST="sha256:$o_sha"
-          apps/desktop/scripts/set-crate-version.sh "$PWD" "$OPENCODE_RUNE_VERSION"
+          export DAK_BROWSER_ENGINE_TRUST="sha256:$b_sha"
+          export DAK_BROWSER_CEF_TRUST="sha256:$c_sha"
+          export DAK_OFFICE_ENGINE_TRUST="sha256:$o_sha"
+          apps/desktop/scripts/set-crate-version.sh "$PWD" "$DAK_RUNE_VERSION"
           cargo build --locked -p opencode-desktop --profile "$PROFILE"
           mkdir -p "$RUNNER_TEMP/raw" "$RUNNER_TEMP/out"
           jq -n --arg w "$b_sha" --arg c "$c_sha" --arg o "$o_sha" '{browser_wrapper_sha256: $w, browser_cef_sha256: $c, office_sha256: $o}' > "$RUNNER_TEMP/out/linux-engine-pins.json"
-          export OPENCODE_RUNE_CLI_BIN="$RUNNER_TEMP/in/build-cli-linux-$ARCH/opencode"
-          OPENCODE_RUNE_MAX_GLIBC=2.31 OPENCODE_LINUX_REQUIRE_ZST=1 \
+          export DAK_RUNE_CLI_BIN="$RUNNER_TEMP/in/build-cli-linux-$ARCH/opencode"
+          DAK_RUNE_MAX_GLIBC=2.31 DAK_LINUX_REQUIRE_ZST=1 \
             bash apps/desktop/scripts/package-linux.sh "target/$PROFILE/opencode-desktop" "$RUNNER_TEMP/raw"
-          stem="$RUNNER_TEMP/raw/OpenCode-Rune-$OPENCODE_RUNE_VERSION-linux-$ARCH"
+          stem="$RUNNER_TEMP/raw/OpenCode-Rune-$DAK_RUNE_VERSION-linux-$ARCH"
           if [ "$ARCH" = x64 ]; then
             mv "$stem.AppImage" "$RUNNER_TEMP/out/opencode-desktop-linux-x86_64.AppImage"
             mv "$stem.deb" "$RUNNER_TEMP/out/opencode-desktop-linux-amd64.deb"
@@ -202,17 +202,17 @@ jobs:
         shell: bash
         env:
           ARCH: ${{ matrix.arch }}
-          OPENCODE_RUNE_TARGET: ${{ matrix.arch == 'x64' && 'x86_64-apple-darwin' || 'aarch64-apple-darwin' }}
-          OPENCODE_RUNE_PROFILE: ${{ inputs.channel == 'latest' && 'release' || 'release-thin' }}
-          OPENCODE_RUNE_BUNDLE_CLI: "0"
+          DAK_RUNE_TARGET: ${{ matrix.arch == 'x64' && 'x86_64-apple-darwin' || 'aarch64-apple-darwin' }}
+          DAK_RUNE_PROFILE: ${{ inputs.channel == 'latest' && 'release' || 'release-thin' }}
+          DAK_RUNE_BUNDLE_CLI: "0"
         run: |
           if [ "$ARCH" = x64 ]; then command -v nasm > /dev/null || brew install nasm; fi
-          apps/desktop/scripts/set-crate-version.sh "$PWD" "$OPENCODE_RUNE_VERSION"
+          apps/desktop/scripts/set-crate-version.sh "$PWD" "$DAK_RUNE_VERSION"
           mkdir -p "$RUNNER_TEMP/app" "$RUNNER_TEMP/out"
           apps/desktop/scripts/build-app.sh "$RUNNER_TEMP/app"
-          app_name=$([ "$OPENCODE_RUNE_BUILD_CHANNEL" = stable ] && echo "OpenCode" || echo "OpenCode Dev")
+          app_name=$([ "$DAK_RUNE_BUILD_CHANNEL" = stable ] && echo "OpenCode" || echo "OpenCode Dev")
           if [ "$ARCH" = arm64 ]; then
-            OPENCODE_RUNE_SMOKE_HEADLESS=1 apps/desktop/scripts/smoke-app.sh "$RUNNER_TEMP/app/$app_name.app"
+            DAK_RUNE_SMOKE_HEADLESS=1 apps/desktop/scripts/smoke-app.sh "$RUNNER_TEMP/app/$app_name.app"
           fi
           /usr/bin/ditto -c -k --norsrc --keepParent "$RUNNER_TEMP/app/$app_name.app" "$RUNNER_TEMP/out/unsigned-desktop-macos-$ARCH.zip"
 
@@ -220,7 +220,7 @@ jobs:
         if: inputs.os == 'windows'
         working-directory: packages/desktop
         shell: bash
-        run: apps/desktop/scripts/set-crate-version.sh "$PWD" "$OPENCODE_RUNE_VERSION"
+        run: apps/desktop/scripts/set-crate-version.sh "$PWD" "$DAK_RUNE_VERSION"
 
       - name: Build unsigned Windows desktop stage
         if: inputs.os == 'windows'
@@ -229,7 +229,7 @@ jobs:
         env:
           ARCH: ${{ matrix.arch }}
           WIN_PROFILE: ${{ inputs.channel == 'latest' && 'release' || 'release-thin' }}
-          OPENCODE_RUNE_BUNDLE_CLI: "0"
+          DAK_RUNE_BUNDLE_CLI: "0"
         run: |
           Add-Type -AssemblyName System.IO.Compression.FileSystem
           apps/installer/scripts/package.ps1 -Out "$env:RUNNER_TEMP/stage" -Arch $env:ARCH -Profile $env:WIN_PROFILE -StageOnly

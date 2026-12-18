@@ -46,7 +46,7 @@ jobs:
       - name: Configure baseline Zig builds
         run: |
           chmod +x "$GITHUB_WORKSPACE/packages/process-daemon/script/release-bin/zig"
-          echo "OPENCODE_REAL_ZIG=$(command -v zig)" >> "$GITHUB_ENV"
+          echo "DAK_REAL_ZIG=$(command -v zig)" >> "$GITHUB_ENV"
           echo "$GITHUB_WORKSPACE/packages/process-daemon/script/release-bin" >> "$GITHUB_PATH"
       - name: Install Rust
         run: rustup toolchain install 1.90.0 --profile minimal --component clippy --component rustfmt
@@ -103,7 +103,7 @@ jobs:
       - name: Configure baseline Zig builds
         run: |
           chmod +x "$GITHUB_WORKSPACE/packages/process-daemon/script/release-bin/zig"
-          echo "OPENCODE_REAL_ZIG=$(command -v zig)" >> "$GITHUB_ENV"
+          echo "DAK_REAL_ZIG=$(command -v zig)" >> "$GITHUB_ENV"
           echo "$GITHUB_WORKSPACE/packages/process-daemon/script/release-bin" >> "$GITHUB_PATH"
       - name: Install musl toolchain
         if: matrix.musl
@@ -182,7 +182,7 @@ jobs:
       CARGO_BUILD_TARGET: ${{ matrix.target }}
       RUSTUP_TOOLCHAIN: 1.90.0-x86_64-pc-windows-msvc
       # Portable CPU for Ghostty (see build.rs) and no Visual C++ runtime dependency.
-      OPENCODE_ZIG_CPU: baseline
+      DAK_ZIG_CPU: baseline
       RUSTFLAGS: -C target-feature=+crt-static
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2

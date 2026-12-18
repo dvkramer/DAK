@@ -111,9 +111,9 @@ jobs:
         shell: bash
         working-directory: packages/cli-rs
     env:
-      OPENCODE_VERSION: ${{ needs.plan.outputs.version }}
-      OPENCODE_SERVER_VERSION: ${{ needs.plan.outputs.opencode }}
-      OPENCODE_NATIVE_COMMIT: ${{ github.sha }}
+      DAK_VERSION: ${{ needs.plan.outputs.version }}
+      DAK_SERVER_VERSION: ${{ needs.plan.outputs.opencode }}
+      DAK_NATIVE_COMMIT: ${{ github.sha }}
       CARGO_PROFILE_DIST_STRIP: symbols
       MACOSX_DEPLOYMENT_TARGET: "13.0"
       # No Visual C++ runtime to install beside the .exe.
@@ -148,20 +148,20 @@ jobs:
       # The published server, with the version file the client reads. npm checks the package against the registry's hash.
       - run: |
           mkdir server
-          npm pack "@opencode/cli-${{ matrix.npm }}@$OPENCODE_SERVER_VERSION"
-          tar -xzf opencode-cli-*.tgz -C server --strip-components=2 "package/bin/opencode${{ matrix.exe }}"
-          echo "$OPENCODE_SERVER_VERSION" > server/opencode.version
+          npm pack "@opencode/cli-${{ matrix.npm }}@$DAK_SERVER_VERSION"
+          tar -xzf opencode-cli-*.tgz -C server --strip-components=2 "package/bin/dak${{ matrix.exe }}"
+          echo "$DAK_SERVER_VERSION" > server/dak.version
       # Before the long build: it fails when a linked crate has no licence text.
       - run: bun run script/notices.ts ${{ matrix.target }} target/notices
-      - run: bun run cargo build --locked --profile dist --bin opencode-native
+      - run: bun run cargo build --locked --profile dist --bin dak-native
       - name: Check glibc 2.17 and no libstdc++
         if: matrix.zig
-        run: "! readelf -dV target/dist/opencode-native | grep -E 'GLIBC_2\\.(1[89]|[2-9][0-9])|libstdc\\+\\+'"
+        run: "! readelf -dV target/dist/dak-native | grep -E 'GLIBC_2\\.(1[89]|[2-9][0-9])|libstdc\\+\\+'"
       - name: Package
         run: |
-          name=opencode-native-$OPENCODE_VERSION-${{ matrix.target }}
+          name=dak-native-$DAK_VERSION-${{ matrix.target }}
           mkdir -p "dist/$name" out
-          cp "target/dist/opencode-native${{ matrix.exe }}" server/* "dist/$name/"
+          cp "target/dist/dak-native${{ matrix.exe }}" server/* "dist/$name/"
           # Our licence, the linked crates' and Rust's, and OpenTUI's (FFmpeg's among them) from its native release zip.
           cp ../../LICENSE target/notices/* "dist/$name/"
           cp -r .opentui/*/host/licenses "dist/$name/"
@@ -184,9 +184,9 @@ jobs:
       contents: read
       id-token: write
     env: &env
-      OPENCODE_VERSION: ${{ needs.plan.outputs.version }}
-      OPENCODE_SERVER_VERSION: ${{ needs.plan.outputs.opencode }}
-      OPENCODE_DRY_RUN: ${{ needs.plan.outputs.dry_run }}
+      DAK_VERSION: ${{ needs.plan.outputs.version }}
+      DAK_SERVER_VERSION: ${{ needs.plan.outputs.opencode }}
+      DAK_DRY_RUN: ${{ needs.plan.outputs.dry_run }}
     outputs:
       digest: ${{ steps.upload.outputs.digest }}
     steps:
@@ -256,7 +256,7 @@ jobs:
           mkdir "$temp/tree" "$temp/work"
           tar -xzf "$temp"/in/build-*/*.tar.gz -C "$temp/tree"
           mv "$temp"/tree/*/opencode-native.exe "$temp/work/"
-          OPENCODE_DRY_RUN=false bash .github/release/verify-signatures-windows.sh "$temp/tree"
+          DAK_DRY_RUN=false bash .github/release/verify-signatures-windows.sh "$temp/tree"
       - name: Log in to Azure
         if: needs.plan.outputs.dry_run != 'true'
         uses: azure/login@a457da9ea143d694b1b9c7c869ebb04ebe844ef5 # v2.3.0
@@ -290,7 +290,7 @@ jobs:
       - name: Repack
         run: |
           temp=$(cygpath -u "$RUNNER_TEMP")
-          name=opencode-native-$OPENCODE_VERSION-x86_64-pc-windows-msvc
+          name=opencode-native-$DAK_VERSION-x86_64-pc-windows-msvc
           mkdir "$temp/out"
           mv "$temp/work/opencode-native.exe" "$temp/tree/$name/"
           tar -czf "$temp/out/$name.tar.gz" -C "$temp/tree" "$name"
@@ -322,18 +322,18 @@ jobs:
           digests: ${{ matrix.from }}=${{ needs[matrix.from].outputs.digest }}
           require-digests: "true"
       - run: |
-          name=opencode-native-$OPENCODE_VERSION-${{ matrix.target }}
+          name=dak-native-$DAK_VERSION-${{ matrix.target }}
           cd "$RUNNER_TEMP/in/${{ matrix.from }}"
           tar -xzf "$name.tar.gz"
           # Users' Macs ask Apple for the notarization tickets, and its answer can miss one it has already issued, so ask
           # again for a while. Re-running this job asks again without signing again.
-          if [ "$RUNNER_OS" = macOS ] && [ "$OPENCODE_DRY_RUN" != true ]; then
+          if [ "$RUNNER_OS" = macOS ] && [ "$DAK_DRY_RUN" != true ]; then
             until codesign --verify --strict --check-notarization -R=notarized --verbose=2 "$name/opencode-native" "$name/opencode"; do
               [ "$SECONDS" -lt 480 ] || { echo "::error::Apple still gives no notarization ticket after 8 minutes; re-run this job"; exit 1; }
               sleep 20
             done
           fi
-          diff <("$name/opencode-native" --version; "$name/opencode" --version) <(printf 'opencode-native v%s\nopencode v%s\n' "$OPENCODE_VERSION" "$OPENCODE_SERVER_VERSION")
+          diff <("$name/opencode-native" --version; "$name/opencode" --version) <(printf 'opencode-native v%s\nopencode v%s\n' "$DAK_VERSION" "$DAK_SERVER_VERSION")
 
   # Without publish it checks that the five archives are there and prints their checksums.
   publish:
@@ -343,9 +343,9 @@ jobs:
     permissions:
       contents: write
     env:
-      OPENCODE_VERSION: ${{ needs.plan.outputs.version }}
-      OPENCODE_SERVER_VERSION: ${{ needs.plan.outputs.opencode }}
-      OPENCODE_DRY_RUN: ${{ needs.plan.outputs.publish != 'true' }}
+      DAK_VERSION: ${{ needs.plan.outputs.version }}
+      DAK_SERVER_VERSION: ${{ needs.plan.outputs.opencode }}
+      DAK_DRY_RUN: ${{ needs.plan.outputs.publish != 'true' }}
     steps:
       - *checkout-release
       - uses: ./.github/release/download
@@ -360,4 +360,4 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-          OPENCODE_RELEASE_NOTES: ${{ inputs.release_notes }}
+          DAK_RELEASE_NOTES: ${{ inputs.release_notes }}
