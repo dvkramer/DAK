@@ -1,6 +1,6 @@
 ---
 title: "TUI eklentileri geliştirme"
-description: "Terminal arayüzü için bir OpenCode eklentisinin TUI parçasını @dak/plugin/tui ile geliştirin."
+description: "Terminal arayüzü için bir DAK eklentisinin TUI parçasını @dak/plugin/tui ile geliştirin."
 ---
 
 TUI eklentileri terminal arayüzünü komutlar, rotalar, yuvalar, Markdown render edicileri, bildirimler ve yerel durumla
@@ -18,12 +18,12 @@ export default Plugin.define({
 })
 ```
 
-`@dak/plugin/tui` paketini doğrudan içe aktarın. OpenCode bu içe aktarmayı çalışma zamanında çözer; bu nedenle yerel
-TUI eklentileri bir OpenCode checkout'una mutlak yol gerektirmez.
+`@dak/plugin/tui` paketini doğrudan içe aktarın. DAK bu içe aktarmayı çalışma zamanında çözer; bu nedenle yerel
+TUI eklentileri bir DAK checkout'una mutlak yol gerektirmez.
 
 ## Bağlam
 
-`setup` yapılandırmayı, uygulama üst verisini, geçerli konumu, OpenCode istemcisini, önbelleğe alınmış verileri, tema
+`setup` yapılandırmayı, uygulama üst verisini, geçerli konumu, DAK istemcisini, önbelleğe alınmış verileri, tema
 token'larını, OpenTUI render edicisini ve aşağıda belgelenen arayüz API'lerini alır.
 
 ```ts
@@ -49,7 +49,7 @@ setup(context) {
 
 ## İstemci
 
-`context.client`, oluşturulmuş OpenCode istemcisidir ve uzak bir sunucu dahil bağlı sunucuyu çağırabilir.
+`context.client`, oluşturulmuş DAK istemcisidir ve uzak bir sunucu dahil bağlı sunucuyu çağırabilir.
 
 ```ts
 const response = await context.client.plugin.list({
@@ -206,7 +206,7 @@ birden yapabilir.
 
 ```ts
 const result = await context.attention.notify({
-  title: "OpenCode",
+  title: "DAK",
   message: "Session done",
   notification: { when: "blurred" },
   sound: { name: "done", volume: 0.5, when: "always" },
@@ -240,11 +240,11 @@ değildir. Yapıları ve stilleri her sürümde değişebilir.
 
 ### OpenTUI 0.5 için geliştirilmiş eklentiler
 
-OpenCode eklentileri kendi OpenTUI'siyle çalıştırır. OpenTUI 0.6'dan bu yana:
+DAK eklentileri kendi OpenTUI'siyle çalıştırır. OpenTUI 0.6'dan bu yana:
 
 - `SyntaxStyle.create()`, `SyntaxStyle.fromStyles()`, `SyntaxStyle.fromTheme()`, `TextBuffer.create()` ve
   `EditBuffer.create()` son argüman olarak bir sahip alır. `OptimizedBuffer.create()` bunu `owner` seçeneğinde alır.
-  `context.renderer.nativeScene` iletin. OpenTUI 0.5 ek argümanı yok sayar; bu nedenle eklenti daha eski OpenCode
+  `context.renderer.nativeScene` iletin. OpenTUI 0.5 ek argümanı yok sayar; bu nedenle eklenti daha eski DAK
   sürümlerinde de çalışır.
 - `@dak/theme/tui` içindeki `generateSyntax()` sahibi ikinci argüman olarak alır:
   `generateSyntax(context.theme, context.renderer.nativeScene)`. Eski `@dak/theme` sürümleri stili sahibi olmadan
@@ -311,7 +311,7 @@ kaldırılır:
 - Eklenti devre dışı bırakılır, yeniden yüklenir veya kurulumu başarısız olur.
 - Onu oluşturan bileşen veya tepkisel hesaplama, örneğin bir yuva, rota veya iletişim kutusu, elden çıkarılır.
 
-Katmanı oluşturan işlev yan etkisiz olmalıdır. OpenCode, ilk komut yapısını doğrulamak için işlevi önce bağımlılıkları izlemeden bir kez, ardından reaktif olarak değerlendirir. Komut paleti komutunun kimliğinin eksik olması gibi ilk doğrulama hatalarını `layer()` çağrısı fırlatır. Tuş atamalarını ayrıştırırken oluşan hataları OpenTUI, sonraki reaktif güncellemelerdeki hataları ise Solid yönetir.
+Katmanı oluşturan işlev yan etkisiz olmalıdır. DAK, ilk komut yapısını doğrulamak için işlevi önce bağımlılıkları izlemeden bir kez, ardından reaktif olarak değerlendirir. Komut paleti komutunun kimliğinin eksik olması gibi ilk doğrulama hatalarını `layer()` çağrısı fırlatır. Tuş atamalarını ayrıştırırken oluşan hataları OpenTUI, sonraki reaktif güncellemelerdeki hataları ise Solid yönetir.
 
 ```ts
 async setup(context) {
@@ -545,7 +545,7 @@ context.ui.slot({ replace: "home.footer", render: () => <text>New footer</text> 
 ```
 
 Yerleşik altbilgi satırının yerini almadan ona içerik eklemek için `home.footer.status` kullanın. Durum katkıları
-OpenCode'un sağlık göstergelerinden sonra ve sürümden önce görünür.
+DAK'un sağlık göstergelerinden sonra ve sürümden önce görünür.
 
 ```tsx
 context.ui.slot({ append: "home.footer.status", render: () => <text>SYNCED</text> })

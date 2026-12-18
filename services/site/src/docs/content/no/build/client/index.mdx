@@ -1,10 +1,10 @@
 ---
 title: "JavaScript"
-description: "Koble applikasjonen din til en OpenCode-server med @dak/client, TypeScript-klienten for OpenCode HTTP-API-et."
+description: "Koble applikasjonen din til en DAK-server med @dak/client, TypeScript-klienten for DAK HTTP-API-et."
 ---
 
-`@dak/client` er TypeScript-klienten for OpenCode HTTP-
-API-et. Bruk den når applikasjonen din kobler til en OpenCode-server over
+`@dak/client` er TypeScript-klienten for DAK HTTP-
+API-et. Bruk den når applikasjonen din kobler til en DAK-server over
 nettverket. Dens native typer og metoder genereres fra samme kontrakt som
 [API-referansen](/build/api). Plugin-RPC-typer kommer fra importerte RPC-definisjoner.
 
@@ -19,7 +19,7 @@ bun add @dak/client
 Lag en klient med server-URLen, og kall deretter metoder gruppert etter API-ressurs:
 
 ```ts
-import { OpenCode } from "@dak/client"
+import { DAK } from "@dak/client"
 
 const client = OpenCode.make({
   baseUrl: "http://localhost:4096",
@@ -47,7 +47,7 @@ abonnentlokal avbrytelse og bruker grunnklientens headere.
 const client = OpenCode.make({
   baseUrl: "https://opencode.example.com",
   headers: {
-    authorization: `Bearer ${process.env.OPENCODE_TOKEN}`,
+    authorization: `Bearer ${process.env.DAK_TOKEN}`,
   },
 })
 
@@ -91,7 +91,7 @@ for await (const event of client.event.subscribe({ types: ["config.updated"] }))
 Importer en plugins delte kontrakt og send den til `client.rpc`:
 
 ```ts
-import { OpenCode } from "@dak/client"
+import { DAK } from "@dak/client"
 import { Acme } from "opencode-acme-plugin/rpc"
 
 const acme = client.rpc(Acme)
@@ -153,7 +153,7 @@ API-et fra `@dak/client/service`.
 - `Service.headers(endpoint)` lager autentiseringsheadere for en klient.
 
 ```ts
-import { OpenCode } from "@dak/client"
+import { DAK } from "@dak/client"
 import { Service } from "@dak/client/service"
 
 const endpoint = await Service.ensure()
@@ -171,9 +171,9 @@ kompatibilitetspredikat:
 
 ```ts
 const endpoint = await Service.ensure({
-  file: "/var/run/opencode/service.json",
+  file: "/var/run/dak/service.json",
   version: (version) => version.startsWith("2."),
-  command: ["opencode", "serve", "--service"],
+  command: ["dak", "serve", "--service"],
   onStart(reason, previousVersion) {
     console.log(reason, previousVersion)
   },
@@ -181,4 +181,4 @@ const endpoint = await Service.ensure({
 ```
 
 Utelat disse alternativene for å bruke standardstien for registrering og
-kommandoen `opencode serve --service`.
+kommandoen `dak serve --service`.

@@ -1,11 +1,11 @@
 ---
 title: "CLI eklentileri"
-description: "TUI eklentilerini OpenCode yapılandırmanızdan CLI'ya yükleyin. CLI'ya özel eklentileri ve seçeneklerini cli.json dosyasında tanımlayın."
+description: "TUI eklentilerini DAK yapılandırmanızdan CLI'ya yükleyin. CLI'ya özel eklentileri ve seçeneklerini cli.json dosyasında tanımlayın."
 ---
 
-`opencode.json(c)` içinde yapılandırılan ve bir TUI bileşeni sunan eklentiler CLI tarafından otomatik olarak yüklenir. Eklenti geliştirmeyi öğrenmek için
+`dak.json(c)` içinde yapılandırılan ve bir TUI bileşeni sunan eklentiler CLI tarafından otomatik olarak yüklenir. Eklenti geliştirmeyi öğrenmek için
 [Eklenti geliştirme](/build/plugins) sayfasına bakın. Aynı paketi `cli.json` dosyasına eklemeniz gerekmez. CLI,
-etkin eklenti listesini bağlı olduğu OpenCode sunucusundan alır; bu nedenle sunucu uzakta olsa da çalışır.
+etkin eklenti listesini bağlı olduğu DAK sunucusundan alır; bu nedenle sunucu uzakta olsa da çalışır.
 
 Yalnızca CLI'ya özel eklentiler için `cli.json` kullanın. Bu eklentiler terminalde yerel olarak çalışır ve CLI uzak bir sunucuya bağlandığında da etkin kalır:
 
@@ -47,14 +47,14 @@ Eklenti seçeneklerini nesne biçimiyle iletin:
 }
 ```
 
-OpenCode ayrıca genel yapılandırma dizinindeki ve projedeki `.opencode` dizinlerindeki eklentileri de keşfeder. Her eklenti, yayımlanmış bir paketle aynı düzeni kullanır; sunucu ve TUI giriş noktaları bir arada tutulur.
+DAK ayrıca genel yapılandırma dizinindeki ve projedeki `.dak` dizinlerindeki eklentileri de keşfeder. Her eklenti, yayımlanmış bir paketle aynı düzeni kullanır; sunucu ve TUI giriş noktaları bir arada tutulur.
 
 ```text title="Plugin discovery paths"
 <global-config>/plugins/status/index.ts
 <global-config>/plugins/status/tui.ts
-<project>/.opencode/plugins/status/index.ts
-<project>/.opencode/plugins/status/tui.ts
+<project>/.dak/plugins/status/index.ts
+<project>/.dak/plugins/status/tui.ts
 ```
 
-Keşfedilen eklentiler `@dak/plugin/tui` paketini doğrudan içe aktarabilir; OpenCode paketi çalışma zamanında çözer. Örnekler için
+Keşfedilen eklentiler `@dak/plugin/tui` paketini doğrudan içe aktarabilir; DAK paketi çalışma zamanında çözer. Örnekler için
 [TUI eklentileri geliştirme](/build/plugins/cli) sayfasına bakın.

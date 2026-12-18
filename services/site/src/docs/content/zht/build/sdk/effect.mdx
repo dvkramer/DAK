@@ -1,6 +1,6 @@
 ---
 title: "Effect SDK"
-description: "使用 @dak/sdk/effect（Effect 原生內嵌 SDK）在 Effect 程式中託管 OpenCode。"
+description: "使用 @dak/sdk/effect（Effect 原生內嵌 SDK）在 Effect 程式中託管 DAK。"
 ---
 
 `@dak/sdk/effect` 是 Effect 原生的內嵌 SDK。操作會回傳具型別的 Effect 與 Stream。關閉
@@ -15,12 +15,12 @@ bun add @dak/sdk effect@4.0.1
 在 `Effect.scoped` 內建立主機，然後使用其產生的 API 群組或 `sessions` 別名。
 
 ```ts
-import { AbsolutePath, Location, OpenCode } from "@dak/sdk/effect"
+import { AbsolutePath, Location, DAK } from "@dak/sdk/effect"
 import { Effect } from "effect"
 
 const program = Effect.scoped(
   Effect.gen(function* () {
-    const opencode = yield* OpenCode.create()
+    const dak = yield* OpenCode.create()
     const session = yield* opencode.sessions.create({
       location: Location.Ref.make({ directory: AbsolutePath.make("/workspace") }),
     })
@@ -50,14 +50,14 @@ const sessions = yield* opencode.sessions.list()
 import { Effect, Stream } from "effect"
 
 yield* opencode.events.subscribe().pipe(
-  Stream.runForEach((event) => Effect.logInfo("OpenCode event", { type: event.type })),
+  Stream.runForEach((event) => Effect.logInfo("DAK event", { type: event.type })),
   Effect.forkScoped,
 )
 ```
 
 ## 自訂
 
-透過註冊 Effect 外掛自訂你的 OpenCode 執行個體。使用內嵌
+透過註冊 Effect 外掛自訂你的 DAK 執行個體。使用內嵌
 主機自訂 agent、模型、工具與其他行為：
 
 ```ts
@@ -87,11 +87,11 @@ yield* opencode.plugin(plugin)
 當內嵌主機應作為應用程式服務時，請使用 `OpenCode.layer()`。
 
 ```ts
-import { OpenCode } from "@dak/sdk/effect"
+import { DAK } from "@dak/sdk/effect"
 import { Effect } from "effect"
 
 const program = Effect.gen(function* () {
-  const opencode = yield* OpenCode.Service
+  const dak = yield* OpenCode.Service
   return yield* opencode.server.info()
 })
 

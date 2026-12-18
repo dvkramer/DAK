@@ -1,9 +1,9 @@
 ---
 title: "Effect SDK"
-description: "Разместите OpenCode в программе Effect с @dak/sdk/effect — встроенным SDK, нативным для Effect."
+description: "Разместите DAK в программе Effect с @dak/sdk/effect — встроенным SDK, нативным для Effect."
 ---
 
-`@dak/sdk/effect` — SDK для встраивания OpenCode в программы на Effect. Операции возвращают типизированные Effect и Stream. При закрытии Scope, в которой создан хост, освобождаются маршрутизатор, сервисы Location и файберы, а регистрация плагинов отменяется.
+`@dak/sdk/effect` — SDK для встраивания DAK в программы на Effect. Операции возвращают типизированные Effect и Stream. При закрытии Scope, в которой создан хост, освобождаются маршрутизатор, сервисы Location и файберы, а регистрация плагинов отменяется.
 
 ```sh
 bun add @dak/sdk effect@4.0.1
@@ -14,12 +14,12 @@ bun add @dak/sdk effect@4.0.1
 Создайте хост внутри `Effect.scoped`, затем используйте его сгенерированные группы API или псевдоним `sessions`.
 
 ```ts
-import { AbsolutePath, Location, OpenCode } from "@dak/sdk/effect"
+import { AbsolutePath, Location, DAK } from "@dak/sdk/effect"
 import { Effect } from "effect"
 
 const program = Effect.scoped(
   Effect.gen(function* () {
-    const opencode = yield* OpenCode.create()
+    const dak = yield* OpenCode.create()
     const session = yield* opencode.sessions.create({
       location: Location.Ref.make({ directory: AbsolutePath.make("/workspace") }),
     })
@@ -49,14 +49,14 @@ const sessions = yield* opencode.sessions.list()
 import { Effect, Stream } from "effect"
 
 yield* opencode.events.subscribe().pipe(
-  Stream.runForEach((event) => Effect.logInfo("OpenCode event", { type: event.type })),
+  Stream.runForEach((event) => Effect.logInfo("DAK event", { type: event.type })),
   Effect.forkScoped,
 )
 ```
 
 ## Настройка
 
-Настройте экземпляр OpenCode, регистрируя Effect-плагины. Используйте встроенный хост, чтобы настроить агентов, модели, инструменты и другое поведение:
+Настройте экземпляр DAK, регистрируя Effect-плагины. Используйте встроенный хост, чтобы настроить агентов, модели, инструменты и другое поведение:
 
 ```ts
 import { Plugin } from "@dak/plugin/effect"
@@ -85,11 +85,11 @@ yield* opencode.plugin(plugin)
 Используйте `OpenCode.layer()`, когда встроенный хост должен быть сервисом приложения.
 
 ```ts
-import { OpenCode } from "@dak/sdk/effect"
+import { DAK } from "@dak/sdk/effect"
 import { Effect } from "effect"
 
 const program = Effect.gen(function* () {
-  const opencode = yield* OpenCode.Service
+  const dak = yield* OpenCode.Service
   return yield* opencode.server.info()
 })
 

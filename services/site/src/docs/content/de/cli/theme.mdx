@@ -1,19 +1,19 @@
 ---
 title: "CLI-Theme"
-description: "Wähle ein eingebautes Theme für die OpenCode-Terminal-Oberfläche, nutze die eigenen Farben deines Terminals oder füge ein eigenes Theme hinzu."
+description: "Wähle ein eingebautes Theme für die DAK-Terminal-Oberfläche, nutze die eigenen Farben deines Terminals oder füge ein eigenes Theme hinzu."
 ---
 
-OpenCode bringt viele eingebaute Themes für hellen und dunklen Modus mit. Wähle eines in den Einstellungen oder mische
+DAK bringt viele eingebaute Themes für hellen und dunklen Modus mit. Wähle eines in den Einstellungen oder mische
 deine eigenen Farben.
 
 ## Theme wählen
 
-Drücke `Ctrl+P`, wähle **Open settings** und öffne dann **Theme**. Das Standard-Theme ist `opencode`. Das frühere
+Drücke `Ctrl+P`, wähle **Open settings** und öffne dann **Theme**. Das Standard-Theme ist `dak`. Das frühere
 Standard-Theme ist weiterhin als `opencode-classic` verfügbar.
 
 Du kannst Theme und Modus auch in deinen globalen [CLI-Einstellungen](/cli/config) setzen:
 
-```json title="~/.config/opencode/cli.json"
+```json title="~/.config/dak/cli.json"
 {
   "$schema": "https://opencode.ai/v2/cli.json",
   "theme": {
@@ -27,7 +27,7 @@ Führe `/themes` aus, um Themes zu wechseln, ohne die Einstellungen zu öffnen.
 
 ## Systemfarben
 
-Wenn OpenCode die Palette deines Terminals lesen kann, enthält der Theme-Picker das Theme `system`. Es leitet Farben aus
+Wenn DAK die Palette deines Terminals lesen kann, enthält der Theme-Picker das Theme `system`. Es leitet Farben aus
 Vordergrund, Hintergrund und ANSI-Palette deines Terminals ab.
 
 Der Theme-Name `system` wählt vom Terminal abgeleitete Farben. Der Modus `system` folgt der hellen oder dunklen
@@ -44,7 +44,7 @@ Nutze `system`, um der Darstellung deines Terminals zu folgen, oder lege das The
 | `light`  | Verwendet immer die hellen Farben des Themes. |
 
 Das entspricht dem Feld `mode` innerhalb von `theme` in deiner CLI-Konfiguration. Wenn ein eigenes Theme nur einen Modus
-bereitstellt, verwendet OpenCode diesen Modus, wenn der andere angefordert wird.
+bereitstellt, verwendet DAK diesen Modus, wenn der andere angefordert wird.
 
 ## Theme hinzufügen
 
@@ -52,16 +52,16 @@ Um ein Theme hinzuzufügen, das du heruntergeladen oder von jemand anderem erhal
 globale Theme-Verzeichnis:
 
 ```bash
-cp theme.json ~/.config/opencode/themes/
+cp theme.json ~/.config/dak/themes/
 ```
 
-Du kannst das Theme auch in das Verzeichnis `.opencode/themes` eines Projekts legen, damit es nur in diesem Projekt
+Du kannst das Theme auch in das Verzeichnis `.dak/themes` eines Projekts legen, damit es nur in diesem Projekt
 verfügbar ist.
 
-Der Dateiname wird zum Theme-Namen. `my-theme.json` erscheint zum Beispiel als `my-theme`. Starte OpenCode nach dem
+Der Dateiname wird zum Theme-Namen. `my-theme.json` erscheint zum Beispiel als `my-theme`. Starte DAK nach dem
 Hinzufügen der Datei neu und führe dann `/themes` aus, um es auszuwählen.
 
-OpenCode liest nur `.json`-Dateien. Ein Theme näher am aktuellen Verzeichnis ersetzt ein globales oder übergeordnetes
+DAK liest nur `.json`-Dateien. Ein Theme näher am aktuellen Verzeichnis ersetzt ein globales oder übergeordnetes
 Theme mit demselben Namen.
 
 ## Themes in Plugins nutzen
@@ -95,7 +95,7 @@ Ein Theme trennt gemeinsame semantische Tokens von modusspezifischen Paletten:
 | `light`, `dark` | Eine vollständige Farbpalette und optionale abweichende Token-Werte für diesen Modus. |
 
 Jedes Theme stellt ein vollständiges `base` bereit und definiert mindestens eines von `light` oder `dark`. Modi erben
-vom `base` der Datei; sie erben nicht vom eingebauten OpenCode-Theme oder voneinander.
+vom `base` der Datei; sie erben nicht vom eingebauten DAK-Theme oder voneinander.
 
 Die Beispiele unten zeigen nur die Abschnitte, die für das jeweilige Konzept relevant sind. Nutze den Theme-Editor, um
 eine vollständige Datei zu erzeugen, bevor du sie anpasst.

@@ -1,6 +1,6 @@
 ---
 title: "Effect SDK"
-description: "Розмістіть OpenCode в Effect-програмі за допомогою @dak/sdk/effect — вбудованого SDK, нативного для Effect."
+description: "Розмістіть DAK в Effect-програмі за допомогою @dak/sdk/effect — вбудованого SDK, нативного для Effect."
 ---
 
 `@dak/sdk/effect` — це вбудований SDK, нативний для Effect. Операції повертають типізовані Effect і Stream, а закриття
@@ -15,12 +15,12 @@ bun add @dak/sdk effect@4.0.1
 Створіть хост усередині `Effect.scoped`, а потім використовуйте його згенеровані групи API або псевдонім `sessions`.
 
 ```ts
-import { AbsolutePath, Location, OpenCode } from "@dak/sdk/effect"
+import { AbsolutePath, Location, DAK } from "@dak/sdk/effect"
 import { Effect } from "effect"
 
 const program = Effect.scoped(
   Effect.gen(function* () {
-    const opencode = yield* OpenCode.create()
+    const dak = yield* OpenCode.create()
     const session = yield* opencode.sessions.create({
       location: Location.Ref.make({ directory: AbsolutePath.make("/workspace") }),
     })
@@ -52,14 +52,14 @@ const sessions = yield* opencode.sessions.list()
 import { Effect, Stream } from "effect"
 
 yield* opencode.events.subscribe().pipe(
-  Stream.runForEach((event) => Effect.logInfo("OpenCode event", { type: event.type })),
+  Stream.runForEach((event) => Effect.logInfo("DAK event", { type: event.type })),
   Effect.forkScoped,
 )
 ```
 
 ## Налаштування
 
-Налаштуйте свій екземпляр OpenCode, зареєструвавши Effect-плагіни. Використовуйте вбудований
+Налаштуйте свій екземпляр DAK, зареєструвавши Effect-плагіни. Використовуйте вбудований
 хост, щоб налаштувати агентів, моделі, інструменти та іншу поведінку:
 
 ```ts
@@ -90,11 +90,11 @@ yield* opencode.plugin(plugin)
 Використовуйте `OpenCode.layer()`, коли вбудований хост має бути службою застосунку.
 
 ```ts
-import { OpenCode } from "@dak/sdk/effect"
+import { DAK } from "@dak/sdk/effect"
 import { Effect } from "effect"
 
 const program = Effect.gen(function* () {
-  const opencode = yield* OpenCode.Service
+  const dak = yield* OpenCode.Service
   return yield* opencode.server.info()
 })
 

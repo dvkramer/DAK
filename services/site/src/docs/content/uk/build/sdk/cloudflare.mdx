@@ -1,6 +1,6 @@
 ---
 title: "Cloudflare"
-description: "Запускайте OpenCode усередині Cloudflare Durable Object за допомогою @dak/sdk/workerd на сховищі SQLite цього об'єкта."
+description: "Запускайте DAK усередині Cloudflare Durable Object за допомогою @dak/sdk/workerd на сховищі SQLite цього об'єкта."
 ---
 
 Використовуйте `@dak/sdk/workerd` усередині Cloudflare Durable Object. Цей профіль використовує сховище SQLite
@@ -18,7 +18,7 @@ import { OpenCodeWorkerd } from "@dak/sdk/workerd"
 import myPlugin from "./my-plugin"
 
 export class OpenCodeDO {
-  private readonly opencode: Promise<OpenCodeWorkerd.Interface>
+  private readonly dak: Promise<OpenCodeWorkerd.Interface>
 
   constructor(state: DurableObjectState) {
     this.opencode = state.blockConcurrencyWhile(() =>
@@ -31,7 +31,7 @@ export class OpenCodeDO {
   }
 
   async fetch() {
-    const opencode = await this.opencode
+    const dak = await this.opencode
     return Response.json(await opencode.server.info())
   }
 }
@@ -48,7 +48,7 @@ constructor(state: DurableObjectState) {
 }
 ```
 
-Wrangler вибирає безпечні для Workerd реалізації OpenCode через умову пакета `workerd`. Cloudflare може витіснити
+Wrangler вибирає безпечні для Workerd реалізації DAK через умову пакета `workerd`. Cloudflare може витіснити
 Durable Object, не виконавши очищення, тож коректність не залежить від виклику `close()`.
 
 ```jsonc title="wrangler.jsonc"
@@ -59,7 +59,7 @@ Durable Object, не виконавши очищення, тож коректн�
 
 ## Маршрутизація вихідних запитів
 
-Передайте `fetch`, щоб маршрутизувати вихідні HTTP-запити OpenCode (конфігурація OpenCode Console, запити до моделей, вебзавантаження й
+Передайте `fetch`, щоб маршрутизувати вихідні HTTP-запити DAK (конфігурація OpenCode Console, запити до моделей, вебзавантаження й
 пошук, well-known конфігурація та віддалені MCP-сервери) через власний обробник, як-от Service Binding. Код агента в
 Code Mode і далі використовує `globalThis.fetch`.
 
@@ -75,7 +75,7 @@ OpenCodeWorkerd.create({
 
 ## Налаштування
 
-Налаштуйте свій екземпляр OpenCode, зареєструвавши плагіни, зібрані у вашому
+Налаштуйте свій екземпляр DAK, зареєструвавши плагіни, зібрані у вашому
 Worker. Передайте плагіни в `OpenCodeWorkerd.create()`, щоб налаштувати агентів, моделі,
 інструменти та іншу поведінку:
 

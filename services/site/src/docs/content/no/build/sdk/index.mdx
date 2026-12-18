@@ -1,10 +1,10 @@
 ---
 title: "SDK-oversikt"
-description: "Kjør OpenCode inne i applikasjonen din med @dak/sdk, som serverer API-et i minnet uten HTTP-lytter."
+description: "Kjør DAK inne i applikasjonen din med @dak/sdk, som serverer API-et i minnet uten HTTP-lytter."
 ---
 
-`@dak/sdk` kjører OpenCode direkte inne i applikasjonen din. I motsetning til
-[nettverksklienten](/build/client) setter SDK-et sammen OpenCode-serveren og ruter API-kallene gjennom HTTP-ruteren i minnet.
+`@dak/sdk` kjører DAK direkte inne i applikasjonen din. I motsetning til
+[nettverksklienten](/build/client) setter SDK-et sammen DAK-serveren og ruter API-kallene gjennom HTTP-ruteren i minnet.
 SDK-et åpner ingen HTTP-lytter, og kallene mellom klienten og serveren går ikke over nettverket.
 
 Hvis du bruker Cloudflare Durable Objects, kan du følge [Cloudflare-veiledningen](/build/sdk/cloudflare).
@@ -21,9 +21,9 @@ bun add @dak/sdk
 frigjøre ruteren, Location-tjenestene, fiberne og de avgrensede plugin-registreringene:
 
 ```ts
-import { OpenCode } from "@dak/sdk"
+import { DAK } from "@dak/sdk"
 
-await using opencode = await OpenCode.create()
+await using dak = await OpenCode.create()
 const session = await opencode.sessions.create({
   location: { directory: "/workspace" },
 })
@@ -69,13 +69,13 @@ iterasjon for å avbryte svarbodyen.
 
 ## Tilpass
 
-Tilpass OpenCode-forekomsten din ved å registrere plugins. Send plugins til
+Tilpass DAK-forekomsten din ved å registrere plugins. Send plugins til
 `OpenCode.create()` for å tilpasse agenter, modeller, verktøy og annen atferd når
 den innebygde verten starter:
 
 ```ts
 import { Plugin } from "@dak/plugin"
-import { OpenCode } from "@dak/sdk"
+import { DAK } from "@dak/sdk"
 
 const plugin = Plugin.define({
   id: "customize-agent",
@@ -88,7 +88,7 @@ const plugin = Plugin.define({
   },
 })
 
-await using opencode = await OpenCode.create({ plugins: [plugin] })
+await using dak = await OpenCode.create({ plugins: [plugin] })
 ```
 
 Kall `await opencode.plugin(plugin)` for å registrere en annen plugin etter oppstart.

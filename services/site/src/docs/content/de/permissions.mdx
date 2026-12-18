@@ -1,6 +1,6 @@
 ---
 title: "Berechtigungen"
-description: "Lege mit allow-, deny- und ask-Regeln fest, welche Aktionen OpenCode-Agenten für bestimmte Ressourcen wie Pfade und Befehle ausführen dürfen. Die Reihenfolge der Regeln ist entscheidend."
+description: "Lege mit allow-, deny- und ask-Regeln fest, welche Aktionen DAK-Agenten für bestimmte Ressourcen wie Pfade und Befehle ausführen dürfen. Die Reihenfolge der Regeln ist entscheidend."
 ---
 
 Berechtigungen legen fest, ob ein Agent eine Aktion für eine bestimmte Ressource ausführen darf.
@@ -8,7 +8,7 @@ Berechtigungen legen fest, ob ein Agent eine Aktion für eine bestimmte Ressourc
 ## Konfigurieren
 
 Eine gängige Einstellung: vor Shell-Befehlen nachfragen, Git-Abfragen zulassen und Pushes immer blockieren.
-Füge die Regeln in dieser Reihenfolge zu `opencode.jsonc` hinzu:
+Füge die Regeln in dieser Reihenfolge zu `dak.jsonc` hinzu:
 
 ```jsonc
 {
@@ -54,7 +54,7 @@ Jede Regel erfordert drei String-Felder:
 | `deny`  | Die Operation blockieren              |
 | `ask`   | Auf eine Entscheidung des Clients warten |
 
-Wenn keine Regel passt, verwendet OpenCode `ask`.
+Wenn keine Regel passt, verwendet DAK `ask`.
 
 ## Übereinstimmung
 
@@ -85,7 +85,7 @@ Ein Shell-Muster, das auf ` *` endet, passt auch auf den Befehl ohne Argumente:
 
 Das passt sowohl auf `git status` als auch auf `git status --short`.
 
-OpenCode führt die Regeln in einer festen Reihenfolge zusammen. Es lädt zuerst die Konfiguration mit niedrigerer
+DAK führt die Regeln in einer festen Reihenfolge zusammen. Es lädt zuerst die Konfiguration mit niedrigerer
 Priorität, dann die globalen Regeln und zuletzt die Agentenregeln. Die letzte passende Regel hat Vorrang.
 
 ```jsonc
@@ -98,7 +98,7 @@ Priorität, dann die globalen Regeln und zuletzt die Agentenregeln. Die letzte p
 ```
 
 Eine Operation kann mehrere Ressourcen betreffen, etwa wenn ein Patch mehrere Dateien ändert. Sobald für eine
-Ressource `deny` gilt, ist die Operation gesperrt. Andernfalls genügt ein `ask`, damit OpenCode nachfragt.
+Ressource `deny` gilt, ist die Operation gesperrt. Andernfalls genügt ein `ask`, damit DAK nachfragt.
 In allen anderen Fällen ist die Operation erlaubt.
 
 ## Aktionen
@@ -143,10 +143,10 @@ Erlaube zum Beispiel einen Skill und verweigere alle anderen Skills:
 
 ## Verzeichnisse
 
-Bei Pfaden außerhalb der aktiven Location prüft OpenCode zuerst `external_directory` und dann die Regeln
+Bei Pfaden außerhalb der aktiven Location prüft DAK zuerst `external_directory` und dann die Regeln
 für `read` oder `edit`. Die erste Prüfung entfällt, wenn der Pfad im zugehörigen Projekt-Worktree liegt und
 der Worktree nicht das Wurzelverzeichnis ist. Standardmäßig ist `external_directory` erlaubt. Ohne eigene Regel
-fragt OpenCode bei externen Pfaden daher nicht nach. Mit dieser Regel fragt OpenCode vor jedem Zugriff außerhalb
+fragt DAK bei externen Pfaden daher nicht nach. Mit dieser Regel fragt DAK vor jedem Zugriff außerhalb
 des Projekts nach:
 
 ```jsonc
@@ -172,10 +172,10 @@ Mit anschließenden, spezifischeren Regeln kannst du einzelne Verzeichnisse zula
 ```
 
 Das gilt für externe Pfade bei `read`, `edit`, `write` und `patch`.
-Bei Shell-Befehlen prüft OpenCode zuerst das externe Arbeitsverzeichnis und die Verzeichnisse, die der Scanner
+Bei Shell-Befehlen prüft DAK zuerst das externe Arbeitsverzeichnis und die Verzeichnisse, die der Scanner
 aus dem Befehl ermittelt. Danach prüft es die `shell`-Ressourcen.
 
-Bei `external_directory`, `read` und `edit` ersetzt OpenCode ein führendes `~`, `~/`, `$HOME` oder
+Bei `external_directory`, `read` und `edit` ersetzt DAK ein führendes `~`, `~/`, `$HOME` oder
 `$HOME/` beim Laden der Konfiguration durch den entsprechenden Pfad zum Home-Verzeichnis:
 
 ```jsonc
@@ -191,12 +191,12 @@ Bei Shell-Ressourcen bleibt der Befehlstext unverändert. Das Home-Verzeichnis w
 </Callout>
 
 Relative Pfade in Schreib- und Änderungsoperationen können aus der aktiven Location hinausführen und trotzdem
-im zugehörigen Projekt-Worktree liegen. OpenCode bringt ausdrücklich angegebene externe Pfade vor dem Abgleich
+im zugehörigen Projekt-Worktree liegen. DAK bringt ausdrücklich angegebene externe Pfade vor dem Abgleich
 in ihre kanonische Form. Erlaube daher nur den Zugriff auf vertrauenswürdige Verzeichnisbereiche.
 
 ## Scanner
 
-Shell-Berechtigungsprüfungen nutzen den eingebauten Shell-Scanner von OpenCode für Bash, Zsh, POSIX `sh` und PowerShell.
+Shell-Berechtigungsprüfungen nutzen den eingebauten Shell-Scanner von DAK für Bash, Zsh, POSIX `sh` und PowerShell.
 Manche Befehle lassen sich nicht zuverlässig analysieren, etwa wenn sie Syntaxfehler enthalten oder Code
 dynamisch auswerten, wie mit `eval`. Gilt eine deny-Regel für `shell`, meldet der Scanner einen Fehler, weil er
 die Unterbefehle nicht gegen die deny-Regel prüfen kann. Andernfalls braucht es zwei Zustimmungen: eine für den
@@ -240,16 +240,16 @@ Bei den mitgelieferten Agenten kommen danach diese Regeln hinzu:
 | Agent        | Zusätzliche Policy                                                             |
 | ------------ | ------------------------------------------------------------------------------ |
 | `build`      | Erlaubt Fragen                                                                 |
-| `plan`       | Erlaubt Fragen; sperrt Änderungen an Dateien außerhalb von `~/.opencode/plan` |
+| `plan`       | Erlaubt Fragen; sperrt Änderungen an Dateien außerhalb von `~/.dak/plan` |
 | `general`    | Verweigert Fragen und das Starten von Subagenten                               |
 | `explore`    | Erlaubt nur Shell, Dateizugriffe zum Lesen, Glob- und Grep-Suchen, Webabrufe, Websuche und externe Verzeichnisse; fragt beim Lesen von `.env` nach |
 | `title`      | Verweigert alle Aktionen                                                       |
 | `summary`    | Verweigert alle Aktionen                                                       |
 | `compaction` | Behält die Grundregeln bei                                                     |
 
-Da für `external_directory` standardmäßig keine Rückfrage vorgesehen ist, kann OpenCode außerhalb der Location und
+Da für `external_directory` standardmäßig keine Rückfrage vorgesehen ist, kann DAK außerhalb der Location und
 des Worktrees ohne Rückfrage lesen und Dateien bearbeiten. Füge wie unter [Verzeichnisse](#directories) gezeigt eine
-`external_directory`-Regel mit `ask` oder `deny` hinzu, damit OpenCode bei externen Zugriffen nachfragt oder sie
+`external_directory`-Regel mit `ask` oder `deny` hinzu, damit DAK bei externen Zugriffen nachfragt oder sie
 sperrt. Spätere globale Regeln und Agentenregeln haben Vorrang vor diesen Vorgaben.
 
 ## Agenten

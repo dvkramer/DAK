@@ -115,7 +115,7 @@ errors: {
 }
 ```
 
-I nomi degli errori che iniziano con `rpc.` sono riservati da OpenCode.
+I nomi degli errori che iniziano con `rpc.` sono riservati da DAK.
 
 ### Eventi
 
@@ -175,10 +175,10 @@ Una volta registrato l'RPC, può essere chiamato via HTTP o da un altro plugin.
 
 ### HTTP
 
-Crea un client OpenCode, poi usa `client.rpc` per creare un subclient per l'RPC:
+Crea un client DAK, poi usa `client.rpc` per creare un subclient per l'RPC:
 
 ```ts
-import { OpenCode } from "@dak/client"
+import { DAK } from "@dak/client"
 import { Acme } from "opencode-acme-plugin/rpc"
 
 const client = OpenCode.make({
@@ -191,7 +191,7 @@ const result = await acme.search({ query: "hello" })
 
 ### Plugin
 
-I plugin hanno già un client OpenCode. Ad esempio, un plugin TUI può creare
+I plugin hanno già un client DAK. Ad esempio, un plugin TUI può creare
 lo stesso subclient RPC da `context.client`:
 
 ```ts title="src/tui.ts"

@@ -1,13 +1,13 @@
 ---
 title: "權限"
-description: "依序套用允許、拒絕與詢問規則，根據動作及路徑、指令等資源，控制 OpenCode agent 能執行哪些操作。"
+description: "依序套用允許、拒絕與詢問規則，根據動作及路徑、指令等資源，控制 DAK agent 能執行哪些操作。"
 ---
 
 權限控制 agent 能否對某個資源執行操作。
 
 ## 設定
 
-常見做法是執行 shell 指令前先詢問，但允許例行的 Git 檢查，並一律封鎖推送。請依下列順序將規則加入 `opencode.jsonc`：
+常見做法是執行 shell 指令前先詢問，但允許例行的 Git 檢查，並一律封鎖推送。請依下列順序將規則加入 `dak.jsonc`：
 
 ```jsonc
 {
@@ -53,7 +53,7 @@ description: "依序套用允許、拒絕與詢問規則，根據動作及路徑
 | `deny` | 封鎖操作 |
 | `ask` | 等待用戶端決定 |
 
-若沒有規則相符，OpenCode 會使用 `ask`。
+若沒有規則相符，DAK 會使用 `ask`。
 
 ## 比對
 
@@ -84,7 +84,7 @@ description: "依序套用允許、拒絕與詢問規則，根據動作及路徑
 
 這同時比對 `git status` 與 `git status --short`。
 
-OpenCode 會依序合併規則，以最後一條相符的規則為準。先載入優先順序較低的設定，再加入全域規則，最後加入 agent 規則。
+DAK 會依序合併規則，以最後一條相符的規則為準。先載入優先順序較低的設定，再加入全域規則，最後加入 agent 規則。
 
 ```jsonc
 {
@@ -139,7 +139,7 @@ MCP 動作名稱會保留連字號，因此名為 `mcp-atlassian` 的伺服器�
 
 ## 目錄
 
-如果路徑既不在目前位置內，也不在該專案的 worktree 內（只計入不是根目錄的 worktree），OpenCode 會先檢查
+如果路徑既不在目前位置內，也不在該專案的 worktree 內（只計入不是根目錄的 worktree），DAK 會先檢查
 `external_directory`，再套用 `read` 或 `edit` 規則。預設原則
 允許 `external_directory`，所以除非你另外新增規則，否則存取外部路徑時不會詢問。
 若要在存取專案外部任何內容之前先詢問：
@@ -190,7 +190,7 @@ shell 資源保留指令原文，不會將主目錄寫法展開成實際路徑�
 
 ## 掃描器
 
-shell 權限檢查會使用 OpenCode 內建的 shell 掃描器，涵蓋 Bash、Zsh、POSIX `sh` 與 PowerShell。有些指令無法安全分析，例如語法錯誤或 `eval` 等動態求值。若有任何 `shell` 拒絕規則適用，這類指令會因掃描器錯誤而失敗，因為無法依拒絕規則檢查其子指令。否則，它需要以單一 `shell` 資源核准整條指令，並核准 `external_directory` `*`。只有允許所有目錄的規則或使用者才能授予第二項核准，且兩項核准都不會儲存為模式。
+shell 權限檢查會使用 DAK 內建的 shell 掃描器，涵蓋 Bash、Zsh、POSIX `sh` 與 PowerShell。有些指令無法安全分析，例如語法錯誤或 `eval` 等動態求值。若有任何 `shell` 拒絕規則適用，這類指令會因掃描器錯誤而失敗，因為無法依拒絕規則檢查其子指令。否則，它需要以單一 `shell` 資源核准整條指令，並核准 `external_directory` `*`。只有允許所有目錄的規則或使用者才能授予第二項核准，且兩項核准都不會儲存為模式。
 
 ```jsonc
 {
@@ -226,7 +226,7 @@ shell 權限檢查會使用 OpenCode 內建的 shell 掃描器，涵蓋 Bash、Z
 | Agent | 額外原則 |
 | --- | --- |
 | `build` | 允許提問 |
-| `plan` | 允許提問；除 `~/.opencode/plan` 下的檔案外，拒絕編輯 |
+| `plan` | 允許提問；除 `~/.dak/plan` 下的檔案外，拒絕編輯 |
 | `general` | 拒絕提問與啟動 subagent |
 | `explore` | 除 shell、讀取、glob、grep、網路擷取、網路搜尋與外部目錄外，拒絕所有動作；讀取 `.env` 時詢問 |
 | `title` | 拒絕所有動作 |

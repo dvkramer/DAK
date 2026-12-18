@@ -36,7 +36,7 @@ Renomeie `plugin` para `plugins`. Substitua uma tupla de pacote e opções por u
 }
 ```
 
-A V2 descobre plugins locais em `.opencode/plugin/` e `.opencode/plugins/`; use `.opencode/plugins/` para arquivos da V2.
+A V2 descobre plugins locais em `.dak/plugin/` e `.dak/plugins/`; use `.dak/plugins/` para arquivos da V2.
 Os caminhos locais na configuração precisam apontar para diretórios. No exemplo acima, mova a implementação migrada para
 `./plugin/local/index.ts`; um arquivo `./plugin/local.ts` configurado é ignorado com um aviso no log.
 Mantenha os módulos de apoio ao lado do plugin ao movê-lo. Plugins locais e plugins de pacote usam a mesma API de
@@ -74,12 +74,12 @@ export default Plugin.define({
 ```
 
 Todo plugin da V2 precisa de um `id` estável. Esse ID delimita o armazenamento do plugin e também o identifica no status
-e nos diagnósticos. Plugins publicados devem depender de uma versão de `@dak/plugin` compatível com a versão do OpenCode
+e nos diagnósticos. Plugins publicados devem depender de uma versão de `@dak/plugin` compatível com a versão do DAK
 que têm como alvo.
 
 ## Migrar o contexto
 
-O contexto da V2 é ao mesmo tempo um cliente do OpenCode e a API de plugins. A maioria das operações é agrupada por domínio em vez de
+O contexto da V2 é ao mesmo tempo um cliente do DAK e a API de plugins. A maioria das operações é agrupada por domínio em vez de
 ficar em uma propriedade `client` separada.
 
 | V1                                      | V2                                                                  |
@@ -101,7 +101,7 @@ referências, skills, armazenamento, VCS, worktrees e pesquisa na web. Consulte 
 
 ### Migrar o domínio do catálogo
 
-Versões anteriores dos plugins publicavam provedores e modelos por meio de `ctx.catalog`. Agora o OpenCode expõe
+Versões anteriores dos plugins publicavam provedores e modelos por meio de `ctx.catalog`. Agora o DAK expõe
 `ctx.provider` e `ctx.model` como domínios separados. Por isso, um plugin que chama `ctx.catalog.transform` não carrega.
 
 | API anterior do catálogo                     | Equivalente atual                                                            |
@@ -382,7 +382,7 @@ export default {
 }
 ```
 
-O OpenCode aceita entrypoints da V1 em forma de objeto a partir da versão `1.18.29`. Se o plugin der suporte a versões anteriores da V1, use versões de pacote ou entrypoints
+O DAK aceita entrypoints da V1 em forma de objeto a partir da versão `1.18.29`. Se o plugin der suporte a versões anteriores da V1, use versões de pacote ou entrypoints
 separados e teste a versão mais antiga para a qual você oferece suporte. Remova a implementação da V1 quando encerrar o
 suporte a ela.
 

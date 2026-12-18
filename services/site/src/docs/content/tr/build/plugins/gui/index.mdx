@@ -1,9 +1,9 @@
 ---
 title: "GUI"
-description: "Bir OpenCode eklentisinin GUI parçasını OpenCode Desktop için @dak/plugin/gui ile geliştirin."
+description: "Bir DAK eklentisinin GUI parçasını DAK Desktop için @dak/plugin/gui ile geliştirin."
 ---
 
-Bir GUI eklentisi, GUI eklenti SDK'sı `@dak/plugin/gui` ile OpenCode Desktop'a paneller, komutlar, ayar sayfaları
+Bir GUI eklentisi, GUI eklenti SDK'sı `@dak/plugin/gui` ile DAK Desktop'a paneller, komutlar, ayar sayfaları
 ve yerel entegrasyonlar ekler. Bir [eklenti paketinin](/build/plugins) `./gui-experimental` parçasıdır; tek başına ya da
 bir [sunucu parçasının](/build/plugins/server) ve bir [TUI parçasının](/build/plugins/cli) yanında bulunur.
 
@@ -43,7 +43,7 @@ Bir GUI eklentisi iki süreçte çalışabilir:
 ## Paketleme
 
 Bir eklenti paketi sunucu, TUI ve GUI kodunu tek bir npm paketinden gönderebilir. `./tui` yanına bir
-`./gui-experimental` dışa aktarımı ekleyin; OpenCode Desktop onu her eklenti için kendi arka plan sunucusunda yükler.
+`./gui-experimental` dışa aktarımı ekleyin; DAK Desktop onu her eklenti için kendi arka plan sunucusunda yükler.
 
 ```json title="package.json"
 {
@@ -67,7 +67,7 @@ Bir eklenti paketi sunucu, TUI ve GUI kodunu tek bir npm paketinden gönderebili
 
 Kullanıcılar onu diğer eklentiler gibi kurar; ayrı bir GUI kurulum adımı yoktur.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="dak.jsonc"
 {
   "plugins": ["opencode-acme-plugin"],
 }
@@ -136,7 +136,7 @@ vite build
   sağlamaz ve paketlenmiş bir kopya uygulamanın örneğini paylaşmaz.
 
 ```text
-effect/Schema is not a module the OpenCode app provides to plugin GUIs: effect, @dak/plugin/gui, …
+effect/Schema is not a module the DAK app provides to plugin GUIs: effect, @dak/plugin/gui, …
 ```
 
 Bunun yerine paylaşılan girişten içe aktarın, örneğin `import { Schema } from "effect"`.
@@ -197,14 +197,14 @@ import { readFile } from "node:fs/promises" // The main process; an inert placeh
 
 ## GUI girişlerinin yüklendiği yer
 
-OpenCode Desktop GUI girişlerini, yapılandırmanızdaki eklentileri zaten yükleyen kendi arka plan sunucusundan yükler;
+DAK Desktop GUI girişlerini, yapılandırmanızdaki eklentileri zaten yükleyen kendi arka plan sunucusundan yükler;
 böylece hiçbir zaman yeni bir kod kaynağı eklemezler. GUI'sinin her pencerede kullanılabilir olması için eklentiyi genel
-`opencode.json(c)` dosyasında yapılandırın.
+`dak.json(c)` dosyasında yapılandırın.
 
 <Callout type="note">
-  TUI eklentilerini `cli.json` dosyasından okur, ancak masaüstü uygulaması yalnızca `opencode.json(c)` okur. Yalnızca TUI
+  TUI eklentilerini `cli.json` dosyasından okur, ancak masaüstü uygulaması yalnızca `dak.json(c)` okur. Yalnızca TUI
   parçası gönderen ve kullanıcıların `cli.json` içinde listelediği bir paket, `./gui-experimental` eklediğinde
-  `opencode.json(c)` içinde de listelenmelidir.
+  `dak.json(c)` içinde de listelenmelidir.
 </Callout>
 
 Masaüstü uygulamasının ana süreci eklentileri listeler ve paketlerini, yalnızca kendisinin sahip olduğu bir kimlik
@@ -225,13 +225,13 @@ vite build --watch
   dosya yok sayılır.
 - Her yeniden derleme eklentinin GUI'sini her pencerede ve ana süreçte yeniden yükler. Sunucu girişi yeniden başlamaz.
 - Kurulu bir paketin GUI'si yalnızca sürümüyle değişir.
-- Eklentinin `options` değerini `opencode.json(c)` içinde değiştirmek eklentiyi yeniden yükler.
-- `opencode plugin update` güncelleme bittiğinde bir paketin GUI'sini değiştirir.
+- Eklentinin `options` değerini `dak.json(c)` içinde değiştirmek eklentiyi yeniden yükler.
+- `dak plugin update` güncelleme bittiğinde bir paketin GUI'sini değiştirir.
 - [**Settings > Extensions > Plugins**](/plugins#desktop) eklentiyi, GUI'sini kapatan bir anahtarla listeler. Kaldırmak
-  için `opencode.json(c)` içinden kaldırın veya `opencode plugin remove <package>` çalıştırın.
+  için `dak.json(c)` içinden kaldırın veya `dak plugin remove <package>` çalıştırın.
 
 <Callout type="note">
-  Yerleşik eklenti kimlikleri ayrılmıştır. Eklentinizin kimliği yerleşik bir kimlikle aynıysa, `.` ile ayrılmış bir alt kimlik olarak onun altında veya üst kimlik olarak onun üstünde yer alıyorsa ya da `opencode` ad alanındaysa GUI yüklenmez. **Settings > Extensions > Plugins**, eklentinin yüklenmediğini gösterir.
+  Yerleşik eklenti kimlikleri ayrılmıştır. Eklentinizin kimliği yerleşik bir kimlikle aynıysa, `.` ile ayrılmış bir alt kimlik olarak onun altında veya üst kimlik olarak onun üstünde yer alıyorsa ya da `dak` ad alanındaysa GUI yüklenmez. **Settings > Extensions > Plugins**, eklentinin yüklenmediğini gösterir.
 </Callout>
 
 ## GUI eklentisini tanımlama
@@ -367,15 +367,15 @@ export default Plugin.define({ ...definition, setup, main })
 
 ## Paylaşılan bağlam
 
-İki kurulum da eklentinin seçeneklerini, OpenCode sunucusu için bir istemciyi ve uygulama üst verisini, sunucu ve TUI
+İki kurulum da eklentinin seçeneklerini, DAK sunucusu için bir istemciyi ve uygulama üst verisini, sunucu ve TUI
 parçaları gibi alır.
 
 ### Seçenekler
 
-`ctx.options`, eklentinin `opencode.json(c)` girdisindeki `options` değerini tutar: sunucu parçasının aldığı aynı
+`ctx.options`, eklentinin `dak.json(c)` girdisindeki `options` değerini tutar: sunucu parçasının aldığı aynı
 değerler.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="dak.jsonc"
 {
   "plugins": [{ "package": "opencode-acme-plugin", "options": { "team": "core" } }],
 }
@@ -391,7 +391,7 @@ setup(ctx) {
 
 ### Sunucu istemcisi
 
-`ctx.client`, eklentiyi çalıştıran sunucunun, yani masaüstü uygulamasının kendi sunucusunun OpenCode istemcisidir.
+`ctx.client`, eklentiyi çalıştıran sunucunun, yani masaüstü uygulamasının kendi sunucusunun DAK istemcisidir.
 Sunucu parçanızı [RPC](/build/plugins/rpc) üzerinden çağırmak için kullanın.
 
 ```ts
@@ -419,7 +419,7 @@ ctx.add(Command, () => ({
 if (!ctx.app.packaged) console.log(`Acme on ${ctx.app.name} ${ctx.app.version} (${ctx.app.channel})`)
 ```
 
-- `name`, bir sunucu eklentisinin `ctx.app.name` değerinde olduğu gibi `"opencode"`dur.
+- `name`, bir sunucu eklentisinin `ctx.app.name` değerinde olduğu gibi `"dak"`dur.
 - `platform`, Electron uygulamasında ve `main` içinde `"desktop"`, bir tarayıcı sekmesinde `"web"` olur.
 - `packaged`, masaüstü uygulaması paketlenmiş olarak çalıştığında `true` olur. Web'de her zaman `false`dur.
 - Sunucu eklentileri `name`, `version` ve `channel` alır; TUI eklentileri `version` ve `channel` alır.
@@ -2749,7 +2749,7 @@ interface NotifyResult {
 ### Kullanım verileri
 
 Bir oturumun token, maliyet ve plan rakamları sunucusunun verisindedir; başlıktaki "28k · $0.28" için uygulamanın
-okuduğu aynı tepkisel store'dur. Bunları opencode'un veritabanından değil oradan okuyun.
+okuduğu aynı tepkisel store'dur. Bunları dak'un veritabanından değil oradan okuyun.
 
 ```ts
 import { lastAssistantWithUsage } from "@dak/client/solid"
@@ -3344,7 +3344,7 @@ interface Browser {
 
 ## Ana süreç
 
-OpenCode Desktop'ta bir eklentinin `main` kurulumu Electron ana sürecinde uygulama genelinde tek bir örnek olarak bir kez
+DAK Desktop'ta bir eklentinin `main` kurulumu Electron ana sürecinde uygulama genelinde tek bir örnek olarak bir kez
 çalışır. Node.js yerleşiklerine, `electron` paketine ve ana bilgisayar API'lerine tam erişimi vardır. Onu eklentinin
 [`./gui-experimental` dosyasında](#define-the-gui-plugin) pencere `setup` bölümünün yanında veya tek başına
 `Plugin.define` istemcisine iletin.
@@ -3412,7 +3412,7 @@ main(ctx) {
   [Gömülü web görünümleri](#embedded-web-views).
 - `ctx.serverEndpoints.get(id)` bir sunucunun URL'sini ve kimlik bilgilerini döndürür. Masaüstü uygulamasının kendi
   sunucusu `"sidecar"`dır.
-- `ctx.cli` masaüstü uygulamasının çalıştırdığı OpenCode CLI'yı açıklar.
+- `ctx.cli` masaüstü uygulamasının çalıştırdığı DAK CLI'yı açıklar.
 - `ctx.log.write` masaüstü günlük dosyasına yazar.
 
 #### Referans

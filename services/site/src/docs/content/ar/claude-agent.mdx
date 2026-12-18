@@ -1,6 +1,6 @@
 ---
 title: "Claude Agent"
-description: "استخدم خطة Claude أو تسجيل دخول Claude Code في OpenCode عبر Claude Agent، الذي يشغّل Claude Code على جهازك."
+description: "استخدم خطة Claude أو تسجيل دخول Claude Code في DAK عبر Claude Agent، الذي يشغّل Claude Code على جهازك."
 noindex: true
 ---
 
@@ -22,20 +22,20 @@ claude auth login
 
 ويمكنك أيضًا الربط من CLI بـ`auth login claude-agent`.
 
-ويعثر OpenCode على `claude` في `PATH` لديك. ولاستخدام نسخة أخرى، اضبط `OPENCODE_CLAUDE_PATH` على الخادم.
+ويعثر DAK على `claude` في `PATH` لديك. ولاستخدام نسخة أخرى، اضبط `DAK_CLAUDE_PATH` على الخادم.
 
 ```bash
-opencode service set env OPENCODE_CLAUDE_PATH /opt/claude/bin/claude
+dak service set env DAK_CLAUDE_PATH /opt/claude/bin/claude
 ```
 
 ## كيف يعمل
 
-يستدعي Claude Code النموذج، ويتولى OpenCode كل شيء آخر.
+يستدعي Claude Code النموذج، ويتولى DAK كل شيء آخر.
 
 - يتلقى Claude مطالبة نظام Claude Code، إضافة إلى مطالبة وكيلك وملفات `AGENTS.md` والمهارات وتعليمات MCP.
-- يستخدم Claude أدوات OpenCode وأذوناته بدلًا من أدوات Claude Code المدمجة.
+- يستخدم Claude أدوات DAK وأذوناته بدلًا من أدوات Claude Code المدمجة.
 - ولا تُحمَّل إعدادات Claude Code لديك ولا ملفات `CLAUDE.md` ولا الخطافات ولا خوادم MCP ولا المهارات ولا الذاكرة.
-- يتولّى OpenCode ضغط السياق وتشغيل الوكلاء الفرعيين.
+- يتولّى DAK ضغط السياق وتشغيل الوكلاء الفرعيين.
 - ويمكنك التبديل بين Claude Agent ونماذج أخرى في الجلسة نفسها.
 
 ## التكلفة
@@ -56,7 +56,7 @@ opencode service set env OPENCODE_CLAUDE_PATH /opt/claude/bin/claude
 تُمرَّر إعدادات اتصال المزوّد `claude-agent` إلى Claude Code. وتعلو قيمها على قيم المتغيّرات المقابلة في بيئة
 shell لديك.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="dak.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
   "providers": {
@@ -101,7 +101,7 @@ $env:CLAUDE_CONFIG_DIR = "$HOME\.claude-2"; claude auth login
 
 ثم أضف نماذج تستخدم ذلك المجلد:
 
-```jsonc title="opencode.jsonc"
+```jsonc title="dak.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
   "providers": {
@@ -123,7 +123,7 @@ $env:CLAUDE_CONFIG_DIR = "$HOME\.claude-2"; claude auth login
 
 ## التبديل بين الحسابات
 
-إذا كانت لديك عدة حسابات قابلة للتبادل، يمكن لـ OpenCode الانتقال إلى التالي عندما يبلغ حساب حد استخدامه.
+إذا كانت لديك عدة حسابات قابلة للتبادل، يمكن لـ DAK الانتقال إلى التالي عندما يبلغ حساب حد استخدامه.
 وسجّل الدخول إلى كل حساب إضافي في مجلده الخاص. ويمكن أن يبقى تسجيل دخولك الحالي في `~/.claude` كما هو:
 
 ```bash
@@ -132,7 +132,7 @@ CLAUDE_CONFIG_DIR="$HOME/.claude-1" claude auth login
 
 ثم اسرد المجلدات:
 
-```jsonc title="opencode.jsonc"
+```jsonc title="dak.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
   "providers": {
@@ -148,10 +148,10 @@ CLAUDE_CONFIG_DIR="$HOME/.claude-1" claude auth login
 
 ## البحث على الويب
 
-ويمكن لـ Claude Agent أن يقدّم البحث على الويب في OpenCode أيضًا عبر WebSearch في Claude Code، فتُحتسب عمليات البحث على خطة
-Claude لديك بدل الحاجة إلى مفتاح API للبحث. ويستطيع كل نموذج استخدامه. فاختره في `opencode.jsonc`:
+ويمكن لـ Claude Agent أن يقدّم البحث على الويب في DAK أيضًا عبر WebSearch في Claude Code، فتُحتسب عمليات البحث على خطة
+Claude لديك بدل الحاجة إلى مفتاح API للبحث. ويستطيع كل نموذج استخدامه. فاختره في `dak.jsonc`:
 
-```jsonc title="opencode.jsonc"
+```jsonc title="dak.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
   "websearch": {
@@ -164,9 +164,9 @@ Claude لديك بدل الحاجة إلى مفتاح API للبحث. ويستط
 
 ## القيود
 
-- يجب تثبيت Claude Code على الجهاز نفسه الذي عليه خادم OpenCode. وClaude Agent غير متاح في مساحات العمل
+- يجب تثبيت Claude Code على الجهاز نفسه الذي عليه خادم DAK. وClaude Agent غير متاح في مساحات العمل
   البعيدة.
-- تحل مطالبة نظام Claude Code محل مطالبة OpenCode المدمجة. وتبقى مطالبات الوكلاء المخصّصة سارية.
+- تحل مطالبة نظام Claude Code محل مطالبة DAK المدمجة. وتبقى مطالبات الوكلاء المخصّصة سارية.
 - لا تُدعم temperature وtop-p وtop-k وseed وتسلسلات الإيقاف.
 - لا تعمل خطافات الملحق `http.request` و`http.response`، لأن Claude Code هو من يجري استدعاءات API.
 - وميزات Claude Code مثل `/usage` و`/loop` والوضع التلقائي وفرق الوكلاء غير متاحة.
@@ -175,6 +175,6 @@ Claude لديك بدل الحاجة إلى مفتاح API للبحث. ويستط
 
 | الخطأ أو العَرَض | ما تتحقق منه |
 | --- | --- |
-| `Claude Code is not installed` | ثبّت Claude Code، أو اضبط `OPENCODE_CLAUDE_PATH` على مساره. |
+| `Claude Code is not installed` | ثبّت Claude Code، أو اضبط `DAK_CLAUDE_PATH` على مساره. |
 | `Claude Code is not logged in` | شغّل `claude auth login`، ثم اربط Claude Agent مجددًا. ومع `configDir`، شغّل الأمر الذي يعرضه الخطأ لذلك المجلد. |
 | `Claude Code ... is too old` | شغّل `claude update`. |

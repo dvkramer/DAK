@@ -1,11 +1,11 @@
 ---
 title: "Pluginy CLI"
-description: "Wczytuj pluginy TUI z konfiguracji OpenCode w CLI i dodawaj pluginy dostępne tylko w CLI oraz ich opcje w cli.json."
+description: "Wczytuj pluginy TUI z konfiguracji DAK w CLI i dodawaj pluginy dostępne tylko w CLI oraz ich opcje w cli.json."
 ---
 
-Pluginy skonfigurowane w `opencode.json(c)`, które udostępniają komponent TUI, są automatycznie wczytywane przez CLI.
+Pluginy skonfigurowane w `dak.json(c)`, które udostępniają komponent TUI, są automatycznie wczytywane przez CLI.
 Aby dowiedzieć się, jak tworzyć pluginy, zobacz [Tworzenie pluginów](/build/plugins). Nie musisz dodawać tego samego
-pakietu do `cli.json`. CLI pobiera listę aktywnych pluginów z podłączonego serwera OpenCode, więc działa to też przy
+pakietu do `cli.json`. CLI pobiera listę aktywnych pluginów z podłączonego serwera DAK, więc działa to też przy
 zdalnym serwerze.
 
 Używaj `cli.json` dla pluginów dostępnych tylko w CLI. Te pluginy działają lokalnie w terminalu i pozostają aktywne, gdy
@@ -49,15 +49,15 @@ Przekazuj opcje pluginu w formie obiektu:
 }
 ```
 
-OpenCode wyszukuje też pluginy w globalnym katalogu konfiguracji i w katalogach `.opencode` projektu. Każdy plugin ma
+DAK wyszukuje też pluginy w globalnym katalogu konfiguracji i w katalogach `.dak` projektu. Każdy plugin ma
 taki sam układ jak opublikowany pakiet: punkty wejścia serwera i TUI są obok siebie.
 
 ```text title="Plugin discovery paths"
 <global-config>/plugins/status/index.ts
 <global-config>/plugins/status/tui.ts
-<project>/.opencode/plugins/status/index.ts
-<project>/.opencode/plugins/status/tui.ts
+<project>/.dak/plugins/status/index.ts
+<project>/.dak/plugins/status/tui.ts
 ```
 
-Znalezione pluginy mogą importować `@dak/plugin/tui` bezpośrednio. OpenCode odnajduje pakiet w czasie działania.
+Znalezione pluginy mogą importować `@dak/plugin/tui` bezpośrednio. DAK odnajduje pakiet w czasie działania.
 Przykłady znajdziesz w [Tworzeniu pluginów TUI](/build/plugins/cli).

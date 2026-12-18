@@ -1,6 +1,6 @@
 ---
 title: "Effect SDK"
-description: "@dak/sdk/effect で Effect プログラム内に OpenCode をホストします。Effect ネイティブの組み込み SDK です。"
+description: "@dak/sdk/effect で Effect プログラム内に DAK をホストします。Effect ネイティブの組み込み SDK です。"
 ---
 
 `@dak/sdk/effect` は Effect ネイティブの組み込み SDK です。操作は型付きの Effect と Stream を返し、所有する Scope を閉じると、ルーター、Location サービス、ファイバー、プラグイン登録が解放されます。
@@ -14,12 +14,12 @@ bun add @dak/sdk effect@4.0.1
 `Effect.scoped` の中でホストを作成し、生成された API グループまたは `sessions` エイリアスを使用します。
 
 ```ts
-import { AbsolutePath, Location, OpenCode } from "@dak/sdk/effect"
+import { AbsolutePath, Location, DAK } from "@dak/sdk/effect"
 import { Effect } from "effect"
 
 const program = Effect.scoped(
   Effect.gen(function* () {
-    const opencode = yield* OpenCode.create()
+    const dak = yield* OpenCode.create()
     const session = yield* opencode.sessions.create({
       location: Location.Ref.make({ directory: AbsolutePath.make("/workspace") }),
     })
@@ -49,14 +49,14 @@ const sessions = yield* opencode.sessions.list()
 import { Effect, Stream } from "effect"
 
 yield* opencode.events.subscribe().pipe(
-  Stream.runForEach((event) => Effect.logInfo("OpenCode event", { type: event.type })),
+  Stream.runForEach((event) => Effect.logInfo("DAK event", { type: event.type })),
   Effect.forkScoped,
 )
 ```
 
 ## カスタマイズ
 
-Effect プラグインを登録して OpenCode のインスタンスをカスタマイズします。組み込みホストを使って、エージェント、モデル、ツール、その他の動作をカスタマイズします。
+Effect プラグインを登録して DAK のインスタンスをカスタマイズします。組み込みホストを使って、エージェント、モデル、ツール、その他の動作をカスタマイズします。
 
 ```ts
 import { Plugin } from "@dak/plugin/effect"
@@ -85,11 +85,11 @@ yield* opencode.plugin(plugin)
 組み込みホストをアプリケーションのサービスにする場合は `OpenCode.layer()` を使用します。
 
 ```ts
-import { OpenCode } from "@dak/sdk/effect"
+import { DAK } from "@dak/sdk/effect"
 import { Effect } from "effect"
 
 const program = Effect.gen(function* () {
-  const opencode = yield* OpenCode.Service
+  const dak = yield* OpenCode.Service
   return yield* opencode.server.info()
 })
 

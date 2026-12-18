@@ -1,13 +1,13 @@
 ---
 title: "Plugins"
-description: "Tilføj npm-pakker eller lokale pluginmapper til OpenCode i opencode.json, og aktivér eller deaktivér plugins efter ID eller wildcard."
+description: "Tilføj npm-pakker eller lokale pluginmapper til DAK i dak.json, og aktivér eller deaktivér plugins efter ID eller wildcard."
 ---
 
-Tilføj publicerede pakker, versionsstyrede pakker, scoped-pakker eller lokale pluginmapper til `opencode.json(c)`.
+Tilføj publicerede pakker, versionsstyrede pakker, scoped-pakker eller lokale pluginmapper til `dak.json(c)`.
 
 ## Konfiguration
 
-```jsonc title="opencode.jsonc"
+```jsonc title="dak.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
   "plugins": [
@@ -32,40 +32,40 @@ Tilføj publicerede pakker, versionsstyrede pakker, scoped-pakker eller lokale p
 Relative stier fortolkes i forhold til mappen med den konfigurationsfil, der indeholder posten.
 
 Konfigurerede lokale stier skal være mapper. En sti til en enkelt fil springes over. Se [Indlæsning](/build/plugins#load) for,
-hvordan OpenCode finder hver del i en mappe.
+hvordan DAK finder hver del i en mappe.
 
 Plugin-arrays fra gældende konfigurationsfiler anvendes fra laveste til højeste prioritet i stedet for at erstatte
 hinanden.
 
 ```text
-~/.config/opencode/opencode.jsonc
-./opencode.jsonc
-./.opencode/opencode.jsonc
+~/.config/dak/dak.jsonc
+./dak.jsonc
+./.dak/dak.jsonc
 ```
 
 ## Søgning
 
-OpenCode indlæser også direkte `.ts`- og `.js`-filer og pluginpakkemapper på øverste niveau fra hver fundet
-`.opencode/plugins/`-mappe.
+DAK indlæser også direkte `.ts`- og `.js`-filer og pluginpakkemapper på øverste niveau fra hver fundet
+`.dak/plugins/`-mappe.
 
 ```text
-.opencode/
+.dak/
 └── plugins/
     ├── concise.ts
     ├── reviewer.js
     └── acme-package/
 ```
 
-OpenCode leder efter globale plugins med samme mappestruktur i sin konfigurationsmappe.
+DAK leder efter globale plugins med samme mappestruktur i sin konfigurationsmappe.
 
 ```text
-~/.config/opencode/plugins/
+~/.config/dak/plugins/
 ```
 
-En `plugins/`-mappe ved siden af en `opencode.json(c)` i projektroden findes ikke automatisk; konfigurer dens pluginmapper
-eksplicit, eller flyt den ind under `.opencode/`.
+En `plugins/`-mappe ved siden af en `dak.json(c)` i projektroden findes ikke automatisk; konfigurer dens pluginmapper
+eksplicit, eller flyt den ind under `.dak/`.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="dak.jsonc"
 {
   "plugins": ["./plugins/local"]
 }
@@ -76,7 +76,7 @@ eksplicit, eller flyt den ind under `.opencode/`.
 Pluginposter behandles i rækkefølge. Sæt `-` foran et ID eller wildcard for at deaktivere det, brug `*` for alle plugins, og
 brug `.*` til at matche et ID-præfiks. Et senere ID genaktiverer et plugin.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="dak.jsonc"
 {
   "plugins": ["*", "-opencode.provider.*", "opencode.provider.openai", "-acme.reviewer"]
 }
@@ -94,13 +94,13 @@ politik.
 Installér, vis, kontrollér, opdater eller fjern globale pakkeplugins med CLI'en.
 
 ```sh
-opencode plugin add opencode-acme-plugin@1.2.0
-opencode plugin list
-opencode plugin list --builtin
-opencode plugin check
-opencode plugin update
-opencode plugin update opencode-acme-plugin
-opencode plugin remove opencode-acme-plugin@1.2.0
+dak plugin add opencode-acme-plugin@1.2.0
+dak plugin list
+dak plugin list --builtin
+dak plugin check
+dak plugin update
+dak plugin update opencode-acme-plugin
+dak plugin remove opencode-acme-plugin@1.2.0
 ```
 
 `plugin check` kontrollerer server-, GUI-only- og TUI-only-pakkeplugins for opdateringer. `plugin update` opdaterer hver forældet pakke;
@@ -109,7 +109,7 @@ springes over.
 
 En pakke opdaterer sig selv, når den angiver, hvad der skal følges: `name@latest`, et versionsinterval som `name@^1.2.0`,
 `name@~1.2.0`, `name@1.x` eller `name@>=1.2.0 <2`, en Git-branch som `github:acme/plugin#main` eller et Git-`semver:`-interval.
-OpenCode kontrollerer den ved start og hver 24. time, installerer en nyere version og genindlæser den. Et interval flytter kun til versioner
+DAK kontrollerer den ved start og hver 24. time, installerer en nyere version og genindlæser den. Et interval flytter kun til versioner
 inden for det. Hvis den nye version ikke kan indlæses, fortsætter den forrige med at køre og forbliver installeret.
 
 Et bart navn (`name`) eller repository (`github:acme/plugin`) bliver på den version, det installerede. Det samme gælder andre npm-tags som
@@ -121,10 +121,10 @@ Git-repositories kan bruge hostede genveje, HTTPS eller SSH, inklusive private r
 Git-legitimationsoplysninger.
 
 ```sh
-opencode plugin add @acme/opencode-plugin@latest
-opencode plugin add github:acme/opencode-plugin
-opencode plugin add git+ssh://git@github.com/acme/opencode-plugin.git#main
-opencode plugin add 'github:acme/plugins#main::path:packages/opencode-plugin'
+dak plugin add @acme/opencode-plugin@latest
+dak plugin add github:acme/opencode-plugin
+dak plugin add git+ssh://git@github.com/acme/opencode-plugin.git#main
+dak plugin add 'github:acme/plugins#main::path:packages/opencode-plugin'
 ```
 
 Branches, tags, komplette commit-hashes og npms `::path:`-vælgere til repositoryundermapper understøttes. Konfigurer
@@ -135,19 +135,19 @@ lokale stier direkte; tarball- og npm-aliasmål accepteres ikke af `plugin add`.
 Ændringer under overvågede konfigurationsmapper genindlæses automatisk. Serverstart indlæser cachelagrede pakkeplugins med det samme,
 installerer manglende pakker i baggrunden og kontrollerer ikke-pinnede npm- og Git-plugins for opdateringer. Eksakte npm-versioner og
 fulde Git-commit-hashes forbliver pinnede. Ændringer i ikke-overvågede lokale afhængigheder
-kan stadig kræve genstart af OpenCode.
+kan stadig kræve genstart af DAK.
 
 ```sh
-touch .opencode/plugins/concise/index.ts
-opencode service restart
+touch .dak/plugins/concise/index.ts
+dak service restart
 ```
 
 ## Desktop
 
-Et plugin, der eksporterer `./gui-experimental`, tilføjer også paneler, kommandoer eller indstillinger til OpenCode Desktop. Appen indlæser
-plugins fra den server, den kører, så konfigurer pluginnet i din globale `opencode.json(c)` for at bruge det i hvert vindue.
+Et plugin, der eksporterer `./gui-experimental`, tilføjer også paneler, kommandoer eller indstillinger til DAK Desktop. Appen indlæser
+plugins fra den server, den kører, så konfigurer pluginnet i din globale `dak.json(c)` for at bruge det i hvert vindue.
 
-```jsonc title="~/.config/opencode/opencode.jsonc"
+```jsonc title="~/.config/dak/dak.jsonc"
 {
   "plugins": ["opencode-acme-plugin"],
 }

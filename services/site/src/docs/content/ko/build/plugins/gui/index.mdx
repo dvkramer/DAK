@@ -1,9 +1,9 @@
 ---
 title: "GUI"
-description: "@dak/plugin/gui로 OpenCode Desktop용 OpenCode 플러그인의 GUI 파트를 만드세요."
+description: "@dak/plugin/gui로 DAK Desktop용 DAK 플러그인의 GUI 파트를 만드세요."
 ---
 
-GUI 플러그인은 GUI 플러그인 SDK인 `@dak/plugin/gui`로 OpenCode Desktop에 패널, 명령어, 설정 페이지, 네이티브 통합을
+GUI 플러그인은 GUI 플러그인 SDK인 `@dak/plugin/gui`로 DAK Desktop에 패널, 명령어, 설정 페이지, 네이티브 통합을
 추가합니다. [플러그인 패키지](/build/plugins)의 `./gui-experimental` 파트이며, 단독으로 또는
 [서버 파트](/build/plugins/server), [TUI 파트](/build/plugins/cli)와 함께 존재합니다.
 
@@ -42,7 +42,7 @@ GUI 플러그인은 두 프로세스에서 실행될 수 있습니다.
 ## 패키지
 
 플러그인 패키지는 하나의 npm 패키지에서 서버, TUI, GUI 코드를 함께 제공할 수 있습니다. `./tui` 옆에
-`./gui-experimental` 내보내기를 추가하면 OpenCode Desktop이 자체 백그라운드 서버에서 플러그인별로 이를 로드합니다.
+`./gui-experimental` 내보내기를 추가하면 DAK Desktop이 자체 백그라운드 서버에서 플러그인별로 이를 로드합니다.
 
 ```json title="package.json"
 {
@@ -66,7 +66,7 @@ GUI 플러그인은 두 프로세스에서 실행될 수 있습니다.
 
 사용자는 다른 플러그인과 똑같이 설치합니다. GUI를 따로 설치하는 단계는 없습니다.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="dak.jsonc"
 {
   "plugins": ["opencode-acme-plugin"],
 }
@@ -136,7 +136,7 @@ vite build
   번들에 포함한 사본으로는 앱과 같은 인스턴스를 쓸 수 없기 때문입니다.
 
 ```text
-effect/Schema is not a module the OpenCode app provides to plugin GUIs: effect, @dak/plugin/gui, …
+effect/Schema is not a module the DAK app provides to plugin GUIs: effect, @dak/plugin/gui, …
 ```
 
 대신 공유 엔트리에서 가져오세요. 예를 들어 `import { Schema } from "effect"`입니다.
@@ -197,13 +197,13 @@ import { readFile } from "node:fs/promises" // The main process; an inert placeh
 
 ## GUI 엔트리가 로드되는 곳
 
-OpenCode Desktop은 자체 백그라운드 서버에서 GUI 엔트리를 로드합니다. 이 서버는 이미 설정의 플러그인을 로드하므로,
-GUI가 새로운 코드 소스를 추가하는 일은 없습니다. 전역 `opencode.json(c)`에서 플러그인을 설정하면 모든 창에서 GUI를
+DAK Desktop은 자체 백그라운드 서버에서 GUI 엔트리를 로드합니다. 이 서버는 이미 설정의 플러그인을 로드하므로,
+GUI가 새로운 코드 소스를 추가하는 일은 없습니다. 전역 `dak.json(c)`에서 플러그인을 설정하면 모든 창에서 GUI를
 사용할 수 있습니다.
 
 <Callout type="note">
-  TUI는 `cli.json`에서 플러그인 목록을 읽지만 데스크톱 앱은 `opencode.json(c)`만 읽습니다. TUI 파트만 제공하던 패키지를
-  `cli.json`에 등록해 사용 중이라면, 패키지에 `./gui-experimental`이 추가된 뒤에는 `opencode.json(c)`에도 등록해야 합니다.
+  TUI는 `cli.json`에서 플러그인 목록을 읽지만 데스크톱 앱은 `dak.json(c)`만 읽습니다. TUI 파트만 제공하던 패키지를
+  `cli.json`에 등록해 사용 중이라면, 패키지에 `./gui-experimental`이 추가된 뒤에는 `dak.json(c)`에도 등록해야 합니다.
 </Callout>
 
 데스크톱 앱의 메인 프로세스는 플러그인을 나열하고, 자체 서버에서 그 번들을 읽습니다. 이때 메인 프로세스만 가진
@@ -224,14 +224,14 @@ vite build --watch
 - 다시 빌드할 때마다 모든 창과 메인 프로세스에서 플러그인의 GUI가 다시 로드됩니다. 서버 엔트리는 재시작하지
   않습니다.
 - 설치된 패키지의 GUI는 버전이 바뀔 때만 바뀝니다.
-- `opencode.json(c)`에서 플러그인의 `options`를 바꾸면 플러그인이 다시 로드됩니다.
-- `opencode plugin update`는 업데이트가 끝나면 패키지의 GUI를 교체합니다.
+- `dak.json(c)`에서 플러그인의 `options`를 바꾸면 플러그인이 다시 로드됩니다.
+- `dak plugin update`는 업데이트가 끝나면 패키지의 GUI를 교체합니다.
 - [**Settings > Extensions > Plugins**](/plugins#desktop)에 플러그인이 표시되며, 스위치로 GUI를 끌 수 있습니다.
-  제거하려면 `opencode.json(c)`에서 제거하거나 `opencode plugin remove <package>`를 실행하세요.
+  제거하려면 `dak.json(c)`에서 제거하거나 `dak plugin remove <package>`를 실행하세요.
 
 <Callout type="note">
   앱 자체 플러그인이 쓰는 id는 예약되어 있습니다. 플러그인의 id가 그중 하나이거나, `.`으로 그 아래에 중첩되거나, 그
-  아래에 중첩된 예약 id가 있거나, `opencode` 네임스페이스에 속하면 GUI가 로드되지 않습니다.
+  아래에 중첩된 예약 id가 있거나, `dak` 네임스페이스에 속하면 GUI가 로드되지 않습니다.
   **Settings > Extensions > Plugins**에도 로드되지 않은 것으로 표시됩니다.
 </Callout>
 
@@ -365,14 +365,14 @@ export default Plugin.define({ ...definition, setup, main })
 
 ## 공유 컨텍스트
 
-두 setup 모두 서버 파트와 TUI 파트처럼 플러그인의 옵션, OpenCode 서버 클라이언트, 앱 메타데이터를 받습니다.
+두 setup 모두 서버 파트와 TUI 파트처럼 플러그인의 옵션, DAK 서버 클라이언트, 앱 메타데이터를 받습니다.
 
 ### 옵션
 
-`ctx.options`는 플러그인의 `opencode.json(c)` 항목에 있는 `options`를 담습니다. 서버 파트가 받는 것과 같은
+`ctx.options`는 플러그인의 `dak.json(c)` 항목에 있는 `options`를 담습니다. 서버 파트가 받는 것과 같은
 값입니다.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="dak.jsonc"
 {
   "plugins": [{ "package": "opencode-acme-plugin", "options": { "team": "core" } }],
 }
@@ -388,7 +388,7 @@ setup(ctx) {
 
 ### 서버 클라이언트
 
-`ctx.client`는 플러그인을 실행하는 서버, 즉 데스크톱 앱 자체 서버의 OpenCode 클라이언트입니다. 이를 사용해
+`ctx.client`는 플러그인을 실행하는 서버, 즉 데스크톱 앱 자체 서버의 DAK 클라이언트입니다. 이를 사용해
 [RPC](/build/plugins/rpc)로 서버 파트를 호출하세요.
 
 ```ts
@@ -416,7 +416,7 @@ ctx.add(Command, () => ({
 if (!ctx.app.packaged) console.log(`Acme on ${ctx.app.name} ${ctx.app.version} (${ctx.app.channel})`)
 ```
 
-- `name`은 서버 플러그인의 `ctx.app.name`과 마찬가지로 `"opencode"`입니다.
+- `name`은 서버 플러그인의 `ctx.app.name`과 마찬가지로 `"dak"`입니다.
 - `platform`은 Electron 앱과 `main`에서 `"desktop"`이고, 브라우저 탭에서 `"web"`입니다.
 - `packaged`는 패키징된 데스크톱 앱을 실행할 때 `true`입니다. 웹에서는 항상 `false`입니다.
 - 서버 플러그인은 `name`, `version`, `channel`을 받고, TUI 플러그인은 `version`, `channel`을 받습니다.
@@ -2719,7 +2719,7 @@ interface NotifyResult {
 ### 사용량 데이터
 
 세션의 토큰, 비용, 요금제 수치는 서버의 데이터에 있습니다. 앱이 헤더의 “28k · $0.28”을 읽는 것과 같은 반응형
-스토어입니다. opencode 데이터베이스가 아니라 그곳에서 읽으세요.
+스토어입니다. dak 데이터베이스가 아니라 그곳에서 읽으세요.
 
 ```ts
 import { lastAssistantWithUsage } from "@dak/client/solid"
@@ -3313,7 +3313,7 @@ interface Browser {
 
 ## 메인 프로세스
 
-OpenCode Desktop에서 플러그인의 `main` setup은 Electron 메인 프로세스에서 앱 전체 싱글턴으로 한 번 실행됩니다. Node.js
+DAK Desktop에서 플러그인의 `main` setup은 Electron 메인 프로세스에서 앱 전체 싱글턴으로 한 번 실행됩니다. Node.js
 내장 모듈, `electron`, 메인 호스트 API에 완전히 접근할 수 있습니다. 플러그인의
 [`./gui-experimental` 파일](#define-the-gui-plugin)에서 창 `setup` 옆에 또는 단독으로 `Plugin.define`에 전달하세요.
 
@@ -3380,7 +3380,7 @@ main(ctx) {
 - `ctx.embeds`는 창의 레이아웃에 `WebContentsView`를 배치합니다. [임베드된 웹 뷰](#embedded-web-views)를
   참고하세요.
 - `ctx.serverEndpoints.get(id)`는 서버의 URL과 자격 증명을 반환합니다. 데스크톱 앱 자체 서버는 `"sidecar"`입니다.
-- `ctx.cli`는 데스크톱 앱이 실행하는 OpenCode CLI를 설명합니다.
+- `ctx.cli`는 데스크톱 앱이 실행하는 DAK CLI를 설명합니다.
 - `ctx.log.write`는 데스크톱 로그 파일에 기록합니다.
 
 #### 참조

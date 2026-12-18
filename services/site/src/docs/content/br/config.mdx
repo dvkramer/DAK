@@ -1,24 +1,24 @@
 ---
 title: "Configuração"
-description: "Configure o OpenCode em opencode.json ou opencode.jsonc. Veja onde ficam os arquivos, qual é a ordem de precedência e como funciona a substituição de variáveis."
+description: "Configure o DAK em dak.json ou dak.jsonc. Veja onde ficam os arquivos, qual é a ordem de precedência e como funciona a substituição de variáveis."
 ---
 
-Crie `opencode.jsonc` no seu projeto para configurar o OpenCode. Adicione o schema para validação no editor e defina apenas as opções de que você precisa.
+Crie `dak.jsonc` no seu projeto para configurar o DAK. Adicione o schema para validação no editor e defina apenas as opções de que você precisa.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="dak.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
   "model": "anthropic/claude-sonnet-5-5",
 }
 ```
 
-Você também pode pedir ao OpenCode para atualizar esse arquivo por você.
+Você também pode pedir ao DAK para atualizar esse arquivo por você.
 
 ## Formato
 
-O OpenCode aceita JSON e JSONC. Use JSONC quando quiser comentários ou vírgulas finais.
+O DAK aceita JSON e JSONC. Use JSONC quando quiser comentários ou vírgulas finais.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="dak.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
   // Use this model by default.
@@ -32,29 +32,29 @@ Coloque configurações gerenciadas, para toda a máquina, no diretório de conf
 
 | Plataforma | Diretório                               |
 | -------- | --------------------------------------- |
-| macOS    | `/Library/Application Support/opencode` |
-| Linux    | `/etc/opencode`                         |
-| Windows  | `%ProgramData%\opencode`                |
+| macOS    | `/Library/Application Support/dak` |
+| Linux    | `/etc/dak`                         |
+| Windows  | `%ProgramData%\dak`                |
 
 O diretório do sistema funciona como o diretório global. Além de
-`opencode.json(c)`, ele carrega `agents/`, `commands/`, `skills/` e `plugins/`
+`dak.json(c)`, ele carrega `agents/`, `commands/`, `skills/` e `plugins/`
 para todos os usuários da máquina:
 
 ```text
-/etc/opencode/
-├── opencode.json
+/etc/dak/
+├── dak.json
 ├── agents/review.md
 ├── commands/release.md
 └── skills/deploy/SKILL.md
 ```
 
-No macOS, o OpenCode também lê preferências gerenciadas que ferramentas de MDM implantam para o
-domínio `ai.opencode.managed`. Um perfil específico de usuário substitui o
+No macOS, o DAK também lê preferências gerenciadas que ferramentas de MDM implantam para o
+domínio `ai.dak.managed`. Um perfil específico de usuário substitui o
 perfil de toda a máquina:
 
 ```text
-/Library/Managed Preferences/<user>/ai.opencode.managed.plist
-/Library/Managed Preferences/ai.opencode.managed.plist
+/Library/Managed Preferences/<user>/ai.dak.managed.plist
+/Library/Managed Preferences/ai.dak.managed.plist
 ```
 
 As configurações gerenciadas têm a precedência mais alta, então usuários e projetos não podem
@@ -66,42 +66,42 @@ para impor restrições.
 Coloque configurações de usuário para todos os projetos na configuração global:
 
 ```text
-~/.config/opencode/opencode.json(c)
+~/.config/dak/dak.json(c)
 ```
 
 Coloque configurações do projeto em qualquer um destes arquivos:
 
 ```text
-/home/user/projects/my-app/opencode.json(c)
-/home/user/projects/my-app/.opencode/opencode.json(c)
+/home/user/projects/my-app/dak.json(c)
+/home/user/projects/my-app/.dak/dak.json(c)
 ```
 
-O OpenCode busca do diretório atual até a raiz do sistema de arquivos. Ele primeiro
-mescla os arquivos `opencode.json(c)` diretos do diretório mais distante para o
-mais próximo e depois mescla os arquivos dentro de diretórios `.opencode` na mesma ordem.
-Isso significa que toda configuração `.opencode` descoberta substitui toda configuração direta.
+O DAK busca do diretório atual até a raiz do sistema de arquivos. Ele primeiro
+mescla os arquivos `dak.json(c)` diretos do diretório mais distante para o
+mais próximo e depois mescla os arquivos dentro de diretórios `.dak` na mesma ordem.
+Isso significa que toda configuração `.dak` descoberta substitui toda configuração direta.
 Use uma única forma em toda a árvore de diretórios, a menos que você precise desse comportamento.
 
-Por exemplo, inicie o OpenCode em `/home/user/projects/acme/packages/web`:
+Por exemplo, inicie o DAK em `/home/user/projects/acme/packages/web`:
 
 ```text
-/etc/opencode/opencode.json
-~/.config/opencode/opencode.json
+/etc/dak/dak.json
+~/.config/dak/dak.json
 
 /home/user/projects/acme/
-├── opencode.json
+├── dak.json
 └── packages/
     └── web/
-        ├── opencode.json
+        ├── dak.json
         └── src/
 ```
 
-O OpenCode aplica estes arquivos da precedência mais baixa para a mais alta:
+O DAK aplica estes arquivos da precedência mais baixa para a mais alta:
 
-1. `~/.config/opencode/opencode.json`
-2. `/home/user/projects/acme/opencode.json`
-3. `/home/user/projects/acme/packages/web/opencode.json`
-4. `/etc/opencode/opencode.json`
+1. `~/.config/dak/dak.json`
+2. `/home/user/projects/acme/dak.json`
+3. `/home/user/projects/acme/packages/web/dak.json`
+4. `/etc/dak/dak.json`
 
 A configuração do pacote substitui as configurações correspondentes da configuração do repositório,
 que substitui a configuração global. A configuração do sistema substitui todas elas.
@@ -111,13 +111,13 @@ têm precedência sobre todas elas.
 
 ## Schema
 
-O schema completo de configuração do OpenCode está disponível em
+O schema completo de configuração do DAK está disponível em
 [opencode.ai/config.json](https://opencode.ai/config.json).
 
 Adicione o campo `$schema` ao seu arquivo de configuração para ativar a validação e o
 preenchimento automático em editores com suporte a JSON Schema:
 
-```json title="opencode.json"
+```json title="dak.json"
 {
   "$schema": "https://opencode.ai/config.json"
 }
@@ -178,7 +178,7 @@ Valores no nível do projeto são ignorados.
 
 ### Nome de usuário
 
-Defina um nome de usuário. O OpenCode aceita este campo, mas não o exibe nas
+Defina um nome de usuário. O DAK aceita este campo, mas não o exibe nas
 conversas.
 
 ```jsonc
@@ -316,7 +316,7 @@ Defina o número máximo de linhas e bytes retidos de um resultado de ferramenta
 
 ### Pesquisa
 
-Escolha como o OpenCode pesquisa na web. Use `"random"` para selecionar um
+Escolha como o DAK pesquisa na web. Use `"random"` para selecionar um
 provedor disponível automaticamente.
 
 ```jsonc
@@ -415,7 +415,7 @@ e [vida útil do cache](/models#cache-lifetime) para `cache.ttl`.
 
 ### Skills
 
-Adicione diretórios ou URLs que o OpenCode deve buscar por skills de agente.
+Adicione diretórios ou URLs que o DAK deve buscar por skills de agente.
 
 ```jsonc
 {
@@ -423,7 +423,7 @@ Adicione diretórios ou URLs que o OpenCode deve buscar por skills de agente.
 }
 ```
 
-Consulte o [guia de skills](/skills) para estrutura de skills e descoberta automática em `.opencode/skills/`.
+Consulte o [guia de skills](/skills) para estrutura de skills e descoberta automática em `.dak/skills/`.
 
 ### Comandos
 
@@ -444,7 +444,7 @@ Consulte o [guia de comandos](/commands) para argumentos, modelos, agentes e com
 
 ### Instruções
 
-Declare arquivos de instrução, globs ou URLs HTTP(S) adicionais. O OpenCode os carrega
+Declare arquivos de instrução, globs ou URLs HTTP(S) adicionais. O DAK os carrega
 junto com os arquivos `AGENTS.md` descobertos.
 
 ```jsonc
@@ -478,7 +478,7 @@ Consulte o [guia de referências](/references) para atalhos, visibilidade e reso
 
 ### Worktrees
 
-Defina o diretório pai dos novos worktrees locais. O OpenCode acrescenta o nome de worktree solicitado ou gerado.
+Defina o diretório pai dos novos worktrees locais. O DAK acrescenta o nome de worktree solicitado ou gerado.
 
 ```jsonc
 {
@@ -567,10 +567,10 @@ Você pode usar substituição de variáveis nos seus arquivos de configuração
 
 Use `{env:VARIABLE_NAME}` para substituir variáveis de ambiente:
 
-```jsonc title="opencode.jsonc"
+```jsonc title="dak.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
-  "model": "{env:OPENCODE_MODEL}",
+  "model": "{env:DAK_MODEL}",
   "providers": {
     "anthropic": {
       "settings": {
@@ -587,7 +587,7 @@ Se a variável de ambiente não estiver definida, será substituída por uma str
 
 Use `{file:path/to/file}` para substituir o conteúdo de um arquivo:
 
-```jsonc title="opencode.jsonc"
+```jsonc title="dak.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
   "providers": {
@@ -621,7 +621,7 @@ Isso é útil para:
 
 Todas as configurações experimentais ficam na chave `experimental`:
 
-```jsonc title="opencode.jsonc"
+```jsonc title="dak.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
   "experimental": {
@@ -645,7 +645,7 @@ iniciar os próprios subagentes, mas esses não podem iniciar outros. O subagent
 ### Geração de imagens
 
 `image_generate` define o modelo padrão da ferramenta [`generate_image`](/tools#image-generate), como
-`providerID/modelID`, opcionalmente com `#variant`. Quando esse modelo não está disponível ou não consegue atender uma requisição, o OpenCode
+`providerID/modelID`, opcionalmente com `#variant`. Quando esse modelo não está disponível ou não consegue atender uma requisição, o DAK
 escolhe outro modelo de imagem automaticamente.
 
 ```jsonc
@@ -660,7 +660,7 @@ escolhe outro modelo de imagem automaticamente.
 
 ### Timeout de ociosidade do local
 
-`location_idle_timeout` controla quanto tempo um local de projeto pode ficar sem atividade de sessão antes de o OpenCode descarregar
+`location_idle_timeout` controla quanto tempo um local de projeto pode ficar sem atividade de sessão antes de o DAK descarregar
 os serviços dele. Aceita uma duração como `"2 hours"` e o padrão é `"60 minutes"`. Sessões em execução e trabalhos em segundo plano
 mantêm um local carregado. Defina como `false` para nunca descarregar locais ociosos. A configuração do projeto pode substituir o valor
 global.

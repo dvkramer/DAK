@@ -1,9 +1,9 @@
 ---
 title: "GUI"
-description: "Crie a parte de GUI de um plugin do OpenCode para o OpenCode Desktop com @dak/plugin/gui."
+description: "Crie a parte de GUI de um plugin do DAK para o DAK Desktop com @dak/plugin/gui."
 ---
 
-Um plugin de GUI adiciona painéis, comandos, páginas de configurações e integrações nativas ao OpenCode Desktop com o SDK de plugins de GUI,
+Um plugin de GUI adiciona painéis, comandos, páginas de configurações e integrações nativas ao DAK Desktop com o SDK de plugins de GUI,
 `@dak/plugin/gui`. Ele é a parte `./gui-experimental` de um [pacote de plugin](/build/plugins), sozinho ou ao lado de uma
 [parte de servidor](/build/plugins/server) e de uma [parte de TUI](/build/plugins/cli).
 
@@ -42,7 +42,7 @@ Um plugin de GUI pode rodar em dois processos:
 ## Pacote
 
 Um pacote de plugin pode enviar código de servidor, de TUI e de GUI em um único pacote npm. Adicione um export `./gui-experimental` ao lado de
-`./tui`, e o OpenCode Desktop o carrega para cada plugin no servidor em segundo plano dele.
+`./tui`, e o DAK Desktop o carrega para cada plugin no servidor em segundo plano dele.
 
 ```json title="package.json"
 {
@@ -66,7 +66,7 @@ Um pacote de plugin pode enviar código de servidor, de TUI e de GUI em um únic
 
 Os usuários o instalam como qualquer outro plugin; não há uma etapa separada de instalação da GUI.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="dak.jsonc"
 {
   "plugins": ["opencode-acme-plugin"],
 }
@@ -134,7 +134,7 @@ O preset faz o seguinte:
   cópia empacotada não compartilharia a instância do app.
 
 ```text
-effect/Schema is not a module the OpenCode app provides to plugin GUIs: effect, @dak/plugin/gui, …
+effect/Schema is not a module the DAK app provides to plugin GUIs: effect, @dak/plugin/gui, …
 ```
 
 Importe da entrada compartilhada em vez disso, por exemplo `import { Schema } from "effect"`.
@@ -195,13 +195,13 @@ import { readFile } from "node:fs/promises" // The main process; an inert placeh
 
 ## De onde a GUI é carregada
 
-O OpenCode Desktop carrega as entradas de GUI do próprio servidor em segundo plano. Como esse servidor já carrega os plugins da sua configuração,
-as entradas de GUI não introduzem uma nova fonte de código. Configure o plugin no `opencode.json(c)` global para disponibilizar sua GUI em
+O DAK Desktop carrega as entradas de GUI do próprio servidor em segundo plano. Como esse servidor já carrega os plugins da sua configuração,
+as entradas de GUI não introduzem uma nova fonte de código. Configure o plugin no `dak.json(c)` global para disponibilizar sua GUI em
 todas as janelas.
 
 <Callout type="note">
-  A TUI lê os plugins dela de `cli.json`, mas o app desktop lê apenas `opencode.json(c)`. Um pacote que trazia
-  apenas uma parte de TUI, e que os usuários listam em `cli.json`, também precisa estar em `opencode.json(c)` quando adicionar
+  A TUI lê os plugins dela de `cli.json`, mas o app desktop lê apenas `dak.json(c)`. Um pacote que trazia
+  apenas uma parte de TUI, e que os usuários listam em `cli.json`, também precisa estar em `dak.json(c)` quando adicionar
   `./gui-experimental`.
 </Callout>
 
@@ -223,14 +223,14 @@ vite build --watch
   ignorado.
 - Cada nova build recarrega a GUI do plugin em todas as janelas e no processo principal. A entrada de servidor não reinicia.
 - A GUI de um pacote instalado só muda com a versão dele.
-- Mudar as `options` do plugin em `opencode.json(c)` recarrega o plugin.
-- `opencode plugin update` substitui a GUI de um pacote quando a atualização termina.
+- Mudar as `options` do plugin em `dak.json(c)` recarrega o plugin.
+- `dak plugin update` substitui a GUI de um pacote quando a atualização termina.
 - [**Settings > Extensions > Plugins**](/plugins#desktop) lista o plugin com um botão que desliga a GUI dele. Para
-  removê-lo, remova-o de `opencode.json(c)` ou execute `opencode plugin remove <package>`.
+  removê-lo, remova-o de `dak.json(c)` ou execute `dak plugin remove <package>`.
 
 <Callout type="note">
   Os plugins do próprio app reservam os ids deles. Se o id do seu plugin for um deles, estiver aninhado sob um com um `.`, tiver um
-  aninhado sob ele ou estiver no namespace `opencode`, a GUI dele não carrega, e **Settings > Extensions > Plugins**
+  aninhado sob ele ou estiver no namespace `dak`, a GUI dele não carrega, e **Settings > Extensions > Plugins**
   o lista como não carregado.
 </Callout>
 
@@ -362,13 +362,13 @@ export default Plugin.define({ ...definition, setup, main })
 
 ## Contexto compartilhado
 
-Os dois setups recebem as opções do plugin, um cliente do servidor OpenCode e metadados do app, como as partes de servidor e de TUI.
+Os dois setups recebem as opções do plugin, um cliente do servidor DAK e metadados do app, como as partes de servidor e de TUI.
 
 ### Opções
 
-`ctx.options` contém as `options` da entrada do plugin em `opencode.json(c)`: os mesmos valores que a parte de servidor recebe.
+`ctx.options` contém as `options` da entrada do plugin em `dak.json(c)`: os mesmos valores que a parte de servidor recebe.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="dak.jsonc"
 {
   "plugins": [{ "package": "opencode-acme-plugin", "options": { "team": "core" } }],
 }
@@ -384,7 +384,7 @@ setup(ctx) {
 
 ### Cliente do servidor
 
-`ctx.client` é o cliente do OpenCode do servidor que roda o plugin: o servidor do próprio app desktop. Use-o para chamar
+`ctx.client` é o cliente do DAK do servidor que roda o plugin: o servidor do próprio app desktop. Use-o para chamar
 a sua parte de servidor pelo [RPC](/build/plugins/rpc) dela.
 
 ```ts
@@ -412,7 +412,7 @@ ctx.add(Command, () => ({
 if (!ctx.app.packaged) console.log(`Acme on ${ctx.app.name} ${ctx.app.version} (${ctx.app.channel})`)
 ```
 
-- `name` é `"opencode"`, como no `ctx.app.name` de um plugin de servidor.
+- `name` é `"dak"`, como no `ctx.app.name` de um plugin de servidor.
 - `platform` é `"desktop"` no app Electron e em `main`, e `"web"` em uma aba de navegador.
 - `packaged` é `true` quando o app desktop roda empacotado. É sempre `false` na web.
 - Plugins de servidor recebem `name`, `version` e `channel`; plugins de TUI recebem `version` e `channel`.
@@ -3322,7 +3322,7 @@ interface Browser {
 
 ## O processo principal
 
-No OpenCode Desktop, o setup `main` de um plugin roda uma vez no processo principal do Electron como um singleton de todo o app. Ele tem
+No DAK Desktop, o setup `main` de um plugin roda uma vez no processo principal do Electron como um singleton de todo o app. Ele tem
 acesso total aos built-ins do Node.js, ao `electron` e às APIs do host principal. Passe-o para `Plugin.define` no
 [arquivo `./gui-experimental` do plugin](#define-the-gui-plugin), ao lado do `setup` de janela ou sozinho.
 
@@ -3387,7 +3387,7 @@ main(ctx) {
 - `ctx.windows` lista as janelas do app e informa quando uma abre ou fecha.
 - `ctx.embeds` coloca uma `WebContentsView` no layout de uma janela; consulte [Web views incorporadas](#embedded-web-views).
 - `ctx.serverEndpoints.get(id)` retorna a URL e as credenciais de um servidor. O servidor do próprio app desktop é `"sidecar"`.
-- `ctx.cli` descreve o executável OpenCode CLI usado pelo app desktop.
+- `ctx.cli` descreve o executável DAK CLI usado pelo app desktop.
 - `ctx.log.write` grava no arquivo de log do desktop.
 
 #### Referência

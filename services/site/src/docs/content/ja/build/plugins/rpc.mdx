@@ -109,7 +109,7 @@ errors: {
 }
 ```
 
-`rpc.` で始まるエラー名は OpenCode が予約しています。
+`rpc.` で始まるエラー名は DAK が予約しています。
 
 ### イベント
 
@@ -167,10 +167,10 @@ RPC を登録すると、HTTP 経由または別のプラグインから呼び�
 
 ### HTTP
 
-OpenCode クライアントを作成し、`client.rpc` でその RPC のサブクライアントを作成します。
+DAK クライアントを作成し、`client.rpc` でその RPC のサブクライアントを作成します。
 
 ```ts
-import { OpenCode } from "@dak/client"
+import { DAK } from "@dak/client"
 import { Acme } from "opencode-acme-plugin/rpc"
 
 const client = OpenCode.make({
@@ -183,7 +183,7 @@ const result = await acme.search({ query: "hello" })
 
 ### プラグイン
 
-プラグインはすでに OpenCode クライアントを持っています。たとえば、TUI プラグインは `context.client` から同じ RPC サブクライアントを作成できます。
+プラグインはすでに DAK クライアントを持っています。たとえば、TUI プラグインは `context.client` から同じ RPC サブクライアントを作成できます。
 
 ```ts title="src/tui.ts"
 import { Plugin } from "@dak/plugin/tui"

@@ -1,6 +1,6 @@
 ---
 title: "Byg TUI-plugins"
-description: "Byg TUI-delen af et OpenCode-plugin til terminalbrugerfladen med @dak/plugin/tui."
+description: "Byg TUI-delen af et DAK-plugin til terminalbrugerfladen med @dak/plugin/tui."
 ---
 
 TUI-plugins udvider terminalbrugerfladen med kommandoer, ruter, slots, Markdown-renderere, notifikationer og lokal tilstand. Et
@@ -18,11 +18,11 @@ export default Plugin.define({
 })
 ```
 
-Importér `@dak/plugin/tui` direkte. OpenCode finder den importerede pakke ved kørsel, så lokale TUI-plugins ikke behøver en absolut sti til et OpenCode-checkout.
+Importér `@dak/plugin/tui` direkte. DAK finder den importerede pakke ved kørsel, så lokale TUI-plugins ikke behøver en absolut sti til et DAK-checkout.
 
 ## Kontekst
 
-`setup` modtager konfiguration, appmetadata, den aktuelle location, OpenCode-klienten, cachelagrede data, tematokens, OpenTUI-rendereren
+`setup` modtager konfiguration, appmetadata, den aktuelle location, DAK-klienten, cachelagrede data, tematokens, OpenTUI-rendereren
 og de UI-API'er, der er dokumenteret nedenfor.
 
 ```ts
@@ -48,7 +48,7 @@ setup(context) {
 
 ## Klient
 
-`context.client` er den genererede OpenCode-klient og kan kalde den tilsluttede server, inklusive en ekstern server.
+`context.client` er den genererede DAK-klient og kan kalde den tilsluttede server, inklusive en ekstern server.
 
 ```ts
 const response = await context.client.plugin.list({
@@ -203,7 +203,7 @@ Afhængigt af om terminalen har fokus, kan du bede om en systemnotifikation, afs
 
 ```ts
 const result = await context.attention.notify({
-  title: "OpenCode",
+  title: "DAK",
   message: "Session done",
   notification: { when: "blurred" },
   sound: { name: "done", volume: 0.5, when: "always" },
@@ -236,12 +236,12 @@ struktur og stile kan ændre sig i enhver release.
 
 ### Plugins bygget til OpenTUI 0.5
 
-OpenCode kører plugins med sin egen OpenTUI. Siden OpenTUI 0.6:
+DAK kører plugins med sin egen OpenTUI. Siden OpenTUI 0.6:
 
 - `SyntaxStyle.create()`, `SyntaxStyle.fromStyles()`, `SyntaxStyle.fromTheme()`, `TextBuffer.create()` og
   `EditBuffer.create()` tager en ejer som sidste argument. `OptimizedBuffer.create()` tager den i `owner`-indstillingen.
   Send `context.renderer.nativeScene`. OpenTUI 0.5 ignorerer det ekstra argument, så pluginet kører stadig på ældre
-  OpenCode-releases.
+  DAK-releases.
 - `generateSyntax()` fra `@dak/theme/tui` tager ejeren som andet argument:
   `generateSyntax(context.theme, context.renderer.nativeScene)`. Ældre `@dak/theme`-versioner bygger stilen
   uden en ejer, så opdater også pakken.
@@ -306,7 +306,7 @@ Kald `layer` fra `setup`, også efter en `await`, eller fra en komponent. Hvert 
 - Pluginet deaktiveres, genindlæses eller fejler setup.
 - Komponenten eller den reaktive beregning, der oprettede det, f.eks. en slot, rute eller dialog, afvikles.
 
-Funktionen, der opretter laget, må ikke have sideeffekter. OpenCode evaluerer den først uden at spore afhængigheder for at validere kommandoens struktur, derefter reaktivt. Hvis strukturen er ugyldig fra starten, f.eks. fordi en kommando til paletten mangler et ID, kaster `layer()` en fejl. OpenTUI håndterer fejl ved læsning af tastebindinger. Fejl ved senere reaktive opdateringer håndteres af Solid.
+Funktionen, der opretter laget, må ikke have sideeffekter. DAK evaluerer den først uden at spore afhængigheder for at validere kommandoens struktur, derefter reaktivt. Hvis strukturen er ugyldig fra starten, f.eks. fordi en kommando til paletten mangler et ID, kaster `layer()` en fejl. OpenTUI håndterer fejl ved læsning af tastebindinger. Fejl ved senere reaktive opdateringer håndteres af Solid.
 
 ```ts
 async setup(context) {
@@ -537,7 +537,7 @@ context.ui.slot({ replace: "home.footer", render: () => <text>New footer</text> 
 ```
 
 Brug `home.footer.status` til at føje indhold til den indbyggede sidefodsrække uden at erstatte den. Statusbidrag vises
-efter OpenCodes health-indikatorer og før versionen.
+efter DAKs health-indikatorer og før versionen.
 
 ```tsx
 context.ui.slot({ append: "home.footer.status", render: () => <text>SYNCED</text> })

@@ -1,6 +1,6 @@
 ---
 title: "Effect SDK"
-description: "@dak/sdk/effect로 Effect 프로그램에서 OpenCode를 호스팅하세요. Effect 네이티브 내장 SDK입니다."
+description: "@dak/sdk/effect로 Effect 프로그램에서 DAK를 호스팅하세요. Effect 네이티브 내장 SDK입니다."
 ---
 
 `@dak/sdk/effect`는 Effect 네이티브 내장 SDK입니다. 각 작업은 타입이 지정된 Effect와 Stream을 반환합니다.
@@ -15,12 +15,12 @@ bun add @dak/sdk effect@4.0.1
 `Effect.scoped` 안에서 호스트를 만든 다음 생성된 API 그룹이나 `sessions` 별칭을 사용하세요.
 
 ```ts
-import { AbsolutePath, Location, OpenCode } from "@dak/sdk/effect"
+import { AbsolutePath, Location, DAK } from "@dak/sdk/effect"
 import { Effect } from "effect"
 
 const program = Effect.scoped(
   Effect.gen(function* () {
-    const opencode = yield* OpenCode.create()
+    const dak = yield* OpenCode.create()
     const session = yield* opencode.sessions.create({
       location: Location.Ref.make({ directory: AbsolutePath.make("/workspace") }),
     })
@@ -51,14 +51,14 @@ const sessions = yield* opencode.sessions.list()
 import { Effect, Stream } from "effect"
 
 yield* opencode.events.subscribe().pipe(
-  Stream.runForEach((event) => Effect.logInfo("OpenCode event", { type: event.type })),
+  Stream.runForEach((event) => Effect.logInfo("DAK event", { type: event.type })),
   Effect.forkScoped,
 )
 ```
 
 ## 커스터마이즈
 
-Effect 플러그인을 등록해 OpenCode 인스턴스를 커스터마이즈하세요. 내장 호스트로 에이전트, 모델, 도구 및 기타
+Effect 플러그인을 등록해 DAK 인스턴스를 커스터마이즈하세요. 내장 호스트로 에이전트, 모델, 도구 및 기타
 동작을 커스터마이즈합니다.
 
 ```ts
@@ -90,11 +90,11 @@ yield* opencode.plugin(plugin)
 
 
 ```ts
-import { OpenCode } from "@dak/sdk/effect"
+import { DAK } from "@dak/sdk/effect"
 import { Effect } from "effect"
 
 const program = Effect.gen(function* () {
-  const opencode = yield* OpenCode.Service
+  const dak = yield* OpenCode.Service
   return yield* opencode.server.info()
 })
 

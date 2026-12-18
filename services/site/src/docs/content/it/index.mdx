@@ -1,9 +1,9 @@
 ---
 title: "Introduzione"
-description: "Installa OpenCode, l'agente di coding open source, come CLI, app desktop, app web o immagine Docker, poi collega un provider di modelli."
+description: "Installa DAK, l'agente di coding open source, come CLI, app desktop, app web o immagine Docker, poi collega un provider di modelli."
 ---
 
-OpenCode è un agente di coding open source. Puoi usarlo da terminale, dall'app desktop o dall'app web.
+DAK è un agente di coding open source. Puoi usarlo da terminale, dall'app desktop o dall'app web.
 
 
 ## CLI
@@ -24,7 +24,7 @@ OpenCode è un agente di coding open source. Puoi usarlo da terminale, dall'app 
   ]}
 />
 
-Il pacchetto npm usa uno script postinstall per selezionare il binario nativo `opencode` adatto alla tua piattaforma. I comandi Bun e pnpm autorizzano esplicitamente l'esecuzione dello script. Con Vite+ non serve alcun flag aggiuntivo. Per il comando mise serve mise 2026.10.9 o una versione successiva: le versioni precedenti installano OpenCode 1.
+Il pacchetto npm usa uno script postinstall per selezionare il binario nativo `dak` adatto alla tua piattaforma. I comandi Bun e pnpm autorizzano esplicitamente l'esecuzione dello script. Con Vite+ non serve alcun flag aggiuntivo. Per il comando mise serve mise 2026.10.9 o una versione successiva: le versioni precedenti installano DAK 1.
 
 I gestori di pacchetti di Windows non sono supportati.
 
@@ -38,7 +38,7 @@ Scarica il binario autonomo della CLI per la tua piattaforma.
 
 ## Desktop
 
-Scarica l'ultima build di OpenCode Desktop per la tua piattaforma.
+Scarica l'ultima build di DAK Desktop per la tua piattaforma.
 
 - **macOS:** [Apple silicon](https://opencode.ai/update/api/latest/desktop/opencode/opencode-desktop-mac-arm64.dmg) · [Intel](https://opencode.ai/update/api/latest/desktop/opencode/opencode-desktop-mac-x64.dmg)
 - **Windows:** [x64](https://opencode.ai/update/api/latest/desktop/opencode/opencode-desktop-win-x64.exe) · [ARM64](https://opencode.ai/update/api/latest/desktop/opencode/opencode-desktop-win-arm64.exe)
@@ -49,10 +49,10 @@ Scarica l'ultima build di OpenCode Desktop per la tua piattaforma.
 
 ## Web
 
-Accedi all'interfaccia web di OpenCode con il comando `opencode pair`.
+Accedi all'interfaccia web di DAK con il comando `dak pair`.
 
 ```bash
-$ opencode pair
+$ dak pair
 
   Open a link to connect. Links work once and expire in 5 minutes.
 
@@ -67,7 +67,7 @@ I tag delle immagini Docker indicano la versione, ad esempio `ghcr.io/anomalyco/
 
 ## Connessione
 
-OpenCode supporta nativamente molti provider LLM. Puoi collegare il tuo account direttamente [nella TUI](/cli/providers) con `/connect`.
+DAK supporta nativamente molti provider LLM. Puoi collegare il tuo account direttamente [nella TUI](/cli/providers) con `/connect`.
 
 Vedi [Provider](/providers) per configurare provider personalizzati.
 
@@ -79,10 +79,10 @@ Puoi anche provare [OpenCode Go](/console/go), l'abbonamento da $10/mese per acc
 
 ## Personalizza
 
-Personalizza OpenCode: modifica la configurazione descritta in [OpenCode config](/config) oppure estendine le funzionalità [caricando plugin](/plugins), [collegando server MCP](/mcp-servers) o [creando comandi](/commands). Per i temi dell'interfaccia da terminale e le scorciatoie da tastiera, vedi [Impostazioni della CLI](/cli/config).
+Personalizza DAK: modifica la configurazione descritta in [DAK config](/config) oppure estendine le funzionalità [caricando plugin](/plugins), [collegando server MCP](/mcp-servers) o [creando comandi](/commands). Per i temi dell'interfaccia da terminale e le scorciatoie da tastiera, vedi [Impostazioni della CLI](/cli/config).
 
 ---
 
 ## Impara
 
-Se cerchi un corso approfondito su OpenCode, Boot.dev ha creato l'ottimo corso [AI Coding with OpenCode](https://www.boot.dev/courses/learn-ai-coding) con il contributo del nostro team. Puoi leggere e guardare gratuitamente tutti i contenuti del corso, ma alcune funzionalità interattive potrebbero essere a pagamento.
+Se cerchi un corso approfondito su DAK, Boot.dev ha creato l'ottimo corso [AI Coding with DAK](https://www.boot.dev/courses/learn-ai-coding) con il contributo del nostro team. Puoi leggere e guardare gratuitamente tutti i contenuti del corso, ma alcune funzionalità interattive potrebbero essere a pagamento.

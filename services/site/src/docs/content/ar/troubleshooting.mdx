@@ -1,14 +1,14 @@
 ---
 title: "استكشاف الأخطاء وإصلاحها"
-description: "شخّص مشكلات OpenCode بفحص الخدمة الخلفية وواجهة API وقراءة السجلات والتقاط ملفات تعريف الأداء."
+description: "شخّص مشكلات DAK بفحص الخدمة الخلفية وواجهة API وقراءة السجلات والتقاط ملفات تعريف الأداء."
 ---
 
 <Callout type="tip">
-  يمكنك أن تطلب من OpenCode تصحيح أخطائه بنفسه. صف المشكلة واطلب منه استخدام صفحة استكشاف الأخطاء هذه؛ فبإمكانه قراءة
+  يمكنك أن تطلب من DAK تصحيح أخطائه بنفسه. صف المشكلة واطلب منه استخدام صفحة استكشاف الأخطاء هذه؛ فبإمكانه قراءة
   الخطوات أدناه وفحص خدمته وسجلاته والمساعدة في تحديد المشكلة.
 </Callout>
 
-يستخدم OpenCode بنية عميل وخادم. فخادم خلفي يملك الجلسات والملحقات والأذونات وغيرها من حالة
+يستخدم DAK بنية عميل وخادم. فخادم خلفي يملك الجلسات والملحقات والأذونات وغيرها من حالة
 التطبيق. ابدأ بتحديد ما إذا كانت المشكلة في عميل أو الخادم المشترك أو مشروع محدّد.
 
 ## فحص الخدمة الخلفية
@@ -16,30 +16,30 @@ description: "شخّص مشكلات OpenCode بفحص الخدمة الخلفي�
 اعرض معلومات الخادم الحالية:
 
 ```bash
-opencode service status
+dak service status
 ```
 
 وتحقق من سلامة واجهته:
 
 ```bash
-opencode api get /api/info
+dak api get /api/info
 ```
 
 وإذا كانت الخدمة متوقفة أو غير سليمة، فأعد تشغيلها:
 
 ```bash
-opencode service restart
+dak service restart
 ```
 
 ويمكنك أيضًا إيقافها وبدءها صراحةً:
 
 ```bash
-opencode service stop
-opencode service start
+dak service stop
+dak service start
 ```
 
 <Callout type="note">
-  يكتشف OpenCode الخدمة الخلفية المشتركة أو يبدأها تلقائيًا عادةً. ولا تحتاج أوامر الخدمة إلا عند تشخيص
+  يكتشف DAK الخدمة الخلفية المشتركة أو يبدأها تلقائيًا عادةً. ولا تحتاج أوامر الخدمة إلا عند تشخيص
   دورة حياتها.
 </Callout>
 
@@ -48,30 +48,30 @@ opencode service start
 إذا تعذّر الاتصال بسبب CORS على عميل يعمل في المتصفح من أصل آخر، فأضف أصل ذلك العميل إلى إعدادات الخدمة:
 
 ```bash
-opencode service set cors http://192.168.1.10:3001
-opencode service get cors
+dak service set cors http://192.168.1.10:3001
+dak service get cors
 ```
 
 واستخدم أصل HTTP أو HTTPS دقيقًا، بما في ذلك المنفذ عند الحاجة، دون مسار أو شرطة مائلة لاحقة. وللسماح بعدة
 أصول، مرّر قائمة مفصولة بفواصل كوسيط واحد؛ وتُشذّب المسافات حول كل أصل:
 
 ```bash
-opencode service set cors "http://192.168.1.10:3001, https://app.example.com"
+dak service set cors "http://192.168.1.10:3001, https://app.example.com"
 ```
 
 ويطبع `service get cors` مصفوفة JSON. وأزل القائمة المضبوطة بـ:
 
 ```bash
-opencode service unset cors
+dak service unset cors
 ```
 
 وضبط إعداد الخدمة أو إلغاؤه يوقف الخدمة الخلفية. ويأخذ بدؤها التالي الإعداد الجديد؛
-فاستخدم `opencode service start` لبدئها صراحةً.
+فاستخدم `dak service start` لبدئها صراحةً.
 
 ولخادم في المقدّمة، كرّر `--cors` لكل أصل إضافي مسموح:
 
 ```bash
-opencode serve --cors http://192.168.1.10:3001 --cors https://app.example.com
+dak serve --cors http://192.168.1.10:3001 --cors https://app.example.com
 ```
 
 ومع `serve --service`، تتجاوز أعلام `--cors` المقدّمة القائمة المحفوظة لتلك العملية. وبدون تلك الأعلام،
@@ -87,7 +87,7 @@ opencode serve --cors http://192.168.1.10:3001 --cors https://app.example.com
 ومرّر جسم طلب JSON بـ`--data` أو `-d`، وأضف ترويسات بـ`--header` أو `-H`.
 
 <Callout type="warning">
-  قد يؤدي تشغيل `opencode api` إلى بدء الخدمة الخلفية عندما لا تتوفر خدمة سليمة متوافقة.
+  قد يؤدي تشغيل `dak api` إلى بدء الخدمة الخلفية عندما لا تتوفر خدمة سليمة متوافقة.
 </Callout>
 
 ## قراءة السجلات
@@ -95,32 +95,32 @@ opencode serve --cors http://192.168.1.10:3001 --cors https://app.example.com
 تكتب الإصدارات المثبّتة السجلات في:
 
 ```text
-~/.local/share/opencode/log/opencode.log
+~/.local/share/dak/log/dak.log
 ```
 
 وتابع السجل أثناء إعادة إنتاج المشكلة:
 
 ```bash
-tail -f ~/.local/share/opencode/log/opencode.log
+tail -f ~/.local/share/dak/log/dak.log
 ```
 
 ويتضمن كل سطر معرّف `run` للعملية وحقل `role`. واستخدم `role=server` لنشاط الجلسات والمزوّدين والملحقات والأذونات
 والأدوات.
 
 ```bash
-grep 'role=server' ~/.local/share/opencode/log/opencode.log
-grep 'run=8fc3b1d5' ~/.local/share/opencode/log/opencode.log
+grep 'role=server' ~/.local/share/dak/log/dak.log
+grep 'run=8fc3b1d5' ~/.local/share/dak/log/dak.log
 ```
 
 ## تصدير بيانات القياس عن بُعد
 
-يمكن لـ OpenCode إرسال سجلاته وتتبّعاته إلى مُجمِّع OpenTelemetry أو إلى خدمة APM تقبل OTLP عبر HTTP. اضبط عنوان URL الأساسي للمُجمِّع من دون مسار:
+يمكن لـ DAK إرسال سجلاته وتتبّعاته إلى مُجمِّع OpenTelemetry أو إلى خدمة APM تقبل OTLP عبر HTTP. اضبط عنوان URL الأساسي للمُجمِّع من دون مسار:
 
 ```bash
 export OTEL_EXPORTER_OTLP_ENDPOINT=http://localhost:4318
 export OTEL_EXPORTER_OTLP_HEADERS="authorization=Bearer example-token"
 export OTEL_RESOURCE_ATTRIBUTES="team=platform,host.name=dev-laptop"
-opencode
+dak
 ```
 
 | المتغيّر                      | السلوك                                                                                                       |
@@ -129,14 +129,14 @@ opencode
 | `OTEL_EXPORTER_OTLP_HEADERS`  | ترويسات بصيغة `key=value` مفصولة بفواصل، تُرسل مع كل عملية تصدير، مثل مفتاح API. |
 | `OTEL_RESOURCE_ATTRIBUTES`    | سمات بصيغة `key=value` مرمّزة وفق ترميز URL ومفصولة بفواصل، تُضاف إلى كل سجل. إذا كان إدخال واحد غير صالح، تُستبعَد جميع السمات. |
 
-يتضمن كل سجل أيضًا `service.name` (`opencode`) و`service.version` و`deployment.environment.name` (قناة الإصدار) و`opencode.client` و`opencode.run`، وهو معرّف التشغيل نفسه الوارد في ملف السجل.
+يتضمن كل سجل أيضًا `service.name` (`dak`) و`service.version` و`deployment.environment.name` (قناة الإصدار) و`opencode.client` و`opencode.run`، وهو معرّف التشغيل نفسه الوارد في ملف السجل.
 
 تعمل الخدمة الخلفية في عملية مستقلة ولا ترث بيئة shell. اضبط المتغيّرات فيها أيضًا لتتبّع استدعاءات النماذج وتشغيل الأدوات:
 
 ```bash
-opencode service set env OTEL_EXPORTER_OTLP_ENDPOINT http://localhost:4318
-opencode service set env OTEL_EXPORTER_OTLP_HEADERS "authorization=Bearer example-token"
-opencode service start
+dak service set env OTEL_EXPORTER_OTLP_ENDPOINT http://localhost:4318
+dak service set env OTEL_EXPORTER_OTLP_HEADERS "authorization=Bearer example-token"
+dak service start
 ```
 
 ## التقاط لقطة ذاكرة
@@ -144,23 +144,23 @@ opencode service start
 اكتب لقطة ذاكرة (heap) للخادم الخلفي العامل على أي منصة:
 
 ```bash
-opencode debug heap-dump
+dak debug heap-dump
 ```
 
 فينتظر الأمر اكتمال اللقطة، ثم يطبع مسارها:
 
 ```text
-/home/me/.local/share/opencode/log/heap-48213-2026-10-23T013012345Z.heapsnapshot
+/home/me/.local/share/dak/log/heap-48213-2026-10-23T013012345Z.heapsnapshot
 ```
 
 واكتبها في مكان آخر بـ`--directory`. وينشئ الخادم المجلد عندما يكون مفقودًا:
 
 ```bash
-opencode debug heap-dump --directory ./snapshots
+dak debug heap-dump --directory ./snapshots
 ```
 
 - لا يستخدم إلا خادمًا يعمل بالفعل. ولا يبدأ خادمًا ولا يستبدله ولا يعيد تشغيله أبدًا.
-- استخدم `--server <url>` لالتقاط خادم بدأته بـ`opencode serve`. واضبط `OPENCODE_PASSWORD` إن كان لديه كلمة مرور.
+- استخدم `--server <url>` لالتقاط خادم بدأته بـ`dak serve`. واضبط `DAK_PASSWORD` إن كان لديه كلمة مرور.
   ويكون `--directory` حينها مسارًا على جهاز الخادم.
 - افتح الملف في لوحة Memory في Chrome DevTools.
 
@@ -187,17 +187,17 @@ opencode-heap-2026-10-23T013012345Z/
 
 - تحتوي لقطة heap كائنات JavaScript والصفحة فقط. أما الصور والتخطيط وطبقات التركيب وذاكرة GPU فهي في
   `memory.json` و`memory-infra.json` بدلًا من ذلك.
-- لا تُلتقط الخوادم البعيدة. استخدم `opencode debug heap-dump` على ذلك الجهاز بدلًا من ذلك.
+- لا تُلتقط الخوادم البعيدة. استخدم `dak debug heap-dump` على ذلك الجهاز بدلًا من ذلك.
 - يكتب الخادم لقطته مباشرةً في المجلد، فلا يُنقل أو يُنسخ شيء كبير.
 - لا تُضمَّن علامات تبويب المتصفح، لأن لقطاتها تحتوي محتوى الصفحات التي زرتها.
 
 ## التقاط ملفات تعريف CPU والذاكرة
 
-على macOS وLinux، يمكنك إرسال إشارة إلى عملية OpenCode عاملة لالتقاط بيانات تشخيصية. احصل على معرّف عملية الخادم الخلفي
+على macOS وLinux، يمكنك إرسال إشارة إلى عملية DAK عاملة لالتقاط بيانات تشخيصية. احصل على معرّف عملية الخادم الخلفي
 من نقطة نهاية الصحة:
 
 ```bash
-opencode api get /api/info
+dak api get /api/info
 ```
 
 واستخدم `pid` من الاستجابة مع إحدى هذه الإشارات:
@@ -218,11 +218,11 @@ opencode api get /api/info
 
   وتُكتب النتيجة في مجلد السجلات باسم `heap-<pid>-<timestamp>.heapsnapshot`.
 
-وانتظر ظهور `CPU profile written` أو `heap snapshot written` في `opencode.log` قبل فتح الملف. ويتضمن إدخال السجل
+وانتظر ظهور `CPU profile written` أو `heap snapshot written` في `dak.log` قبل فتح الملف. ويتضمن إدخال السجل
 المقابل مساره الكامل. ويمكنك فحص نوعي الملفات في Chrome DevTools.
 
 <Callout type="note">
-  ملفات التعريف التي تطلقها الإشارات غير متاحة على Windows. استخدم `opencode debug heap-dump` للقطات heap بدلًا من ذلك.
+  ملفات التعريف التي تطلقها الإشارات غير متاحة على Windows. استخدم `dak debug heap-dump` للقطات heap بدلًا من ذلك.
   وكتابة لقطة heap قد توقف العملية وترفع استخدامها للذاكرة مؤقتًا.
 </Callout>
 
@@ -231,22 +231,22 @@ opencode api get /api/info
 يسجّل الخادم المشترك نفسه في:
 
 ```text
-~/.local/state/opencode/service.json
+~/.local/state/dak/service.json
 ```
 
 ويُخزَّن إعداد خدمته الخاص منفصلًا في:
 
 ```text
-~/.config/opencode/service.json
+~/.config/dak/service.json
 ```
 
 توجد قاعدة البيانات عادةً في هذا المسار:
 
 ```text
-~/.local/share/opencode/opencode.db
+~/.local/share/dak/opencode.db
 ```
 
-ويمكن لـ`OPENCODE_DB` تجاوز موقع قاعدة البيانات.
+ويمكن لـ`DAK_DB` تجاوز موقع قاعدة البيانات.
 
 <Callout type="warning">
   لا تحذف ملفات الخدمة أو قاعدة البيانات أو تحرّرها أثناء استكشاف الأخطاء. استخدم أوامر الخدمة لإدارة
@@ -257,8 +257,8 @@ opencode api get /api/info
 
 أدرج ما يلي عند الإبلاغ عن مشكلة قابلة لإعادة الإنتاج:
 
-- مخرجات `opencode --version`
-- مخرجات `opencode service status`
+- مخرجات `dak --version`
+- مخرجات `dak service status`
 - أقصر تسلسل خطوات يعيد إنتاج المشكلة
 - ما إذا كانت المشكلة تصيب الخدمة المشتركة أو عميلًا محدّدًا أو مشروعًا واحدًا
 - أسطر السجل ذات الصلة، بما في ذلك حقلاها `run` و`role`

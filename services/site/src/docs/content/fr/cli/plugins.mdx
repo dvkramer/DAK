@@ -1,9 +1,9 @@
 ---
 title: Plugins du CLI
-description: Chargez les plugins TUI depuis votre configuration OpenCode dans le CLI, et ajoutez des plugins réservés au CLI et leurs options dans cli.json.
+description: Chargez les plugins TUI depuis votre configuration DAK dans le CLI, et ajoutez des plugins réservés au CLI et leurs options dans cli.json.
 ---
 
-Les plugins configurés dans `opencode.json(c)` qui exposent un composant TUI sont chargés automatiquement par le CLI. Pour apprendre à créer des plugins, consultez [Créer des plugins](/build/plugins). Vous n’avez pas besoin d’ajouter le même paquet à `cli.json`. Le CLI obtient la liste des plugins actifs depuis le serveur OpenCode connecté, ce qui fonctionne donc aussi lorsque le serveur est distant.
+Les plugins configurés dans `dak.json(c)` qui exposent un composant TUI sont chargés automatiquement par le CLI. Pour apprendre à créer des plugins, consultez [Créer des plugins](/build/plugins). Vous n’avez pas besoin d’ajouter le même paquet à `cli.json`. Le CLI obtient la liste des plugins actifs depuis le serveur DAK connecté, ce qui fonctionne donc aussi lorsque le serveur est distant.
 
 Utilisez `cli.json` pour les plugins réservés au CLI. Ces plugins s’exécutent localement dans le terminal et restent actifs lorsque le CLI se connecte à un serveur distant :
 
@@ -45,13 +45,13 @@ Pour définir les options d’un plugin, utilisez la forme objet :
 }
 ```
 
-OpenCode recherche aussi des plugins dans le répertoire de configuration global et dans les répertoires `.opencode` des projets. Chaque plugin suit la structure d’un paquet publié et regroupe les points d’entrée du serveur et du TUI.
+DAK recherche aussi des plugins dans le répertoire de configuration global et dans les répertoires `.dak` des projets. Chaque plugin suit la structure d’un paquet publié et regroupe les points d’entrée du serveur et du TUI.
 
 ```text title="Plugin discovery paths"
 <global-config>/plugins/status/index.ts
 <global-config>/plugins/status/tui.ts
-<project>/.opencode/plugins/status/index.ts
-<project>/.opencode/plugins/status/tui.ts
+<project>/.dak/plugins/status/index.ts
+<project>/.dak/plugins/status/tui.ts
 ```
 
-Les plugins découverts peuvent importer `@dak/plugin/tui` directement ; OpenCode résout le paquet à l’exécution. Consultez [Créer des plugins TUI](/build/plugins/cli) pour des exemples.
+Les plugins découverts peuvent importer `@dak/plugin/tui` directement ; DAK résout le paquet à l’exécution. Consultez [Créer des plugins TUI](/build/plugins/cli) pour des exemples.

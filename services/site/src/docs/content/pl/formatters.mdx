@@ -1,12 +1,12 @@
 ---
 title: "Formatery"
-description: "Formatuj pliki po edycji przez OpenCode za pomocą wbudowanych formaterów, takich jak Prettier, Biome, gofmt i Ruff, albo własnych poleceń."
+description: "Formatuj pliki po edycji przez DAK za pomocą wbudowanych formaterów, takich jak Prettier, Biome, gofmt i Ruff, albo własnych poleceń."
 ---
 
-OpenCode może formatować pliki po zmianie przez narzędzia `write`, `edit` lub `patch`. Formatery są domyślnie wyłączone,
+DAK może formatować pliki po zmianie przez narzędzia `write`, `edit` lub `patch`. Formatery są domyślnie wyłączone,
 więc włącz je w konfiguracji:
 
-```jsonc title="opencode.jsonc"
+```jsonc title="dak.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
   "formatter": true,
@@ -15,10 +15,10 @@ więc włącz je w konfiguracji:
 
 ## Włączanie
 
-Ustaw `formatter` na `true`, aby włączyć wszystkie wbudowane formatery. OpenCode uruchamia wbudowany formater tylko
+Ustaw `formatter` na `true`, aby włączyć wszystkie wbudowane formatery. DAK uruchamia wbudowany formater tylko
 wtedy, gdy dostępny jest jego plik wykonywalny i wszystkie wymagania specyficzne dla projektu.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="dak.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
   "formatter": true,
@@ -28,7 +28,7 @@ wtedy, gdy dostępny jest jego plik wykonywalny i wszystkie wymagania specyficzn
 Obiekt również włącza wbudowane formatery i pozwala je nadpisać lub dodać własne. Pusty obiekt zachowuje odziedziczone
 ustawienia formaterów, a `true` resetuje je do wbudowanych.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="dak.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
   "formatter": {},
@@ -37,7 +37,7 @@ ustawienia formaterów, a `true` resetuje je do wbudowanych.
 
 ## Wbudowane
 
-OpenCode zawiera następujące definicje formaterów. Większość wymaga dostępnego wskazanego polecenia; definicje
+DAK zawiera następujące definicje formaterów. Większość wymaga dostępnego wskazanego polecenia; definicje
 z dodatkowymi regułami wykrywania wymieniają je poniżej.
 
 | Formater | Rozszerzenia | Wymaganie |
@@ -69,10 +69,10 @@ z dodatkowymi regułami wykrywania wymieniają je poniżej.
 | `cljfmt` | `.clj`, `.cljs`, `.cljc`, `.edn` | polecenie `cljfmt` |
 | `dfmt` | `.d` | polecenie `dfmt` |
 
-Na przykład włączenie wbudowanych formaterów pozwala OpenCode odkryć i uruchomić lokalną zależność Prettier projektu dla
+Na przykład włączenie wbudowanych formaterów pozwala DAK odkryć i uruchomić lokalną zależność Prettier projektu dla
 pasujących plików:
 
-```jsonc title="opencode.jsonc"
+```jsonc title="dak.jsonc"
 {
   "formatter": true,
 }
@@ -83,7 +83,7 @@ pasujących plików:
 Dodaj nazwany wpis, aby zmienić wbudowany formater lub zdefiniować własny. Własny formater wymaga zarówno `command`, jak
 i `extensions`, aby działać.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="dak.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
   "formatter": {
@@ -111,7 +111,7 @@ i `extensions`, aby działać.
 Wszystkie pola są opcjonalne. Wpis wbudowany dziedziczy pominięte wartości, a nowy wpis bez polecenia lub rozszerzeń nie
 może działać.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="dak.jsonc"
 {
   "formatter": {
     "prettier": {
@@ -123,10 +123,10 @@ może działać.
 
 ## Polecenia
 
-`command` to tablica argumentów, a nie ciąg polecenia powłoki. OpenCode zastępuje `$FILE` bezwzględną ścieżką pliku
+`command` to tablica argumentów, a nie ciąg polecenia powłoki. DAK zastępuje `$FILE` bezwzględną ścieżką pliku
 i uruchamia polecenie w aktywnym katalogu projektu.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="dak.jsonc"
 {
   "formatter": {
     "custom": {
@@ -139,10 +139,10 @@ i uruchamia polecenie w aktywnym katalogu projektu.
 
 ## Dopasowanie
 
-OpenCode porównuje końcowe rozszerzenie pliku z `extensions`. Dopasowanie rozróżnia wielkość liter, a wpisy złożone,
+DAK porównuje końcowe rozszerzenie pliku z `extensions`. Dopasowanie rozróżnia wielkość liter, a wpisy złożone,
 takie jak `.part.md`, nie pasują do `notes.part.md`, ponieważ jego końcowe rozszerzenie to `.md`.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="dak.jsonc"
 {
   "formatter": {
     "markdown": {
@@ -153,11 +153,11 @@ takie jak `.part.md`, nie pasują do `notes.part.md`, ponieważ jego końcowe ro
 }
 ```
 
-Gdy pasuje kilka formaterów, OpenCode próbuje je w kolejności rejestracji i zatrzymuje się po pierwszym udanym poleceniu.
+Gdy pasuje kilka formaterów, DAK próbuje je w kolejności rejestracji i zatrzymuje się po pierwszym udanym poleceniu.
 Wbudowane zachowują kolejność wbudowaną; własne wpisy idą w kolejności obiektu. Jeśli któreś zakończy się niepowodzeniem,
-OpenCode zapisuje błąd i próbuje następnego dopasowania.
+DAK zapisuje błąd i próbuje następnego dopasowania.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="dak.jsonc"
 {
   "formatter": {
     "preferred": {
@@ -177,7 +177,7 @@ OpenCode zapisuje błąd i próbuje następnego dopasowania.
 Formatowanie jest wyłączone, gdy żaden plik konfiguracji nie ustawia `formatter`. Aby wyłączyć formatowanie włączone
 przez plik o niższym priorytecie, ustaw `false`.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="dak.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
   "formatter": false,
@@ -186,7 +186,7 @@ przez plik o niższym priorytecie, ustaw `false`.
 
 Aby wyłączyć jeden wbudowany formater, pozostawiając inne włączone, oznacz jego nazwany wpis jako wyłączony.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="dak.jsonc"
 {
   "formatter": {
     "prettier": {

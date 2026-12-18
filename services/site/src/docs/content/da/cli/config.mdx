@@ -1,27 +1,27 @@
 ---
 title: "Indstillinger"
-description: "Konfigurer hver OpenCode CLI- og TUI-indstilling."
+description: "Konfigurer hver DAK CLI- og TUI-indstilling."
 ---
 
 CLI-indstillinger styrer kun terminalklienterne. De er adskilt fra server- og projektindstillingerne i
-`opencode.json(c)`.
+`dak.json(c)`.
 
 Tryk på `Ctrl+P`, og vælg derefter **Open settings** for at ændre almindelige indstillinger fra TUI'en.
 
-<img src={`${import.meta.env.BASE_URL}assets/cli/settings.png`} alt="OpenCode TUI-indstillingsdialog" />
+<img src={`${import.meta.env.BASE_URL}assets/cli/settings.png`} alt="DAK TUI-indstillingsdialog" />
 
 ## Konfigurationsfil
 
-OpenCode gemmer CLI-indstillinger i én global fil:
+DAK gemmer CLI-indstillinger i én global fil:
 
 ```text
-~/.config/opencode/cli.json
+~/.config/dak/cli.json
 ```
 
-Når `$XDG_CONFIG_HOME` er angivet, bruger OpenCode:
+Når `$XDG_CONFIG_HOME` er angivet, bruger DAK:
 
 ```text
-$XDG_CONFIG_HOME/opencode/cli.json
+$XDG_CONFIG_HOME/dak/cli.json
 ```
 
 Der findes ingen projektlokal CLI-indstillingsfil. Tilføj det publicerede JSON Schema for validering og autocomplete:
@@ -32,7 +32,7 @@ Der findes ingen projektlokal CLI-indstillingsfil. Tilføj det publicerede JSON 
 }
 ```
 
-OpenCode tilføjer `$schema`, når den opretter eller migrerer filen. Gyldige ændringer genindlæses, mens TUI'en kører.
+DAK tilføjer `$schema`, når den opretter eller migrerer filen. Gyldige ændringer genindlæses, mens TUI'en kører.
 
 Ukendte indstillinger ignoreres. Behold `$schema`, så din editor markerer ugyldige værdier.
 
@@ -45,18 +45,18 @@ indlæses aldrig sammen med `cli.json`:
   og de gemte præferencer i `kv.json` i tilstandsmappen.
 - Når `cli.json` findes, ignoreres `tui.json`. Senere ændringer i den har ingen effekt, og du kan beholde eller slette den.
 - Hvis du sletter `cli.json`, kører migreringen igen ved næste opstart.
-- OpenCode ændrer eller sletter aldrig de gamle filer.
+- DAK ændrer eller sletter aldrig de gamle filer.
 - Kun den globale `tui.json` læses. Projektlokale `tui.json`-filer og `tui.jsonc` migreres ikke.
 
 ## Inline-konfiguration
 
-Angiv `OPENCODE_CLI_CONFIG_CONTENT` for at anvende CLI-indstillinger fra inline JSON:
+Angiv `DAK_CLI_CONFIG_CONTENT` for at anvende CLI-indstillinger fra inline JSON:
 
 ```sh
-OPENCODE_CLI_CONFIG_CONTENT='{"tabs":{"mode":"off"}}' opencode
+DAK_CLI_CONFIG_CONTENT='{"tabs":{"mode":"off"}}' dak
 ```
 
-OpenCode fletter inline-indstillingerne over den globale `cli.json`. Indlejrede objekter flettes, mens arrays og skalar-
+DAK fletter inline-indstillingerne over den globale `cli.json`. Indlejrede objekter flettes, mens arrays og skalar-
 værdier fra miljøet erstatter globale værdier. Inline-indstillinger forbliver styrende, så længe variablen er angivet.
 
 ## Udseende
@@ -175,7 +175,7 @@ Konfigurer den vedvarende sessionfanestribe:
 }
 ```
 
-Den ældre booleske indstilling `tabs.enabled` understøttes stadig: `true` er `on`, og `false` er `off`. OpenCode læser den uden at omskrive konfigurationsfilen.
+Den ældre booleske indstilling `tabs.enabled` understøttes stadig: `true` er `on`, og `false` er `off`. DAK læser den uden at omskrive konfigurationsfilen.
 
 <div class="docs-table-scroll" role="region" aria-label="Tab settings" tabIndex={0}>
 
@@ -291,7 +291,7 @@ Konfigurer terminalintegration:
 
 ## Mini
 
-`mini`-gruppen styrer [`opencode mini`](/cli#mini), den minimale interaktive brugerflade:
+`mini`-gruppen styrer [`dak mini`](/cli#mini), den minimale interaktive brugerflade:
 
 ```json title="cli.json"
 {

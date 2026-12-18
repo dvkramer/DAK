@@ -1,10 +1,10 @@
 ---
 title: "SDK 總覽"
-description: "使用 @dak/sdk 在應用程式內託管 OpenCode，它以記憶體內方式提供 API，不需要 HTTP 監聽器。"
+description: "使用 @dak/sdk 在應用程式內託管 DAK，它以記憶體內方式提供 API，不需要 HTTP 監聽器。"
 ---
 
-`@dak/sdk` 會在你的應用程式內直接託管 OpenCode。與
-[網路用戶端](/build/client)不同，它會組裝 OpenCode 伺服器，並在記憶體中透過其 HTTP 路由器路由 API
+`@dak/sdk` 會在你的應用程式內直接託管 DAK。與
+[網路用戶端](/build/client)不同，它會組裝 DAK 伺服器，並在記憶體中透過其 HTTP 路由器路由 API
 呼叫。它不會開啟 HTTP 監聽器，用戶端與伺服器之間也不必經過網路。
 
 Cloudflare Durable Objects 請參閱 [Cloudflare 指南](/build/sdk/cloudflare)。
@@ -20,9 +20,9 @@ bun add @dak/sdk
 `OpenCode.create()` 會回傳由呼叫端負責管理的主機。使用 `await using` 釋放其路由器、Location 服務、fiber 與該作用域內的外掛註冊：
 
 ```ts
-import { OpenCode } from "@dak/sdk"
+import { DAK } from "@dak/sdk"
 
-await using opencode = await OpenCode.create()
+await using dak = await OpenCode.create()
 const session = await opencode.sessions.create({
   location: { directory: "/workspace" },
 })
@@ -66,12 +66,12 @@ for await (const event of opencode.events.subscribe()) {
 
 ## 自訂
 
-透過註冊外掛自訂你的 OpenCode 執行個體。將外掛傳遞給
+透過註冊外掛自訂你的 DAK 執行個體。將外掛傳遞給
 `OpenCode.create()`，即可在內嵌主機啟動時自訂 agent、模型、工具與其他行為：
 
 ```ts
 import { Plugin } from "@dak/plugin"
-import { OpenCode } from "@dak/sdk"
+import { DAK } from "@dak/sdk"
 
 const plugin = Plugin.define({
   id: "customize-agent",
@@ -84,7 +84,7 @@ const plugin = Plugin.define({
   },
 })
 
-await using opencode = await OpenCode.create({ plugins: [plugin] })
+await using dak = await OpenCode.create({ plugins: [plugin] })
 ```
 
 呼叫 `await opencode.plugin(plugin)` 可在啟動後註冊另一個外掛。

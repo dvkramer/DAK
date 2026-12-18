@@ -1,13 +1,13 @@
 ---
 title: "ปลั๊กอิน"
-description: "เพิ่มแพ็กเกจ npm หรือไดเรกทอรีปลั๊กอินในเครื่องให้ OpenCode ใน opencode.json และเปิดหรือปิดปลั๊กอินตาม ID หรือไวลด์การ์ด"
+description: "เพิ่มแพ็กเกจ npm หรือไดเรกทอรีปลั๊กอินในเครื่องให้ DAK ใน dak.json และเปิดหรือปิดปลั๊กอินตาม ID หรือไวลด์การ์ด"
 ---
 
-เพิ่มแพ็กเกจที่เผยแพร่ แพ็กเกจมีเวอร์ชัน แพ็กเกจแบบ scope หรือไดเรกทอรีปลั๊กอินในเครื่องลงใน `opencode.json(c)`
+เพิ่มแพ็กเกจที่เผยแพร่ แพ็กเกจมีเวอร์ชัน แพ็กเกจแบบ scope หรือไดเรกทอรีปลั๊กอินในเครื่องลงใน `dak.json(c)`
 
 ## การกำหนดค่า
 
-```jsonc title="opencode.jsonc"
+```jsonc title="dak.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
   "plugins": [
@@ -32,39 +32,39 @@ description: "เพิ่มแพ็กเกจ npm หรือไดเร�
 พาธสัมพัทธ์อ้างอิงจากตำแหน่งของไฟล์กำหนดค่าที่มีรายการนั้น
 
 พาธในเครื่องที่กำหนดค่าไว้ต้องเป็นไดเรกทอรี พาธไปยังไฟล์เดี่ยวจะถูกข้าม ดู[การโหลด](/build/plugins#load)สำหรับ
-วิธีที่ OpenCode ค้นหาแต่ละส่วนในไดเรกทอรี
+วิธีที่ DAK ค้นหาแต่ละส่วนในไดเรกทอรี
 
 ระบบนำอาร์เรย์ปลั๊กอินจากไฟล์กำหนดค่าที่มีผลมาใช้จากลำดับความสำคัญต่ำสุดไปสูงสุด โดยไม่ให้อาร์เรย์หนึ่งแทนที่อีกอาร์เรย์
 
 ```text
-~/.config/opencode/opencode.jsonc
-./opencode.jsonc
-./.opencode/opencode.jsonc
+~/.config/dak/dak.jsonc
+./dak.jsonc
+./.dak/dak.jsonc
 ```
 
 ## การค้นพบ
 
-OpenCode ยังโหลดไฟล์ `.ts` และ `.js` โดยตรงและไดเรกทอรีแพ็กเกจปลั๊กอินระดับถัดไปจากไดเรกทอรี
-`.opencode/plugins/` ที่ค้นพบทุกแห่ง
+DAK ยังโหลดไฟล์ `.ts` และ `.js` โดยตรงและไดเรกทอรีแพ็กเกจปลั๊กอินระดับถัดไปจากไดเรกทอรี
+`.dak/plugins/` ที่ค้นพบทุกแห่ง
 
 ```text
-.opencode/
+.dak/
 └── plugins/
     ├── concise.ts
     ├── reviewer.js
     └── acme-package/
 ```
 
-OpenCode ค้นหาปลั๊กอินส่วนกลางด้วยโครงสร้างไดเรกทอรีแบบเดียวกันภายในไดเรกทอรี OpenCode config
+DAK ค้นหาปลั๊กอินส่วนกลางด้วยโครงสร้างไดเรกทอรีแบบเดียวกันภายในไดเรกทอรี DAK config
 
 ```text
-~/.config/opencode/plugins/
+~/.config/dak/plugins/
 ```
 
-ไดเรกทอรี `plugins/` ข้าง `opencode.json(c)` ที่รากโปรเจกต์จะไม่ถูกค้นพบโดยอัตโนมัติ ให้กำหนดไดเรกทอรี
-ปลั๊กอินอย่างชัดเจนหรือย้ายไปใต้ `.opencode/`
+ไดเรกทอรี `plugins/` ข้าง `dak.json(c)` ที่รากโปรเจกต์จะไม่ถูกค้นพบโดยอัตโนมัติ ให้กำหนดไดเรกทอรี
+ปลั๊กอินอย่างชัดเจนหรือย้ายไปใต้ `.dak/`
 
-```jsonc title="opencode.jsonc"
+```jsonc title="dak.jsonc"
 {
   "plugins": ["./plugins/local"]
 }
@@ -75,7 +75,7 @@ OpenCode ค้นหาปลั๊กอินส่วนกลางด้�
 รายการปลั๊กอินจะถูกประมวลผลตามลำดับ เติม `-` นำหน้า ID หรือไวลด์การ์ดเพื่อปิด ใช้ `*` สำหรับทุกปลั๊กอิน และ
 ใช้ `.*` เพื่อจับคู่คำนำหน้า ID ID ที่มาภายหลังจะเปิดปลั๊กอินอีกครั้ง
 
-```jsonc title="opencode.jsonc"
+```jsonc title="dak.jsonc"
 {
   "plugins": ["*", "-opencode.provider.*", "opencode.provider.openai", "-acme.reviewer"]
 }
@@ -92,13 +92,13 @@ OpenCode ค้นหาปลั๊กอินส่วนกลางด้�
 ติดตั้ง แสดงรายการ ตรวจสอบ อัปเดต หรือลบปลั๊กอินแพ็กเกจส่วนกลางด้วย CLI
 
 ```sh
-opencode plugin add opencode-acme-plugin@1.2.0
-opencode plugin list
-opencode plugin list --builtin
-opencode plugin check
-opencode plugin update
-opencode plugin update opencode-acme-plugin
-opencode plugin remove opencode-acme-plugin@1.2.0
+dak plugin add opencode-acme-plugin@1.2.0
+dak plugin list
+dak plugin list --builtin
+dak plugin check
+dak plugin update
+dak plugin update opencode-acme-plugin
+dak plugin remove opencode-acme-plugin@1.2.0
 ```
 
 `plugin check` ตรวจหาการอัปเดตของปลั๊กอินแพ็กเกจฝั่งเซิร์ฟเวอร์ แบบ GUI อย่างเดียว และแบบ TUI อย่างเดียว `plugin update` อัปเดตทุกแพ็กเกจ
@@ -107,7 +107,7 @@ opencode plugin remove opencode-acme-plugin@1.2.0
 
 แพ็กเกจจะอัปเดตตัวเองเมื่อระบุว่าติดตามอะไร: `name@latest`, ช่วงเวอร์ชันเช่น `name@^1.2.0`,
 `name@~1.2.0`, `name@1.x` หรือ `name@>=1.2.0 <2`, สาขา Git เช่น `github:acme/plugin#main` หรือช่วง `semver:` ของ Git
-OpenCode จะตรวจเมื่อเริ่มทำงานและทุก 24 ชั่วโมง ติดตั้งเวอร์ชันใหม่กว่า และโหลดใหม่ ช่วงจะเลื่อนไปเฉพาะเวอร์ชัน
+DAK จะตรวจเมื่อเริ่มทำงานและทุก 24 ชั่วโมง ติดตั้งเวอร์ชันใหม่กว่า และโหลดใหม่ ช่วงจะเลื่อนไปเฉพาะเวอร์ชัน
 ภายในช่วงนั้น หากเวอร์ชันใหม่โหลดไม่สำเร็จ เวอร์ชันก่อนยังทำงานและติดตั้งอยู่
 
 ชื่อเปล่า (`name`) หรือรีโพ (`github:acme/plugin`) จะอยู่กับเวอร์ชันที่ติดตั้งไว้ เช่นเดียวกับแท็ก npm อื่นเช่น
@@ -119,10 +119,10 @@ OpenCode จะตรวจเมื่อเริ่มทำงานแล�
 Git ที่มีอยู่
 
 ```sh
-opencode plugin add @acme/opencode-plugin@latest
-opencode plugin add github:acme/opencode-plugin
-opencode plugin add git+ssh://git@github.com/acme/opencode-plugin.git#main
-opencode plugin add 'github:acme/plugins#main::path:packages/opencode-plugin'
+dak plugin add @acme/opencode-plugin@latest
+dak plugin add github:acme/opencode-plugin
+dak plugin add git+ssh://git@github.com/acme/opencode-plugin.git#main
+dak plugin add 'github:acme/plugins#main::path:packages/opencode-plugin'
 ```
 
 รองรับสาขา แท็ก แฮชคอมมิตทั้งหมด และตัวเลือกไดเรกทอรีย่อยของรีโพ `::path:` ของ npm กำหนด
@@ -133,19 +133,19 @@ opencode plugin add 'github:acme/plugins#main::path:packages/opencode-plugin'
 การเปลี่ยนแปลงในไดเรกทอรีการกำหนดค่าที่เฝ้าดูจะโหลดใหม่โดยอัตโนมัติ เซิร์ฟเวอร์เริ่มทำงานจะโหลดปลั๊กอินแพ็กเกจที่แคชไว้ทันที
 ติดตั้งแพ็กเกจที่ขาดในเบื้องหลัง และตรวจการอัปเดตของปลั๊กอิน npm และ Git ที่ไม่ได้ปักหมุด เวอร์ชัน npm ตรงตัวและ
 แฮชคอมมิต Git ทั้งหมดยังปักหมุดอยู่ การเปลี่ยนแปลงในไฟล์ขึ้นต่อในเครื่องที่ไม่ได้เฝ้าดู
-อาจยังต้องรีสตาร์ต OpenCode
+อาจยังต้องรีสตาร์ต DAK
 
 ```sh
-touch .opencode/plugins/concise/index.ts
-opencode service restart
+touch .dak/plugins/concise/index.ts
+dak service restart
 ```
 
 ## เดสก์ท็อป
 
-ปลั๊กอินที่ส่งออก `./gui-experimental` จะเพิ่มแผง คำสั่ง หรือการตั้งค่าใน OpenCode Desktop ด้วย แอปโหลด
-ปลั๊กอินจากเซิร์ฟเวอร์ที่มันรัน จึงควรกำหนดปลั๊กอินใน `opencode.json(c)` ส่วนกลางเพื่อใช้ในทุกหน้าต่าง
+ปลั๊กอินที่ส่งออก `./gui-experimental` จะเพิ่มแผง คำสั่ง หรือการตั้งค่าใน DAK Desktop ด้วย แอปโหลด
+ปลั๊กอินจากเซิร์ฟเวอร์ที่มันรัน จึงควรกำหนดปลั๊กอินใน `dak.json(c)` ส่วนกลางเพื่อใช้ในทุกหน้าต่าง
 
-```jsonc title="~/.config/opencode/opencode.jsonc"
+```jsonc title="~/.config/dak/dak.jsonc"
 {
   "plugins": ["opencode-acme-plugin"],
 }

@@ -1,9 +1,9 @@
 ---
 title: "GUI"
-description: "使用 @dak/plugin/gui 为 OpenCode Desktop 构建 OpenCode 插件的 GUI 部分。"
+description: "使用 @dak/plugin/gui 为 DAK Desktop 构建 DAK 插件的 GUI 部分。"
 ---
 
-GUI 插件使用 GUI 插件 SDK `@dak/plugin/gui` 为 OpenCode Desktop 添加面板、命令、设置页面和原生集成。它是[插件包](/build/plugins)的 `./gui-experimental` 部分，可以单独存在，也可以与[服务器部分](/build/plugins/server)和 [TUI 部分](/build/plugins/cli)放在一起。
+GUI 插件使用 GUI 插件 SDK `@dak/plugin/gui` 为 DAK Desktop 添加面板、命令、设置页面和原生集成。它是[插件包](/build/plugins)的 `./gui-experimental` 部分，可以单独存在，也可以与[服务器部分](/build/plugins/server)和 [TUI 部分](/build/plugins/cli)放在一起。
 
 <Callout type="note">
   GUI 插件 API 是实验性的，可能在不同版本之间变化。导出名中的 `-experimental` 就表明了这一点。
@@ -37,7 +37,7 @@ GUI 插件可以在两个进程中运行：
 
 ## 包
 
-一个插件包可以在同一个 npm 包中提供服务器、TUI 和 GUI 代码。在 `./tui` 旁边添加一个 `./gui-experimental` 导出，OpenCode Desktop 会为每个插件从其自己的后台服务器加载它。
+一个插件包可以在同一个 npm 包中提供服务器、TUI 和 GUI 代码。在 `./tui` 旁边添加一个 `./gui-experimental` 导出，DAK Desktop 会为每个插件从其自己的后台服务器加载它。
 
 ```json title="package.json"
 {
@@ -61,7 +61,7 @@ GUI 插件可以在两个进程中运行：
 
 用户像安装其他插件一样安装它，没有单独的 GUI 安装步骤。
 
-```jsonc title="opencode.jsonc"
+```jsonc title="dak.jsonc"
 {
   "plugins": ["opencode-acme-plugin"],
 }
@@ -120,7 +120,7 @@ vite build
 - 遇到其他 `effect/*`、`solid-js/*` 或 `@dak/*` 模块时构建失败。应用不提供这些模块，打包副本也无法共享应用的实例。
 
 ```text
-effect/Schema is not a module the OpenCode app provides to plugin GUIs: effect, @dak/plugin/gui, …
+effect/Schema is not a module the DAK app provides to plugin GUIs: effect, @dak/plugin/gui, …
 ```
 
 请改为从共享入口导入，例如 `import { Schema } from "effect"`。
@@ -177,10 +177,10 @@ import { readFile } from "node:fs/promises" // The main process; an inert placeh
 
 ## GUI 入口的加载位置
 
-OpenCode Desktop 从其自己的后台服务器加载 GUI 入口，该服务器已经加载了你配置中的插件，因此不会引入新的代码来源。请在全局 `opencode.json(c)` 中配置插件，使其 GUI 在每个窗口中可用。
+DAK Desktop 从其自己的后台服务器加载 GUI 入口，该服务器已经加载了你配置中的插件，因此不会引入新的代码来源。请在全局 `dak.json(c)` 中配置插件，使其 GUI 在每个窗口中可用。
 
 <Callout type="note">
-  TUI 从 `cli.json` 读取插件，但桌面应用只读取 `opencode.json(c)`。只提供 TUI 部分、并在 `cli.json` 中列出的包，在添加 `./gui-experimental` 后也必须在 `opencode.json(c)` 中列出。
+  TUI 从 `cli.json` 读取插件，但桌面应用只读取 `dak.json(c)`。只提供 TUI 部分、并在 `cli.json` 中列出的包，在添加 `./gui-experimental` 后也必须在 `dak.json(c)` 中列出。
 </Callout>
 
 桌面应用的主进程会列出插件，并用自己的凭据从其服务器读取它们的包，然后把相同的集合发送给窗口。窗口无法提供主进程代码。
@@ -198,12 +198,12 @@ vite build --watch
 - 本地目录的 `package.json` 如果有 `name` 和 `exports`，会通过它们解析 `./gui-experimental`。没有时，会加载根目录下的 `gui-experimental.cjs`（或 `.js`）。入口必须是 `.cjs` 或 `.js`；其他文件会被忽略。
 - 每次重新构建都会在每个窗口和主进程中重新加载插件的 GUI。服务器入口不会重启。
 - 已安装包的 GUI 只会随其版本变化。
-- 在 `opencode.json(c)` 中更改插件的 `options` 会重新加载插件。
-- `opencode plugin update` 会在更新完成后替换包的 GUI。
-- [**Settings > Extensions > Plugins**](/plugins#desktop) 会列出插件，并提供一个关闭其 GUI 的开关。要移除它，请从 `opencode.json(c)` 中删除，或运行 `opencode plugin remove <package>`。
+- 在 `dak.json(c)` 中更改插件的 `options` 会重新加载插件。
+- `dak plugin update` 会在更新完成后替换包的 GUI。
+- [**Settings > Extensions > Plugins**](/plugins#desktop) 会列出插件，并提供一个关闭其 GUI 的开关。要移除它，请从 `dak.json(c)` 中删除，或运行 `dak plugin remove <package>`。
 
 <Callout type="note">
-  应用自身的插件保留了它们的 id。如果你的插件 id 是其中之一、以 `.` 嵌套在其下、有插件嵌套在其下，或位于 `opencode` 命名空间中，其 GUI 不会加载，**Settings > Extensions > Plugins** 会将其列为未加载。
+  应用自身的插件保留了它们的 id。如果你的插件 id 是其中之一、以 `.` 嵌套在其下、有插件嵌套在其下，或位于 `dak` 命名空间中，其 GUI 不会加载，**Settings > Extensions > Plugins** 会将其列为未加载。
 </Callout>
 
 ## 定义 GUI 插件
@@ -321,13 +321,13 @@ export default Plugin.define({ ...definition, setup, main })
 
 ## 共享上下文
 
-两个 setup 都会收到插件选项、OpenCode 服务器客户端和应用元数据，与服务器和 TUI 部分相同。
+两个 setup 都会收到插件选项、DAK 服务器客户端和应用元数据，与服务器和 TUI 部分相同。
 
 ### 选项
 
-`ctx.options` 保存插件 `opencode.json(c)` 条目中的 `options`，与服务器部分获得的值相同。
+`ctx.options` 保存插件 `dak.json(c)` 条目中的 `options`，与服务器部分获得的值相同。
 
-```jsonc title="opencode.jsonc"
+```jsonc title="dak.jsonc"
 {
   "plugins": [{ "package": "opencode-acme-plugin", "options": { "team": "core" } }],
 }
@@ -343,7 +343,7 @@ setup(ctx) {
 
 ### 服务器客户端
 
-`ctx.client` 是运行该插件的服务器的 OpenCode 客户端，即桌面应用自带的服务器。可以使用它通过 [RPC](/build/plugins/rpc) 调用你的服务器部分。
+`ctx.client` 是运行该插件的服务器的 DAK 客户端，即桌面应用自带的服务器。可以使用它通过 [RPC](/build/plugins/rpc) 调用你的服务器部分。
 
 ```ts
 import { Command } from "@dak/plugin/gui"
@@ -370,7 +370,7 @@ ctx.add(Command, () => ({
 if (!ctx.app.packaged) console.log(`Acme on ${ctx.app.name} ${ctx.app.version} (${ctx.app.channel})`)
 ```
 
-- `name` 为 `"opencode"`，与服务器插件的 `ctx.app.name` 相同。
+- `name` 为 `"dak"`，与服务器插件的 `ctx.app.name` 相同。
 - `platform` 在 Electron 应用和 `main` 中为 `"desktop"`，在浏览器标签页中为 `"web"`。
 - 桌面应用以打包形式运行时 `packaged` 为 `true`。在 Web 上始终为 `false`。
 - 服务器插件会获得 `name`、`version` 和 `channel`；TUI 插件会获得 `version` 和 `channel`。
@@ -2519,7 +2519,7 @@ interface NotifyResult {
 
 ### 用量数据
 
-会话的 token、费用和套餐数据位于服务器的数据中，与应用在标题栏读取“28k · $0.28”所用的响应式存储相同。请从那里读取，而不是从 opencode 的数据库读取。
+会话的 token、费用和套餐数据位于服务器的数据中，与应用在标题栏读取“28k · $0.28”所用的响应式存储相同。请从那里读取，而不是从 dak 的数据库读取。
 
 ```ts
 import { lastAssistantWithUsage } from "@dak/client/solid"
@@ -2534,7 +2534,7 @@ const limits = () => (session.location ? data.location.usage.limits(session.loca
 ```
 
 - `step()` 是当前填充上下文窗口 token 的助手步骤，与应用上下文环使用的一致。请将其 `tokens` 与 `data.location.model.list` 中模型的 `limit.context` 比较。
-- `data.location.usage.sync(location)` 加载后，`limits()` 保存 OpenCode 控制台预算和 Go 套餐额度。服务器未报告时它为 `null`。
+- `data.location.usage.sync(location)` 加载后，`limits()` 保存 DAK 控制台预算和 Go 套餐额度。服务器未报告时它为 `null`。
 
 ### 标签页
 
@@ -3073,7 +3073,7 @@ interface Browser {
 
 ## 主进程
 
-在 OpenCode Desktop 中，插件的 `main` setup 会作为应用级单例在 Electron 主进程中运行一次。它可以完全访问 Node.js 内置模块、`electron` 和主进程宿主 API。请在插件的 [`./gui-experimental` 文件](#define-the-gui-plugin)中将它传给 `Plugin.define`，与窗口 `setup` 放在一起或单独放置。
+在 DAK Desktop 中，插件的 `main` setup 会作为应用级单例在 Electron 主进程中运行一次。它可以完全访问 Node.js 内置模块、`electron` 和主进程宿主 API。请在插件的 [`./gui-experimental` 文件](#define-the-gui-plugin)中将它传给 `Plugin.define`，与窗口 `setup` 放在一起或单独放置。
 
 ```tsx title="src/gui.tsx"
 import { Schema } from "effect"
@@ -3130,7 +3130,7 @@ main(ctx) {
 - `ctx.windows` 列出应用的窗口，并报告窗口打开或关闭。
 - `ctx.embeds` 将 `WebContentsView` 放入窗口布局；请参阅[嵌入式 Web 视图](#embedded-web-views)。
 - `ctx.serverEndpoints.get(id)` 返回服务器的 URL 和凭据。桌面应用自带的服务器是 `"sidecar"`。
-- `ctx.cli` 描述桌面应用运行的 OpenCode CLI。
+- `ctx.cli` 描述桌面应用运行的 DAK CLI。
 - `ctx.log.write` 写入桌面日志文件。
 
 #### 参考

@@ -1,10 +1,10 @@
 ---
 title: "SDK'ya genel bakış"
-description: "OpenCode'u @dak/sdk ile uygulamanızın içinde barındırın; API'yi HTTP dinleyicisi olmadan bellekte sunar."
+description: "DAK'u @dak/sdk ile uygulamanızın içinde barındırın; API'yi HTTP dinleyicisi olmadan bellekte sunar."
 ---
 
-`@dak/sdk`, OpenCode'u doğrudan uygulamanızın içinde barındırır. [Ağ istemcisinden](/build/client) farklı olarak
-OpenCode sunucusunu uygulama içinde kurar ve API çağrılarını bellekteki HTTP yönlendiricisi üzerinden işler. HTTP bağlantılarını dinleyen bir port açmaz; istemci ile sunucu arasında ağ iletişimi gerekmez.
+`@dak/sdk`, DAK'u doğrudan uygulamanızın içinde barındırır. [Ağ istemcisinden](/build/client) farklı olarak
+DAK sunucusunu uygulama içinde kurar ve API çağrılarını bellekteki HTTP yönlendiricisi üzerinden işler. HTTP bağlantılarını dinleyen bir port açmaz; istemci ile sunucu arasında ağ iletişimi gerekmez.
 
 Cloudflare Durable Objects için [Cloudflare rehberine](/build/sdk/cloudflare) bakın.
 
@@ -19,9 +19,9 @@ bun add @dak/sdk
 `OpenCode.create()`, yaşam döngüsünden çağıran kodun sorumlu olduğu bir gömülü sunucu döndürür. Yönlendiriciyi, Location hizmetlerini, fiber'ları ve kapsama bağlı eklenti kayıtlarını serbest bırakmak için `await using` kullanın:
 
 ```ts
-import { OpenCode } from "@dak/sdk"
+import { DAK } from "@dak/sdk"
 
-await using opencode = await OpenCode.create()
+await using dak = await OpenCode.create()
 const session = await opencode.sessions.create({
   location: { directory: "/workspace" },
 })
@@ -65,11 +65,11 @@ bırakın.
 
 ## Özelleştirme
 
-OpenCode örneğinizi eklenti kaydederek özelleştirin. Gömülü sunucu başlatılırken agent'ları, modelleri, araçları ve diğer davranışları özelleştirmek için eklentileri `OpenCode.create()` çağrısına iletin:
+DAK örneğinizi eklenti kaydederek özelleştirin. Gömülü sunucu başlatılırken agent'ları, modelleri, araçları ve diğer davranışları özelleştirmek için eklentileri `OpenCode.create()` çağrısına iletin:
 
 ```ts
 import { Plugin } from "@dak/plugin"
-import { OpenCode } from "@dak/sdk"
+import { DAK } from "@dak/sdk"
 
 const plugin = Plugin.define({
   id: "customize-agent",
@@ -82,7 +82,7 @@ const plugin = Plugin.define({
   },
 })
 
-await using opencode = await OpenCode.create({ plugins: [plugin] })
+await using dak = await OpenCode.create({ plugins: [plugin] })
 ```
 
 Başlangıçtan sonra başka bir eklenti kaydetmek için `await opencode.plugin(plugin)` çağırın.

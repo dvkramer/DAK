@@ -1,9 +1,9 @@
 ---
 title: "Політики"
-description: "Дозволяйте або забороняйте дії OpenCode на іменовані ресурси, причому керовані політики й політики організації переважають конфігурацію користувача та проєкту."
+description: "Дозволяйте або забороняйте дії DAK на іменовані ресурси, причому керовані політики й політики організації переважають конфігурацію користувача та проєкту."
 ---
 
-Політики визначають, чи може OpenCode виконати дію над іменованим ресурсом. Вони описуються
+Політики визначають, чи може DAK виконати дію над іменованим ресурсом. Вони описуються
 в `policies` і також можуть надходити з підключеного робочого простору
 [OpenCode Console](/console).
 
@@ -13,7 +13,7 @@ description: "Дозволяйте або забороняйте дії OpenCode
 
 ## Налаштування
 
-Забороніть одного провайдера всюди, додавши запис до `opencode.jsonc`:
+Забороніть одного провайдера всюди, додавши запис до `dak.jsonc`:
 
 ```jsonc
 {
@@ -83,7 +83,7 @@ description: "Дозволяйте або забороняйте дії OpenCode
 ## Провайдери
 
 `provider.use` визначає, чи можна взагалі використовувати провайдера. Ресурс — це
-ID провайдера: `anthropic`, `openai`, `opencode` або власний ID з
+ID провайдера: `anthropic`, `openai`, `dak` або власний ID з
 [`providers`](/providers).
 
 ```jsonc
@@ -102,7 +102,7 @@ ID провайдера: `anthropic`, `openai`, `opencode` або власний
 ```
 
 Запис `providers` налаштовує ендпоінт; записи роблять його єдиним
-провайдером, який використовуватиме OpenCode. Політика застосовується незалежно від того, як провайдер став відомий: дані
+провайдером, який використовуватиме DAK. Політика застосовується незалежно від того, як провайдер став відомий: дані
 каталогу, змінні середовища, збережені облікові записи, вбудовані плагіни чи конфігурація.
 
 Використовуйте `provider.use` замість списків `enabled_providers` і `disabled_providers`
@@ -154,7 +154,7 @@ ID провайдера: `anthropic`, `openai`, `opencode` або власний
 ## Інтеграції
 
 Інтеграція — це все, що ви підключаєте в `/connect`: OpenCode Console
-(`opencode`), провайдер, як-от `anthropic`, сервіс вебпошуку, як-от `exa`,
+(`dak`), провайдер, як-от `anthropic`, сервіс вебпошуку, як-от `exa`,
 або відоме джерело конфігурації, як-от `https://ai.acme.com`. Вхід на сервер MCP
 не зачіпають політики інтеграцій; для керування серверами MCP використовуйте
 `mcp.use`.
@@ -166,9 +166,9 @@ ID провайдера: `anthropic`, `openai`, `opencode` або власний
 моделі, її вебпошук, а також сервери MCP і конфігурація, які надає робочий простір Console або
 відоме джерело. Ресурс — `<integration>#<account>`, де
 account — ID підключеної організації або облікового запису, наприклад
-`opencode#org_01M3CAP8H43Z49CER6NT0Y3ZF1`. Без підключеного облікового запису це
-голий ID інтеграції: безкоштовний тариф без входу — `opencode`, змінна середовища
-`ANTHROPIC_API_KEY` — `anthropic`, а провайдер з `opencode.json` — це його
+`dak#org_01M3CAP8H43Z49CER6NT0Y3ZF1`. Без підключеного облікового запису це
+голий ID інтеграції: безкоштовний тариф без входу — `dak`, змінна середовища
+`ANTHROPIC_API_KEY` — `anthropic`, а провайдер з `dak.json` — це його
 ID провайдера.
 
 Ця політика MDM вимагає один робочий простір Console і більше нічого. Дивіться [Enterprise](/enterprise) щодо інших прикладів:
@@ -177,16 +177,16 @@ ID провайдера.
 {
   "policies": [
     { "action": "integration.connect", "resource": "*", "effect": "deny" },
-    { "action": "integration.connect", "resource": "opencode", "effect": "allow" },
+    { "action": "integration.connect", "resource": "dak", "effect": "allow" },
     { "action": "integration.use", "resource": "*", "effect": "deny" },
-    { "action": "integration.use", "resource": "opencode#org_01M3CAP8H43Z49CER6NT0Y3ZF1", "effect": "allow" },
+    { "action": "integration.use", "resource": "dak#org_01M3CAP8H43Z49CER6NT0Y3ZF1", "effect": "allow" },
   ],
 }
 ```
 
 `/connect` пропонує лише Console, щоб учасники могли увійти. Безкоштовний тариф, особисті
 облікові записи Console, інші організації, API-ключі зі змінних середовища й провайдери з
-`opencode.json` — усе це недоступне. Провайдери, сервери MCP і
+`dak.json` — усе це недоступне. Провайдери, сервери MCP і
 вебпошук робочого простору працюють, а їхня зміна в Console не потребує нового профілю MDM.
 
 Прибрати сервери MCP і конфігурацію, які надає інтеграція, можуть лише керовані
@@ -215,7 +215,7 @@ ID провайдера.
 
 ### Оновлення з `integration.use`
 
-До OpenCode 2.2.3 `integration.use` охоплював сервери MCP, навички й плагіни
+До DAK 2.2.3 `integration.use` охоплював сервери MCP, навички й плагіни
 через префікс `mcp:`, `skill:` або `plugin:`. Записи з префіксом досі завантажуються й
 перетворюються на `mcp.use`, `skill.use` або `plugin.use`.
 
@@ -250,7 +250,7 @@ ID провайдера.
 ## Вебпошук
 
 `websearch.use` керує провайдерами вебпошуку, які може використовувати інструмент `websearch`. Ресурс —
-ID провайдера: `opencode` для OpenCode Web Search з Console,
+ID провайдера: `dak` для DAK Web Search з Console,
 вбудований провайдер, як-от `exa`, `firecrawl`, `parallel`, `tavily` або `tinyfish`, або
 ID провайдера, який додає плагін.
 
@@ -258,7 +258,7 @@ ID провайдера, який додає плагін.
 {
   "policies": [
     { "action": "websearch.use", "resource": "*", "effect": "deny" },
-    { "action": "websearch.use", "resource": "opencode", "effect": "allow" },
+    { "action": "websearch.use", "resource": "dak", "effect": "allow" },
   ],
 }
 ```
@@ -275,22 +275,22 @@ TinyFish. Коли заборонено всіх провайдерів, інс�
 
 | Рівень      | Джерело                                                                                                        |
 | ----------- | -------------------------------------------------------------------------------------------------------------- |
-| 1 (найвищий) | Керовані налаштування macOS (`/Library/Managed Preferences/ai.opencode.managed.plist`)                        |
-| 2           | Системний `opencode.json(c)` (`/Library/Application Support/opencode`, `/etc/opencode`, `%ProgramData%\opencode`) |
+| 1 (найвищий) | Керовані налаштування macOS (`/Library/Managed Preferences/ai.dak.managed.plist`)                        |
+| 2           | Системний `dak.json(c)` (`/Library/Application Support/dak`, `/etc/dak`, `%ProgramData%\dak`) |
 | 3           | Підключений робочий простір OpenCode Console                                                                   |
-| 4           | Глобальний `~/.config/opencode/opencode.json(c)`                                                               |
-| 5           | Прямий `opencode.json(c)`; зовнішні каталоги переважають внутрішні                                             |
-| 6 (найнижчий) | `.opencode/opencode.json(c)`; зовнішні каталоги переважають внутрішні                                         |
+| 4           | Глобальний `~/.config/dak/dak.json(c)`                                                               |
+| 5           | Прямий `dak.json(c)`; зовнішні каталоги переважають внутрішні                                             |
+| 6 (найнижчий) | `.dak/dak.json(c)`; зовнішні каталоги переважають внутрішні                                         |
 
 Репозиторій не може повторно ввімкнути провайдера, якого ви забороняєте глобально:
 
-```jsonc title="~/.config/opencode/opencode.jsonc"
+```jsonc title="~/.config/dak/dak.jsonc"
 {
   "policies": [{ "action": "provider.use", "resource": "openai", "effect": "deny" }],
 }
 ```
 
-```jsonc title="project/opencode.jsonc"
+```jsonc title="project/dak.jsonc"
 {
   "policies": [{ "action": "provider.use", "resource": "openai", "effect": "allow" }],
 }
@@ -301,7 +301,7 @@ TinyFish. Коли заборонено всіх провайдерів, інс�
 ## Console
 
 Робочий простір у [OpenCode Console](/console) компілює свої політики Providers і Tools
-у звичайні записи `policies` в конфігурації робочого простору. OpenCode
+у звичайні записи `policies` в конфігурації робочого простору. DAK
 об'єднує цю конфігурацію як файл конфігурації, що стоїть одразу під керованими
 налаштуваннями й системним файлом, тож заборону `deny` організації не може зняти
 `allow` репозиторію чи користувача, а дозвіл `allow` організації знімає `deny` з нижчим пріоритетом.

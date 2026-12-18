@@ -114,7 +114,7 @@ errors: {
 }
 ```
 
-`rpc.` ile başlayan hata adları OpenCode tarafından ayrılmıştır.
+`rpc.` ile başlayan hata adları DAK tarafından ayrılmıştır.
 
 ### Olaylar
 
@@ -174,10 +174,10 @@ RPC kaydedildikten sonra HTTP üzerinden veya başka bir eklentiden çağrılabi
 
 ### HTTP
 
-Bir OpenCode istemcisi oluşturun, ardından RPC için bir alt istemci oluşturmak üzere `client.rpc` kullanın:
+Bir DAK istemcisi oluşturun, ardından RPC için bir alt istemci oluşturmak üzere `client.rpc` kullanın:
 
 ```ts
-import { OpenCode } from "@dak/client"
+import { DAK } from "@dak/client"
 import { Acme } from "opencode-acme-plugin/rpc"
 
 const client = OpenCode.make({
@@ -190,7 +190,7 @@ const result = await acme.search({ query: "hello" })
 
 ### Eklenti
 
-Eklentilerin zaten bir OpenCode istemcisi vardır. Örneğin bir TUI eklentisi aynı RPC alt istemcisini `context.client`
+Eklentilerin zaten bir DAK istemcisi vardır. Örneğin bir TUI eklentisi aynı RPC alt istemcisini `context.client`
 üzerinden oluşturabilir:
 
 ```ts title="src/tui.ts"

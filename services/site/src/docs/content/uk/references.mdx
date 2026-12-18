@@ -1,13 +1,13 @@
 ---
 title: "Посилання"
-description: "Дайте OpenCode іменований доступ до локальних каталогів і Git-репозиторіїв поза поточним проєктом, а потім прикріплюйте їх до промптів."
+description: "Дайте DAK іменований доступ до локальних каталогів і Git-репозиторіїв поза поточним проєктом, а потім прикріплюйте їх до промптів."
 ---
 
-Посилання дають OpenCode іменований доступ до каталогів поза поточним
-проєктом. Додайте одне в `opencode.json` або `opencode.jsonc`, а потім прикріпіть його псевдонім у
+Посилання дають DAK іменований доступ до каталогів поза поточним
+проєктом. Додайте одне в `dak.json` або `dak.jsonc`, а потім прикріпіть його псевдонім у
 своєму клієнті, коли воно потрібне.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="dak.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
   "references": {
@@ -104,7 +104,7 @@ Read the attached docs reference and summarize api/authentication.md.
 }
 ```
 
-Без `branch` OpenCode виконує чекаут і оновлює типову гілку віддаленого репозиторію.
+Без `branch` DAK виконує чекаут і оновлює типову гілку віддаленого репозиторію.
 Назви гілок можуть містити літери, цифри, `/`, `_`, `.` і `-`, але не можуть
 починатися з `-` або містити `..`.
 
@@ -121,7 +121,7 @@ Read the attached docs reference and summarize api/authentication.md.
 
 ## Зберігання
 
-OpenCode нормалізує кожен віддалений репозиторій і зберігає один чекаут на репозиторій і гілку
+DAK нормалізує кожен віддалений репозиторій і зберігає один чекаут на репозиторій і гілку
 у своєму глобальному каталозі даних. Без явної гілки шлях має такий
 вигляд:
 
@@ -132,13 +132,13 @@ opencode/repos/<host>/<repository-path>
 У типовій інсталяції Linux `Effect-TS/effect` зберігається за шляхом:
 
 ```text
-~/.local/share/opencode/repos/github.com/Effect-TS/effect
+~/.local/share/dak/repos/github.com/Effect-TS/effect
 ```
 
 Явна гілка додає закодований суфікс `@<branch>`:
 
 ```text
-~/.local/share/opencode/repos/github.com/Effect-TS/effect@main
+~/.local/share/dak/repos/github.com/Effect-TS/effect@main
 ```
 
 ## Оновлення

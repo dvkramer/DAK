@@ -1,6 +1,6 @@
 ---
 title: "Cloudflare"
-description: "Kør OpenCode inde i et Cloudflare Durable Object med @dak/sdk/workerd, understøttet af objektets SQLite-lagring."
+description: "Kør DAK inde i et Cloudflare Durable Object med @dak/sdk/workerd, understøttet af objektets SQLite-lagring."
 ---
 
 Brug `@dak/sdk/workerd` i et Cloudflare Durable Object. Profilen bruger objektets SQLite-lager, gemmer hændelser til gendannelse, hvis instansen fjernes fra hukommelsen, og erstatter de lokale filsystem- og procestjenester, der ikke er tilgængelige.
@@ -16,7 +16,7 @@ import { OpenCodeWorkerd } from "@dak/sdk/workerd"
 import myPlugin from "./my-plugin"
 
 export class OpenCodeDO {
-  private readonly opencode: Promise<OpenCodeWorkerd.Interface>
+  private readonly dak: Promise<OpenCodeWorkerd.Interface>
 
   constructor(state: DurableObjectState) {
     this.opencode = state.blockConcurrencyWhile(() =>
@@ -29,7 +29,7 @@ export class OpenCodeDO {
   }
 
   async fetch() {
-    const opencode = await this.opencode
+    const dak = await this.opencode
     return Response.json(await opencode.server.info())
   }
 }
@@ -45,7 +45,7 @@ constructor(state: DurableObjectState) {
 }
 ```
 
-Wrangler bruger pakkebetingelsen `workerd` til at vælge de OpenCode-implementeringer, der fungerer i Workerd. Cloudflare kan fjerne et Durable Object fra hukommelsen uden at køre oprydningen, så det skal fungere, selv hvis `close()` ikke kaldes.
+Wrangler bruger pakkebetingelsen `workerd` til at vælge de DAK-implementeringer, der fungerer i Workerd. Cloudflare kan fjerne et Durable Object fra hukommelsen uden at køre oprydningen, så det skal fungere, selv hvis `close()` ikke kaldes.
 
 ```jsonc title="wrangler.jsonc"
 {
@@ -55,7 +55,7 @@ Wrangler bruger pakkebetingelsen `workerd` til at vælge de OpenCode-implementer
 
 ## Videresend udgående anmodninger
 
-Send `fetch` for at lede OpenCodes udgående HTTP-anmodninger (OpenCode Console-konfiguration, modelanmodninger, webhentning og websøgning, well-known-konfiguration og eksterne MCP-servere) gennem din egen handler, f.eks. en Service Binding. Agentkode i Code Mode bruger fortsat `globalThis.fetch`.
+Send `fetch` for at lede DAKs udgående HTTP-anmodninger (OpenCode Console-konfiguration, modelanmodninger, webhentning og websøgning, well-known-konfiguration og eksterne MCP-servere) gennem din egen handler, f.eks. en Service Binding. Agentkode i Code Mode bruger fortsat `globalThis.fetch`.
 
 ```ts
 OpenCodeWorkerd.create({
@@ -69,7 +69,7 @@ OpenCodeWorkerd.create({
 
 ## Tilpas
 
-Tilpas din OpenCode-instans ved at registrere plugins, der er bundlet med din
+Tilpas din DAK-instans ved at registrere plugins, der er bundlet med din
 Worker. Send plugins til `OpenCodeWorkerd.create()` for at tilpasse agenter, modeller,
 værktøjer og anden adfærd:
 

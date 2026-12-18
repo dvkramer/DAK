@@ -1,9 +1,9 @@
 ---
 title: "JavaScript"
-description: "@dak/client로 OpenCode 서버에 연결하세요. OpenCode HTTP API용 TypeScript 클라이언트입니다."
+description: "@dak/client로 DAK 서버에 연결하세요. DAK HTTP API용 TypeScript 클라이언트입니다."
 ---
 
-`@dak/client`는 OpenCode HTTP API용 TypeScript 클라이언트입니다. 애플리케이션이 네트워크로 OpenCode
+`@dak/client`는 DAK HTTP API용 TypeScript 클라이언트입니다. 애플리케이션이 네트워크로 DAK
 서버에 연결할 때 사용하세요. 클라이언트의 기본 타입과 메서드는 [API 참조](/build/api)와 같은 계약을 바탕으로 생성됩니다.
 플러그인 RPC 타입은 가져온 RPC 정의를 따릅니다.
 
@@ -18,7 +18,7 @@ bun add @dak/client
 서버 URL로 클라이언트를 만들고 API 리소스별로 묶인 메서드를 호출하세요.
 
 ```ts
-import { OpenCode } from "@dak/client"
+import { DAK } from "@dak/client"
 
 const client = OpenCode.make({
   baseUrl: "http://localhost:4096",
@@ -44,7 +44,7 @@ await client.session.prompt({
 const client = OpenCode.make({
   baseUrl: "https://opencode.example.com",
   headers: {
-    authorization: `Bearer ${process.env.OPENCODE_TOKEN}`,
+    authorization: `Bearer ${process.env.DAK_TOKEN}`,
   },
 })
 
@@ -87,7 +87,7 @@ for await (const event of client.event.subscribe({ types: ["config.updated"] }))
 플러그인의 공유 계약을 가져와 `client.rpc`에 전달하세요.
 
 ```ts
-import { OpenCode } from "@dak/client"
+import { DAK } from "@dak/client"
 import { Acme } from "opencode-acme-plugin/rpc"
 
 const acme = client.rpc(Acme)
@@ -144,7 +144,7 @@ input/output 필드는 값이 없음을 뜻합니다.
 - `Service.headers(endpoint)`는 클라이언트용 인증 헤더를 만듭니다.
 
 ```ts
-import { OpenCode } from "@dak/client"
+import { DAK } from "@dak/client"
 import { Service } from "@dak/client/service"
 
 const endpoint = await Service.ensure()
@@ -161,9 +161,9 @@ const info = await client.server.info()
 
 ```ts
 const endpoint = await Service.ensure({
-  file: "/var/run/opencode/service.json",
+  file: "/var/run/dak/service.json",
   version: (version) => version.startsWith("2."),
-  command: ["opencode", "serve", "--service"],
+  command: ["dak", "serve", "--service"],
   onStart(reason, previousVersion) {
     console.log(reason, previousVersion)
   },
@@ -171,4 +171,4 @@ const endpoint = await Service.ensure({
 ```
 
 이 옵션을 생략하면 표준 등록 경로와
-`opencode serve --service` 명령을 사용합니다.
+`dak serve --service` 명령을 사용합니다.

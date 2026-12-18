@@ -1,9 +1,9 @@
 ---
 title: "บทนำ"
-description: "ติดตั้ง OpenCode ซึ่งเป็นเอเจนต์เขียนโค้ดแบบโอเพนซอร์ส ในรูปแบบ CLI แอปเดสก์ท็อป เว็บแอป หรืออิมเมจ Docker แล้วเชื่อมต่อผู้ให้บริการโมเดล"
+description: "ติดตั้ง DAK ซึ่งเป็นเอเจนต์เขียนโค้ดแบบโอเพนซอร์ส ในรูปแบบ CLI แอปเดสก์ท็อป เว็บแอป หรืออิมเมจ Docker แล้วเชื่อมต่อผู้ให้บริการโมเดล"
 ---
 
-OpenCode คือเอเจนต์เขียนโค้ดแบบโอเพนซอร์ส ใช้งานได้ทั้งผ่านเทอร์มินัล แอปเดสก์ท็อป และเว็บแอป
+DAK คือเอเจนต์เขียนโค้ดแบบโอเพนซอร์ส ใช้งานได้ทั้งผ่านเทอร์มินัล แอปเดสก์ท็อป และเว็บแอป
 
 
 ## CLI
@@ -24,9 +24,9 @@ OpenCode คือเอเจนต์เขียนโค้ดแบบโ�
   ]}
 />
 
-แพ็กเกจ npm ใช้สคริปต์ postinstall เพื่อเลือกไบนารี `opencode` ที่ตรงกับแพลตฟอร์มของคุณ คำสั่งสำหรับ Bun และ pnpm
+แพ็กเกจ npm ใช้สคริปต์ postinstall เพื่อเลือกไบนารี `dak` ที่ตรงกับแพลตฟอร์มของคุณ คำสั่งสำหรับ Bun และ pnpm
 ด้านบนระบุให้รันสคริปต์ที่จำเป็นไว้แล้ว ส่วน Vite+ ไม่ต้องใช้แฟล็กเพิ่มเติม คำสั่ง mise ต้องใช้ mise 2026.10.9 ขึ้นไป
-เพราะเวอร์ชันก่อนหน้านั้นจะติดตั้ง OpenCode 1
+เพราะเวอร์ชันก่อนหน้านั้นจะติดตั้ง DAK 1
 
 ไม่รองรับตัวจัดการแพ็กเกจของ Windows
 
@@ -40,7 +40,7 @@ OpenCode คือเอเจนต์เขียนโค้ดแบบโ�
 
 ## Desktop
 
-ดาวน์โหลดบิลด์ OpenCode Desktop เวอร์ชันล่าสุดสำหรับแพลตฟอร์มของคุณ
+ดาวน์โหลดบิลด์ DAK Desktop เวอร์ชันล่าสุดสำหรับแพลตฟอร์มของคุณ
 
 - **macOS:** [Apple silicon](https://opencode.ai/update/api/latest/desktop/opencode/opencode-desktop-mac-arm64.dmg) · [Intel](https://opencode.ai/update/api/latest/desktop/opencode/opencode-desktop-mac-x64.dmg)
 - **Windows:** [x64](https://opencode.ai/update/api/latest/desktop/opencode/opencode-desktop-win-x64.exe) · [ARM64](https://opencode.ai/update/api/latest/desktop/opencode/opencode-desktop-win-arm64.exe)
@@ -51,10 +51,10 @@ OpenCode คือเอเจนต์เขียนโค้ดแบบโ�
 
 ## เว็บ
 
-เข้าถึงอินเทอร์เฟซเว็บของ OpenCode ด้วยคำสั่ง `opencode pair`
+เข้าถึงอินเทอร์เฟซเว็บของ DAK ด้วยคำสั่ง `dak pair`
 
 ```bash
-$ opencode pair
+$ dak pair
 
   Open a link to connect. Links work once and expire in 5 minutes.
 
@@ -69,7 +69,7 @@ $ opencode pair
 
 ## การเชื่อมต่อ
 
-OpenCode รองรับผู้ให้บริการ LLM หลายรายในตัว คุณเชื่อมต่อได้โดยตรง [ใน TUI](/cli/providers) ด้วย `/connect`
+DAK รองรับผู้ให้บริการ LLM หลายรายในตัว คุณเชื่อมต่อได้โดยตรง [ใน TUI](/cli/providers) ด้วย `/connect`
 
 ดูวิธีตั้งค่าผู้ให้บริการแบบกำหนดเองในหน้า [ผู้ให้บริการ](/providers)
 
@@ -82,13 +82,13 @@ OpenCode รองรับผู้ให้บริการ LLM หลาย
 
 ## การปรับแต่ง
 
-ปรับแต่ง OpenCode ได้ด้วยการแก้ไข [OpenCode config](/config), [โหลดปลั๊กอิน](/plugins),
+ปรับแต่ง DAK ได้ด้วยการแก้ไข [DAK config](/config), [โหลดปลั๊กอิน](/plugins),
 [เชื่อมต่อเซิร์ฟเวอร์ MCP](/mcp-servers) หรือ [สร้างคำสั่ง](/commands) สำหรับธีมและคีย์ลัดในเทอร์มินัล ดู [การตั้งค่า CLI](/cli/config)
 
 ---
 
 ## เรียนรู้เพิ่มเติม
 
-หากอยากเรียนรู้ OpenCode แบบเจาะลึก ลองดูคอร์ส [AI Coding with
-OpenCode](https://www.boot.dev/courses/learn-ai-coding) ที่ Boot.dev จัดทำโดยปรึกษากับทีมของเรา
+หากอยากเรียนรู้ DAK แบบเจาะลึก ลองดูคอร์ส [AI Coding with
+DAK](https://www.boot.dev/courses/learn-ai-coding) ที่ Boot.dev จัดทำโดยปรึกษากับทีมของเรา
 อ่านและดูเนื้อหาทั้งหมดได้ฟรี แต่ฟีเจอร์แบบโต้ตอบบางส่วนอาจต้องชำระเงิน

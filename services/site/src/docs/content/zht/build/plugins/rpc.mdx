@@ -112,7 +112,7 @@ errors: {
 }
 ```
 
-以 `rpc.` 開頭的錯誤名稱由 OpenCode 保留。
+以 `rpc.` 開頭的錯誤名稱由 DAK 保留。
 
 ### 事件
 
@@ -171,11 +171,11 @@ RPC 註冊後，即可透過 HTTP 或從另一個外掛呼叫。
 
 ### HTTP
 
-建立 OpenCode 用戶端，然後使用 `client.rpc` 為該
+建立 DAK 用戶端，然後使用 `client.rpc` 為該
 RPC 建立子用戶端：
 
 ```ts
-import { OpenCode } from "@dak/client"
+import { DAK } from "@dak/client"
 import { Acme } from "opencode-acme-plugin/rpc"
 
 const client = OpenCode.make({
@@ -188,7 +188,7 @@ const result = await acme.search({ query: "hello" })
 
 ### 外掛
 
-外掛已經有 OpenCode 用戶端。例如，TUI 外掛可以從 `context.client` 建立
+外掛已經有 DAK 用戶端。例如，TUI 外掛可以從 `context.client` 建立
 相同的 RPC 子用戶端：
 
 ```ts title="src/tui.ts"

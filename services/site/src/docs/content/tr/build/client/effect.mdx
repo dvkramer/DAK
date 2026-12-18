@@ -1,10 +1,10 @@
 ---
 title: "Effect istemcisi"
-description: "OpenCode HTTP API'sini Effect'ten, tipli Effect'ler ve Stream'ler döndüren @dak/client/effect ile çağırın."
+description: "DAK HTTP API'sini Effect'ten, tipli Effect'ler ve Stream'ler döndüren @dak/client/effect ile çağırın."
 ---
 
-`@dak/client/effect`, OpenCode HTTP API'si için Effect'e özgü istemcidir. Tipli Effect'ler ve Stream'ler döndürür ve
-yanıtları OpenCode şema değerlerine çözer.
+`@dak/client/effect`, DAK HTTP API'si için Effect'e özgü istemcidir. Tipli Effect'ler ve Stream'ler döndürür ve
+yanıtları DAK şema değerlerine çözer.
 
 ```sh
 bun add @dak/client effect@4.0.1
@@ -15,7 +15,7 @@ bun add @dak/client effect@4.0.1
 Sunucu URL'siyle bir istemci oluşturun, ardından API kaynaklarına göre gruplanmış yöntemleri çağırın.
 
 ```ts
-import { AbsolutePath, Location, OpenCode } from "@dak/client/effect"
+import { AbsolutePath, Location, DAK } from "@dak/client/effect"
 import { Effect } from "effect"
 import { FetchHttpClient } from "effect/http"
 
@@ -48,7 +48,7 @@ const client = yield* OpenCode.make({ baseUrl: "https://opencode.example.com" })
   Effect.provideService(
     HttpClient.HttpClient,
     HttpClient.mapRequest(httpClient, (request) =>
-      HttpClientRequest.setHeaders(request, { authorization: `Bearer ${process.env.OPENCODE_TOKEN}` }),
+      HttpClientRequest.setHeaders(request, { authorization: `Bearer ${process.env.DAK_TOKEN}` }),
     ),
   ),
 )
@@ -66,7 +66,7 @@ import { Effect, Stream } from "effect"
 
 yield* client.event
   .subscribe()
-  .pipe(Stream.runForEach((event) => Effect.logInfo("OpenCode event", { type: event.type })))
+  .pipe(Stream.runForEach((event) => Effect.logInfo("DAK event", { type: event.type })))
 ```
 
 Yerleşik olayların ve RPC olaylarının Stream'leri, istemci başına tek bir bağlantıyı paylaşır. Bağlantı Stream oluşturulduğunda değil, Stream'deki olaylar okunmaya başlandığında açılır. Bir tüketicinin durması diğerlerini etkilemez; son tüketici ayrıldığında kaynak kapanır. Kaynak EOF'a ulaşırsa veya hata verirse mevcut abonelikler sonlanır. Otomatik yeniden deneme yapılmaz ve geçmiş olaylar yeniden gönderilmez. Sonradan katılan yerleşik olay aboneleri, canlı olaylardan önce güncel bağlantı işaretini alır.
@@ -114,7 +114,7 @@ Sağlanan hizmet için kimlik doğrulamalı bir istemci oluşturun.
 
 ```ts
 import { NodeFileSystem } from "@effect/platform-node"
-import { OpenCode } from "@dak/client/effect"
+import { DAK } from "@dak/client/effect"
 import { Service } from "@dak/client/effect/service"
 import { Effect } from "effect"
 import { FetchHttpClient, HttpClient, HttpClientRequest } from "effect/http"

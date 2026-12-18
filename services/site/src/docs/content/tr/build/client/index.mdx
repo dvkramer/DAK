@@ -1,9 +1,9 @@
 ---
 title: "JavaScript"
-description: "Uygulamanızı OpenCode HTTP API'si için TypeScript istemcisi olan @dak/client ile bir OpenCode sunucusuna bağlayın."
+description: "Uygulamanızı DAK HTTP API'si için TypeScript istemcisi olan @dak/client ile bir DAK sunucusuna bağlayın."
 ---
 
-`@dak/client`, OpenCode HTTP API'si için TypeScript istemcisidir. Uygulamanız bir OpenCode sunucusuna ağ üzerinden
+`@dak/client`, DAK HTTP API'si için TypeScript istemcisidir. Uygulamanız bir DAK sunucusuna ağ üzerinden
 bağlandığında bunu kullanın. Yerel türleri ve yöntemleri [API referansıyla](/build/api) aynı sözleşmeden oluşturulur. Eklenti
 RPC türleri içe aktarılan RPC tanımlarından gelir.
 
@@ -18,7 +18,7 @@ bun add @dak/client
 Sunucu URL'siyle bir istemci oluşturun, ardından API kaynaklarına göre gruplanmış yöntemleri çağırın:
 
 ```ts
-import { OpenCode } from "@dak/client"
+import { DAK } from "@dak/client"
 
 const client = OpenCode.make({
   baseUrl: "http://localhost:4096",
@@ -42,7 +42,7 @@ Varsayılan kimlik doğrulama veya uygulama başlıklarını `OpenCode.make` ça
 const client = OpenCode.make({
   baseUrl: "https://opencode.example.com",
   headers: {
-    authorization: `Bearer ${process.env.OPENCODE_TOKEN}`,
+    authorization: `Bearer ${process.env.DAK_TOKEN}`,
   },
 })
 
@@ -80,7 +80,7 @@ for await (const event of client.event.subscribe({ types: ["config.updated"] }))
 Bir eklentinin paylaşılan sözleşmesini içe aktarın ve `client.rpc` istemcisine iletin:
 
 ```ts
-import { OpenCode } from "@dak/client"
+import { DAK } from "@dak/client"
 import { Acme } from "opencode-acme-plugin/rpc"
 
 const acme = client.rpc(Acme)
@@ -135,7 +135,7 @@ hizmet API'sini `@dak/client/service` içinden içe aktarın.
 - `Service.headers(endpoint)` bir istemci için kimlik doğrulama başlıkları oluşturur.
 
 ```ts
-import { OpenCode } from "@dak/client"
+import { DAK } from "@dak/client"
 import { Service } from "@dak/client/service"
 
 const endpoint = await Service.ensure()
@@ -152,13 +152,13 @@ tam bir değer veya bir uyumluluk yüklemi kabul eder:
 
 ```ts
 const endpoint = await Service.ensure({
-  file: "/var/run/opencode/service.json",
+  file: "/var/run/dak/service.json",
   version: (version) => version.startsWith("2."),
-  command: ["opencode", "serve", "--service"],
+  command: ["dak", "serve", "--service"],
   onStart(reason, previousVersion) {
     console.log(reason, previousVersion)
   },
 })
 ```
 
-Standart kayıt yolunu ve `opencode serve --service` komutunu kullanmak için bu seçenekleri atlayın.
+Standart kayıt yolunu ve `dak serve --service` komutunu kullanmak için bu seçenekleri atlayın.

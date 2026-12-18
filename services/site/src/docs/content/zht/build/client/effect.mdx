@@ -1,10 +1,10 @@
 ---
 title: "Effect 用戶端"
-description: "使用 @dak/client/effect 從 Effect 呼叫 OpenCode HTTP API，它會回傳具型別的 Effect 與 Stream。"
+description: "使用 @dak/client/effect 從 Effect 呼叫 DAK HTTP API，它會回傳具型別的 Effect 與 Stream。"
 ---
 
-`@dak/client/effect` 是 OpenCode HTTP API 的 Effect 原生用戶端。它會回傳具型別的 Effect 與 Stream，
-並將回應解碼為 OpenCode schema 值。
+`@dak/client/effect` 是 DAK HTTP API 的 Effect 原生用戶端。它會回傳具型別的 Effect 與 Stream，
+並將回應解碼為 DAK schema 值。
 
 ```sh
 bun add @dak/client effect@4.0.1
@@ -15,7 +15,7 @@ bun add @dak/client effect@4.0.1
 以伺服器 URL 建立用戶端，然後呼叫依 API 資源分組的方法。
 
 ```ts
-import { AbsolutePath, Location, OpenCode } from "@dak/client/effect"
+import { AbsolutePath, Location, DAK } from "@dak/client/effect"
 import { Effect } from "effect"
 import { FetchHttpClient } from "effect/http"
 
@@ -49,7 +49,7 @@ const client = yield* OpenCode.make({ baseUrl: "https://opencode.example.com" })
   Effect.provideService(
     HttpClient.HttpClient,
     HttpClient.mapRequest(httpClient, (request) =>
-      HttpClientRequest.setHeaders(request, { authorization: `Bearer ${process.env.OPENCODE_TOKEN}` }),
+      HttpClientRequest.setHeaders(request, { authorization: `Bearer ${process.env.DAK_TOKEN}` }),
     ),
   ),
 )
@@ -67,7 +67,7 @@ import { Effect, Stream } from "effect"
 
 yield* client.event
   .subscribe()
-  .pipe(Stream.runForEach((event) => Effect.logInfo("OpenCode event", { type: event.type })))
+  .pipe(Stream.runForEach((event) => Effect.logInfo("DAK event", { type: event.type })))
 ```
 
 同一個用戶端的原生與 RPC 事件 Stream 共用一條按需建立的連線。建立
@@ -120,7 +120,7 @@ bun add @effect/platform-node@4.0.1
 
 ```ts
 import { NodeFileSystem } from "@effect/platform-node"
-import { OpenCode } from "@dak/client/effect"
+import { DAK } from "@dak/client/effect"
 import { Service } from "@dak/client/effect/service"
 import { Effect } from "effect"
 import { FetchHttpClient, HttpClient, HttpClientRequest } from "effect/http"

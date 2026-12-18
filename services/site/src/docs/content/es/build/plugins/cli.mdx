@@ -1,6 +1,6 @@
 ---
 title: "Crear plugins de TUI"
-description: "Crea la parte de TUI de un plugin de OpenCode para la interfaz de terminal con @dak/plugin/tui."
+description: "Crea la parte de TUI de un plugin de DAK para la interfaz de terminal con @dak/plugin/tui."
 ---
 
 Los plugins de TUI amplían la interfaz de terminal con comandos, rutas, slots, renderizadores de Markdown, notificaciones y estado local. Un
@@ -17,12 +17,12 @@ export default Plugin.define({
 })
 ```
 
-Importa `@dak/plugin/tui` directamente. OpenCode resuelve esta importación en tiempo de ejecución, así que los plugins de TUI locales no necesitan una
-ruta absoluta a un checkout de OpenCode.
+Importa `@dak/plugin/tui` directamente. DAK resuelve esta importación en tiempo de ejecución, así que los plugins de TUI locales no necesitan una
+ruta absoluta a un checkout de DAK.
 
 ## Contexto
 
-`setup` recibe la configuración, los metadatos de la aplicación, la ubicación actual, el cliente de OpenCode, los datos en caché, los tokens del tema, el
+`setup` recibe la configuración, los metadatos de la aplicación, la ubicación actual, el cliente de DAK, los datos en caché, los tokens del tema, el
 renderizador de OpenTUI y las API de interfaz descritas a continuación.
 
 ```ts
@@ -48,7 +48,7 @@ setup(context) {
 
 ## Cliente
 
-`context.client` es el cliente generado de OpenCode y puede llamar al servidor conectado, incluido un servidor remoto.
+`context.client` es el cliente generado de DAK y puede llamar al servidor conectado, incluido un servidor remoto.
 
 ```ts
 const response = await context.client.plugin.list({
@@ -203,7 +203,7 @@ Las solicitudes de atención pueden mostrar una notificación del sistema, repro
 
 ```ts
 const result = await context.attention.notify({
-  title: "OpenCode",
+  title: "DAK",
   message: "Session done",
   notification: { when: "blurred" },
   sound: { name: "done", volume: 0.5, when: "always" },
@@ -237,12 +237,12 @@ estructura y estilos pueden cambiar en cualquier versión.
 
 ### Plugins creados para OpenTUI 0.5
 
-OpenCode ejecuta los plugins con su propio OpenTUI. Desde OpenTUI 0.6:
+DAK ejecuta los plugins con su propio OpenTUI. Desde OpenTUI 0.6:
 
 - `SyntaxStyle.create()`, `SyntaxStyle.fromStyles()`, `SyntaxStyle.fromTheme()`, `TextBuffer.create()` y
   `EditBuffer.create()` toman un propietario como último argumento. `OptimizedBuffer.create()` lo toma en la opción `owner`.
   Pasa `context.renderer.nativeScene`. OpenTUI 0.5 ignora el argumento adicional, así que el plugin sigue ejecutándose en versiones anteriores
-  de OpenCode.
+  de DAK.
 - `generateSyntax()` de `@dak/theme/tui` toma el propietario como segundo argumento:
   `generateSyntax(context.theme, context.renderer.nativeScene)`. Las versiones anteriores de `@dak/theme` crean el estilo
   sin propietario, así que actualiza también el paquete.
@@ -307,7 +307,7 @@ Llama a `layer` desde `setup`, incluso después de un `await`, o desde un compon
 - Se deshabilita o se recarga el plugin, o falla su inicialización.
 - Se elimina el componente o el cálculo reactivo que creó la capa, como un slot, una ruta o un diálogo.
 
-La función que crea la capa debe ser pura. OpenCode la evalúa primero sin rastrear dependencias, para validar la estructura inicial del comando, y después de forma reactiva. Si la estructura inicial no es válida, por ejemplo si falta el ID de un comando de paleta, `layer()` lanza el error. OpenTUI gestiona los errores al interpretar los atajos de teclado. Solid gestiona los errores de las actualizaciones reactivas posteriores.
+La función que crea la capa debe ser pura. DAK la evalúa primero sin rastrear dependencias, para validar la estructura inicial del comando, y después de forma reactiva. Si la estructura inicial no es válida, por ejemplo si falta el ID de un comando de paleta, `layer()` lanza el error. OpenTUI gestiona los errores al interpretar los atajos de teclado. Solid gestiona los errores de las actualizaciones reactivas posteriores.
 
 ```ts
 async setup(context) {
@@ -538,7 +538,7 @@ context.ui.slot({ replace: "home.footer", render: () => <text>New footer</text> 
 ```
 
 Usa `home.footer.status` para agregar contenido a la fila del pie integrada sin sustituirla. Las contribuciones de estado aparecen
-después de los indicadores de estado de OpenCode y antes de la versión.
+después de los indicadores de estado de DAK y antes de la versión.
 
 ```tsx
 context.ui.slot({ append: "home.footer.status", render: () => <text>SYNCED</text> })

@@ -1,10 +1,10 @@
 ---
 title: "Przegląd SDK"
-description: "Osadź OpenCode w swojej aplikacji przez @dak/sdk, który udostępnia API w pamięci bez nasłuchu HTTP."
+description: "Osadź DAK w swojej aplikacji przez @dak/sdk, który udostępnia API w pamięci bez nasłuchu HTTP."
 ---
 
-`@dak/sdk` osadza OpenCode bezpośrednio w Twojej aplikacji. W przeciwieństwie do
-[klienta sieciowego](/build/client) składa serwer OpenCode i kieruje wywołania API przez jego router HTTP w pamięci.
+`@dak/sdk` osadza DAK bezpośrednio w Twojej aplikacji. W przeciwieństwie do
+[klienta sieciowego](/build/client) składa serwer DAK i kieruje wywołania API przez jego router HTTP w pamięci.
 Nie otwiera nasłuchu HTTP, a wywołania między klientem a serwerem nie przechodzą przez sieć.
 
 W przypadku Cloudflare Durable Objects zobacz [przewodnik po Cloudflare](/build/sdk/cloudflare).
@@ -21,9 +21,9 @@ bun add @dak/sdk
 router, usługi Location, fibry i rejestracje pluginów związane z jego zakresem:
 
 ```ts
-import { OpenCode } from "@dak/sdk"
+import { DAK } from "@dak/sdk"
 
-await using opencode = await OpenCode.create()
+await using dak = await OpenCode.create()
 const session = await opencode.sessions.create({
   location: { directory: "/workspace" },
 })
@@ -68,12 +68,12 @@ Przekaż `AbortSignal` przez wygenerowane opcje żądania albo opuść iterację
 
 ## Dostosowywanie
 
-Dostosuj instancję OpenCode, rejestrując pluginy. Przekaż pluginy do `OpenCode.create()`, aby dostosować agentów,
+Dostosuj instancję DAK, rejestrując pluginy. Przekaż pluginy do `OpenCode.create()`, aby dostosować agentów,
 modele, narzędzia i inne zachowania przy starcie osadzonego hosta:
 
 ```ts
 import { Plugin } from "@dak/plugin"
-import { OpenCode } from "@dak/sdk"
+import { DAK } from "@dak/sdk"
 
 const plugin = Plugin.define({
   id: "customize-agent",
@@ -86,7 +86,7 @@ const plugin = Plugin.define({
   },
 })
 
-await using opencode = await OpenCode.create({ plugins: [plugin] })
+await using dak = await OpenCode.create({ plugins: [plugin] })
 ```
 
 Wywołaj `await opencode.plugin(plugin)`, aby zarejestrować kolejny plugin po starcie.

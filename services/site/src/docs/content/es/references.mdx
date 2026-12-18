@@ -1,13 +1,13 @@
 ---
 title: "Referencias"
-description: "Da a OpenCode acceso por alias a directorios locales y repositorios de Git externos al proyecto actual y adjúntalos a tus prompts."
+description: "Da a DAK acceso por alias a directorios locales y repositorios de Git externos al proyecto actual y adjúntalos a tus prompts."
 ---
 
-Las referencias permiten que OpenCode acceda por alias a directorios fuera del proyecto
-actual. Agrega una en `opencode.json` o `opencode.jsonc` y luego adjunta su alias en
+Las referencias permiten que DAK acceda por alias a directorios fuera del proyecto
+actual. Agrega una en `dak.json` o `dak.jsonc` y luego adjunta su alias en
 tu cliente cuando la necesites.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="dak.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
   "references": {
@@ -104,7 +104,7 @@ Usa la forma abreviada de cadena para seguir la rama predeterminada del remoto:
 }
 ```
 
-Sin `branch`, OpenCode hace checkout y actualiza la rama predeterminada del remoto.
+Sin `branch`, DAK hace checkout y actualiza la rama predeterminada del remoto.
 Los nombres de rama pueden contener letras, números, `/`, `_`, `.` y `-`, pero no pueden
 empezar por `-` ni contener `..`.
 
@@ -121,7 +121,7 @@ empezar por `-` ni contener `..`.
 
 ## Almacenamiento
 
-OpenCode normaliza cada remoto y guarda un checkout por remoto y rama
+DAK normaliza cada remoto y guarda un checkout por remoto y rama
 en su directorio de datos global. Sin una rama explícita, la ruta usa esta
 forma:
 
@@ -132,13 +132,13 @@ opencode/repos/<host>/<repository-path>
 En una instalación típica de Linux, `Effect-TS/effect` se guarda en:
 
 ```text
-~/.local/share/opencode/repos/github.com/Effect-TS/effect
+~/.local/share/dak/repos/github.com/Effect-TS/effect
 ```
 
 Una rama explícita agrega un sufijo `@<branch>` codificado:
 
 ```text
-~/.local/share/opencode/repos/github.com/Effect-TS/effect@main
+~/.local/share/dak/repos/github.com/Effect-TS/effect@main
 ```
 
 ## Actualización

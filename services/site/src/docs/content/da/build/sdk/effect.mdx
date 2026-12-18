@@ -1,6 +1,6 @@
 ---
 title: "Effect SDK"
-description: "Kør OpenCode i et Effect-program med @dak/sdk/effect, det indlejrede SDK skrevet til Effect."
+description: "Kør DAK i et Effect-program med @dak/sdk/effect, det indlejrede SDK skrevet til Effect."
 ---
 
 `@dak/sdk/effect` er det indlejrede SDK skrevet til Effect. Operationerne returnerer typede Effects og Streams. Når det Scope, de hører til, lukkes, frigives routeren, Location-tjenesterne, fibers og pluginregistreringerne.
@@ -14,12 +14,12 @@ bun add @dak/sdk effect@4.0.1
 Opret værten i `Effect.scoped`, og brug derefter de genererede API-grupper eller aliaset `sessions`.
 
 ```ts
-import { AbsolutePath, Location, OpenCode } from "@dak/sdk/effect"
+import { AbsolutePath, Location, DAK } from "@dak/sdk/effect"
 import { Effect } from "effect"
 
 const program = Effect.scoped(
   Effect.gen(function* () {
-    const opencode = yield* OpenCode.create()
+    const dak = yield* OpenCode.create()
     const session = yield* opencode.sessions.create({
       location: Location.Ref.make({ directory: AbsolutePath.make("/workspace") }),
     })
@@ -50,14 +50,14 @@ Streaming-endpoints returnerer Effect-`Stream`-værdier. Start de læsere, der s
 import { Effect, Stream } from "effect"
 
 yield* opencode.events.subscribe().pipe(
-  Stream.runForEach((event) => Effect.logInfo("OpenCode event", { type: event.type })),
+  Stream.runForEach((event) => Effect.logInfo("DAK event", { type: event.type })),
   Effect.forkScoped,
 )
 ```
 
 ## Tilpas
 
-Tilpas din OpenCode-instans ved at registrere Effect-plugins. Brug den indlejrede
+Tilpas din DAK-instans ved at registrere Effect-plugins. Brug den indlejrede
 host til at tilpasse agenter, modeller, værktøjer og anden adfærd:
 
 ```ts
@@ -88,11 +88,11 @@ hooks, transforms, værktøjer og den komplette plugin-kontekst.
 Brug `OpenCode.layer()`, når den indlejrede vært skal være en applikationstjeneste.
 
 ```ts
-import { OpenCode } from "@dak/sdk/effect"
+import { DAK } from "@dak/sdk/effect"
 import { Effect } from "effect"
 
 const program = Effect.gen(function* () {
-  const opencode = yield* OpenCode.Service
+  const dak = yield* OpenCode.Service
   return yield* opencode.server.info()
 })
 

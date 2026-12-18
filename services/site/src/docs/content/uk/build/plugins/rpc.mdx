@@ -115,7 +115,7 @@ errors: {
 }
 ```
 
-Назви помилок, що починаються з `rpc.`, зарезервовані OpenCode.
+Назви помилок, що починаються з `rpc.`, зарезервовані DAK.
 
 ### Події
 
@@ -176,11 +176,11 @@ export default Plugin.define({
 
 ### HTTP
 
-Створіть клієнт OpenCode, а потім скористайтеся `client.rpc`, щоб створити субклієнт для
+Створіть клієнт DAK, а потім скористайтеся `client.rpc`, щоб створити субклієнт для
 RPC:
 
 ```ts
-import { OpenCode } from "@dak/client"
+import { DAK } from "@dak/client"
 import { Acme } from "opencode-acme-plugin/rpc"
 
 const client = OpenCode.make({
@@ -193,7 +193,7 @@ const result = await acme.search({ query: "hello" })
 
 ### Плагін
 
-Плагіни вже мають клієнт OpenCode. Наприклад, плагін TUI може створити
+Плагіни вже мають клієнт DAK. Наприклад, плагін TUI може створити
 той самий субклієнт RPC з `context.client`:
 
 ```ts title="src/tui.ts"

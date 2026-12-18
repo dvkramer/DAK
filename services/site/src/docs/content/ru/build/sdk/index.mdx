@@ -1,9 +1,9 @@
 ---
 title: "Обзор SDK"
-description: "Разместите OpenCode внутри приложения с @dak/sdk, который обслуживает API в памяти без HTTP-слушателя."
+description: "Разместите DAK внутри приложения с @dak/sdk, который обслуживает API в памяти без HTTP-слушателя."
 ---
 
-`@dak/sdk` размещает OpenCode прямо внутри приложения. В отличие от [сетевого клиента](/build/client), он собирает сервер OpenCode и направляет вызовы API через его HTTP-маршрутизатор в памяти. Он не открывает HTTP-слушатель и не добавляет сетевой переход между клиентом и сервером.
+`@dak/sdk` размещает DAK прямо внутри приложения. В отличие от [сетевого клиента](/build/client), он собирает сервер DAK и направляет вызовы API через его HTTP-маршрутизатор в памяти. Он не открывает HTTP-слушатель и не добавляет сетевой переход между клиентом и сервером.
 
 О Cloudflare Durable Objects см. [руководство по Cloudflare](/build/sdk/cloudflare).
 
@@ -18,9 +18,9 @@ bun add @dak/sdk
 `OpenCode.create()` возвращает хост, жизненным циклом которого управляет вызывающий код. Используйте `await using`, чтобы при выходе из области видимости освободить маршрутизатор, сервисы Location и файберы и отменить регистрацию плагинов:
 
 ```ts
-import { OpenCode } from "@dak/sdk"
+import { DAK } from "@dak/sdk"
 
-await using opencode = await OpenCode.create()
+await using dak = await OpenCode.create()
 const session = await opencode.sessions.create({
   location: { directory: "/workspace" },
 })
@@ -37,7 +37,7 @@ await opencode.sessions.prompt({
 
 ## Worktree
 
-Для операций с worktree нужен `projectID`. При создании и обновлении OpenCode загружает конфигурацию и плагины из сохранённой основной рабочей копии проекта. Получение списка читает только сохранённые записи. Удаление активирует плагины основной копии и использует сохранённую стратегию. Если эта стратегия недоступна, удаление завершается ошибкой.
+Для операций с worktree нужен `projectID`. При создании и обновлении DAK загружает конфигурацию и плагины из сохранённой основной рабочей копии проекта. Получение списка читает только сохранённые записи. Удаление активирует плагины основной копии и использует сохранённую стратегию. Если эта стратегия недоступна, удаление завершается ошибкой.
 
 ```ts
 const projectID = session.projectID
@@ -60,11 +60,11 @@ for await (const event of opencode.events.subscribe()) {
 
 ## Настройка
 
-Настройте экземпляр OpenCode, регистрируя плагины. Передайте плагины в `OpenCode.create()`, чтобы настроить агентов, модели, инструменты и другое поведение при запуске встроенного хоста:
+Настройте экземпляр DAK, регистрируя плагины. Передайте плагины в `OpenCode.create()`, чтобы настроить агентов, модели, инструменты и другое поведение при запуске встроенного хоста:
 
 ```ts
 import { Plugin } from "@dak/plugin"
-import { OpenCode } from "@dak/sdk"
+import { DAK } from "@dak/sdk"
 
 const plugin = Plugin.define({
   id: "customize-agent",
@@ -77,7 +77,7 @@ const plugin = Plugin.define({
   },
 })
 
-await using opencode = await OpenCode.create({ plugins: [plugin] })
+await using dak = await OpenCode.create({ plugins: [plugin] })
 ```
 
 Вызовите `await opencode.plugin(plugin)`, чтобы зарегистрировать ещё один плагин после запуска.

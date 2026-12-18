@@ -1,9 +1,9 @@
 ---
 title: "Politikker"
-description: "Tillad eller afvis OpenCode-handlinger på navngivne ressourcer, hvor administreret og organisatorisk politik har forrang over bruger- og projektkonfiguration."
+description: "Tillad eller afvis DAK-handlinger på navngivne ressourcer, hvor administreret og organisatorisk politik har forrang over bruger- og projektkonfiguration."
 ---
 
-Politikker afgør, om OpenCode må udføre en handling på en navngivet ressource. De skrives
+Politikker afgør, om DAK må udføre en handling på en navngivet ressource. De skrives
 under `policies` og kan også leveres af et tilsluttet
 [OpenCode Console](/console)-arbejdsområde.
 
@@ -13,7 +13,7 @@ strammer kun det, som tilladelser og udbydere ellers ville tillade.
 
 ## Konfiguration
 
-Afvis én udbyder overalt ved at tilføje en erklæring i `opencode.jsonc`:
+Afvis én udbyder overalt ved at tilføje en erklæring i `dak.jsonc`:
 
 ```jsonc
 {
@@ -83,7 +83,7 @@ Kun Anthropic forbliver tilgængelig.
 ## Udbydere
 
 `provider.use` styrer, om en udbyder overhovedet kan bruges. Ressourcen er
-udbyder-ID'et: `anthropic`, `openai`, `opencode` eller et brugerdefineret ID fra
+udbyder-ID'et: `anthropic`, `openai`, `dak` eller et brugerdefineret ID fra
 [`providers`](/providers).
 
 ```jsonc
@@ -102,7 +102,7 @@ udbyder-ID'et: `anthropic`, `openai`, `opencode` eller et brugerdefineret ID fra
 ```
 
 Posten under `providers` konfigurerer endpointet; erklæringerne gør den til den eneste
-udbyder, OpenCode vil bruge. Politikken gælder, uanset hvordan en udbyder blev kendt: katalogdata,
+udbyder, DAK vil bruge. Politikken gælder, uanset hvordan en udbyder blev kendt: katalogdata,
 miljøvariabler, gemte konti, indbyggede plugins eller konfiguration.
 
 Brug `provider.use` i stedet for V1-listerne `enabled_providers` og `disabled_providers`.
@@ -154,7 +154,7 @@ bredere `deny`, hvorefter agentens egne regler afgør.
 ## Integrationer
 
 En integration er alt, hvad du forbinder i `/connect`: OpenCode Console
-(`opencode`), en udbyder som `anthropic`, en websøgningstjeneste som `exa`
+(`dak`), en udbyder som `anthropic`, en websøgningstjeneste som `exa`
 eller en velkendt konfigurationsorigin som `https://ai.acme.com`. Login på en MCP-
 server påvirkes ikke af integrationspolitikker; brug `mcp.use` til at styre MCP-
 servere.
@@ -166,9 +166,9 @@ forbindes. Ressourcen er integrations-ID'et.
 modeller, dens websøgning samt de MCP-servere og den konfiguration, som et Console-arbejdsområde eller
 en velkendt origin leverer. Ressourcen er `<integration>#<account>`, hvor
 kontoen er den forbundne organisations- eller konto-ID, f.eks.
-`opencode#org_01M3CAP8H43Z49CER6NT0Y3ZF1`. Uden en forbundet konto er det selve
-integrations-ID'et: gratisniveauet uden login er `opencode`, en `ANTHROPIC_API_KEY`-
-miljøvariabel er `anthropic`, og en udbyder fra `opencode.json` er dens
+`dak#org_01M3CAP8H43Z49CER6NT0Y3ZF1`. Uden en forbundet konto er det selve
+integrations-ID'et: gratisniveauet uden login er `dak`, en `ANTHROPIC_API_KEY`-
+miljøvariabel er `anthropic`, og en udbyder fra `dak.json` er dens
 udbyder-ID.
 
 Denne MDM-politik kræver ét Console-arbejdsområde og intet andet. Se [Enterprise](/enterprise) for flere eksempler:
@@ -177,16 +177,16 @@ Denne MDM-politik kræver ét Console-arbejdsområde og intet andet. Se [Enterpr
 {
   "policies": [
     { "action": "integration.connect", "resource": "*", "effect": "deny" },
-    { "action": "integration.connect", "resource": "opencode", "effect": "allow" },
+    { "action": "integration.connect", "resource": "dak", "effect": "allow" },
     { "action": "integration.use", "resource": "*", "effect": "deny" },
-    { "action": "integration.use", "resource": "opencode#org_01M3CAP8H43Z49CER6NT0Y3ZF1", "effect": "allow" },
+    { "action": "integration.use", "resource": "dak#org_01M3CAP8H43Z49CER6NT0Y3ZF1", "effect": "allow" },
   ],
 }
 ```
 
 `/connect` tilbyder kun Console, så medlemmerne kan logge ind. Gratisniveauet, personlige
 Console-konti, andre organisationer, API-nøgler fra miljøet og udbydere fra
-`opencode.json` er alle utilgængelige. Arbejdsområdets udbydere, MCP-servere og
+`dak.json` er alle utilgængelige. Arbejdsområdets udbydere, MCP-servere og
 websøgning virker, og ændring af dem i Console kræver ingen ny MDM-profil.
 
 Kun administrerede politikker kan tilbageholde de MCP-servere og den konfiguration, som en integration
@@ -215,7 +215,7 @@ hvordan det blev konfigureret.
 
 ### Opgradering fra `integration.use`
 
-Før OpenCode 2.2.3 dækkede `integration.use` MCP-servere, skills og plugins
+Før DAK 2.2.3 dækkede `integration.use` MCP-servere, skills og plugins
 gennem et `mcp:`, `skill:` eller `plugin:`-præfiks. Erklæringer med præfiks indlæses stadig og
 konverteres til `mcp.use`, `skill.use` eller `plugin.use`.
 
@@ -250,7 +250,7 @@ hvor du er afhængig af dem.
 ## Websøgning
 
 `websearch.use` styrer de websøgeudbydere, som `websearch`-værktøjet kan bruge. Ressourcen
-er udbyder-ID'et: `opencode` for OpenCode Web Search fra Console, en
+er udbyder-ID'et: `dak` for DAK Web Search fra Console, en
 indbygget udbyder som `exa`, `firecrawl`, `parallel`, `tavily` eller `tinyfish` eller
 ID'et for en udbyder, som et plugin tilføjer.
 
@@ -258,7 +258,7 @@ ID'et for en udbyder, som et plugin tilføjer.
 {
   "policies": [
     { "action": "websearch.use", "resource": "*", "effect": "deny" },
-    { "action": "websearch.use", "resource": "opencode", "effect": "allow" },
+    { "action": "websearch.use", "resource": "dak", "effect": "allow" },
   ],
 }
 ```
@@ -275,22 +275,22 @@ konfiguration og den tilsluttede Console har altid forrang over bruger- og proje
 
 | Prioritet   | Kilde                                                                                                          |
 | ----------- | -------------------------------------------------------------------------------------------------------------- |
-| 1 (højest)  | macOS-administrerede præferencer (`/Library/Managed Preferences/ai.opencode.managed.plist`)                    |
-| 2           | Systemets `opencode.json(c)` (`/Library/Application Support/opencode`, `/etc/opencode`, `%ProgramData%\opencode`) |
+| 1 (højest)  | macOS-administrerede præferencer (`/Library/Managed Preferences/ai.dak.managed.plist`)                    |
+| 2           | Systemets `dak.json(c)` (`/Library/Application Support/dak`, `/etc/dak`, `%ProgramData%\dak`) |
 | 3           | Tilsluttet OpenCode Console-arbejdsområde                                                                      |
-| 4           | Global `~/.config/opencode/opencode.json(c)`                                                                   |
-| 5           | Direkte `opencode.json(c)`; ydre mapper vinder over indre                                                       |
-| 6 (lavest)  | `.opencode/opencode.json(c)`; ydre mapper vinder over indre                                                     |
+| 4           | Global `~/.config/dak/dak.json(c)`                                                                   |
+| 5           | Direkte `dak.json(c)`; ydre mapper vinder over indre                                                       |
+| 6 (lavest)  | `.dak/dak.json(c)`; ydre mapper vinder over indre                                                     |
 
 Et repository kan ikke genaktivere en udbyder, som du afviser globalt:
 
-```jsonc title="~/.config/opencode/opencode.jsonc"
+```jsonc title="~/.config/dak/dak.jsonc"
 {
   "policies": [{ "action": "provider.use", "resource": "openai", "effect": "deny" }],
 }
 ```
 
-```jsonc title="project/opencode.jsonc"
+```jsonc title="project/dak.jsonc"
 {
   "policies": [{ "action": "provider.use", "resource": "openai", "effect": "allow" }],
 }
@@ -301,7 +301,7 @@ Et repository kan ikke genaktivere en udbyder, som du afviser globalt:
 ## Console
 
 Et arbejdsområde i [OpenCode Console](/console) kompilerer sine politikker for udbydere og værktøjer
-til almindelige `policies`-erklæringer i arbejdsområdets konfiguration. OpenCode
+til almindelige `policies`-erklæringer i arbejdsområdets konfiguration. DAK
 fletter den konfiguration som en konfigurationsfil, der rangerer lige under administrerede
 præferencer og systemfilen, så en organisatorisk `deny` ikke kan ophæves af et
 repositorys eller en brugers `allow`, og en organisatorisk `allow` ophæver en `deny` med lavere

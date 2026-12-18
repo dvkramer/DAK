@@ -1,9 +1,9 @@
 ---
 title: "GUI"
-description: "Создайте часть GUI плагина OpenCode для OpenCode Desktop с @dak/plugin/gui."
+description: "Создайте часть GUI плагина DAK для DAK Desktop с @dak/plugin/gui."
 ---
 
-Плагин GUI добавляет панели, команды, страницы настроек и нативные интеграции в OpenCode Desktop с помощью SDK плагинов GUI,
+Плагин GUI добавляет панели, команды, страницы настроек и нативные интеграции в DAK Desktop с помощью SDK плагинов GUI,
 `@dak/plugin/gui`. Это часть `./gui-experimental` [пакета плагина](/build/plugins), отдельно или рядом с
 [серверной частью](/build/plugins/server) и [частью TUI](/build/plugins/cli).
 
@@ -43,7 +43,7 @@ export default Plugin.define({
 ## Пакет
 
 Пакет плагина может поставлять серверный код, код TUI и GUI из одного пакета npm. Добавьте один экспорт `./gui-experimental` рядом с
-`./tui`, и OpenCode Desktop загрузит его для каждого плагина на его собственном фоновом сервере.
+`./tui`, и DAK Desktop загрузит его для каждого плагина на его собственном фоновом сервере.
 
 ```json title="package.json"
 {
@@ -67,7 +67,7 @@ export default Plugin.define({
 
 Пользователи устанавливают его как любой другой плагин; отдельного шага установки GUI нет.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="dak.jsonc"
 {
   "plugins": ["opencode-acme-plugin"],
 }
@@ -132,7 +132,7 @@ vite build
 - Завершает сборку с ошибкой при импорте любого другого модуля `effect/*`, `solid-js/*` или `@dak/*`. Приложение его не предоставляет, а копия в бандле не использовала бы общий экземпляр приложения.
 
 ```text
-effect/Schema is not a module the OpenCode app provides to plugin GUIs: effect, @dak/plugin/gui, …
+effect/Schema is not a module the DAK app provides to plugin GUIs: effect, @dak/plugin/gui, …
 ```
 
 Импортируйте из общего входа, например `import { Schema } from "effect"`.
@@ -193,13 +193,13 @@ import { readFile } from "node:fs/promises" // The main process; an inert placeh
 
 ## Откуда загружаются записи GUI
 
-OpenCode Desktop загружает записи GUI со своего фонового сервера, который уже загружает плагины из вашей конфигурации, поэтому
-они никогда не добавляют новый источник кода. Настройте плагин в глобальном `opencode.json(c)`, чтобы его GUI был доступен в
+DAK Desktop загружает записи GUI со своего фонового сервера, который уже загружает плагины из вашей конфигурации, поэтому
+они никогда не добавляют новый источник кода. Настройте плагин в глобальном `dak.json(c)`, чтобы его GUI был доступен в
 каждом окне.
 
 <Callout type="note">
-  TUI читает плагины из `cli.json`, а десктопное приложение — только из `opencode.json(c)`. Пакет, который поставлял
-  только часть TUI и указан пользователями в `cli.json`, должен быть также указан в `opencode.json(c)`, как только добавит
+  TUI читает плагины из `cli.json`, а десктопное приложение — только из `dak.json(c)`. Пакет, который поставлял
+  только часть TUI и указан пользователями в `cli.json`, должен быть также указан в `dak.json(c)`, как только добавит
   `./gui-experimental`.
 </Callout>
 
@@ -221,14 +221,14 @@ vite build --watch
   игнорируется.
 - Каждая пересборка перезагружает GUI плагина во всех окнах и в главном процессе. Серверная запись не перезапускается.
 - GUI установленного пакета меняется только с его версией.
-- Изменение `options` плагина в `opencode.json(c)` перезагружает плагин.
-- `opencode plugin update` заменяет GUI пакета после завершения обновления.
+- Изменение `options` плагина в `dak.json(c)` перезагружает плагин.
+- `dak plugin update` заменяет GUI пакета после завершения обновления.
 - [**Settings > Extensions > Plugins**](/plugins#desktop) перечисляет плагин с переключателем, отключающим его GUI. Чтобы
-  удалить его, удалите его из `opencode.json(c)` или выполните `opencode plugin remove <package>`.
+  удалить его, удалите его из `dak.json(c)` или выполните `dak plugin remove <package>`.
 
 <Callout type="note">
   Собственные плагины приложения резервируют свои id. Если id вашего плагина совпадает с одним из них, вложен в него через `.`, имеет
-  вложенный в себя, или находится в пространстве имён `opencode`, его GUI не загружается, и **Settings > Extensions > Plugins**
+  вложенный в себя, или находится в пространстве имён `dak`, его GUI не загружается, и **Settings > Extensions > Plugins**
   показывает его как незагруженный.
 </Callout>
 
@@ -359,13 +359,13 @@ export default Plugin.define({ ...definition, setup, main })
 
 ## Общий контекст
 
-Оба setup получают параметры плагина, клиент сервера OpenCode и метаданные приложения, как серверная часть и часть TUI.
+Оба setup получают параметры плагина, клиент сервера DAK и метаданные приложения, как серверная часть и часть TUI.
 
 ### Параметры
 
-`ctx.options` содержит `options` из записи плагина в `opencode.json(c)`: те же значения, что получает серверная часть.
+`ctx.options` содержит `options` из записи плагина в `dak.json(c)`: те же значения, что получает серверная часть.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="dak.jsonc"
 {
   "plugins": [{ "package": "opencode-acme-plugin", "options": { "team": "core" } }],
 }
@@ -381,7 +381,7 @@ setup(ctx) {
 
 ### Клиент сервера
 
-`ctx.client` — клиент OpenCode сервера, на котором работает плагин: собственного сервера десктопного приложения. Используйте его, чтобы вызвать
+`ctx.client` — клиент DAK сервера, на котором работает плагин: собственного сервера десктопного приложения. Используйте его, чтобы вызвать
 свою серверную часть через её [RPC](/build/plugins/rpc).
 
 ```ts
@@ -409,7 +409,7 @@ ctx.add(Command, () => ({
 if (!ctx.app.packaged) console.log(`Acme on ${ctx.app.name} ${ctx.app.version} (${ctx.app.channel})`)
 ```
 
-- `name` равен `"opencode"`, как `ctx.app.name` серверного плагина.
+- `name` равен `"dak"`, как `ctx.app.name` серверного плагина.
 - `platform` равен `"desktop"` в приложении Electron и в `main`, а `"web"` — во вкладке браузера.
 - `packaged` равен `true`, когда десктопное приложение работает в упакованном виде. В вебе всегда `false`.
 - Серверные плагины получают `name`, `version` и `channel`; плагины TUI — `version` и `channel`.
@@ -3297,7 +3297,7 @@ interface Browser {
 
 ## Главный процесс
 
-В OpenCode Desktop `main` плагина выполняется один раз в главном процессе Electron как синглтон приложения. У него есть
+В DAK Desktop `main` плагина выполняется один раз в главном процессе Electron как синглтон приложения. У него есть
 полный доступ к встроенным модулям Node.js, `electron` и основным API хоста. Передайте его в `Plugin.define` в
 [файле `./gui-experimental`](#define-the-gui-plugin) плагина рядом с `setup` окна или отдельно.
 
@@ -3361,7 +3361,7 @@ main(ctx) {
 - `ctx.windows` перечисляет окна приложения и сообщает об открытии или закрытии окна.
 - `ctx.embeds` размещает `WebContentsView` в раскладке окна; см. [Встроенные веб-представления](#embedded-web-views).
 - `ctx.serverEndpoints.get(id)` возвращает URL и учётные данные сервера. Собственный сервер десктопного приложения — `"sidecar"`.
-- `ctx.cli` описывает OpenCode CLI, который запускает десктопное приложение.
+- `ctx.cli` описывает DAK CLI, который запускает десктопное приложение.
 - `ctx.log.write` пишет в файл журнала рабочего стола.
 
 #### Справочник

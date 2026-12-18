@@ -1,14 +1,14 @@
 ---
 title: "Feilsøking"
-description: "Diagnostiser OpenCode-problemer ved å sjekke bakgrunnstjenesten, inspisere API-et, lese logger og ta profiler."
+description: "Diagnostiser DAK-problemer ved å sjekke bakgrunnstjenesten, inspisere API-et, lese logger og ta profiler."
 ---
 
 <Callout type="tip">
-  Du kan be OpenCode feilsøke seg selv. Beskriv problemet og be den bruke denne feilsøkingssiden; den kan lese
+  Du kan be DAK feilsøke seg selv. Beskriv problemet og be den bruke denne feilsøkingssiden; den kan lese
   trinnene nedenfor, inspisere tjenesten og loggene sine og hjelpe med å identifisere problemet.
 </Callout>
 
-OpenCode bruker en klient-tjener-arkitektur. En bakgrunnsserver eier økter, plugins, tillatelser og annen applikasjonstilstand.
+DAK bruker en klient-tjener-arkitektur. En bakgrunnsserver eier økter, plugins, tillatelser og annen applikasjonstilstand.
 Start med å avgjøre om et problem ligger i en klient, den delte serveren eller et bestemt prosjekt.
 
 ## Sjekk bakgrunnstjenesten
@@ -16,30 +16,30 @@ Start med å avgjøre om et problem ligger i en klient, den delte serveren eller
 Vis gjeldende serverinformasjon:
 
 ```bash
-opencode service status
+dak service status
 ```
 
 Sjekk at API-et svarer som det skal:
 
 ```bash
-opencode api get /api/info
+dak api get /api/info
 ```
 
 Start tjenesten på nytt hvis den henger eller ikke fungerer som den skal:
 
 ```bash
-opencode service restart
+dak service restart
 ```
 
 Du kan også stoppe og starte den eksplisitt:
 
 ```bash
-opencode service stop
-opencode service start
+dak service stop
+dak service start
 ```
 
 <Callout type="note">
-  OpenCode oppdager eller starter normalt den delte bakgrunnstjenesten automatisk. Tjenestekommandoene trengs bare
+  DAK oppdager eller starter normalt den delte bakgrunnstjenesten automatisk. Tjenestekommandoene trengs bare
   når du diagnostiserer livssyklusen.
 </Callout>
 
@@ -48,30 +48,30 @@ opencode service start
 Hvis CORS hindrer en nettleserklient med en annen origin i å koble til, legger du klientens origin til i tjenestekonfigurasjonen:
 
 ```bash
-opencode service set cors http://192.168.1.10:3001
-opencode service get cors
+dak service set cors http://192.168.1.10:3001
+dak service get cors
 ```
 
 Bruk en nøyaktig HTTP- eller HTTPS-opprinnelse, inkludert porten når det trengs, uten bane eller etterfølgende skråstrek. For å tillate flere
 opprinnelser, send en kommaseparert liste som ett argument; mellomrom rundt hver opprinnelse trimmes:
 
 ```bash
-opencode service set cors "http://192.168.1.10:3001, https://app.example.com"
+dak service set cors "http://192.168.1.10:3001, https://app.example.com"
 ```
 
 `service get cors` skriver ut en JSON-matrise. Fjern den konfigurerte listen med:
 
 ```bash
-opencode service unset cors
+dak service unset cors
 ```
 
 Innstilling eller fjerning av tjenestekonfigurasjon stopper bakgrunnstjenesten. Neste start tar i bruk den nye konfigurasjonen;
-bruk `opencode service start` for å starte den eksplisitt.
+bruk `dak service start` for å starte den eksplisitt.
 
 For en forgrunnsserver gjentar du `--cors` for hver ekstra tillatte opprinnelse:
 
 ```bash
-opencode serve --cors http://192.168.1.10:3001 --cors https://app.example.com
+dak serve --cors http://192.168.1.10:3001 --cors https://app.example.com
 ```
 
 Med `serve --service` overstyrer oppgitte `--cors`-flagg den lagrede listen for den prosessen. Uten disse flaggene bruker tjenestemodusen
@@ -87,7 +87,7 @@ Se [API-referansen](/build/api) for alle endpoints og operasjons-ID-er.
 Send en JSON-forespørselsbody med `--data` eller `-d`, og legg til headere med `--header` eller `-H`.
 
 <Callout type="warning">
-  Å kjøre `opencode api` kan starte bakgrunnstjenesten når ingen kompatibel, frisk tjeneste er tilgjengelig.
+  Å kjøre `dak api` kan starte bakgrunnstjenesten når ingen kompatibel, frisk tjeneste er tilgjengelig.
 </Callout>
 
 ## Les logger
@@ -95,33 +95,33 @@ Send en JSON-forespørselsbody med `--data` eller `-d`, og legg til headere med 
 Installerte bygg skriver logger til:
 
 ```text
-~/.local/share/opencode/log/opencode.log
+~/.local/share/dak/log/dak.log
 ```
 
 Følg loggen mens du gjenskaper problemet:
 
 ```bash
-tail -f ~/.local/share/opencode/log/opencode.log
+tail -f ~/.local/share/dak/log/dak.log
 ```
 
 Hver linje inneholder en prosess-`run`-ID og et `role`-felt. Bruk `role=server` for økt-, leverandør-, plugin-, tillatelses- og
 verktøyaktivitet.
 
 ```bash
-grep 'role=server' ~/.local/share/opencode/log/opencode.log
-grep 'run=8fc3b1d5' ~/.local/share/opencode/log/opencode.log
+grep 'role=server' ~/.local/share/dak/log/dak.log
+grep 'run=8fc3b1d5' ~/.local/share/dak/log/dak.log
 ```
 
 ## Eksporter telemetri
 
-OpenCode kan sende logger og sporingsdata til en OpenTelemetry-innsamler eller en APM-tjeneste som tar imot OTLP over
+DAK kan sende logger og sporingsdata til en OpenTelemetry-innsamler eller en APM-tjeneste som tar imot OTLP over
 HTTP. Angi basis-URL-en til innsamleren uten sti:
 
 ```bash
 export OTEL_EXPORTER_OTLP_ENDPOINT=http://localhost:4318
 export OTEL_EXPORTER_OTLP_HEADERS="authorization=Bearer example-token"
 export OTEL_RESOURCE_ATTRIBUTES="team=platform,host.name=dev-laptop"
-opencode
+dak
 ```
 
 | Variabel                      | Virkemåte |
@@ -130,16 +130,16 @@ opencode
 | `OTEL_EXPORTER_OTLP_HEADERS`  | Kommaseparerte HTTP-headere på formen `key=value`, for eksempel en API-nøkkel. De sendes med hver eksport. |
 | `OTEL_RESOURCE_ATTRIBUTES`    | Kommaseparerte, URL-kodede attributter på formen `key=value` som legges til hver post. Hvis én oppføring er ugyldig, utelates alle attributtene. |
 
-Hver post inneholder også `service.name` (`opencode`), `service.version`, `deployment.environment.name`
+Hver post inneholder også `service.name` (`dak`), `service.version`, `deployment.environment.name`
 (utgivelseskanalen), `opencode.client` og `opencode.run`, som er den samme kjørings-ID-en som i loggfilen.
 
 Bakgrunnstjenesten kjører i en egen prosess og arver ikke shell-miljøet ditt. Angi variablene der også for å spore
 modellkall og kjøring av verktøy:
 
 ```bash
-opencode service set env OTEL_EXPORTER_OTLP_ENDPOINT http://localhost:4318
-opencode service set env OTEL_EXPORTER_OTLP_HEADERS "authorization=Bearer example-token"
-opencode service start
+dak service set env OTEL_EXPORTER_OTLP_ENDPOINT http://localhost:4318
+dak service set env OTEL_EXPORTER_OTLP_HEADERS "authorization=Bearer example-token"
+dak service start
 ```
 
 ## Ta et heap-snapshot
@@ -147,23 +147,23 @@ opencode service start
 Skriv et minne-snapshot (heap) av den kjørende bakgrunnsserveren på alle plattformer:
 
 ```bash
-opencode debug heap-dump
+dak debug heap-dump
 ```
 
 Kommandoen venter til snapshottet er ferdig, og skriver deretter ut banen:
 
 ```text
-/home/me/.local/share/opencode/log/heap-48213-2026-10-23T013012345Z.heapsnapshot
+/home/me/.local/share/dak/log/heap-48213-2026-10-23T013012345Z.heapsnapshot
 ```
 
 Skriv det et annet sted med `--directory`. Serveren oppretter katalogen når den mangler:
 
 ```bash
-opencode debug heap-dump --directory ./snapshots
+dak debug heap-dump --directory ./snapshots
 ```
 
 - Den bruker bare en server som allerede kjører. Den starter, erstatter eller restarter aldri en.
-- Bruk `--server <url>` for å ta et snapshot av en server du startet med `opencode serve`. Angi `OPENCODE_PASSWORD` hvis den har ett.
+- Bruk `--server <url>` for å ta et snapshot av en server du startet med `dak serve`. Angi `DAK_PASSWORD` hvis den har ett.
   `--directory` er da en bane på serverens maskin.
 - Åpne filen i Memory-panelet i Chrome DevTools.
 
@@ -190,17 +190,17 @@ opencode-heap-2026-10-23T013012345Z/
 
 - Et heap-snapshot inneholder bare JavaScript-objekter og siden. Bilder, layout, komposittlag og GPU-minne ligger i
   `memory.json` og `memory-infra.json` i stedet.
-- Eksterne servere tas ikke med. Bruk `opencode debug heap-dump` på den maskinen i stedet.
+- Eksterne servere tas ikke med. Bruk `dak debug heap-dump` på den maskinen i stedet.
 - Serveren skriver snapshottet sitt rett i mappen, så ingenting stort flyttes eller kopieres.
 - Nettleserfaner inkluderes ikke, fordi snapshottene deres inneholder innholdet på sidene du besøkte.
 
 ## Ta CPU- og minneprofiler
 
-På macOS og Linux kan du sende et signal til en kjørende OpenCode-prosess for å ta diagnostiske data. Hent bakgrunnsserverens PID
+På macOS og Linux kan du sende et signal til en kjørende DAK-prosess for å ta diagnostiske data. Hent bakgrunnsserverens PID
 fra endpointet for helsesjekk:
 
 ```bash
-opencode api get /api/info
+dak api get /api/info
 ```
 
 Bruk `pid` fra svaret med ett av disse signalene:
@@ -221,11 +221,11 @@ Bruk `pid` fra svaret med ett av disse signalene:
 
   Resultatet skrives til loggkatalogen som `heap-<pid>-<timestamp>.heapsnapshot`.
 
-Vent på `CPU profile written` eller `heap snapshot written` i `opencode.log` før du åpner filen. Den tilhørende
+Vent på `CPU profile written` eller `heap snapshot written` i `dak.log` før du åpner filen. Den tilhørende
 loggoppføringen inneholder hele banen. Du kan inspisere begge filtypene i Chrome DevTools.
 
 <Callout type="note">
-  Signalutløste profiler er ikke tilgjengelige på Windows. Bruk `opencode debug heap-dump` for heap-snapshots i stedet.
+  Signalutløste profiler er ikke tilgjengelige på Windows. Bruk `dak debug heap-dump` for heap-snapshots i stedet.
   Skriving av et heap-snapshot kan pause prosessen og øke minnebruken midlertidig.
 </Callout>
 
@@ -234,22 +234,22 @@ loggoppføringen inneholder hele banen. Du kan inspisere begge filtypene i Chrom
 Den delte serveren registrerer seg på:
 
 ```text
-~/.local/state/opencode/service.json
+~/.local/state/dak/service.json
 ```
 
 Den private tjenestekonfigurasjonen lagres separat på:
 
 ```text
-~/.config/opencode/service.json
+~/.config/dak/service.json
 ```
 
 Databasen ligger normalt på:
 
 ```text
-~/.local/share/opencode/opencode.db
+~/.local/share/dak/opencode.db
 ```
 
-`OPENCODE_DB` kan overstyre databaseplasseringen.
+`DAK_DB` kan overstyre databaseplasseringen.
 
 <Callout type="warning">
   Ikke slett eller rediger tjenestefiler eller databasen mens du feilsøker. Bruk tjenestekommandoene for å administrere
@@ -260,8 +260,8 @@ Databasen ligger normalt på:
 
 Ta med følgende når du rapporterer et reproduserbart problem:
 
-- Utdata fra `opencode --version`
-- Utdata fra `opencode service status`
+- Utdata fra `dak --version`
+- Utdata fra `dak service status`
 - Den korteste sekvensen med trinn som gjenskaper problemet
 - Om problemet påvirker den delte tjenesten, en bestemt klient eller ett prosjekt
 - Relevante logglinjer, inkludert `run`- og `role`-feltene

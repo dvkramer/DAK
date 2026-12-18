@@ -1,10 +1,10 @@
 ---
 title: "JavaScript"
-description: "เชื่อมต่อแอปของคุณกับเซิร์ฟเวอร์ OpenCode ด้วย @dak/client ซึ่งเป็นไคลเอนต์ TypeScript สำหรับ OpenCode HTTP API"
+description: "เชื่อมต่อแอปของคุณกับเซิร์ฟเวอร์ DAK ด้วย @dak/client ซึ่งเป็นไคลเอนต์ TypeScript สำหรับ DAK HTTP API"
 ---
 
-`@dak/client` เป็นไคลเอนต์ TypeScript สำหรับ OpenCode HTTP
-API ใช้เมื่อแอปของคุณเชื่อมต่อกับเซิร์ฟเวอร์ OpenCode ผ่าน
+`@dak/client` เป็นไคลเอนต์ TypeScript สำหรับ DAK HTTP
+API ใช้เมื่อแอปของคุณเชื่อมต่อกับเซิร์ฟเวอร์ DAK ผ่าน
 เครือข่าย ชนิดและเมธอดเนทีฟสร้างจากสัญญาเดียวกับ
 [เอกสารอ้างอิง API](/build/api) ชนิด RPC ของปลั๊กอินมาจากคำจำกัดความ RPC ที่นำเข้า
 
@@ -19,7 +19,7 @@ bun add @dak/client
 สร้างไคลเอนต์ด้วย URL ของเซิร์ฟเวอร์ แล้วเรียกเมธอดที่จัดกลุ่มตามทรัพยากร API
 
 ```ts
-import { OpenCode } from "@dak/client"
+import { DAK } from "@dak/client"
 
 const client = OpenCode.make({
   baseUrl: "http://localhost:4096",
@@ -47,7 +47,7 @@ await client.session.prompt({
 const client = OpenCode.make({
   baseUrl: "https://opencode.example.com",
   headers: {
-    authorization: `Bearer ${process.env.OPENCODE_TOKEN}`,
+    authorization: `Bearer ${process.env.DAK_TOKEN}`,
   },
 })
 
@@ -88,7 +88,7 @@ for await (const event of client.event.subscribe({ types: ["config.updated"] }))
 นำเข้าสัญญาที่ใช้ร่วมกันของปลั๊กอินและส่งให้ `client.rpc`
 
 ```ts
-import { OpenCode } from "@dak/client"
+import { DAK } from "@dak/client"
 import { Acme } from "opencode-acme-plugin/rpc"
 
 const acme = client.rpc(Acme)
@@ -150,7 +150,7 @@ callback แบบ async จะถูก await ตามลำดับ คว�
 - `Service.headers(endpoint)` สร้างเฮดเดอร์การตรวจสอบสิทธิ์สำหรับไคลเอนต์
 
 ```ts
-import { OpenCode } from "@dak/client"
+import { DAK } from "@dak/client"
 import { Service } from "@dak/client/service"
 
 const endpoint = await Service.ensure()
@@ -167,9 +167,9 @@ const info = await client.server.info()
 
 ```ts
 const endpoint = await Service.ensure({
-  file: "/var/run/opencode/service.json",
+  file: "/var/run/dak/service.json",
   version: (version) => version.startsWith("2."),
-  command: ["opencode", "serve", "--service"],
+  command: ["dak", "serve", "--service"],
   onStart(reason, previousVersion) {
     console.log(reason, previousVersion)
   },
@@ -177,4 +177,4 @@ const endpoint = await Service.ensure({
 ```
 
 ละตัวเลือกเหล่านี้เพื่อใช้เส้นทางการลงทะเบียนมาตรฐานและคำสั่ง
-`opencode serve --service`
+`dak serve --service`

@@ -1,10 +1,10 @@
 ---
 title: "Огляд SDK"
-description: "Розмістіть OpenCode усередині свого застосунку за допомогою @dak/sdk, який обслуговує API в пам'яті без HTTP-слухача."
+description: "Розмістіть DAK усередині свого застосунку за допомогою @dak/sdk, який обслуговує API в пам'яті без HTTP-слухача."
 ---
 
-`@dak/sdk` розміщує OpenCode безпосередньо у вашому застосунку. На відміну від
-[мережевого клієнта](/build/client), він збирає сервер OpenCode й маршрутизує виклики
+`@dak/sdk` розміщує DAK безпосередньо у вашому застосунку. На відміну від
+[мережевого клієнта](/build/client), він збирає сервер DAK й маршрутизує виклики
 API через його HTTP-маршрутизатор у пам'яті. Він не відкриває HTTP-слухач і не додає
 мережевого переходу між клієнтом і сервером.
 
@@ -22,9 +22,9 @@ bun add @dak/sdk
 звільнити його маршрутизатор, служби Location, файбери й реєстрації плагінів зі Scope:
 
 ```ts
-import { OpenCode } from "@dak/sdk"
+import { DAK } from "@dak/sdk"
 
-await using opencode = await OpenCode.create()
+await using dak = await OpenCode.create()
 const session = await opencode.sessions.create({
   location: { directory: "/workspace" },
 })
@@ -72,13 +72,13 @@ for await (const event of opencode.events.subscribe()) {
 
 ## Налаштування
 
-Налаштуйте свій екземпляр OpenCode, зареєструвавши плагіни. Передайте плагіни в
+Налаштуйте свій екземпляр DAK, зареєструвавши плагіни. Передайте плагіни в
 `OpenCode.create()`, щоб налаштувати агентів, моделі, інструменти та іншу поведінку, коли
 вбудований хост запускається:
 
 ```ts
 import { Plugin } from "@dak/plugin"
-import { OpenCode } from "@dak/sdk"
+import { DAK } from "@dak/sdk"
 
 const plugin = Plugin.define({
   id: "customize-agent",
@@ -91,7 +91,7 @@ const plugin = Plugin.define({
   },
 })
 
-await using opencode = await OpenCode.create({ plugins: [plugin] })
+await using dak = await OpenCode.create({ plugins: [plugin] })
 ```
 
 Викличте `await opencode.plugin(plugin)`, щоб зареєструвати ще один плагін після запуску.

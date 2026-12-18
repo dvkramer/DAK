@@ -1,6 +1,6 @@
 ---
 title: Créer des plugins TUI
-description: Construisez la partie TUI d’un plugin OpenCode pour l’interface terminal avec @dak/plugin/tui.
+description: Construisez la partie TUI d’un plugin DAK pour l’interface terminal avec @dak/plugin/tui.
 ---
 
 Les plugins TUI étendent l’interface terminal avec des commandes, des routes, des slots, des moteurs de rendu Markdown, des notifications et un état local. Un plugin TUI est la partie `./tui` d’un [paquet de plugin](/build/plugins), généralement à côté d’une [partie serveur](/build/plugins/server).
@@ -16,11 +16,11 @@ export default Plugin.define({
 })
 ```
 
-Importez `@dak/plugin/tui` directement. OpenCode résout cet import à l’exécution : les plugins TUI locaux n’ont donc pas besoin d’un chemin absolu vers un checkout d’OpenCode.
+Importez `@dak/plugin/tui` directement. DAK résout cet import à l’exécution : les plugins TUI locaux n’ont donc pas besoin d’un chemin absolu vers un checkout de DAK.
 
 ## Contexte
 
-`setup` reçoit la configuration, les métadonnées de l’application, la Location actuelle, le client OpenCode, les données en cache, les tokens de thème, le moteur de rendu OpenTUI et les API d’interface documentées ci-dessous.
+`setup` reçoit la configuration, les métadonnées de l’application, la Location actuelle, le client DAK, les données en cache, les tokens de thème, le moteur de rendu OpenTUI et les API d’interface documentées ci-dessous.
 
 ```ts
 setup(context) {
@@ -45,7 +45,7 @@ setup(context) {
 
 ## Client
 
-`context.client` est le client OpenCode généré et peut appeler le serveur connecté, y compris un serveur distant.
+`context.client` est le client DAK généré et peut appeler le serveur connecté, y compris un serveur distant.
 
 ```ts
 const response = await context.client.plugin.list({
@@ -199,7 +199,7 @@ Les demandes d’attention peuvent afficher une notification système, jouer un 
 
 ```ts
 const result = await context.attention.notify({
-  title: "OpenCode",
+  title: "DAK",
   message: "Session done",
   notification: { when: "blurred" },
   sound: { name: "done", volume: 0.5, when: "always" },
@@ -230,9 +230,9 @@ Pour lire le style de mise en page d’un élément rendu, appelez la méthode p
 
 ### Plugins conçus pour OpenTUI 0.5
 
-OpenCode exécute les plugins avec son propre OpenTUI. Depuis OpenTUI 0.6 :
+DAK exécute les plugins avec son propre OpenTUI. Depuis OpenTUI 0.6 :
 
-- `SyntaxStyle.create()`, `SyntaxStyle.fromStyles()`, `SyntaxStyle.fromTheme()`, `TextBuffer.create()` et `EditBuffer.create()` prennent un propriétaire comme dernier argument. `OptimizedBuffer.create()` le prend dans l’option `owner`. Passez `context.renderer.nativeScene`. OpenTUI 0.5 ignore l’argument supplémentaire, le plugin fonctionne donc toujours sur les versions plus anciennes d’OpenCode.
+- `SyntaxStyle.create()`, `SyntaxStyle.fromStyles()`, `SyntaxStyle.fromTheme()`, `TextBuffer.create()` et `EditBuffer.create()` prennent un propriétaire comme dernier argument. `OptimizedBuffer.create()` le prend dans l’option `owner`. Passez `context.renderer.nativeScene`. OpenTUI 0.5 ignore l’argument supplémentaire, le plugin fonctionne donc toujours sur les versions plus anciennes de DAK.
 - `generateSyntax()` de `@dak/theme/tui` prend le propriétaire comme deuxième argument : `generateSyntax(context.theme, context.renderer.nativeScene)`. Les anciennes versions de `@dak/theme` construisent le style sans propriétaire : mettez aussi le paquet à jour.
 - `getLayoutNode()` est retiré. Remplacez `getLayoutNode().getMaxWidth()` et les autres getters de style par la méthode de l’élément rendu du même nom, sur OpenTUI 0.6.5 ou ultérieur. Remplacez `getComputedLayout()` et les autres getters de position et de taille calculées par `getLayout()`, et `markDirty()` par `invalidateIntrinsicSize()`. Le padding, la marge et la bordure calculés n’ont pas de remplacement, et `getPadding(edge)` ne lit que le padding défini pour ce bord. Pour restaurer un style qu’un getter signale comme non défini (`Unit.Undefined`), affectez `undefined` à la propriété, sur OpenTUI 0.6.6 ou ultérieur.
 
@@ -290,7 +290,7 @@ Appelez `layer` depuis `setup`, y compris après un `await`, ou depuis un compos
 - Le plugin est désactivé, rechargé ou échoue à son initialisation.
 - Le composant ou le calcul réactif qui l’a créé, comme un slot, une route ou une boîte de dialogue, est libéré.
 
-La fabrique de couche doit être pure. OpenCode l’évalue une fois sans suivi de dépendances pour valider la structure initiale des commandes, puis de façon réactive. Les erreurs initiales de forme de commande, comme une commande de palette sans ID, sont levées par `layer()`. OpenTUI gère les erreurs d’analyse des raccourcis. Les erreurs des mises à jour réactives ultérieures suivent la gestion d’erreurs de Solid.
+La fabrique de couche doit être pure. DAK l’évalue une fois sans suivi de dépendances pour valider la structure initiale des commandes, puis de façon réactive. Les erreurs initiales de forme de commande, comme une commande de palette sans ID, sont levées par `layer()`. OpenTUI gère les erreurs d’analyse des raccourcis. Les erreurs des mises à jour réactives ultérieures suivent la gestion d’erreurs de Solid.
 
 ```ts
 async setup(context) {
@@ -515,7 +515,7 @@ context.ui.slot({ after: "home.footer", render: () => <text>After footer slot</t
 context.ui.slot({ replace: "home.footer", render: () => <text>New footer</text> })
 ```
 
-Utilisez `home.footer.status` pour ajouter du contenu à la ligne de pied de page intégrée sans la remplacer. Les contributions d’état apparaissent après les indicateurs de santé d’OpenCode et avant la version.
+Utilisez `home.footer.status` pour ajouter du contenu à la ligne de pied de page intégrée sans la remplacer. Les contributions d’état apparaissent après les indicateurs de santé de DAK et avant la version.
 
 ```tsx
 context.ui.slot({ append: "home.footer.status", render: () => <text>SYNCED</text> })

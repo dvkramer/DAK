@@ -1,14 +1,14 @@
 ---
 title: "การแก้ปัญหา"
-description: "วินิจฉัยปัญหา OpenCode ด้วยการตรวจบริการเบื้องหลัง ตรวจสอบ API อ่านบันทึก และเก็บโปรไฟล์"
+description: "วินิจฉัยปัญหา DAK ด้วยการตรวจบริการเบื้องหลัง ตรวจสอบ API อ่านบันทึก และเก็บโปรไฟล์"
 ---
 
 <Callout type="tip">
-  คุณขอให้ OpenCode แก้ไขปัญหาตัวเองได้ อธิบายปัญหาและขอให้ใช้หน้าการแก้ปัญหานี้ OpenCode อ่าน
+  คุณขอให้ DAK แก้ไขปัญหาตัวเองได้ อธิบายปัญหาและขอให้ใช้หน้าการแก้ปัญหานี้ DAK อ่าน
   ขั้นตอนด้านล่าง ตรวจสอบบริการและบันทึก และช่วยระบุปัญหาได้
 </Callout>
 
-OpenCode ใช้สถาปัตยกรรมไคลเอนต์-เซิร์ฟเวอร์ เซิร์ฟเวอร์เบื้องหลังเป็นเจ้าของเซสชัน ปลั๊กอิน สิทธิ์ และสถานะแอปอื่น
+DAK ใช้สถาปัตยกรรมไคลเอนต์-เซิร์ฟเวอร์ เซิร์ฟเวอร์เบื้องหลังเป็นเจ้าของเซสชัน ปลั๊กอิน สิทธิ์ และสถานะแอปอื่น
 เริ่มด้วยการพิจารณาว่าปัญหาอยู่ที่ไคลเอนต์ เซิร์ฟเวอร์ที่ใช้ร่วมกัน หรือโปรเจกต์ที่ระบุ
 
 ## ตรวจสอบบริการเบื้องหลัง
@@ -16,30 +16,30 @@ OpenCode ใช้สถาปัตยกรรมไคลเอนต์-เ�
 แสดงข้อมูลเซิร์ฟเวอร์ปัจจุบัน
 
 ```bash
-opencode service status
+dak service status
 ```
 
 ยืนยันว่า API สุขภาพดี
 
 ```bash
-opencode api get /api/info
+dak api get /api/info
 ```
 
 หากบริการค้างหรือไม่ดี ให้รีสตาร์ต
 
 ```bash
-opencode service restart
+dak service restart
 ```
 
 คุณยังหยุดและเริ่มอย่างชัดเจนได้
 
 ```bash
-opencode service stop
-opencode service start
+dak service stop
+dak service start
 ```
 
 <Callout type="note">
-  โดยปกติ OpenCode ค้นหาหรือเริ่มบริการเบื้องหลังที่ใช้ร่วมกันโดยอัตโนมัติ คำสั่งบริการจำเป็นเฉพาะเมื่อ
+  โดยปกติ DAK ค้นหาหรือเริ่มบริการเบื้องหลังที่ใช้ร่วมกันโดยอัตโนมัติ คำสั่งบริการจำเป็นเฉพาะเมื่อ
   วินิจฉัยวงจรชีวิตของมัน
 </Callout>
 
@@ -48,30 +48,30 @@ opencode service start
 หากไคลเอนต์เบราว์เซอร์จากต้นทางอื่นเชื่อมต่อไม่ได้เพราะ CORS ให้เพิ่มต้นทางของไคลเอนต์ในการกำหนดค่าบริการ
 
 ```bash
-opencode service set cors http://192.168.1.10:3001
-opencode service get cors
+dak service set cors http://192.168.1.10:3001
+dak service get cors
 ```
 
 ใช้ต้นทาง HTTP หรือ HTTPS ที่ตรงตัว รวมพอร์ตเมื่อจำเป็น โดยไม่มีพาธหรือเครื่องหมายทับปิดท้าย หากต้องการอนุญาตหลาย
 ต้นทาง ให้ส่งรายการคั่นด้วยจุลภาคเป็นอาร์กิวเมนต์เดียว ช่องว่างรอบแต่ละต้นทางจะถูกตัดออก
 
 ```bash
-opencode service set cors "http://192.168.1.10:3001, https://app.example.com"
+dak service set cors "http://192.168.1.10:3001, https://app.example.com"
 ```
 
 `service get cors` แสดงรายการเป็นอาร์เรย์ JSON หากต้องการลบรายการที่ตั้งไว้ ให้รัน
 
 ```bash
-opencode service unset cors
+dak service unset cors
 ```
 
 การตั้งหรือลบการตั้งค่าบริการจะหยุดบริการเบื้องหลัง การเริ่มครั้งถัดไปจะใช้การกำหนดค่าใหม่
-ใช้ `opencode service start` เพื่อเริ่มอย่างชัดเจน
+ใช้ `dak service start` เพื่อเริ่มอย่างชัดเจน
 
 สำหรับเซิร์ฟเวอร์แบบโฟร์กราวด์ ให้ทำ `--cors` ซ้ำสำหรับแต่ละต้นทางที่อนุญาตเพิ่มเติม
 
 ```bash
-opencode serve --cors http://192.168.1.10:3001 --cors https://app.example.com
+dak serve --cors http://192.168.1.10:3001 --cors https://app.example.com
 ```
 
 เมื่อใช้ `serve --service` แฟล็ก `--cors` ที่ส่งมาจะแทนที่รายการที่บันทึกไว้สำหรับโปรเซสนั้น หากไม่มีแฟล็กเหล่านั้น โหมดบริการ
@@ -87,7 +87,7 @@ ID การดำเนินการ OpenAPI
 ส่งบอดีคำขอ JSON ด้วย `--data` หรือ `-d` และเพิ่มเฮดเดอร์ด้วย `--header` หรือ `-H`
 
 <Callout type="warning">
-  การรัน `opencode api` อาจเริ่มบริการเบื้องหลังเมื่อไม่มีบริการที่เข้ากันได้และสุขภาพดี
+  การรัน `dak api` อาจเริ่มบริการเบื้องหลังเมื่อไม่มีบริการที่เข้ากันได้และสุขภาพดี
 </Callout>
 
 ## อ่านบันทึก
@@ -95,33 +95,33 @@ ID การดำเนินการ OpenAPI
 บิลด์ที่ติดตั้งจะเขียนบันทึกไปที่
 
 ```text
-~/.local/share/opencode/log/opencode.log
+~/.local/share/dak/log/dak.log
 ```
 
 ติดตามบันทึกขณะทำซ้ำปัญหา
 
 ```bash
-tail -f ~/.local/share/opencode/log/opencode.log
+tail -f ~/.local/share/dak/log/dak.log
 ```
 
 แต่ละบรรทัดมี `run` ID ของโปรเซสและฟิลด์ `role` ใช้ `role=server` สำหรับกิจกรรมเซสชัน ผู้ให้บริการ ปลั๊กอิน สิทธิ์ และ
 เครื่องมือ
 
 ```bash
-grep 'role=server' ~/.local/share/opencode/log/opencode.log
-grep 'run=8fc3b1d5' ~/.local/share/opencode/log/opencode.log
+grep 'role=server' ~/.local/share/dak/log/dak.log
+grep 'run=8fc3b1d5' ~/.local/share/dak/log/dak.log
 ```
 
 ## ส่งออกข้อมูลเทเลเมทรี
 
-OpenCode ส่งบันทึกและเทรซไปยังตัวรวบรวม OpenTelemetry หรือระบบ APM ที่รองรับ OTLP ผ่าน HTTP ได้ ให้ตั้งค่า base URL
+DAK ส่งบันทึกและเทรซไปยังตัวรวบรวม OpenTelemetry หรือระบบ APM ที่รองรับ OTLP ผ่าน HTTP ได้ ให้ตั้งค่า base URL
 ของตัวรวบรวมโดยไม่ต้องใส่พาธ
 
 ```bash
 export OTEL_EXPORTER_OTLP_ENDPOINT=http://localhost:4318
 export OTEL_EXPORTER_OTLP_HEADERS="authorization=Bearer example-token"
 export OTEL_RESOURCE_ATTRIBUTES="team=platform,host.name=dev-laptop"
-opencode
+dak
 ```
 
 | ตัวแปร | การทำงาน |
@@ -130,16 +130,16 @@ opencode
 | `OTEL_EXPORTER_OTLP_HEADERS` | รายการเฮดเดอร์ในรูป `key=value` คั่นด้วยจุลภาค ระบบจะส่งเฮดเดอร์เหล่านี้ไปด้วยทุกครั้งที่ส่งออกข้อมูล เช่น เฮดเดอร์คีย์ API |
 | `OTEL_RESOURCE_ATTRIBUTES` | รายการแอตทริบิวต์ในรูป `key=value` ที่เข้ารหัสแบบ URL และคั่นด้วยจุลภาค ระบบจะเพิ่มแอตทริบิวต์เหล่านี้ในทุกระเบียน หากมีรายการใดผิดรูปแบบ ระบบจะไม่เพิ่มแอตทริบิวต์จากตัวแปรนี้เลย |
 
-ทุกระเบียนยังมี `service.name` (`opencode`), `service.version`, `deployment.environment.name` (ช่องทางเผยแพร่รุ่น),
+ทุกระเบียนยังมี `service.name` (`dak`), `service.version`, `deployment.environment.name` (ช่องทางเผยแพร่รุ่น),
 `opencode.client` และ `opencode.run` ซึ่งเป็น ID การรันเดียวกับในไฟล์บันทึก
 
 บริการเบื้องหลังทำงานเป็นอีกโปรเซสหนึ่ง จึงไม่รับตัวแปรจากเชลล์ของคุณ ให้ตั้งตัวแปรสำหรับบริการนี้ด้วย
 เพื่อให้มีเทรซของการเรียกโมเดลและการทำงานของเครื่องมือ
 
 ```bash
-opencode service set env OTEL_EXPORTER_OTLP_ENDPOINT http://localhost:4318
-opencode service set env OTEL_EXPORTER_OTLP_HEADERS "authorization=Bearer example-token"
-opencode service start
+dak service set env OTEL_EXPORTER_OTLP_ENDPOINT http://localhost:4318
+dak service set env OTEL_EXPORTER_OTLP_HEADERS "authorization=Bearer example-token"
+dak service start
 ```
 
 ## เก็บสแนปช็อตฮีป
@@ -147,23 +147,23 @@ opencode service start
 เขียนสแนปช็อตหน่วยความจำ (ฮีป) ของเซิร์ฟเวอร์เบื้องหลังที่กำลังทำงานบนแพลตฟอร์มใดก็ได้
 
 ```bash
-opencode debug heap-dump
+dak debug heap-dump
 ```
 
 คำสั่งจะรอจนสแนปช็อตเสร็จ แล้วพิมพ์พาธ
 
 ```text
-/home/me/.local/share/opencode/log/heap-48213-2026-10-23T013012345Z.heapsnapshot
+/home/me/.local/share/dak/log/heap-48213-2026-10-23T013012345Z.heapsnapshot
 ```
 
 เขียนไปที่อื่นด้วย `--directory` เซิร์ฟเวอร์จะสร้างไดเรกทอรีเมื่อไม่มี
 
 ```bash
-opencode debug heap-dump --directory ./snapshots
+dak debug heap-dump --directory ./snapshots
 ```
 
 - ใช้เฉพาะเซิร์ฟเวอร์ที่ทำงานอยู่แล้วเท่านั้น ไม่เคยเริ่ม แทนที่ หรือรีสตาร์ต
-- ใช้ `--server <url>` เพื่อจับเซิร์ฟเวอร์ที่คุณเริ่มด้วย `opencode serve` ตั้ง `OPENCODE_PASSWORD` หากมี
+- ใช้ `--server <url>` เพื่อจับเซิร์ฟเวอร์ที่คุณเริ่มด้วย `dak serve` ตั้ง `DAK_PASSWORD` หากมี
   `--directory` จะเป็นพาธบนเครื่องของเซิร์ฟเวอร์
 - เปิดไฟล์ในแผง Memory ของ Chrome DevTools
 
@@ -189,16 +189,16 @@ opencode-heap-2026-10-23T013012345Z/
 
 - สแนปช็อตฮีปเก็บเฉพาะออบเจกต์ JavaScript และหน้า ภาพ เลย์เอาต์ เลเยอร์คอมโพสิตเตอร์ และหน่วยความจำ GPU อยู่ใน
   `memory.json` และ `memory-infra.json` แทน
-- ไม่ได้จับเซิร์ฟเวอร์ระยะไกล ให้ใช้ `opencode debug heap-dump` บนเครื่องนั้นแทน
+- ไม่ได้จับเซิร์ฟเวอร์ระยะไกล ให้ใช้ `dak debug heap-dump` บนเครื่องนั้นแทน
 - เซิร์ฟเวอร์เขียนสแนปช็อตลงโฟลเดอร์โดยตรง จึงไม่มีการย้ายหรือคัดลอกไฟล์ใหญ่
 - ไม่รวมแท็บเบราว์เซอร์ เพราะสแนปช็อตมีเนื้อหาของหน้าที่คุณเยี่ยมชม
 
 ## เก็บโปรไฟล์ CPU และหน่วยความจำ
 
-บน macOS และ Linux คุณส่งสัญญาณให้โปรเซส OpenCode ที่กำลังทำงานเพื่อบันทึกข้อมูลวินิจฉัยได้ ดู PID ของเซิร์ฟเวอร์เบื้องหลังจากเอนด์พอยต์ตรวจสถานะ
+บน macOS และ Linux คุณส่งสัญญาณให้โปรเซส DAK ที่กำลังทำงานเพื่อบันทึกข้อมูลวินิจฉัยได้ ดู PID ของเซิร์ฟเวอร์เบื้องหลังจากเอนด์พอยต์ตรวจสถานะ
 
 ```bash
-opencode api get /api/info
+dak api get /api/info
 ```
 
 ใช้ `pid` จากการตอบกลับกับสัญญาณใดสัญญาณหนึ่งเหล่านี้
@@ -219,11 +219,11 @@ opencode api get /api/info
 
   ผลลัพธ์จะถูกเขียนไปยังไดเรกทอรีบันทึกเป็น `heap-<pid>-<timestamp>.heapsnapshot`
 
-รอข้อความ `CPU profile written` หรือ `heap snapshot written` ใน `opencode.log` ก่อนเปิดไฟล์ รายการบันทึก
+รอข้อความ `CPU profile written` หรือ `heap snapshot written` ใน `dak.log` ก่อนเปิดไฟล์ รายการบันทึก
 ที่เกี่ยวข้องมีพาธทั้งหมด ตรวจไฟล์ทั้งสองชนิดได้ใน Chrome DevTools
 
 <Callout type="note">
-  โปรไฟล์ที่กระตุ้นด้วยสัญญาณใช้ไม่ได้บน Windows ให้ใช้ `opencode debug heap-dump` สำหรับสแนปช็อตฮีปแทน
+  โปรไฟล์ที่กระตุ้นด้วยสัญญาณใช้ไม่ได้บน Windows ให้ใช้ `dak debug heap-dump` สำหรับสแนปช็อตฮีปแทน
   การเขียนสแนปช็อตฮีปอาจหยุดโปรเซสชั่วคราวและเพิ่มการใช้หน่วยความจำชั่วคราว
 </Callout>
 
@@ -232,22 +232,22 @@ opencode api get /api/info
 เซิร์ฟเวอร์ที่ใช้ร่วมกันลงทะเบียนตัวเองที่
 
 ```text
-~/.local/state/opencode/service.json
+~/.local/state/dak/service.json
 ```
 
 การกำหนดค่าบริการแบบส่วนตัวถูกเก็บแยกที่
 
 ```text
-~/.config/opencode/service.json
+~/.config/dak/service.json
 ```
 
 โดยปกติฐานข้อมูลอยู่ที่
 
 ```text
-~/.local/share/opencode/opencode.db
+~/.local/share/dak/opencode.db
 ```
 
-`OPENCODE_DB` แทนที่ตำแหน่งฐานข้อมูลได้
+`DAK_DB` แทนที่ตำแหน่งฐานข้อมูลได้
 
 <Callout type="warning">
   อย่าลบหรือแก้ไขไฟล์บริการหรือฐานข้อมูลขณะแก้ปัญหา ให้ใช้คำสั่งบริการจัดการเดมอน และสำรองก่อน
@@ -258,8 +258,8 @@ opencode api get /api/info
 
 ใส่สิ่งต่อไปนี้เมื่อรายงานปัญหาที่ทำซ้ำได้
 
-- เอาต์พุตจาก `opencode --version`
-- เอาต์พุตจาก `opencode service status`
+- เอาต์พุตจาก `dak --version`
+- เอาต์พุตจาก `dak service status`
 - ลำดับขั้นตอนที่สั้นที่สุดที่ทำซ้ำปัญหา
 - ปัญหามีผลกับบริการที่ใช้ร่วมกัน ไคลเอนต์ที่ระบุ หรือโปรเจกต์เดียว
 - บรรทัดบันทึกที่เกี่ยวข้อง รวมถึงฟิลด์ `run` และ `role`

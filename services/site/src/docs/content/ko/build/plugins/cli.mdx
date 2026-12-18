@@ -1,6 +1,6 @@
 ---
 title: "TUI 플러그인 만들기"
-description: "@dak/plugin/tui로 터미널 UI용 OpenCode 플러그인의 TUI 파트를 만드세요."
+description: "@dak/plugin/tui로 터미널 UI용 DAK 플러그인의 TUI 파트를 만드세요."
 ---
 
 TUI 플러그인은 명령어, 라우트, 슬롯, Markdown 렌더러, 알림, 로컬 상태로 터미널 UI를 확장합니다. TUI 플러그인은
@@ -17,12 +17,12 @@ export default Plugin.define({
 })
 ```
 
-`@dak/plugin/tui`를 직접 가져오세요. OpenCode가 런타임에 이 import를 해석하므로 로컬 TUI 플러그인은 OpenCode
+`@dak/plugin/tui`를 직접 가져오세요. DAK가 런타임에 이 import를 해석하므로 로컬 TUI 플러그인은 DAK
 체크아웃의 절대 경로가 필요하지 않습니다.
 
 ## 컨텍스트
 
-`setup`은 구성, 앱 메타데이터, 현재 위치, OpenCode 클라이언트, 캐시된 데이터, 테마 토큰, OpenTUI 렌더러, 아래에
+`setup`은 구성, 앱 메타데이터, 현재 위치, DAK 클라이언트, 캐시된 데이터, 테마 토큰, OpenTUI 렌더러, 아래에
 설명한 UI API를 받습니다.
 
 ```ts
@@ -48,7 +48,7 @@ setup(context) {
 
 ## 클라이언트
 
-`context.client`는 생성된 OpenCode 클라이언트이며 원격 서버를 포함해 연결된 서버를 호출할 수 있습니다.
+`context.client`는 생성된 DAK 클라이언트이며 원격 서버를 포함해 연결된 서버를 호출할 수 있습니다.
 
 ```ts
 const response = await context.client.plugin.list({
@@ -203,7 +203,7 @@ context.data.location.model.invalidate(location)
 
 ```ts
 const result = await context.attention.notify({
-  title: "OpenCode",
+  title: "DAK",
   message: "Session done",
   notification: { when: "blurred" },
   sound: { name: "done", volume: 0.5, when: "always" },
@@ -234,12 +234,12 @@ return () => context.renderer.idle().then(() => style.destroy())
 
 ### OpenTUI 0.5용으로 만든 플러그인
 
-OpenCode는 자체 OpenTUI로 플러그인을 실행합니다. OpenTUI 0.6부터 달라진 점은 다음과 같습니다.
+DAK는 자체 OpenTUI로 플러그인을 실행합니다. OpenTUI 0.6부터 달라진 점은 다음과 같습니다.
 
 - `SyntaxStyle.create()`, `SyntaxStyle.fromStyles()`, `SyntaxStyle.fromTheme()`, `TextBuffer.create()`,
   `EditBuffer.create()`는 마지막 인수로 소유자를 받습니다. `OptimizedBuffer.create()`는 `owner` 옵션으로
   받습니다. `context.renderer.nativeScene`을 전달하세요. OpenTUI 0.5는 추가 인수를 무시하므로 플러그인은 이전
-  OpenCode 릴리스에서도 계속 실행됩니다.
+  DAK 릴리스에서도 계속 실행됩니다.
 - `generateSyntax()`는 `@dak/theme/tui`에서 두 번째 인수로 소유자를 받습니다.
   `generateSyntax(context.theme, context.renderer.nativeScene)`입니다. 이전 `@dak/theme` 버전은 소유자 없이
   스타일을 만들므로 패키지도 업데이트하세요.
@@ -303,7 +303,7 @@ context.keymap.layer(() => ({
 - 플러그인을 비활성화하거나 다시 로드했거나, 초기화에 실패한 경우
 - 레이어를 만든 컴포넌트나 반응형 계산(슬롯, 라우트, 대화 상자 등)이 해제된 경우
 
-레이어 팩터리는 순수 함수여야 합니다. OpenCode는 명령어의 초기 형식을 검증할 때 의존성을 추적하지 않고 한 번 평가한 뒤, 이후에는 반응형으로 평가합니다. 명령어 팔레트에 등록할 명령어에 ID가 없는 등 초기 형식에 문제가 있으면 `layer()`에서 오류를 던집니다. 바인딩 파싱 오류는 OpenTUI가 처리합니다. 이후 반응형 업데이트에서 발생한 오류는 Solid의 오류 처리를 따릅니다.
+레이어 팩터리는 순수 함수여야 합니다. DAK는 명령어의 초기 형식을 검증할 때 의존성을 추적하지 않고 한 번 평가한 뒤, 이후에는 반응형으로 평가합니다. 명령어 팔레트에 등록할 명령어에 ID가 없는 등 초기 형식에 문제가 있으면 `layer()`에서 오류를 던집니다. 바인딩 파싱 오류는 OpenTUI가 처리합니다. 이후 반응형 업데이트에서 발생한 오류는 Solid의 오류 처리를 따릅니다.
 
 ```ts
 async setup(context) {
@@ -530,7 +530,7 @@ context.ui.slot({ after: "home.footer", render: () => <text>After footer slot</t
 context.ui.slot({ replace: "home.footer", render: () => <text>New footer</text> })
 ```
 
-`home.footer.status`를 사용하면 기본 하단 행을 대체하지 않고 내용을 추가할 수 있습니다. 추가한 항목은 OpenCode의 상태 표시와 버전 사이에 나타납니다.
+`home.footer.status`를 사용하면 기본 하단 행을 대체하지 않고 내용을 추가할 수 있습니다. 추가한 항목은 DAK의 상태 표시와 버전 사이에 나타납니다.
 
 ```tsx
 context.ui.slot({ append: "home.footer.status", render: () => <text>SYNCED</text> })

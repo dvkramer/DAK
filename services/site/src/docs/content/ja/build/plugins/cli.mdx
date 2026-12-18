@@ -1,6 +1,6 @@
 ---
 title: "TUI プラグインの作成"
-description: "@dak/plugin/tui を使って、ターミナル UI 向けの OpenCode プラグインの TUI 部分を作成します。"
+description: "@dak/plugin/tui を使って、ターミナル UI 向けの DAK プラグインの TUI 部分を作成します。"
 ---
 
 TUI プラグインは、コマンド、ルート、スロット、Markdown レンダラー、通知、ローカル状態でターミナル UI を拡張します。TUI プラグインは[プラグインパッケージ](/build/plugins)の `./tui` 部分で、通常は[サーバー部分](/build/plugins/server)の隣に置きます。
@@ -16,11 +16,11 @@ export default Plugin.define({
 })
 ```
 
-`@dak/plugin/tui` を直接インポートします。OpenCode は実行時にこのインポートを解決するため、ローカルの TUI プラグインに OpenCode のチェックアウトへの絶対パスは不要です。
+`@dak/plugin/tui` を直接インポートします。DAK は実行時にこのインポートを解決するため、ローカルの TUI プラグインに DAK のチェックアウトへの絶対パスは不要です。
 
 ## コンテキスト
 
-`setup` は、設定、アプリのメタデータ、現在の location、OpenCode クライアント、キャッシュされたデータ、テーマのトークン、OpenTUI レンダラー、および以下で説明する UI の API を受け取ります。
+`setup` は、設定、アプリのメタデータ、現在の location、DAK クライアント、キャッシュされたデータ、テーマのトークン、OpenTUI レンダラー、および以下で説明する UI の API を受け取ります。
 
 ```ts
 setup(context) {
@@ -45,7 +45,7 @@ setup(context) {
 
 ## クライアント
 
-`context.client` は生成された OpenCode クライアントで、接続しているサーバー（リモートサーバーを含む）を呼び出せます。
+`context.client` は生成された DAK クライアントで、接続しているサーバー（リモートサーバーを含む）を呼び出せます。
 
 ```ts
 const response = await context.client.plugin.list({
@@ -199,7 +199,7 @@ context.data.location.model.invalidate(location)
 
 ```ts
 const result = await context.attention.notify({
-  title: "OpenCode",
+  title: "DAK",
   message: "Session done",
   notification: { when: "blurred" },
   sound: { name: "done", volume: 0.5, when: "always" },
@@ -230,9 +230,9 @@ return () => context.renderer.idle().then(() => style.destroy())
 
 ### OpenTUI 0.5 向けに作られたプラグイン
 
-OpenCode は独自の OpenTUI でプラグインを実行します。OpenTUI 0.6 以降は次のとおりです。
+DAK は独自の OpenTUI でプラグインを実行します。OpenTUI 0.6 以降は次のとおりです。
 
-- `SyntaxStyle.create()`、`SyntaxStyle.fromStyles()`、`SyntaxStyle.fromTheme()`、`TextBuffer.create()`、`EditBuffer.create()` は、最後の引数で所有者を受け取ります。`OptimizedBuffer.create()` は `owner` オプションで受け取ります。`context.renderer.nativeScene` を渡してください。OpenTUI 0.5 は余分な引数を無視するため、プラグインは古い OpenCode のリリースでも動作します。
+- `SyntaxStyle.create()`、`SyntaxStyle.fromStyles()`、`SyntaxStyle.fromTheme()`、`TextBuffer.create()`、`EditBuffer.create()` は、最後の引数で所有者を受け取ります。`OptimizedBuffer.create()` は `owner` オプションで受け取ります。`context.renderer.nativeScene` を渡してください。OpenTUI 0.5 は余分な引数を無視するため、プラグインは古い DAK のリリースでも動作します。
 - `@dak/theme/tui` の `generateSyntax()` は 2 番目の引数で所有者を受け取ります（`generateSyntax(context.theme, context.renderer.nativeScene)`）。古い `@dak/theme` のバージョンは所有者なしでスタイルを構築するため、パッケージも更新してください。
 - `getLayoutNode()` は削除されました。`getLayoutNode().getMaxWidth()` などのスタイルのゲッターは、OpenTUI 0.6.5 以降では同じ名前のレンダラブルのメソッドに置き換えてください。`getComputedLayout()` などの計算済みの位置とサイズのゲッターは `getLayout()` に、`markDirty()` は `invalidateIntrinsicSize()` に置き換えます。計算済みのパディング、マージン、境界線には代替がなく、`getPadding(edge)` はそのエッジに設定されたパディングのみを読み取ります。ゲッターが未設定（`Unit.Undefined`）と報告するスタイルを復元するには、OpenTUI 0.6.6 以降でプロパティに `undefined` を代入します。
 
@@ -290,7 +290,7 @@ context.keymap.layer(() => ({
 - プラグインが無効化、再読み込み、または setup に失敗したとき。
 - それを作成したコンポーネントまたはリアクティブな計算（スロット、ルート、ダイアログなど）が破棄されたとき。
 
-レイヤーのファクトリは純粋である必要があります。OpenCode は初期のコマンドの形を検証するために依存関係の追跡なしで一度評価し、その後はリアクティブに評価します。ID のないパレットコマンドなど、初期のコマンドの形のエラーは `layer()` から throw されます。バインディングの解析エラーは OpenTUI が処理します。以降のリアクティブな更新のエラーは Solid のエラー処理に従います。
+レイヤーのファクトリは純粋である必要があります。DAK は初期のコマンドの形を検証するために依存関係の追跡なしで一度評価し、その後はリアクティブに評価します。ID のないパレットコマンドなど、初期のコマンドの形のエラーは `layer()` から throw されます。バインディングの解析エラーは OpenTUI が処理します。以降のリアクティブな更新のエラーは Solid のエラー処理に従います。
 
 ```ts
 async setup(context) {
@@ -515,7 +515,7 @@ context.ui.slot({ after: "home.footer", render: () => <text>After footer slot</t
 context.ui.slot({ replace: "home.footer", render: () => <text>New footer</text> })
 ```
 
-組み込みのフッター行を置き換えずにコンテンツを追加するには `home.footer.status` を使用します。追加したステータス表示は、OpenCode の稼働状況インジケーターとバージョン表示の間に表示されます。
+組み込みのフッター行を置き換えずにコンテンツを追加するには `home.footer.status` を使用します。追加したステータス表示は、DAK の稼働状況インジケーターとバージョン表示の間に表示されます。
 
 ```tsx
 context.ui.slot({ append: "home.footer.status", render: () => <text>SYNCED</text> })

@@ -1,6 +1,6 @@
 ---
 title: "SDK Effect"
-description: "Ospita OpenCode in un programma Effect con @dak/sdk/effect, l'SDK integrato nativo per Effect."
+description: "Ospita DAK in un programma Effect con @dak/sdk/effect, l'SDK integrato nativo per Effect."
 ---
 
 `@dak/sdk/effect` è l'SDK integrato nativo per Effect. Le operazioni restituiscono Effect e Stream tipizzati.
@@ -15,12 +15,12 @@ bun add @dak/sdk effect@4.0.1
 Crea l'host dentro `Effect.scoped`, poi usa i gruppi API generati o l'alias `sessions`.
 
 ```ts
-import { AbsolutePath, Location, OpenCode } from "@dak/sdk/effect"
+import { AbsolutePath, Location, DAK } from "@dak/sdk/effect"
 import { Effect } from "effect"
 
 const program = Effect.scoped(
   Effect.gen(function* () {
-    const opencode = yield* OpenCode.create()
+    const dak = yield* OpenCode.create()
     const session = yield* opencode.sessions.create({
       location: Location.Ref.make({ directory: AbsolutePath.make("/workspace") }),
     })
@@ -52,14 +52,14 @@ in fiber separati nello Scope dell'host.
 import { Effect, Stream } from "effect"
 
 yield* opencode.events.subscribe().pipe(
-  Stream.runForEach((event) => Effect.logInfo("OpenCode event", { type: event.type })),
+  Stream.runForEach((event) => Effect.logInfo("DAK event", { type: event.type })),
   Effect.forkScoped,
 )
 ```
 
 ## Personalizzare
 
-Personalizza la tua istanza di OpenCode registrando plugin Effect. Usa l'host integrato
+Personalizza la tua istanza di DAK registrando plugin Effect. Usa l'host integrato
 per personalizzare agenti, modelli, strumenti e altri comportamenti:
 
 ```ts
@@ -90,11 +90,11 @@ hook, trasformazioni, strumenti e il contesto completo dei plugin.
 Usa `OpenCode.layer()` quando l'host integrato deve essere un servizio dell'applicazione.
 
 ```ts
-import { OpenCode } from "@dak/sdk/effect"
+import { DAK } from "@dak/sdk/effect"
 import { Effect } from "effect"
 
 const program = Effect.gen(function* () {
-  const opencode = yield* OpenCode.Service
+  const dak = yield* OpenCode.Service
   return yield* opencode.server.info()
 })
 

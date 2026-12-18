@@ -1,11 +1,11 @@
 ---
 title: "JavaScript"
-description: "使用 @dak/client（OpenCode HTTP API 的 TypeScript 用戶端）將你的應用程式連接到 OpenCode 伺服器。"
+description: "使用 @dak/client（DAK HTTP API 的 TypeScript 用戶端）將你的應用程式連接到 DAK 伺服器。"
 ---
 
-`@dak/client` 是 OpenCode HTTP
+`@dak/client` 是 DAK HTTP
 API 的 TypeScript 用戶端。當你的應用程式透過
-網路連接到 OpenCode 伺服器時使用它。它的原生型別與方法會從與
+網路連接到 DAK 伺服器時使用它。它的原生型別與方法會從與
 [API 參考](/build/api)相同的契約產生。外掛 RPC 型別來自匯入的 RPC 定義。
 
 ## 安裝
@@ -19,7 +19,7 @@ bun add @dak/client
 以伺服器 URL 建立用戶端，然後呼叫依 API 資源分組的方法：
 
 ```ts
-import { OpenCode } from "@dak/client"
+import { DAK } from "@dak/client"
 
 const client = OpenCode.make({
   baseUrl: "http://localhost:4096",
@@ -46,7 +46,7 @@ await client.session.prompt({
 const client = OpenCode.make({
   baseUrl: "https://opencode.example.com",
   headers: {
-    authorization: `Bearer ${process.env.OPENCODE_TOKEN}`,
+    authorization: `Bearer ${process.env.DAK_TOKEN}`,
   },
 })
 
@@ -89,7 +89,7 @@ for await (const event of client.event.subscribe({ types: ["config.updated"] }))
 匯入外掛的共用契約並傳遞給 `client.rpc`：
 
 ```ts
-import { OpenCode } from "@dak/client"
+import { DAK } from "@dak/client"
 import { Acme } from "opencode-acme-plugin/rpc"
 
 const acme = client.rpc(Acme)
@@ -150,7 +150,7 @@ API。
 - `Service.headers(endpoint)` 會為用戶端建立驗證標頭。
 
 ```ts
-import { OpenCode } from "@dak/client"
+import { DAK } from "@dak/client"
 import { Service } from "@dak/client/service"
 
 const endpoint = await Service.ensure()
@@ -168,9 +168,9 @@ const info = await client.server.info()
 
 ```ts
 const endpoint = await Service.ensure({
-  file: "/var/run/opencode/service.json",
+  file: "/var/run/dak/service.json",
   version: (version) => version.startsWith("2."),
-  command: ["opencode", "serve", "--service"],
+  command: ["dak", "serve", "--service"],
   onStart(reason, previousVersion) {
     console.log(reason, previousVersion)
   },
@@ -178,4 +178,4 @@ const endpoint = await Service.ensure({
 ```
 
 省略這些選項即可使用標準註冊路徑與
-`opencode serve --service` 指令。
+`dak serve --service` 指令。

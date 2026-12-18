@@ -1,9 +1,9 @@
 ---
 title: "Introduktion"
-description: "Installér open source-kodningsagenten OpenCode som CLI, desktopapp, webapp eller Docker-image, og opret derefter forbindelse til en modeludbyder."
+description: "Installér open source-kodningsagenten DAK som CLI, desktopapp, webapp eller Docker-image, og opret derefter forbindelse til en modeludbyder."
 ---
 
-OpenCode er en open source-kodningsagent. Du kan bruge den i terminalen, som desktopapp eller som webapp.
+DAK er en open source-kodningsagent. Du kan bruge den i terminalen, som desktopapp eller som webapp.
 
 
 ## CLI
@@ -24,7 +24,7 @@ OpenCode er en open source-kodningsagent. Du kan bruge den i terminalen, som des
   ]}
 />
 
-npm-pakken bruger et postinstall-script til at vælge den `opencode`-programfil, der passer til din platform. Kommandoerne til Bun og pnpm giver eksplicit tilladelse til at køre det nødvendige script; Vite+ kræver ikke et ekstra flag. mise-kommandoen kræver mise 2026.10.9 eller nyere; ældre versioner installerer OpenCode 1.
+npm-pakken bruger et postinstall-script til at vælge den `dak`-programfil, der passer til din platform. Kommandoerne til Bun og pnpm giver eksplicit tilladelse til at køre det nødvendige script; Vite+ kræver ikke et ekstra flag. mise-kommandoen kræver mise 2026.10.9 eller nyere; ældre versioner installerer DAK 1.
 
 Pakkehåndteringsprogrammer til Windows understøttes ikke.
 
@@ -38,7 +38,7 @@ Download en selvstændig CLI-programfil til din platform.
 
 ## Desktop
 
-Download det nyeste build af OpenCode Desktop til din platform.
+Download det nyeste build af DAK Desktop til din platform.
 
 - **macOS:** [Apple silicon](https://opencode.ai/update/api/latest/desktop/opencode/opencode-desktop-mac-arm64.dmg) · [Intel](https://opencode.ai/update/api/latest/desktop/opencode/opencode-desktop-mac-x64.dmg)
 - **Windows:** [x64](https://opencode.ai/update/api/latest/desktop/opencode/opencode-desktop-win-x64.exe) · [ARM64](https://opencode.ai/update/api/latest/desktop/opencode/opencode-desktop-win-arm64.exe)
@@ -49,10 +49,10 @@ Download det nyeste build af OpenCode Desktop til din platform.
 
 ## Web
 
-Åbn OpenCodes webbrugerflade med kommandoen `opencode pair`.
+Åbn DAKs webbrugerflade med kommandoen `dak pair`.
 
 ```bash
-$ opencode pair
+$ dak pair
 
   Open a link to connect. Links work once and expire in 5 minutes.
 
@@ -67,7 +67,7 @@ Docker-images bruger versionsnumre som tags, f.eks. `ghcr.io/anomalyco/opencode:
 
 ## Opret forbindelse
 
-OpenCode har indbygget understøttelse af mange LLM-udbydere. Du kan oprette forbindelse til dem direkte [i TUI'en](/cli/providers) med `/connect`.
+DAK har indbygget understøttelse af mange LLM-udbydere. Du kan oprette forbindelse til dem direkte [i TUI'en](/cli/providers) med `/connect`.
 
 Se [Udbydere](/providers) for at konfigurere brugerdefinerede udbydere.
 
@@ -81,10 +81,10 @@ der giver dig adgang til de bedste kodningsmodeller.
 
 ## Tilpas
 
-Tilpas OpenCode ved at redigere [OpenCode config](/config), [indlæse plugins](/plugins), [tilslutte MCP-servere](/mcp-servers) eller [oprette kommandoer](/commands). Se [CLI-indstillinger](/cli/config) for temaer og tastebindinger til terminalbrugerfladen.
+Tilpas DAK ved at redigere [DAK config](/config), [indlæse plugins](/plugins), [tilslutte MCP-servere](/mcp-servers) eller [oprette kommandoer](/commands). Se [CLI-indstillinger](/cli/config) for temaer og tastebindinger til terminalbrugerfladen.
 
 ---
 
 ## Lær mere
 
-Hvis du vil lære OpenCode i dybden, har Boot.dev i samråd med vores team lavet det fremragende kursus [AI Coding with OpenCode](https://www.boot.dev/courses/learn-ai-coding). Du kan læse og se alt kursusmaterialet gratis, men nogle interaktive funktioner kan kræve betaling.
+Hvis du vil lære DAK i dybden, har Boot.dev i samråd med vores team lavet det fremragende kursus [AI Coding with DAK](https://www.boot.dev/courses/learn-ai-coding). Du kan læse og se alt kursusmaterialet gratis, men nogle interaktive funktioner kan kræve betaling.

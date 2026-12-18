@@ -1,12 +1,12 @@
 ---
 title: "Skille"
-description: "Pisz pliki SKILL.md, które dają agentom OpenCode wielokrotnego użytku instrukcje do zadania, wczytywane tylko wtedy, gdy zadanie ich potrzebuje."
+description: "Pisz pliki SKILL.md, które dają agentom DAK wielokrotnego użytku instrukcje do zadania, wczytywane tylko wtedy, gdy zadanie ich potrzebuje."
 ---
 
 Utwórz skill, aby dać agentowi instrukcje, z których będzie mógł korzystać przy kolejnych zadaniach tego samego typu. Umieść plik `SKILL.md`
-w `.opencode/skills/<skill-id>` i opisz w `description`, kiedy go używać.
+w `.dak/skills/<skill-id>` i opisz w `description`, kiedy go używać.
 
-```markdown title=".opencode/skills/git-release/SKILL.md"
+```markdown title=".dak/skills/git-release/SKILL.md"
 ---
 name: Git Release
 description: Prepare release notes, version bumps, and GitHub releases
@@ -20,7 +20,7 @@ description: Prepare release notes, version bumps, and GitHub releases
 4. Run `scripts/changelog.ts` only after the user approves the version.
 ```
 
-OpenCode ogłasza ten skill, gdy jest istotny. Agent może wtedy wczytać jego instrukcje narzędziem `skill`, zamiast
+DAK ogłasza ten skill, gdy jest istotny. Agent może wtedy wczytać jego instrukcje narzędziem `skill`, zamiast
 dodawać każdy skill do każdego promptu.
 
 ## Tworzenie
@@ -28,7 +28,7 @@ dodawać każdy skill do każdego promptu.
 Trzymaj powiązane skrypty, materiały referencyjne i szablony obok `SKILL.md`:
 
 ```text
-.opencode/skills/
+.dak/skills/
 └── git-release/
     ├── SKILL.md
     ├── scripts/
@@ -42,16 +42,16 @@ daje plikom pomocniczym prywatny katalog bazowy.
 
 ## Odkrywanie
 
-OpenCode automatycznie przeszukuje te lokalizacje:
+DAK automatycznie przeszukuje te lokalizacje:
 
 | Zakres            | Źródła                                 |
 | ----------------- | -------------------------------------- |
-| Globalny          | `~/.config/opencode/skills`            |
+| Globalny          | `~/.config/dak/skills`            |
 | Zgodność globalna | `~/.claude/skills`, `~/.agents/skills` |
-| Projekt           | `.opencode/skills`                     |
+| Projekt           | `.dak/skills`                     |
 | Zgodność projektu | `.claude/skills`, `.agents/skills`     |
 
-W przypadku źródeł projektu OpenCode szuka od bieżącego katalogu aż do katalogu głównego systemu plików i uwzględnia
+W przypadku źródeł projektu DAK szuka od bieżącego katalogu aż do katalogu głównego systemu plików i uwzględnia
 pasujące katalogi na każdym poziomie.
 
 Każde źródło może zawierać jedną z form:
@@ -66,15 +66,15 @@ skills/
 - Pliki Markdown muszą znajdować się w katalogu głównym źródła, na przykład `skills/review.md`.
 - Pliki o dokładnej nazwie `SKILL.md` mogą być zagnieżdżone w katalogach grupujących, na przykład
   `skills/git-release/SKILL.md` lub `skills/teams/release/SKILL.md`.
-- Katalog zawierający `SKILL.md` to jeden skill. OpenCode nie szuka w nim kolejnych skilli.
+- Katalog zawierający `SKILL.md` to jeden skill. DAK nie szuka w nim kolejnych skilli.
 - Pliki i katalogi ukryte oraz `node_modules` są pomijane.
 - Wyszukiwanie zatrzymuje się sześć katalogów poniżej katalogu głównego źródła.
 
 ## Źródła
 
-Dodaj kolejne katalogi lokalne lub katalogi HTTP tablicą `skills` w dowolnym `opencode.json` lub `opencode.jsonc`:
+Dodaj kolejne katalogi lokalne lub katalogi HTTP tablicą `skills` w dowolnym `dak.json` lub `dak.jsonc`:
 
-```jsonc title="opencode.jsonc"
+```jsonc title="dak.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
   "skills": [
@@ -88,7 +88,7 @@ Dodaj kolejne katalogi lokalne lub katalogi HTTP tablicą `skills` w dowolnym `o
 
 | Wartość | Rozwiązywanie |
 | ----- | ---------- |
-| Ścieżka względna | Od aktywnego katalogu roboczego OpenCode, a nie od pliku konfiguracji |
+| Ścieżka względna | Od aktywnego katalogu roboczego DAK, a nie od pliku konfiguracji |
 | Ścieżka `~/` | Od katalogu domowego bieżącego użytkownika |
 | Ścieżka bezwzględna | Używane bez zmian |
 | URL `http://` lub `https://` | Wczytywane jako katalog HTTP |
@@ -113,13 +113,13 @@ Katalog HTTP to bazowy URL z plikiem `index.json`:
 }
 ```
 
-Dla tego wpisu OpenCode pobiera każdy plik z `<base-url>/git-release/<file>`.
+Dla tego wpisu DAK pobiera każdy plik z `<base-url>/git-release/<file>`.
 
 | Zasada | Wymaganie |
 | ---- | ----------- |
 | Ścieżki | Muszą być bezpieczne, względne i pochodzić z tego samego źródła |
 | Plik wpisu | Zawieraj `SKILL.md` lub `<name>.md`, na przykład `git-release.md` |
-| Aktualizacje | Zwiększaj `version` przy zmianie plików, aby OpenCode odświeżył cache |
+| Aktualizacje | Zwiększaj `version` przy zmianie plików, aby DAK odświeżył cache |
 
 Każdy pobrany katalog skilla staje się katalogiem głównym źródła o nazwie wpisu, więc zarówno `git-release.md`, jak
 i `SKILL.md` mają ID `git-release`.
@@ -176,11 +176,11 @@ opisu.
 ## Pierwszeństwo
 
 Skille są wybierane po ID. Jeśli dwa źródła definiują `git-release`, źródło zarejestrowane później dostarcza skill
-wczytywany przez OpenCode:
+wczytywany przez DAK:
 
 ```text
-~/.config/opencode/skills/git-release/SKILL.md  ← lower precedence
-.opencode/skills/git-release/SKILL.md           ← loaded
+~/.config/dak/skills/git-release/SKILL.md  ← lower precedence
+.dak/skills/git-release/SKILL.md           ← loaded
 ```
 
 Źródła są rejestrowane od niższego do wyższego pierwszeństwa:
@@ -188,15 +188,15 @@ wczytywany przez OpenCode:
 1. Wbudowane skille
 2. `.claude/skills`, najpierw globalne, potem od najdalszego katalogu nadrzędnego do bieżącego katalogu
 3. `.agents/skills`, najpierw globalne, potem od najdalszego katalogu nadrzędnego do bieżącego katalogu
-4. `~/.config/opencode/skills`
-5. Projektowe `.opencode/skills`, od najdalszego katalogu nadrzędnego do bieżącego katalogu
+4. `~/.config/dak/skills`
+5. Projektowe `.dak/skills`, od najdalszego katalogu nadrzędnego do bieżącego katalogu
 6. Jawne wpisy `skills` w konfiguracji, według priorytetu konfiguracji i kolejności tablicy
 
 Unikaj duplikatów ID, chyba że chcesz zastąpić wcześniejszy skill.
 
 ## Wczytywanie
 
-Na każdym kroku modelu OpenCode wyświetla dozwolone skille, które mają opis i nie ustawiają `opencode/autoinvoke` na
+Na każdym kroku modelu DAK wyświetla dozwolone skille, które mają opis i nie ustawiają `opencode/autoinvoke` na
 `false`. Lista zawiera tylko ID, nazwę i opis, a nie pełną treść Markdown.
 
 Model wczytuje skill, wywołując narzędzie `skill` z jego dokładnym ID:
@@ -207,7 +207,7 @@ Model wczytuje skill, wywołując narzędzie `skill` z jego dokładnym ID:
 }
 ```
 
-OpenCode wtedy:
+DAK wtedy:
 
 1. Wybiera bieżącą definicję dla tego ID.
 2. Sprawdza uprawnienie `skill` wybranego agenta.
@@ -224,7 +224,7 @@ zapisanych w pojedynczym pliku Markdown.
 
 Użyj akcji `skill`, a jako zasobu ID skilla. Reguły działają po kolei i wygrywa ostatnia pasująca:
 
-```jsonc title="opencode.jsonc"
+```jsonc title="dak.jsonc"
 {
   "permissions": [
     { "action": "skill", "resource": "*", "effect": "allow" },
@@ -247,7 +247,7 @@ Umieść te same reguły w `agents.<id>.permissions`, aby dotyczyły tylko jedne
 Na przykład ID tego skilla to `release`, a nie jego nazwa `Git Release` z frontmattera:
 
 ```text
-.opencode/skills/release/SKILL.md
+.dak/skills/release/SKILL.md
                       └─ ID: release
 ```
 

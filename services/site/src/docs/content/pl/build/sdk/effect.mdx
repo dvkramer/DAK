@@ -1,9 +1,9 @@
 ---
 title: "SDK Effect"
-description: "Osadź OpenCode w programie Effect przez @dak/sdk/effect, natywny dla Effect osadzony SDK."
+description: "Osadź DAK w programie Effect przez @dak/sdk/effect, natywny dla Effect osadzony SDK."
 ---
 
-`@dak/sdk/effect` to SDK do osadzania OpenCode w aplikacjach Effect. Operacje zwracają typowane wartości Effect
+`@dak/sdk/effect` to SDK do osadzania DAK w aplikacjach Effect. Operacje zwracają typowane wartości Effect
 i Stream. Zamknięcie Scope, w którym działa host, zwalnia router, usługi Location, fibry i rejestracje pluginów.
 
 ```sh
@@ -15,12 +15,12 @@ bun add @dak/sdk effect@4.0.1
 Utwórz host w `Effect.scoped`, a następnie używaj jego wygenerowanych grup API lub aliasu `sessions`.
 
 ```ts
-import { AbsolutePath, Location, OpenCode } from "@dak/sdk/effect"
+import { AbsolutePath, Location, DAK } from "@dak/sdk/effect"
 import { Effect } from "effect"
 
 const program = Effect.scoped(
   Effect.gen(function* () {
-    const opencode = yield* OpenCode.create()
+    const dak = yield* OpenCode.create()
     const session = yield* opencode.sessions.create({
       location: Location.Ref.make({ directory: AbsolutePath.make("/workspace") }),
     })
@@ -52,14 +52,14 @@ w Scope hosta.
 import { Effect, Stream } from "effect"
 
 yield* opencode.events.subscribe().pipe(
-  Stream.runForEach((event) => Effect.logInfo("OpenCode event", { type: event.type })),
+  Stream.runForEach((event) => Effect.logInfo("DAK event", { type: event.type })),
   Effect.forkScoped,
 )
 ```
 
 ## Dostosowywanie
 
-Dostosuj instancję OpenCode, rejestrując pluginy Effect. Użyj osadzonego hosta, aby dostosować agentów, modele,
+Dostosuj instancję DAK, rejestrując pluginy Effect. Użyj osadzonego hosta, aby dostosować agentów, modele,
 narzędzia i inne zachowania:
 
 ```ts
@@ -90,11 +90,11 @@ Pełną dokumentację hooków, transformacji, narzędzi i kontekstu pluginów Ef
 Użyj `OpenCode.layer()`, gdy osadzony host ma być usługą aplikacji.
 
 ```ts
-import { OpenCode } from "@dak/sdk/effect"
+import { DAK } from "@dak/sdk/effect"
 import { Effect } from "effect"
 
 const program = Effect.gen(function* () {
-  const opencode = yield* OpenCode.Service
+  const dak = yield* OpenCode.Service
   return yield* opencode.server.info()
 })
 

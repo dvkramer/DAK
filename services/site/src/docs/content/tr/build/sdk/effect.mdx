@@ -1,6 +1,6 @@
 ---
 title: "Effect SDK"
-description: "OpenCode'u Effect programında, Effect'e özgü gömülü SDK olan @dak/sdk/effect ile barındırın."
+description: "DAK'u Effect programında, Effect'e özgü gömülü SDK olan @dak/sdk/effect ile barındırın."
 ---
 
 `@dak/sdk/effect`, Effect'e özgü gömülü SDK'dır. İşlemler tipli Effect'ler ve Stream'ler döndürür ve sahibi olan
@@ -15,12 +15,12 @@ bun add @dak/sdk effect@4.0.1
 Gömülü sunucuyu `Effect.scoped` içinde oluşturun, ardından hazır API gruplarını veya `sessions` takma adını kullanın.
 
 ```ts
-import { AbsolutePath, Location, OpenCode } from "@dak/sdk/effect"
+import { AbsolutePath, Location, DAK } from "@dak/sdk/effect"
 import { Effect } from "effect"
 
 const program = Effect.scoped(
   Effect.gen(function* () {
-    const opencode = yield* OpenCode.create()
+    const dak = yield* OpenCode.create()
     const session = yield* opencode.sessions.create({
       location: Location.Ref.make({ directory: AbsolutePath.make("/workspace") }),
     })
@@ -50,14 +50,14 @@ Akış endpoint'leri Effect `Stream` değerleri döndürür. Akışı arka pland
 import { Effect, Stream } from "effect"
 
 yield* opencode.events.subscribe().pipe(
-  Stream.runForEach((event) => Effect.logInfo("OpenCode event", { type: event.type })),
+  Stream.runForEach((event) => Effect.logInfo("DAK event", { type: event.type })),
   Effect.forkScoped,
 )
 ```
 
 ## Özelleştirme
 
-OpenCode örneğinizi Effect eklentileri kaydederek özelleştirin. Agent'ları, modelleri, araçları ve diğer davranışları
+DAK örneğinizi Effect eklentileri kaydederek özelleştirin. Agent'ları, modelleri, araçları ve diğer davranışları
 özelleştirmek için gömülü sunucuyu kullanın:
 
 ```ts
@@ -88,11 +88,11 @@ Eklenti kancaları, dönüşümler, araçlar ve eksiksiz eklenti bağlamı için
 Gömülü sunucuyu bir uygulama hizmeti olarak kullanmak için `OpenCode.layer()` çağırın.
 
 ```ts
-import { OpenCode } from "@dak/sdk/effect"
+import { DAK } from "@dak/sdk/effect"
 import { Effect } from "effect"
 
 const program = Effect.gen(function* () {
-  const opencode = yield* OpenCode.Service
+  const dak = yield* OpenCode.Service
   return yield* opencode.server.info()
 })
 

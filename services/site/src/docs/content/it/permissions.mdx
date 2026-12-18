@@ -1,6 +1,6 @@
 ---
 title: "Permessi"
-description: "Controlla cosa possono fare gli agenti OpenCode con regole ordinate allow, deny e ask che corrispondono ad azioni e risorse come percorsi e comandi."
+description: "Controlla cosa possono fare gli agenti DAK con regole ordinate allow, deny e ask che corrispondono ad azioni e risorse come percorsi e comandi."
 ---
 
 I permessi stabiliscono se un agente può eseguire un'azione su una risorsa.
@@ -8,7 +8,7 @@ I permessi stabiliscono se un agente può eseguire un'azione su una risorsa.
 ## Configurazione
 
 Una configurazione comune chiede conferma prima di eseguire comandi shell, consente i normali comandi di consultazione di Git
-e blocca sempre i push. Aggiungi queste regole a `opencode.jsonc` nell'ordine indicato:
+e blocca sempre i push. Aggiungi queste regole a `dak.jsonc` nell'ordine indicato:
 
 ```jsonc
 {
@@ -54,7 +54,7 @@ Ogni regola richiede tre campi stringa:
 | `deny`  | Blocca l'operazione                |
 | `ask`   | Aspetta una decisione dal client   |
 
-Se nessuna regola corrisponde, OpenCode usa `ask`.
+Se nessuna regola corrisponde, DAK usa `ask`.
 
 ## Corrispondenza
 
@@ -74,7 +74,7 @@ Azioni e risorse usano semplici caratteri jolly sull'intero valore:
 }
 ```
 
-OpenCode confronta il pattern con l'intero percorso normalizzato e converte le barre inverse in barre oblique. Su Windows il confronto non distingue tra maiuscole e minuscole.
+DAK confronta il pattern con l'intero percorso normalizzato e converte le barre inverse in barre oblique. Su Windows il confronto non distingue tra maiuscole e minuscole.
 
 Un pattern shell che termina con ` *` corrisponde anche al comando senza argomenti:
 
@@ -84,7 +84,7 @@ Un pattern shell che termina con ` *` corrisponde anche al comando senza argomen
 
 Questo corrisponde sia a `git status` sia a `git status --short`.
 
-OpenCode combina le regole in ordine e applica l'ultima che corrisponde. Carica prima la configurazione con priorità più bassa,
+DAK combina le regole in ordine e applica l'ultima che corrisponde. Carica prima la configurazione con priorità più bassa,
 poi aggiunge le regole globali e infine quelle degli agenti.
 
 ```jsonc
@@ -142,7 +142,7 @@ Ad esempio, consenti una skill e nega tutte le altre:
 ## Directory
 
 Per un percorso che non rientra né nella Location attiva né nel worktree del progetto (se non è la directory radice),
-OpenCode verifica `external_directory` prima di valutare le regole `read` o `edit`. La
+DAK verifica `external_directory` prima di valutare le regole `read` o `edit`. La
 policy predefinita consente `external_directory`, quindi i percorsi esterni non richiedono conferma
 a meno che tu non aggiunga una regola. Per chiedere conferma prima di ogni accesso fuori dal progetto:
 
@@ -169,7 +169,7 @@ Con regole più specifiche, aggiunte dopo, puoi consentire o bloccare l'accesso 
 ```
 
 Questo vale per i percorsi esterni usati da `read`, `edit`, `write` e `patch`.
-Per la shell, OpenCode verifica la directory di lavoro esterna e quelle individuate dallo scanner prima di passare
+Per la shell, DAK verifica la directory di lavoro esterna e quelle individuate dallo scanner prima di passare
 alle risorse `shell`.
 
 Per `external_directory`, `read` ed `edit`, un `~`, `~/`, `$HOME` o
@@ -182,21 +182,21 @@ Per `external_directory`, `read` ed `edit`, un `~`, `~/`, `$HOME` o
 Le risorse shell mantengono il testo originale del comando, senza espansione dei riferimenti alla directory home.
 
 <Callout type="warning">
-  `shell` ha gli stessi permessi dell'utente del sistema host per file, processi e rete. OpenCode cerca di individuare le directory dal testo del comando,
+  `shell` ha gli stessi permessi dell'utente del sistema host per file, processi e rete. DAK cerca di individuare le directory dal testo del comando,
   ma non può garantire di trovarle tutte. Meglio consentire solo un insieme ristretto di comandi shell che cercare di riconoscere tutti quelli pericolosi con dei pattern.
 </Callout>
 
 I percorsi relativi delle modifiche possono uscire dalla Location attiva pur restando nel worktree del progetto.
-OpenCode risolve i percorsi esterni espliciti in forma canonica prima di confrontarli con le regole.
+DAK risolve i percorsi esterni espliciti in forma canonica prima di confrontarli con le regole.
 Autorizza quindi solo l'accesso a directory di cui ti fidi.
 
 ## Scanner
 
-OpenCode verifica i permessi dei comandi Bash, Zsh, POSIX `sh` e PowerShell con lo scanner integrato. Lo scanner non può analizzare in sicurezza
+DAK verifica i permessi dei comandi Bash, Zsh, POSIX `sh` e PowerShell con lo scanner integrato. Lo scanner non può analizzare in sicurezza
 alcuni comandi, ad esempio quelli con errori di sintassi o che ricorrono alla valutazione dinamica con `eval`. Se si applica una regola `shell` di blocco,
 lo scanner restituisce un errore perché non può verificare i sottocomandi rispetto a quella regola.
-Altrimenti OpenCode chiede conferma sia per il comando intero, trattato come un'unica risorsa `shell`, sia per `external_directory` `*`.
-La seconda conferma può arrivare solo dall'utente o da una regola che consente l'accesso a tutte le directory. OpenCode non salva nessuna delle due conferme come pattern.
+Altrimenti DAK chiede conferma sia per il comando intero, trattato come un'unica risorsa `shell`, sia per `external_directory` `*`.
+La seconda conferma può arrivare solo dall'utente o da una regola che consente l'accesso a tutte le directory. DAK non salva nessuna delle due conferme come pattern.
 
 ```jsonc
 {
@@ -212,7 +212,7 @@ La seconda conferma può arrivare solo dall'utente o da una regola che consente 
 }
 ```
 
-Per ogni sottocomando estratto e ogni destinazione di `cd`, OpenCode applica le regole di permesso e i pattern di approvazione salvati e cerca di
+Per ogni sottocomando estratto e ogni destinazione di `cd`, DAK applica le regole di permesso e i pattern di approvazione salvati e cerca di
 individuare le directory coinvolte. Per le directory sconosciute non c'è né una modalità di approvazione aggiuntiva né un blocco generalizzato.
 
 ## Predefiniti
@@ -233,7 +233,7 @@ Gli agenti forniti aggiungono queste policy:
 | Agente       | Policy aggiuntiva                                                              |
 | ------------ | ------------------------------------------------------------------------------ |
 | `build`      | Consente le domande                                                            |
-| `plan`       | Consente le domande; nega le modifiche tranne i file sotto `~/.opencode/plan`   |
+| `plan`       | Consente le domande; nega le modifiche tranne i file sotto `~/.dak/plan`   |
 | `general`    | Nega le domande e l'avvio di subagenti                                          |
 | `explore`    | Nega tutto tranne shell, letture, glob, grep, webfetch, ricerche web e directory esterne; chiede per le letture di `.env` |
 | `title`      | Nega tutte le azioni                                                            |
@@ -267,7 +267,7 @@ Metti le regole condivise al primo livello e quelle più specifiche sotto
 }
 ```
 
-OpenCode aggiunge le regole degli agenti dopo quelle globali senza sostituire l'array globale.
+DAK aggiunge le regole degli agenti dopo quelle globali senza sostituire l'array globale.
 Un subagente personalizzato usa i propri permessi, non un sottoinsieme di quelli dell'agente padre.
 
 ## Approvazioni

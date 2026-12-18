@@ -36,7 +36,7 @@ Benenne `plugin` in `plugins` um. Ersetze ein Tupel aus Paket und Optionen durch
 }
 ```
 
-V2 entdeckt lokale Plugins sowohl aus `.opencode/plugin/` als auch aus `.opencode/plugins/`; nutze `.opencode/plugins/` für V2-Dateien.
+V2 entdeckt lokale Plugins sowohl aus `.dak/plugin/` als auch aus `.dak/plugins/`; nutze `.dak/plugins/` für V2-Dateien.
 Konfigurierte lokale Pfade müssen Verzeichnisse benennen. Verschiebe die portierte Implementierung für das obige Beispiel nach
 `./plugin/local/index.ts`; eine konfigurierte Datei `./plugin/local.ts` wird mit einer Warnung im Log übersprungen.
 Behalte unterstützende Module beim Verschieben neben dem Plugin. Lokale Plugins und Paket-Plugins nutzen dieselbe Implementierungs-
@@ -74,12 +74,12 @@ export default Plugin.define({
 ```
 
 Jedes V2-Plugin braucht eine stabile `id`. Der Plugin-Speicher ist auf diese ID beschränkt, und die ID identifiziert das Plugin auch in Status
-und Diagnosen. Veröffentlichte Plugins sollten von einer Version von `@dak/plugin` abhängen, die mit dem OpenCode-Release kompatibel ist,
+und Diagnosen. Veröffentlichte Plugins sollten von einer Version von `@dak/plugin` abhängen, die mit dem DAK-Release kompatibel ist,
 auf das sie abzielen.
 
 ## Kontext migrieren
 
-Der V2-Kontext ist sowohl ein OpenCode-Client als auch die Plugin-API. Die meisten Operationen sind nach Domain gruppiert, statt
+Der V2-Kontext ist sowohl ein DAK-Client als auch die Plugin-API. Die meisten Operationen sind nach Domain gruppiert, statt
 auf einer eigenen `client`-Eigenschaft zu liegen.
 
 | V1                                      | V2                                                                  |
@@ -101,7 +101,7 @@ Speicher, VCS, Worktrees und Websuche. Siehe den [vollständigen Plugin-Kontext]
 
 ### Katalog-Domain migrieren
 
-Frühere Plugin-Builds stellten Anbieter und Modelle über `ctx.catalog` bereit. OpenCode stellt jetzt `ctx.provider`
+Frühere Plugin-Builds stellten Anbieter und Modelle über `ctx.catalog` bereit. DAK stellt jetzt `ctx.provider`
 und `ctx.model` als getrennte Domains bereit. Ein Plugin, das `ctx.catalog.transform` aufruft, lässt sich daher nicht
 laden.
 
@@ -385,7 +385,7 @@ export default {
 }
 ```
 
-V1-Objekt-Einstiegspunkte werden in OpenCode `1.18.29` und neuer unterstützt. Wenn du ältere V1-Releases unterstützt, nutze getrennte
+V1-Objekt-Einstiegspunkte werden in DAK `1.18.29` und neuer unterstützt. Wenn du ältere V1-Releases unterstützt, nutze getrennte
 Paketversionen oder Einstiegspunkte und teste das älteste Release, das du zu unterstützen angibst. Entferne die V1-Implementierung nach Ende deines
 Support-Zeitraums.
 

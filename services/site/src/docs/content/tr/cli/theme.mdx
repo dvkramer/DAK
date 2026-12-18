@@ -1,18 +1,18 @@
 ---
 title: "CLI teması"
-description: "OpenCode terminal arayüzü için yerleşik bir tema seçin, terminalinizin kendi renklerini kullanın veya kendi temanızı ekleyin."
+description: "DAK terminal arayüzü için yerleşik bir tema seçin, terminalinizin kendi renklerini kullanın veya kendi temanızı ekleyin."
 ---
 
-OpenCode, açık ve koyu modlar için birçok yerleşik tema sunar. Ayarlardan bir tema seçebilir veya kendi renk paletinizi oluşturabilirsiniz.
+DAK, açık ve koyu modlar için birçok yerleşik tema sunar. Ayarlardan bir tema seçebilir veya kendi renk paletinizi oluşturabilirsiniz.
 
 ## Tema seçme
 
-`Ctrl+P` tuşlarına basın, **Open settings** seçeneğini ve ardından **Theme** seçeneğini açın. Varsayılan tema `opencode`dur.
+`Ctrl+P` tuşlarına basın, **Open settings** seçeneğini ve ardından **Theme** seçeneğini açın. Varsayılan tema `dak`dur.
 Önceki varsayılan hâlâ `opencode-classic` olarak kullanılabilir.
 
 Temayı ve modu genel [CLI ayarlarınızda](/cli/config) da ayarlayabilirsiniz:
 
-```json title="~/.config/opencode/cli.json"
+```json title="~/.config/dak/cli.json"
 {
   "$schema": "https://opencode.ai/v2/cli.json",
   "theme": {
@@ -26,7 +26,7 @@ Ayarları açmadan tema değiştirmek için `/themes` çalıştırın.
 
 ## Sistem renkleri
 
-OpenCode terminal paletinizi okuyabildiğinde tema seçici `system` temasını içerir. Renkleri terminalinizin ön planından,
+DAK terminal paletinizi okuyabildiğinde tema seçici `system` temasını içerir. Renkleri terminalinizin ön planından,
 arka planından ve ANSI paletinden türetir.
 
 `system` tema adı terminalden türetilen renkleri seçer. `system` modu terminalin açık veya koyu görünümünü izler.
@@ -42,22 +42,22 @@ Terminalinizin görünümünü izlemek için `system` kullanın veya temayı aç
 | `light` | Her zaman temanın açık renklerini kullanır. |
 
 Bu, CLI yapılandırmanızdaki `theme` içindeki `mode` alanına karşılık gelir. Özel bir tema yalnızca bir mod sunuyorsa
-OpenCode diğer mod istendiğinde o modu kullanır.
+DAK diğer mod istendiğinde o modu kullanır.
 
 ## Tema ekleme
 
 İndirdiğiniz veya birinden aldığınız bir temayı eklemek için JSON dosyasını genel temalar dizinine kopyalayın:
 
 ```bash
-cp theme.json ~/.config/opencode/themes/
+cp theme.json ~/.config/dak/themes/
 ```
 
-Temayı yalnızca o projede kullanılabilir kılmak için projenin `.opencode/themes` dizinine de koyabilirsiniz.
+Temayı yalnızca o projede kullanılabilir kılmak için projenin `.dak/themes` dizinine de koyabilirsiniz.
 
-Dosya adı tema adı olur. Örneğin `my-theme.json` `my-theme` olarak görünür. Dosyayı ekledikten sonra OpenCode'u yeniden
+Dosya adı tema adı olur. Örneğin `my-theme.json` `my-theme` olarak görünür. Dosyayı ekledikten sonra DAK'u yeniden
 başlatın, ardından seçmek için `/themes` çalıştırın.
 
-OpenCode yalnızca `.json` dosyalarını okur. Geçerli dizine daha yakın bir tema, aynı ada sahip genel veya üst dizin
+DAK yalnızca `.json` dosyalarını okur. Geçerli dizine daha yakın bir tema, aynı ada sahip genel veya üst dizin
 temasının yerini alır.
 
 ## Eklentilerde tema kullanma
@@ -89,7 +89,7 @@ Bir tema, paylaşılan anlamsal token'ları moda özgü paletlerden ayırır:
 | `light`, `dark` | O mod için eksiksiz bir ton paleti ve isteğe bağlı token geçersiz kılmaları. |
 
 Her tema eksiksiz bir `base` sağlar ve `light` veya `dark` bölümlerinden en az birini tanımlar. Modlar dosyanın
-`base` bölümünden devralır; yerleşik OpenCode temasından veya birbirlerinden devralmaz.
+`base` bölümünden devralır; yerleşik DAK temasından veya birbirlerinden devralmaz.
 
 Aşağıdaki örnekler yalnızca her kavramla ilgili bölümleri gösterir. Özelleştirmeden önce eksiksiz bir dosya oluşturmak için
 tema düzenleyicisini kullanın.

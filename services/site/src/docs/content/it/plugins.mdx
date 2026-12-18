@@ -1,13 +1,13 @@
 ---
 title: "Plugin"
-description: "Aggiungi pacchetti npm o directory di plugin locali a OpenCode in opencode.json, e abilita o disabilita i plugin per ID o con un carattere jolly."
+description: "Aggiungi pacchetti npm o directory di plugin locali a DAK in dak.json, e abilita o disabilita i plugin per ID o con un carattere jolly."
 ---
 
-Aggiungi pacchetti pubblicati, pacchetti con versione, pacchetti con scope o directory di plugin locali a `opencode.json(c)`.
+Aggiungi pacchetti pubblicati, pacchetti con versione, pacchetti con scope o directory di plugin locali a `dak.json(c)`.
 
 ## Configurazione
 
-```jsonc title="opencode.jsonc"
+```jsonc title="dak.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
   "plugins": [
@@ -32,38 +32,38 @@ Aggiungi pacchetti pubblicati, pacchetti con versione, pacchetti con scope o dir
 I percorsi relativi partono dalla posizione del file di configurazione che contiene la voce.
 
 I percorsi locali configurati devono essere directory. Un percorso a un singolo file viene saltato. Vedi [Caricamento](/build/plugins#load) per
-come OpenCode trova ogni parte in una directory.
+come DAK trova ogni parte in una directory.
 
 Gli array di plugin dei file di configurazione applicabili vengono applicati dalla precedenza più bassa alla più alta invece di sostituirsi
 a vicenda.
 
 ```text
-~/.config/opencode/opencode.jsonc
-./opencode.jsonc
-./.opencode/opencode.jsonc
+~/.config/dak/dak.jsonc
+./dak.jsonc
+./.dak/dak.jsonc
 ```
 
 ## Rilevamento dei plugin
 
-OpenCode carica anche i file `.ts` e `.js` e le sottodirectory con pacchetti di plugin che trova al primo livello di ogni directory `.opencode/plugins/` rilevata.
+DAK carica anche i file `.ts` e `.js` e le sottodirectory con pacchetti di plugin che trova al primo livello di ogni directory `.dak/plugins/` rilevata.
 
 ```text
-.opencode/
+.dak/
 └── plugins/
     ├── concise.ts
     ├── reviewer.js
     └── acme-package/
 ```
 
-OpenCode cerca i plugin globali seguendo la stessa struttura nella propria directory di configurazione.
+DAK cerca i plugin globali seguendo la stessa struttura nella propria directory di configurazione.
 
 ```text
-~/.config/opencode/plugins/
+~/.config/dak/plugins/
 ```
 
-OpenCode non rileva automaticamente una directory `plugins/` accanto a `opencode.json(c)` nella radice del progetto. Configura esplicitamente le directory dei plugin al suo interno oppure spostala sotto `.opencode/`.
+DAK non rileva automaticamente una directory `plugins/` accanto a `dak.json(c)` nella radice del progetto. Configura esplicitamente le directory dei plugin al suo interno oppure spostala sotto `.dak/`.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="dak.jsonc"
 {
   "plugins": ["./plugins/local"]
 }
@@ -74,7 +74,7 @@ OpenCode non rileva automaticamente una directory `plugins/` accanto a `opencode
 Le voci dei plugin vengono elaborate in ordine. Anteponi `-` a un ID o a un carattere jolly per disabilitarlo, usa `*` per ogni plugin e
 usa `.*` per corrispondere a un prefisso di ID. Un ID successivo riabilita un plugin.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="dak.jsonc"
 {
   "plugins": ["*", "-opencode.provider.*", "opencode.provider.openai", "-acme.reviewer"]
 }
@@ -91,13 +91,13 @@ l'applicazione delle [policy](/policies): `opencode.config.policy` e
 Installa, elenca, controlla, aggiorna o rimuovi i plugin globali dei pacchetti con la CLI.
 
 ```sh
-opencode plugin add opencode-acme-plugin@1.2.0
-opencode plugin list
-opencode plugin list --builtin
-opencode plugin check
-opencode plugin update
-opencode plugin update opencode-acme-plugin
-opencode plugin remove opencode-acme-plugin@1.2.0
+dak plugin add opencode-acme-plugin@1.2.0
+dak plugin list
+dak plugin list --builtin
+dak plugin check
+dak plugin update
+dak plugin update opencode-acme-plugin
+dak plugin remove opencode-acme-plugin@1.2.0
 ```
 
 `plugin check` controlla gli aggiornamenti dei pacchetti con plugin server, solo GUI e solo TUI. `plugin update` aggiorna ogni pacchetto obsoleto;
@@ -106,7 +106,7 @@ saltati.
 
 Un pacchetto si aggiorna da solo quando indica cosa seguire: `name@latest`, un intervallo di versioni come `name@^1.2.0`,
 `name@~1.2.0`, `name@1.x` o `name@>=1.2.0 <2`, un branch Git come `github:acme/plugin#main` o un intervallo `semver:` di Git.
-OpenCode lo controlla all'avvio e ogni 24 ore, installa una versione più recente e la ricarica. Un intervallo si sposta solo verso versioni
+DAK lo controlla all'avvio e ogni 24 ore, installa una versione più recente e la ricarica. Un intervallo si sposta solo verso versioni
 al suo interno. Se la nuova versione non si carica, quella precedente continua a funzionare e resta installata.
 
 Un nome semplice (`name`) o un repository (`github:acme/plugin`) resta sulla versione installata. Così anche altri tag npm come
@@ -118,10 +118,10 @@ I repository Git possono usare scorciatoie hosted, HTTPS o SSH, compresi reposit
 Git esistenti.
 
 ```sh
-opencode plugin add @acme/opencode-plugin@latest
-opencode plugin add github:acme/opencode-plugin
-opencode plugin add git+ssh://git@github.com/acme/opencode-plugin.git#main
-opencode plugin add 'github:acme/plugins#main::path:packages/opencode-plugin'
+dak plugin add @acme/opencode-plugin@latest
+dak plugin add github:acme/opencode-plugin
+dak plugin add git+ssh://git@github.com/acme/opencode-plugin.git#main
+dak plugin add 'github:acme/plugins#main::path:packages/opencode-plugin'
 ```
 
 I branch, i tag, gli hash completi dei commit e i selettori di sottodirectory dei repository `::path:` di npm sono supportati. Configura
@@ -132,19 +132,19 @@ i percorsi locali direttamente; `plugin add` non accetta target tarball né alia
 Le modifiche nelle directory di configurazione osservate vengono ricaricate automaticamente. All'avvio, il server carica subito i plugin in cache dei pacchetti,
 installa in background quelli mancanti e controlla gli aggiornamenti dei plugin npm e Git non bloccati. Le versioni npm esatte e
 gli hash completi dei commit Git restano bloccati. Le modifiche alle dipendenze locali non osservate
-possono comunque richiedere il riavvio di OpenCode.
+possono comunque richiedere il riavvio di DAK.
 
 ```sh
-touch .opencode/plugins/concise/index.ts
-opencode service restart
+touch .dak/plugins/concise/index.ts
+dak service restart
 ```
 
 ## Desktop
 
-Un plugin che esporta `./gui-experimental` aggiunge anche pannelli, comandi o impostazioni a OpenCode Desktop. L'app carica
-i plugin dal server che esegue, quindi configura il plugin nel tuo `opencode.json(c)` globale per usarlo in ogni finestra.
+Un plugin che esporta `./gui-experimental` aggiunge anche pannelli, comandi o impostazioni a DAK Desktop. L'app carica
+i plugin dal server che esegue, quindi configura il plugin nel tuo `dak.json(c)` globale per usarlo in ogni finestra.
 
-```jsonc title="~/.config/opencode/opencode.jsonc"
+```jsonc title="~/.config/dak/dak.jsonc"
 {
   "plugins": ["opencode-acme-plugin"],
 }

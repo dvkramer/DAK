@@ -1,6 +1,6 @@
 ---
 title: "Criar plugins de TUI"
-description: "Crie a parte de TUI de um plugin do OpenCode para a interface de terminal com @dak/plugin/tui."
+description: "Crie a parte de TUI de um plugin do DAK para a interface de terminal com @dak/plugin/tui."
 ---
 
 Os plugins de TUI ampliam a interface de terminal com comandos, rotas, slots, renderizadores de Markdown, notificações e estado local. Um
@@ -18,12 +18,12 @@ export default Plugin.define({
 })
 ```
 
-Importe `@dak/plugin/tui` diretamente. O OpenCode resolve este import em tempo de execução, então plugins de TUI locais não precisam de um
-caminho absoluto para um checkout do OpenCode.
+Importe `@dak/plugin/tui` diretamente. O DAK resolve este import em tempo de execução, então plugins de TUI locais não precisam de um
+caminho absoluto para um checkout do DAK.
 
 ## Contexto
 
-`setup` recebe a configuração, os metadados do app, a location atual, o cliente do OpenCode, os dados em cache, os tokens de tema, o
+`setup` recebe a configuração, os metadados do app, a location atual, o cliente do DAK, os dados em cache, os tokens de tema, o
 renderizador OpenTUI e as APIs de UI documentadas abaixo.
 
 ```ts
@@ -49,7 +49,7 @@ setup(context) {
 
 ## Cliente
 
-`context.client` é o cliente gerado do OpenCode e pode chamar o servidor conectado, incluindo um servidor remoto.
+`context.client` é o cliente gerado do DAK e pode chamar o servidor conectado, incluindo um servidor remoto.
 
 ```ts
 const response = await context.client.plugin.list({
@@ -204,7 +204,7 @@ Os pedidos de atenção podem mostrar uma notificação do sistema, tocar um som
 
 ```ts
 const result = await context.attention.notify({
-  title: "OpenCode",
+  title: "DAK",
   message: "Session done",
   notification: { when: "blurred" },
   sound: { name: "done", volume: 0.5, when: "always" },
@@ -238,12 +238,12 @@ estrutura e os estilos deles podem mudar em qualquer versão.
 
 ### Plugins feitos para OpenTUI 0.5
 
-O OpenCode roda plugins com o próprio OpenTUI. Desde o OpenTUI 0.6:
+O DAK roda plugins com o próprio OpenTUI. Desde o OpenTUI 0.6:
 
 - `SyntaxStyle.create()`, `SyntaxStyle.fromStyles()`, `SyntaxStyle.fromTheme()`, `TextBuffer.create()` e
   `EditBuffer.create()` recebem um dono como último argumento. `OptimizedBuffer.create()` o recebe na opção `owner`.
   Passe `context.renderer.nativeScene`. O OpenTUI 0.5 ignora o argumento extra, então o plugin ainda roda em versões
-  mais antigas do OpenCode.
+  mais antigas do DAK.
 - `generateSyntax()` de `@dak/theme/tui` recebe o dono como segundo argumento:
   `generateSyntax(context.theme, context.renderer.nativeScene)`. Versões mais antigas de `@dak/theme` montam o estilo
   sem dono, então atualize o pacote também.
@@ -308,7 +308,7 @@ Chame `layer` em `setup`, inclusive depois de um `await`, ou de um componente. C
 - O plugin é desativado, recarregado ou falha no setup.
 - O componente ou cálculo reativo que a criou, como um slot, rota ou diálogo, é descartado.
 
-A fábrica da camada precisa ser pura. O OpenCode a avalia uma vez sem rastreamento de dependências para validar a forma inicial do comando e depois de forma reativa. Erros iniciais de forma de comando, como um comando de paleta sem ID, são lançados por `layer()`. O OpenTUI trata erros de análise de binding. Erros de atualizações reativas posteriores seguem o tratamento de erros do Solid.
+A fábrica da camada precisa ser pura. O DAK a avalia uma vez sem rastreamento de dependências para validar a forma inicial do comando e depois de forma reativa. Erros iniciais de forma de comando, como um comando de paleta sem ID, são lançados por `layer()`. O OpenTUI trata erros de análise de binding. Erros de atualizações reativas posteriores seguem o tratamento de erros do Solid.
 
 ```ts
 async setup(context) {
@@ -540,7 +540,7 @@ context.ui.slot({ replace: "home.footer", render: () => <text>New footer</text> 
 ```
 
 Use `home.footer.status` para adicionar conteúdo à linha de rodapé integrada sem substituí-la. As contribuições de status aparecem
-depois dos indicadores de saúde do OpenCode e antes da versão.
+depois dos indicadores de saúde do DAK e antes da versão.
 
 ```tsx
 context.ui.slot({ append: "home.footer.status", render: () => <text>SYNCED</text> })

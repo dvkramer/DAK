@@ -1,6 +1,6 @@
 ---
 title: "Tillatelser"
-description: "Styr hva OpenCode-agenter kan gjøre med allow-, deny- og ask-regler som vurderes i rekkefølge og gjelder handlinger og ressurser som stier og kommandoer."
+description: "Styr hva DAK-agenter kan gjøre med allow-, deny- og ask-regler som vurderes i rekkefølge og gjelder handlinger og ressurser som stier og kommandoer."
 ---
 
 Tillatelser styrer om en agent kan utføre en handling på en ressurs.
@@ -8,7 +8,7 @@ Tillatelser styrer om en agent kan utføre en handling på en ressurs.
 ## Konfigurer
 
 Et vanlig oppsett er å spørre før terminalkommandoer kjøres, tillate vanlige
-Git-kommandoer som bare leser, og alltid blokkere push. Legg inn disse reglene i angitt rekkefølge i `opencode.jsonc`:
+Git-kommandoer som bare leser, og alltid blokkere push. Legg inn disse reglene i angitt rekkefølge i `dak.jsonc`:
 
 ```jsonc
 {
@@ -54,7 +54,7 @@ Hver regel krever tre strengfelt:
 | `deny`  | Blokker operasjonen                 |
 | `ask`   | Vent på en beslutning fra klienten  |
 
-Hvis ingen regel samsvarer, bruker OpenCode `ask`.
+Hvis ingen regel samsvarer, bruker DAK `ask`.
 
 ## Samsvar
 
@@ -74,8 +74,8 @@ Handlinger og ressurser bruker enkle jokertegn for hele verdien:
 }
 ```
 
-OpenCode sammenligner mønsteret med hele den normaliserte stien. Omvendte skråstreker erstattes med vanlige skråstreker.
-På Windows ser OpenCode bort fra forskjellen mellom store og små bokstaver.
+DAK sammenligner mønsteret med hele den normaliserte stien. Omvendte skråstreker erstattes med vanlige skråstreker.
+På Windows ser DAK bort fra forskjellen mellom store og små bokstaver.
 
 Et mønster for terminalkommandoer som slutter med ` *`, treffer også kommandoen uten argumenter:
 
@@ -85,7 +85,7 @@ Et mønster for terminalkommandoer som slutter med ` *`, treffer også kommandoe
 
 Dette samsvarer med både `git status` og `git status --short`.
 
-OpenCode setter reglene i rekkefølge og bruker den siste som passer. Konfigurasjon med lavere prioritet lastes først,
+DAK setter reglene i rekkefølge og bruker den siste som passer. Konfigurasjon med lavere prioritet lastes først,
 deretter kommer globale regler og til slutt agentregler.
 
 ```jsonc
@@ -98,7 +98,7 @@ deretter kommer globale regler og til slutt agentregler.
 ```
 
 En operasjon kan omfatte flere ressurser, for eksempel når en patch endrer flere filer. Hvis én av ressursene gir
-`deny`, blokkerer OpenCode hele operasjonen. Hvis ingen gir avslag, men minst én gir `ask`, ber OpenCode om
+`deny`, blokkerer DAK hele operasjonen. Hvis ingen gir avslag, men minst én gir `ask`, ber DAK om
 godkjenning. Ellers kan operasjonen fortsette.
 
 ## Handlinger
@@ -143,9 +143,9 @@ Slik kan du tillate én skill og blokkere alle andre:
 
 ## Kataloger
 
-Hvis en sti ligger utenfor både den aktive plasseringen og prosjektets worktree, sjekker OpenCode `external_directory`
+Hvis en sti ligger utenfor både den aktive plasseringen og prosjektets worktree, sjekker DAK `external_directory`
 før reglene for `read` eller `edit`. Et worktree ved filsystemroten teller ikke her. Standardpolicyen tillater
-`external_directory`, så OpenCode ber ikke om godkjenning for eksterne stier med mindre du legger til en regel.
+`external_directory`, så DAK ber ikke om godkjenning for eksterne stier med mindre du legger til en regel.
 Slik får du spørsmål før all tilgang utenfor prosjektet:
 
 ```jsonc
@@ -171,7 +171,7 @@ Legg mer spesifikke regler etter den for å tillate eller nekte tilgang til best
 ```
 
 Dette gjelder eksterne stier som brukes av `read`, `edit`, `write` og `patch`.
-For terminalkommandoer sjekker OpenCode den eksterne arbeidskatalogen og katalogene skanneren finner, før den sjekker `shell`-ressursene.
+For terminalkommandoer sjekker DAK den eksterne arbeidskatalogen og katalogene skanneren finner, før den sjekker `shell`-ressursene.
 
 For `external_directory`, `read` og `edit` utvides et ledende `~`, `~/`, `$HOME` eller
 `$HOME/` når konfigurasjonen lastes:
@@ -184,16 +184,16 @@ Ressurser for shell-kommandoer behandles som rå kommandotekst, uten å sette in
 
 <Callout type="warning">
   `shell` kjører med de samme filsystem-, prosess- og nettverkstillatelsene som brukeren på vertsmaskinen.
-  OpenCode prøver å finne katalogene ut fra kommandoteksten, men finner ikke nødvendigvis alle. Tillat derfor bare et
+  DAK prøver å finne katalogene ut fra kommandoteksten, men finner ikke nødvendigvis alle. Tillat derfor bare et
   begrenset sett med terminalkommandoer i stedet for å bruke mønstre som skal gjenkjenne alle farlige kommandoer.
 </Callout>
 
 Relative stier for endringer kan peke utenfor den aktive plasseringen, så lenge de peker inn i prosjektets worktree.
-OpenCode gjør eksplisitte eksterne stier kanoniske før de sammenlignes med reglene. Gi bare tilgang til kataloger du stoler på.
+DAK gjør eksplisitte eksterne stier kanoniske før de sammenlignes med reglene. Gi bare tilgang til kataloger du stoler på.
 
 ## Skanner
 
-OpenCode sjekker tillatelser for terminalkommandoer med den innebygde shell-skanneren for Bash, Zsh, POSIX `sh` og PowerShell. Skanneren kan ikke analysere alle kommandoer pålitelig, for eksempel ved ugyldig syntaks eller dynamisk evaluering med `eval`. Hvis en regel blokkerer `shell`, avviser skanneren kommandoen med en feil fordi den ikke kan sjekke underkommandoene mot regelen. Ellers kreves to godkjenninger: én for hele kommandoen som en enkelt `shell`-ressurs og én for `external_directory` med `*`. Bare brukeren eller en regel som tillater alle kataloger, kan gi den andre godkjenningen. Ingen av godkjenningene lagres som mønster.
+DAK sjekker tillatelser for terminalkommandoer med den innebygde shell-skanneren for Bash, Zsh, POSIX `sh` og PowerShell. Skanneren kan ikke analysere alle kommandoer pålitelig, for eksempel ved ugyldig syntaks eller dynamisk evaluering med `eval`. Hvis en regel blokkerer `shell`, avviser skanneren kommandoen med en feil fordi den ikke kan sjekke underkommandoene mot regelen. Ellers kreves to godkjenninger: én for hele kommandoen som en enkelt `shell`-ressurs og én for `external_directory` med `*`. Bare brukeren eller en regel som tillater alle kataloger, kan gi den andre godkjenningen. Ingen av godkjenningene lagres som mønster.
 
 ```jsonc
 {
@@ -209,7 +209,7 @@ OpenCode sjekker tillatelser for terminalkommandoer med den innebygde shell-skan
 }
 ```
 
-For hver underkommando og hvert `cd`-mål som skanneren finner, bruker OpenCode tillatelsesreglene og de lagrede
+For hver underkommando og hvert `cd`-mål som skanneren finner, bruker DAK tillatelsesreglene og de lagrede
 godkjenningsmønstrene og prøver å finne hvilke kataloger som berøres. Det finnes ingen egen godkjenningsmodus eller
 generell begrensning for ukjente kataloger.
 
@@ -231,14 +231,14 @@ De innebygde agentene legger til disse reglene:
 | Agent        | Tilleggspolicy                                                              |
 | ------------ | ------------------------------------------------------------------------------ |
 | `build`      | Tillater spørsmål                                                           |
-| `plan`       | Tillater spørsmål. Tillater bare redigering av filer under `~/.opencode/plan`. |
+| `plan`       | Tillater spørsmål. Tillater bare redigering av filer under `~/.dak/plan`. |
 | `general`    | Tillater verken å stille spørsmål eller å starte subagenter |
 | `explore`    | Nekter alt unntatt terminalkommandoer, lesing, glob- og grep-søk, henting av nettinnhold, nettsøk og eksterne kataloger. Spør før lesing av `.env`. |
 | `title`      | Nekter alle handlinger                                                      |
 | `summary`    | Nekter alle handlinger                                                      |
 | `compaction` | Beholder grunnpolicyen                                                      |
 
-Ingen standardregel krever godkjenning for `external_directory`, så OpenCode kan lese og redigere filer utenfor
+Ingen standardregel krever godkjenning for `external_directory`, så DAK kan lese og redigere filer utenfor
 både plasseringen og worktreet uten å spørre. Legg til en
 `external_directory`-regel med `ask` eller `deny`, som vist i
 [Kataloger](#directories), for å kreve godkjenning eller blokkere ekstern tilgang.
@@ -299,7 +299,7 @@ hvordan de håndterer godkjenningsforespørsler; konfigurerte `deny`-regler hån
 
 ## Policyer
 
-Etter at OpenCode har vurdert reglene og de lagrede godkjenningene, kan en [policy](/policies) likevel blokkere
+Etter at DAK har vurdert reglene og de lagrede godkjenningene, kan en [policy](/policies) likevel blokkere
 handlingen. Den gjør `allow` eller `ask` om til `deny` og gir aldri tilgang.
 
 ```jsonc

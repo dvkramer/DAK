@@ -3,17 +3,17 @@ title: "Effect プラグイン"
 description: "Effect ネイティブのプラグイン API でサーバープラグインを作成します。"
 ---
 
-`@dak/plugin/effect` は OpenCode プラグイン API の Effect ネイティブ版です。コンテキストの操作は Effect または Stream を返し、コールバックは Effect を返し、プラグインのライフタイムは `Scope` で表現されます。
+`@dak/plugin/effect` は DAK プラグイン API の Effect ネイティブ版です。コンテキストの操作は Effect または Stream を返し、コールバックは Effect を返し、プラグインのライフタイムは `Scope` で表現されます。
 
-OpenCode は、プラグインとその `node_modules` の依存関係を読み込むときに、`effect`（エクスポートされた `effect/*` サブパスを含む）と `@dak/plugin` を実行時に提供します。プラグインにバンドルするのではなく、ローカルの型チェックとテストのために peer/dev 依存関係としてインストールしてください。
+DAK は、プラグインとその `node_modules` の依存関係を読み込むときに、`effect`（エクスポートされた `effect/*` サブパスを含む）と `@dak/plugin` を実行時に提供します。プラグインにバンドルするのではなく、ローカルの型チェックとテストのために peer/dev 依存関係としてインストールしてください。
 
 ```sh
 bun add --peer @dak/plugin effect@4.0.1
 ```
 
-`.opencode/plugins/` から Effect プラグインをエクスポートすると、自動的に読み込まれます。
+`.dak/plugins/` から Effect プラグインをエクスポートすると、自動的に読み込まれます。
 
-```ts title=".opencode/plugins/concise/index.ts"
+```ts title=".dak/plugins/concise/index.ts"
 import { Plugin } from "@dak/plugin/effect"
 import { Effect } from "effect"
 
@@ -27,9 +27,9 @@ export default Plugin.define({
 })
 ```
 
-公開パッケージと `.opencode/plugins/` の外にあるプラグインディレクトリは、他のサーバープラグインと同じ `plugins` 設定を使用します。
+公開パッケージと `.dak/plugins/` の外にあるプラグインディレクトリは、他のサーバープラグインと同じ `plugins` 設定を使用します。
 
-```jsonc title="opencode.jsonc"
+```jsonc title="dak.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
   "plugins": [
@@ -93,7 +93,7 @@ effect: (ctx) =>
 
 ### コンテキスト
 
-コンテキストは、接続している OpenCode サーバー用の Effect クライアントに加えて、プラグイン専用の transform、フック、ストレージ、再読み込み、オプションを公開します。OpenCode のプライベートな Core サービスは公開しません。
+コンテキストは、接続している DAK サーバー用の Effect クライアントに加えて、プラグイン専用の transform、フック、ストレージ、再読み込み、オプションを公開します。DAK のプライベートな Core サービスは公開しません。
 
 ```ts
 effect: (ctx) =>
@@ -147,9 +147,9 @@ interface Plugin<R = Scope.Scope> {
 
 ### オプション
 
-`opencode.json(c)` のオブジェクト形式でオプションを渡します。
+`dak.json(c)` のオブジェクト形式でオプションを渡します。
 
-```jsonc title="opencode.jsonc"
+```jsonc title="dak.jsonc"
 {
   "plugins": [
     {
@@ -178,7 +178,7 @@ export default Plugin.define({
 
 ## Transform
 
-Transform はエディタを通じて同期的に状態を編集します。OpenCode は各ドメイン内で登録順に transform を適用します。最初にソースがプロバイダーと不変のモデル定義を提供し、次にモデルの transform がアクティブなプロバイダーの候補を編集します。登録を yield するとプラグインのスコープに保持されます。
+Transform はエディタを通じて同期的に状態を編集します。DAK は各ドメイン内で登録順に transform を適用します。最初にソースがプロバイダーと不変のモデル定義を提供し、次にモデルの transform がアクティブなプロバイダーの候補を編集します。登録を yield するとプラグインのスコープに保持されます。
 
 ```ts title="plugins/models-effect/index.ts"
 import { Model, Plugin, Provider } from "@dak/plugin/effect"
@@ -338,7 +338,7 @@ effect: (ctx) =>
   }),
 ```
 
-アカウント固有の検出では、一覧の読み込みに使用した接続を `sourceConnection` として渡します。別の接続が選択されている間、プラグインが更新された一覧を公開するまで、OpenCode はそのプロバイダーを除外します。
+アカウント固有の検出では、一覧の読み込みに使用した接続を `sourceConnection` として渡します。別の接続が選択されている間、プラグインが更新された一覧を公開するまで、DAK はそのプロバイダーを除外します。
 
 {/* prettier-ignore */}
 ```ts
@@ -409,7 +409,7 @@ effect: (ctx) =>
   }),
 ```
 
-コールバックは生のモデルの上書きを編集します。プロバイダーのデフォルトは、OpenCode が結果を確定するときに一度だけマージされ、変更のない読み取りはその結果を再利用します。`editor.provider` は、モデルの transform の出力ではなく、非アクティブなテンプレートを含む不変のソース定義を読み取ります。
+コールバックは生のモデルの上書きを編集します。プロバイダーのデフォルトは、DAK が結果を確定するときに一度だけマージされ、変更のない読み取りはその結果を再利用します。`editor.provider` は、モデルの transform の出力ではなく、非アクティブなテンプレートを含む不変のソース定義を読み取ります。
 
 ```ts
 effect: (ctx) =>
@@ -654,7 +654,7 @@ effect: (ctx) =>
   }),
 ```
 
-transform で `disabled: true` を設定するとサーバーを無効にして切断し、`disabled: false` を設定すると有効にして OpenCode の接続を許可します。OpenCode は transform 後の設定からサーバーのライフサイクルを調整します。
+transform で `disabled: true` を設定するとサーバーを無効にして切断し、`disabled: false` を設定すると有効にして DAK の接続を許可します。DAK は transform 後の設定からサーバーのライフサイクルを調整します。
 
 transform が使用する外部の状態が変わったら `reload()` を呼び出して、transform を再適用しサーバーを調整します。
 
@@ -900,7 +900,7 @@ effect: (ctx) =>
         id: Skill.ID.make("review"),
         name: Skill.Name.make("Review"),
         description: "Review the current changes",
-        path: Skill.Info.fields.path.make("/workspace/.opencode/skills/review/SKILL.md"),
+        path: Skill.Info.fields.path.make("/workspace/.dak/skills/review/SKILL.md"),
         content: "Review the current changes for correctness and missing tests.",
       }))
       const review = editor.get("review")
@@ -972,7 +972,7 @@ interface StorageDomain {
 
 型付きのツールは Effect の `Schema` で登録します。エグゼキューターはデコードされた入力を受け取り、型付きの出力、表示コンテンツ、メタデータを含む Effect を返します。
 
-エディタは `add`、`update`、`remove` に対応しています。transform のコールバックは同期で、Effect や Promise を返してはいけません。外部データは登録または再読み込みの前に読み込んでください。OpenCode は新しいエディタ上で、アクティブな transform を登録順に再生します。同じ実効的なツール名では、後の有効な登録が以前の登録を上書きします。
+エディタは `add`、`update`、`remove` に対応しています。transform のコールバックは同期で、Effect や Promise を返してはいけません。外部データは登録または再読み込みの前に読み込んでください。DAK は新しいエディタ上で、アクティブな transform を登録順に再生します。同じ実効的なツール名では、後の有効な登録が以前の登録を上書きします。
 
 ```ts
 effect: (ctx) =>
@@ -1078,9 +1078,9 @@ effect: (ctx) =>
   }),
 ```
 
-プロバイダーのコールバックは、現在の location、作業コピーのルート、カノニカルなプロジェクトルート、任意のリポジトリのストアを受け取ります。Diff のコールバックはさらに、選択されたモード、要求されたコンテキスト、出力のバイトバジェットを受け取ります。リポジトリの検出は、引き続き OpenCode 組み込みの Git と Mercurial の検出器を使用します。
+プロバイダーのコールバックは、現在の location、作業コピーのルート、カノニカルなプロジェクトルート、任意のリポジトリのストアを受け取ります。Diff のコールバックはさらに、選択されたモード、要求されたコンテキスト、出力のバイトバジェットを受け取ります。リポジトリの検出は、引き続き DAK 組み込みの Git と Mercurial の検出器を使用します。
 
-プロバイダーは任意で `init(scope)` を実装し、`scope.worktree` にリポジトリを作成できます。初期化は検出されたリポジトリの種類ではなく、ID（デフォルトは Git）でプロバイダーを選択します。location にまだリポジトリがない場合でも、`init` を持つプロバイダーを登録してください。OpenCode は呼び出す前にディレクトリが存在しリポジトリがないことを確認し、その後プロジェクトを再検出します。新しいリポジトリ形式には、このコールバックとは別に検出のサポートが必要です。
+プロバイダーは任意で `init(scope)` を実装し、`scope.worktree` にリポジトリを作成できます。初期化は検出されたリポジトリの種類ではなく、ID（デフォルトは Git）でプロバイダーを選択します。location にまだリポジトリがない場合でも、`init` を持つプロバイダーを登録してください。DAK は呼び出す前にディレクトリが存在しリポジトリがないことを確認し、その後プロジェクトを再検出します。新しいリポジトリ形式には、このコールバックとは別に検出のサポートが必要です。
 
 スキーマ：[`Vcs.Info`](/build/api#schema-Vcs.Info)、[`Vcs.FileStatus`](/build/api#schema-Vcs.FileStatus)、[`FileDiff.Info`](/build/api#schema-FileDiff.Info)。
 
@@ -1114,7 +1114,7 @@ effect: (ctx) =>
     const websearch = ctx.websearch
     const providers = yield* websearch.providers().pipe(Effect.orDie)
     const results = yield* websearch
-      .query({ query: "OpenCode plugins", providerID: WebSearch.ID.make("internal") })
+      .query({ query: "DAK plugins", providerID: WebSearch.ID.make("internal") })
       .pipe(Effect.orDie)
     yield* Effect.logInfo("websearch", { providers: providers.data.length, results: results.data.results.length })
   }),
@@ -1170,7 +1170,7 @@ effect: (ctx) =>
   Effect.gen(function* () {
     const event = ctx.event
     yield* event.subscribe().pipe(
-      Stream.tap((item) => Effect.logDebug("OpenCode event", { type: item.type })),
+      Stream.tap((item) => Effect.logDebug("DAK event", { type: item.type })),
       Stream.runDrain,
       Effect.forkScoped,
     )
@@ -1204,7 +1204,7 @@ interface EventDomain {
 
 ## フック
 
-フックは実行中の操作を横取りします。複数のプラグインが同じフックを登録でき、OpenCode はプラグインの順に実行するため、後のフックは以前の変更を認識します。登録はプラグインのスコープ中有効です。
+フックは実行中の操作を横取りします。複数のプラグインが同じフックを登録でき、DAK はプラグインの順に実行するため、後のフックは以前の変更を認識します。登録はプラグインのスコープ中有効です。
 
 ```ts
 effect: (ctx) =>
@@ -1238,7 +1238,7 @@ effect: (ctx) =>
 
 `context`、`compaction`、`generate` フックのメッセージは、保存されたメッセージの `metadata` を読み取り専用で持ちます（たとえば `prompt` フックが設定した内容）。これはモデルには送信されません。
 
-OpenCode の指示を保持する `system` パーツは、各ソースを `metadata.experimental.instructions` に `{ key, text }` として列挙します（`core/date` や `core/environment` など）。フックはこれでソースを区別できます。リストはコピーであるため、パーツの `text` を編集しても更新されません。これは実験的な機能で変更される可能性があります。
+DAK の指示を保持する `system` パーツは、各ソースを `metadata.experimental.instructions` に `{ key, text }` として列挙します（`core/date` や `core/environment` など）。フックはこれでソースを区別できます。リストはコピーであるため、パーツの `text` を編集しても更新されません。これは実験的な機能で変更される可能性があります。
 
 モデルリクエストの設定を変更し、必要に応じてフックを 1 つのプロバイダーに限定します。イベントは、以下の HTTP フックと同じ `kind` を持ちます。
 
@@ -1294,7 +1294,7 @@ effect: (ctx) =>
   }),
 ```
 
-`experimental.ws.send` と `experimental.ws.receive` はフレーム自体を公開します。`send` はプロバイダードライバーが送信フレームを構築した後に実行され、`receive` はドライバーが観測する前に各受信フレームで実行されます。フックが戻ったときに `frame` が保持している内容がそのまま回線を渡るかドライバーに届きます。OpenCode は検証しません。
+`experimental.ws.send` と `experimental.ws.receive` はフレーム自体を公開します。`send` はプロバイダードライバーが送信フレームを構築した後に実行され、`receive` はドライバーが観測する前に各受信フレームで実行されます。フックが戻ったときに `frame` が保持している内容がそのまま回線を渡るかドライバーに届きます。DAK は検証しません。
 
 ```ts
 effect: (ctx) =>
@@ -1312,7 +1312,7 @@ effect: (ctx) =>
   }),
 ```
 
-プロバイダーの失敗に対する再試行の判断を上書きするか、その遅延をミリ秒で置き換えます。フックは、OpenCode が失敗を分類してポリシーを提案した後、再試行がスケジュールされる前に実行されます。OpenCode が次の試行を内部でどのように行うかは公開しません。
+プロバイダーの失敗に対する再試行の判断を上書きするか、その遅延をミリ秒で置き換えます。フックは、DAK が失敗を分類してポリシーを提案した後、再試行がスケジュールされる前に実行されます。DAK が次の試行を内部でどのように行うかは公開しません。
 
 ```ts
 effect: (ctx) =>
@@ -1333,7 +1333,7 @@ effect: (ctx) =>
   }),
 ```
 
-最初の `decision` は OpenCode のポリシーであるため、フックは通常は打ち切られるプロバイダーの失敗を再試行可能にしたり、提案された再試行を拒否したりできます。複数のフックは登録順に実行され、後のフックは現在の判断を認識します。組み込みの最大試行回数はハードリミットとして残ります。`attempt` は提案されている実際の試行で、最初のリクエストが試行 `1` のため、最初の再試行は試行 `2` です。無効な遅延（`NaN`、無限大、負の値）は計算された遅延にフォールバックします。コンテキストのオーバーフローからの復旧は、同じリクエストを再試行するのではなく会話をコンパクションするため、別に扱われます。
+最初の `decision` は DAK のポリシーであるため、フックは通常は打ち切られるプロバイダーの失敗を再試行可能にしたり、提案された再試行を拒否したりできます。複数のフックは登録順に実行され、後のフックは現在の判断を認識します。組み込みの最大試行回数はハードリミットとして残ります。`attempt` は提案されている実際の試行で、最初のリクエストが試行 `1` のため、最初の再試行は試行 `2` です。無効な遅延（`NaN`、無限大、負の値）は計算された遅延にフォールバックします。コンテキストのオーバーフローからの復旧は、同じリクエストを再試行するのではなく会話をコンパクションするため、別に扱われます。
 
 #### リファレンス
 
@@ -1494,12 +1494,12 @@ type Transform<Input> = (callback: (input: Input) => void) => Effect.Effect<Regi
 }
 ```
 
-OpenCode は、`effect`、エクスポートされた `effect/*` サブパス、`@dak/plugin` のインポート（プラグインの `node_modules` 内の依存関係からのインポートを含む）をホストのランタイムインスタンスにリダイレクトし、ファイバー、ロガー、`Schema` パーサーが 1 つのランタイムコピーを共有するようにします。
+DAK は、`effect`、エクスポートされた `effect/*` サブパス、`@dak/plugin` のインポート（プラグインの `node_modules` 内の依存関係からのインポートを含む）をホストのランタイムインスタンスにリダイレクトし、ファイバー、ロガー、`Schema` パーサーが 1 つのランタイムコピーを共有するようにします。
 
 - `effect` を公開するプラグインの成果物にバンドルしないでください。バンドラーでビルドする場合は、`effect` と `effect/*` を external に指定します。
-- プラグインとその `node_modules` の依存関係は、常にホストの OpenCode リリースの `effect` インスタンスに対して実行されます。対象とする OpenCode のリリースと互換性のある `effect` の API とモジュールパスを使用してください。別の `effect` メジャー（Effect 3 など）で構築された依存関係もホストの `effect` を受け取り、サポートされません。
+- プラグインとその `node_modules` の依存関係は、常にホストの DAK リリースの `effect` インスタンスに対して実行されます。対象とする DAK のリリースと互換性のある `effect` の API とモジュールパスを使用してください。別の `effect` メジャー（Effect 3 など）で構築された依存関係もホストの `effect` を受け取り、サポートされません。
 - 提供されるのは公開されている `effect` のサブパスのみです。Effect のプライベートな `internal` モジュールをインポートするプラグインは、そのパスを示すエラーで読み込みに失敗します。
-- コンパイルされた OpenCode のバイナリには、Effect の HTTP API ドキュメントページが使用する Scalar と Swagger UI のアセットが含まれていません。プラグインからそれらのページを提供すると、代わりに通知が表示されます。
+- コンパイルされた DAK のバイナリには、Effect の HTTP API ドキュメントページが使用する Scalar と Swagger UI のアセットが含まれていません。プラグインからそれらのページを提供すると、代わりに通知が表示されます。
 
 パッケージのエントリポイントは、`effect` 関数を持つ `Plugin.define` をエクスポートします。
 
@@ -1517,7 +1517,7 @@ export default Plugin.define({
 })
 ```
 
-対象とする OpenCode のリリースと互換性のあるバージョンを使用し、ワークスペースにリンクしたコピーだけでなく、インストールしたパッケージをテストしてください。
+対象とする DAK のリリースと互換性のあるバージョンを使用し、ワークスペースにリンクしたコピーだけでなく、インストールしたパッケージをテストしてください。
 
 ```sh
 bun pm pack

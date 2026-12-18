@@ -9,7 +9,7 @@ description: "اختر نموذجًا لكل جلسة أو تشغيل، وحدّ
 /models
 ```
 
-يعرض OpenCode النماذج الواردة من [models.dev](https://models.dev) وتكاملات المزوّدين وإعداداتك. ولا تظهر في قائمة الاختيار
+يعرض DAK النماذج الواردة من [models.dev](https://models.dev) وتكاملات المزوّدين وإعداداتك. ولا تظهر في قائمة الاختيار
 إلا النماذج المفعّلة التي يتوفّر مزوّدوها في المشروع الحالي. لربط مزوّد، راجع
 [المزوّدون](/providers).
 
@@ -33,23 +33,23 @@ anthropic/claude-sonnet-5-5
 استخدم `--model` لاختيار نموذج لعملية تشغيل واحدة من سطر الأوامر دون تغيير النموذج الافتراضي في الإعدادات:
 
 ```bash
-opencode run --model anthropic/claude-sonnet-5-5 "Refactor parseToken"
+dak run --model anthropic/claude-sonnet-5-5 "Refactor parseToken"
 ```
 
 ويمكن للوكلاء والأوامر اختيار نموذجها أيضًا. راجع [الوكلاء](/agents) و[الأوامر](/commands).
 
 ## الإعدادات الافتراضية
 
-اضبط `model` في `opencode.json` أو `opencode.jsonc` لاختيار الافتراضي للعمل الجديد:
+اضبط `model` في `dak.json` أو `dak.jsonc` لاختيار الافتراضي للعمل الجديد:
 
-```jsonc title="opencode.jsonc"
+```jsonc title="dak.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
   "model": "anthropic/claude-sonnet-5-5",
 }
 ```
 
-يصبح النموذج المحدّد في الإعدادات هو الخيار الافتراضي في الكتالوج ما دام مفعّلًا ومزوّده متاحًا. وإلا يلجأ OpenCode
+يصبح النموذج المحدّد في الإعدادات هو الخيار الافتراضي في الكتالوج ما دام مفعّلًا ومزوّده متاحًا. وإلا يلجأ DAK
 إلى أحدث نموذج مدعوم متاح.
 
 - النموذج المختار أصلًا لجلسة له أولوية على الافتراضي المضبوط.
@@ -60,20 +60,20 @@ opencode run --model anthropic/claude-sonnet-5-5 "Refactor parseToken"
 
 ## النماذج المجانية
 
-اضبط `OPENCODE_DISABLE_FREE_MODELS=1` (أو `true`) في بيئة عملية الخادم لإخفاء [نماذج OpenCode المجانية](/console/models#free-models):
+اضبط `DAK_DISABLE_FREE_MODELS=1` (أو `true`) في بيئة عملية الخادم لإخفاء [نماذج DAK المجانية](/console/models#free-models):
 
 ```bash
-OPENCODE_DISABLE_FREE_MODELS=1 opencode serve
+DAK_DISABLE_FREE_MODELS=1 dak serve
 ```
 
 وللخادم الخلفي المشترك:
 
 ```bash
-opencode service set env OPENCODE_DISABLE_FREE_MODELS 1
+dak service set env DAK_DISABLE_FREE_MODELS 1
 ```
 
-النموذج المجاني هنا هو أيّ نموذج من `opencode` أو `opencode-go` لا تُحتسب رسوم على رموز إدخاله. وتختفي هذه النماذج من الكتالوج والخيارات الافتراضية.
-وإذا حاولت اختيار أحدها صراحةً، يظهر الخطأ `Model unavailable`. ومن دون تسجيل الدخول، لا يظهر مزوّد `opencode`. ولإعادة إتاحة نماذجه المدفوعة، اربط
+النموذج المجاني هنا هو أيّ نموذج من `dak` أو `opencode-go` لا تُحتسب رسوم على رموز إدخاله. وتختفي هذه النماذج من الكتالوج والخيارات الافتراضية.
+وإذا حاولت اختيار أحدها صراحةً، يظهر الخطأ `Model unavailable`. ومن دون تسجيل الدخول، لا يظهر مزوّد `dak`. ولإعادة إتاحة نماذجه المدفوعة، اربط
 حساب OpenCode Console أو اضبط `OPENCODE_API_KEY`.
 
 ولحجب النماذج المجانية عن الجميع في مؤسسة، استخدم سياسة بدلًا من ذلك. راجع [المؤسسات](/enterprise#block-free-models).
@@ -84,14 +84,14 @@ opencode service set env OPENCODE_DISABLE_FREE_MODELS 1
 صيغة لعملية تشغيل أو جلسة أو وكيل أو أمر:
 
 ```bash
-opencode run --model openai/gpt-6.1-sol#high "Review this migration plan"
+dak run --model openai/gpt-6.1-sol#high "Review this migration plan"
 ```
 
 تأتي أسماء الصيغ من البيانات الوصفية الحالية للنموذج المختار في الكتالوج. والأسماء `low` و`high` و`max`، مثلًا، ليست متاحة لكل نموذج. ويؤدي اختيار صيغة غير معروفة إلى خطأ في تحديد النموذج.
 
 عرّف صيغًا جديدة، أو استبدل الصيغ الواردة في الكتالوج باستخدام المعرّف نفسه، في مصفوفة `variants` الخاصة بالنموذج:
 
-```jsonc title="opencode.jsonc"
+```jsonc title="dak.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
   "providers": {
@@ -126,9 +126,9 @@ opencode run --model openai/gpt-6.1-sol#high "Review this migration plan"
 يمكن أن تتضمن كل صيغة `settings` و`headers` و`body`. وتُطبّق قيمها بعد قيم المزوّد والنموذج.
 
 لاستبدال صيغ الاستدلال لنموذج ما، صِف خيارات ضبط استدلاله في `capabilities.reasoning` بتنسيق
-[models.dev](https://models.dev) v2. ويبني OpenCode صيغ حزمة النموذج انطلاقًا منها:
+[models.dev](https://models.dev) v2. ويبني DAK صيغ حزمة النموذج انطلاقًا منها:
 
-```jsonc title="opencode.jsonc"
+```jsonc title="dak.jsonc"
 {
   "providers": {
     "openai": {
@@ -160,7 +160,7 @@ opencode run --model openai/gpt-6.1-sol#high "Review this migration plan"
 
 ويمكن لإدخالات المزوّد والنموذج تخصيص الطلبات بـ`settings` و`headers` و`body`:
 
-```jsonc title="opencode.jsonc"
+```jsonc title="dak.jsonc"
 {
   "providers": {
     "openai": {
@@ -191,7 +191,7 @@ opencode run --model openai/gpt-6.1-sol#high "Review this migration plan"
 | `headers`  | ترويسات HTTP إضافية للطلبات.                                       |
 | `body`     | حقول جسم الطلب الخاصة بالمزوّد.                                    |
 
-يطبّق OpenCode قيم المزوّد أولًا، ثم قيم النموذج، وأخيرًا قيم الصيغة المختارة.
+يطبّق DAK قيم المزوّد أولًا، ثم قيم النموذج، وأخيرًا قيم الصيغة المختارة.
 
 - تُدمج كائنات `settings` و`body` المتداخلة.
 - وتحلّ المصفوفات والقيم المفردة اللاحقة محل القيم السابقة.
@@ -202,7 +202,7 @@ opencode run --model openai/gpt-6.1-sol#high "Review this migration plan"
 
 استخدم `modelID` لمنح نموذج API معرّفًا أسهل في الكتالوج:
 
-```jsonc title="opencode.jsonc"
+```jsonc title="dak.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
   "model": "openai/coding-default",
@@ -230,18 +230,18 @@ opencode run --model openai/gpt-6.1-sol#high "Review this migration plan"
 ```
 
 هنا، `openai/coding-default` هو المرجع القابل للاختيار ويُرسل `gpt-6.1-sol` إلى المزوّد. وللنموذج غير
-الموجود في الكتالوج أصلًا، يفترض OpenCode:
+الموجود في الكتالوج أصلًا، يفترض DAK:
 
 - يدعم أدوات JSON وإدخال النصوص والصور وإخراج النصوص. ولا يقبل إدخالًا حرًّا للأدوات إلا إذا كانت الصيغة مدرجة في `capabilities.freeform`.
 - حد سياق 200,000 رمز وحد إخراج 32,000 رمز.
 - وحد إدخال غير محدّد.
 
-يتعرّف OpenCode على `text` و`regex` و`lark`. ويتجاهل أسماء الصيغ الأخرى الواردة من models.dev من دون أن يستبعد النموذج أو أدواته. وإذا كان الوسيط الذي يمرّ عبره نموذج من الكتالوج يرفض أدوات الإدخال الحر، فاضبط `capabilities.freeform` على `[]` في إعدادات ذلك النموذج.
+يتعرّف DAK على `text` و`regex` و`lark`. ويتجاهل أسماء الصيغ الأخرى الواردة من models.dev من دون أن يستبعد النموذج أو أدواته. وإذا كان الوسيط الذي يمرّ عبره نموذج من الكتالوج يرفض أدوات الإدخال الحر، فاضبط `capabilities.freeform` على `[]` في إعدادات ذلك النموذج.
 
 هذه افتراضات احتياطية، لا قدرات مكتشفة. فاضبط قيم `capabilities` و`limit` الدقيقة عند معرفتها؛
 والقيم الصريحة تحل محل القيم الاحتياطية. يستخدم ضغط السياق التلقائي قيمة `limit.input` على ألا تتجاوز `limit.context`؛ راجع [نافذة السياق](/compaction#window). أضف `disabled: true` لإخفاء نموذج من الكتالوج المتاح:
 
-```jsonc title="opencode.jsonc"
+```jsonc title="dak.jsonc"
 {
   "providers": {
     "openai": {
@@ -260,7 +260,7 @@ opencode run --model openai/gpt-6.1-sol#high "Review this migration plan"
 لنموذج متوافق مع OpenAI يبثّ الاستدلال في حقل مخصّص لرسالة المساعد، اضبط
 `compatibility.reasoningField`:
 
-```jsonc title="opencode.jsonc"
+```jsonc title="dak.jsonc"
 {
   "providers": {
     "local": {
@@ -276,17 +276,17 @@ opencode run --model openai/gpt-6.1-sol#high "Review this migration plan"
 }
 ```
 
-ويتعرّف OpenCode على `reasoning` و`reasoning_content` و`reasoning_text`، ويقبل أيضًا سلسلة أخرى خاصة
+ويتعرّف DAK على `reasoning` و`reasoning_content` و`reasoning_text`، ويقبل أيضًا سلسلة أخرى خاصة
 بالمزوّد. ويقرأ الاستدلال المبثوث من ذلك الحقل ويعيد الحقل عند إرسال رسائل مساعد سابقة إلى
 النموذج. راجع [التوافق](#compatibility) لحقل `requireReasoning` ذي الصلة.
 
 ## التخزين المؤقت للمطالبات
 
-يضع OpenCode تلقائيًا علامات تحدّد حدود التخزين المؤقت للمطالبات على المسارات المعروفة بحاجتها إليها، مثل مسارات Anthropic. وعندما
-تُقدَّم نماذج Claude عبر وسيط متوافق مع OpenAI مثل LiteLLM، لا يستطيع OpenCode تمييز حاجتها إلى
+يضع DAK تلقائيًا علامات تحدّد حدود التخزين المؤقت للمطالبات على المسارات المعروفة بحاجتها إليها، مثل مسارات Anthropic. وعندما
+تُقدَّم نماذج Claude عبر وسيط متوافق مع OpenAI مثل LiteLLM، لا يستطيع DAK تمييز حاجتها إلى
 علامات `cache_control` على نمط Anthropic. اضبط `compatibility.cacheFormat` على نماذج Claude تلك:
 
-```jsonc title="opencode.jsonc"
+```jsonc title="dak.jsonc"
 {
   "providers": {
     "litellm": {
@@ -307,7 +307,7 @@ opencode run --model openai/gpt-6.1-sol#high "Review this migration plan"
 }
 ```
 
-حينها يضع OpenCode على آخر تعريف أداة ومطالبة النظام وأحدث رسالة العلامة
+حينها يضع DAK على آخر تعريف أداة ومطالبة النظام وأحدث رسالة العلامة
 `cache_control: { "type": "ephemeral" }`، فتسري مدة التخزين المؤقت الافتراضية لنقطة النهاية، وهي خمس دقائق. استخدم `"alibaba"`
 لنماذج Alibaba Model Studio، التي تقبل العلامات نفسها لكنها تتجاهلها في تعريفات الأدوات. واضبط
 `compatibility.cacheFormat` على المزوّد بدلًا من ذلك عندما تقبل كل نماذجه الصيغة نفسها. راجع
@@ -315,11 +315,11 @@ opencode run --model openai/gpt-6.1-sol#high "Review this migration plan"
 
 ### عمر الذاكرة المؤقتة
 
-لا يرسل OpenCode مدة صلاحية الذاكرة المؤقتة افتراضيًا، فيستخدم كل مزوّد مدته الافتراضية. وهي خمس دقائق مثلًا لدى
+لا يرسل DAK مدة صلاحية الذاكرة المؤقتة افتراضيًا، فيستخدم كل مزوّد مدته الافتراضية. وهي خمس دقائق مثلًا لدى
 Anthropic. اضبط `settings.cache.ttl` للمزوّد أو النموذج لطلب مدة أخرى. وتكون الأولوية لإعداد النموذج على
 إعداد المزوّد.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="dak.jsonc"
 {
   "providers": {
     "anthropic": {
@@ -332,7 +332,7 @@ Anthropic. اضبط `settings.cache.ttl` للمزوّد أو النموذج لط
 }
 ```
 
-يأخذ `ttl` عددًا ووحدة: `ms` أو `s` أو `m` أو `h` أو `d`، مثل `"5m"` أو `"1h"` أو `"24h"`. ويرسله OpenCode كما
+يأخذ `ttl` عددًا ووحدة: `ms` أو `s` أو `m` أو `h` أو `d`، مثل `"5m"` أو `"1h"` أو `"24h"`. ويرسله DAK كما
 أُعطي، فاستخدم قيمة يقبلها المزوّد:
 
 | API | حقل مدة التخزين المؤقت |
@@ -352,7 +352,7 @@ Anthropic. اضبط `settings.cache.ttl` للمزوّد أو النموذج لط
 الاستدلال أو ما إذا كانت نقطة النهاية تقبل `prompt_cache_key`. ويُقدَّم كل نموذج عبر API واحدة، ولا
 يسري أي حقل إلا عندما تقرأه تلك الواجهة. وتُتجاهل الحقول الأخرى.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="dak.jsonc"
 {
   "providers": {
     "local": {
@@ -368,7 +368,7 @@ Anthropic. اضبط `settings.cache.ttl` للمزوّد أو النموذج لط
 ```
 
 وينطبق `compatibility` الخاص بالمزوّد على كل نماذج ذلك المزوّد. ويتجاوزه `compatibility` الخاص بالنموذج حقلًا
-بحقل: فيبدأ OpenCode من القيم التي ينشرها [models.dev](https://models.dev) لواجهة النموذج (`reasoningField`
+بحقل: فيبدأ DAK من القيم التي ينشرها [models.dev](https://models.dev) لواجهة النموذج (`reasoningField`
 و`maxTokensField` و`mediaInput`، وكذلك `supportsEffortUpdates` و`supportsSystemUpdates` إذا أشار models.dev
 إلى أن الواجهة تدعمهما)، ثم يطبّق إعدادات النموذج. وتُستخدم للحقول التي لم تُضبط القيم الافتراضية لحزمة المزوّد
 أو القيم التي تكتشفها الحزمة تلقائيًا. و`supportsThinkingBlockBinding` و`supportsEffortUpdates` و`supportsSystemUpdates`
@@ -391,7 +391,7 @@ Anthropic. اضبط `settings.cache.ttl` للمزوّد أو النموذج لط
 
 ## النماذج المحلية
 
-يكتشف OpenCode تلقائيًا نماذج Ollama وLM Studio وvLLM على عناوينها المحلية الافتراضية. ويمكنك أيضًا
+يكتشف DAK تلقائيًا نماذج Ollama وLM Studio وvLLM على عناوينها المحلية الافتراضية. ويمكنك أيضًا
 ضبط أي خادم متوافق مع OpenAI يدويًا.
 
 ```text
@@ -404,20 +404,20 @@ vllm/Qwen/Qwen3-Coder-30B-A3B-Instruct
 
 مع استماع Ollama على `http://127.0.0.1:11434`، اختر نموذجًا مكتشفًا بمعرّف المزوّد `ollama`:
 
-```jsonc title="opencode.jsonc"
+```jsonc title="dak.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
   "model": "ollama/gemma3:4b",
 }
 ```
 
-ويحدّث OpenCode الجرد في الخلفية ويقرأ قدرات السياق والرؤية واستخدام الأدوات من Ollama.
+ويحدّث DAK الجرد في الخلفية ويقرأ قدرات السياق والرؤية واستخدام الأدوات من Ollama.
 وتُستبعد النماذج المخصّصة للتضمين وحدها.
 
-إذا كنت تستخدم مضيفًا أو منفذًا آخر، فاضبط عنوان URL المتوافق مع OpenAI لخادم Ollama. ويظلّ OpenCode يكتشف النماذج عبر واجهة API الأصلية لـ Ollama على بادئة
+إذا كنت تستخدم مضيفًا أو منفذًا آخر، فاضبط عنوان URL المتوافق مع OpenAI لخادم Ollama. ويظلّ DAK يكتشف النماذج عبر واجهة API الأصلية لـ Ollama على بادئة
 المسار نفسها:
 
-```jsonc title="opencode.jsonc"
+```jsonc title="dak.jsonc"
 {
   "providers": {
     "ollama": {
@@ -435,22 +435,22 @@ vllm/Qwen/Qwen3-Coder-30B-A3B-Instruct
 
 ### LM Studio
 
-إذا كان خادم LM Studio يعمل على `http://127.0.0.1:1234` دون مصادقة، فاختر نموذجًا اكتشفه OpenCode باستخدام معرّف المزوّد
+إذا كان خادم LM Studio يعمل على `http://127.0.0.1:1234` دون مصادقة، فاختر نموذجًا اكتشفه DAK باستخدام معرّف المزوّد
 `lmstudio`:
 
-```jsonc title="opencode.jsonc"
+```jsonc title="dak.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
   "model": "lmstudio/google/gemma-4-26b-a4b",
 }
 ```
 
-ويحدّث OpenCode الجرد في الخلفية ويقرأ قدرات السياق والرؤية واستخدام الأدوات من LM Studio.
+ويحدّث DAK الجرد في الخلفية ويقرأ قدرات السياق والرؤية واستخدام الأدوات من LM Studio.
 وتُستبعد نماذج التضمين.
 
 ولمضيف أو منفذ آخر، اضبط عنوان URL المتوافق مع OpenAI. ولا تزال النماذج تُكتشف تلقائيًا:
 
-```jsonc title="opencode.jsonc"
+```jsonc title="dak.jsonc"
 {
   "providers": {
     "lmstudio": {
@@ -470,22 +470,22 @@ vllm/Qwen/Qwen3-Coder-30B-A3B-Instruct
 
 مع استماع vLLM على `http://127.0.0.1:8000`، اختر نموذجًا مكتشفًا بمعرّف المزوّد `vllm`:
 
-```jsonc title="opencode.jsonc"
+```jsonc title="dak.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
   "model": "vllm/Qwen/Qwen3-Coder-30B-A3B-Instruct",
 }
 ```
 
-يفحص OpenCode المسار `/health`، ويحدّث قائمة النماذج من `/v1/models` في الخلفية، ويستخدم القيمة التي أبلغ عنها الخادم في `max_model_len` حدًّا
+يفحص DAK المسار `/health`، ويحدّث قائمة النماذج من `/v1/models` في الخلفية، ويستخدم القيمة التي أبلغ عنها الخادم في `max_model_len` حدًّا
 للسياق، ولا يضمّ إلا بطاقات النماذج التي يملكها `vllm`.
 
-تُعرَض النماذج التي يعثر عليها OpenCode على أنها تدعم إدخال النص وإخراجه، دون الرؤية أو الأدوات. ويمكن تفعيل استدعاء الأدوات في vLLM بخيارات الخادم
+تُعرَض النماذج التي يعثر عليها DAK على أنها تدعم إدخال النص وإخراجه، دون الرؤية أو الأدوات. ويمكن تفعيل استدعاء الأدوات في vLLM بخيارات الخادم
 مثل `--enable-auto-tool-choice` و`--tool-call-parser`، لكن عملية الاكتشاف لا ترصد هذه الخيارات.
 
 إذا كنت تستخدم نقطة نهاية أخرى أو خادمًا يتطلّب المصادقة، فاضبط عنوان URL المتوافق مع OpenAI:
 
-```jsonc title="opencode.jsonc"
+```jsonc title="dak.jsonc"
 {
   "providers": {
     "vllm": {
@@ -507,7 +507,7 @@ vllm/Qwen/Qwen3-Coder-30B-A3B-Instruct
 
 ولخادم آخر متوافق مع OpenAI، عرّف حزمة مزوّده ونقطة نهايته ونموذجًا واحدًا على الأقل:
 
-```jsonc title="opencode.jsonc"
+```jsonc title="dak.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
   "model": "local/coder",
@@ -537,7 +537,7 @@ vllm/Qwen/Qwen3-Coder-30B-A3B-Instruct
 }
 ```
 
-استخدم اسم النموذج الفعلي على الخادم، وحدّد حدوده وأنواع الإدخال والإخراج التي يقبلها وما إذا كان يدعم الأدوات. لا يستطيع OpenCode التحقّق من دقّة
+استخدم اسم النموذج الفعلي على الخادم، وحدّد حدوده وأنواع الإدخال والإخراج التي يقبلها وما إذا كان يدعم الأدوات. لا يستطيع DAK التحقّق من دقّة
 القيم الاحتياطية للنموذج المخصّص. وإذا كانت نقطة النهاية تتطلّب مفتاحًا، فأضف `apiKey` إلى `settings` على أن تُقرأ قيمته من
 متغيّر بيئة مثل `"apiKey": "{env:LOCAL_API_KEY}"`، ولا تُدرج الأسرار في سجل Git.
 

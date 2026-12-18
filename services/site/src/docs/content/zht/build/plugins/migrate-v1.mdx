@@ -36,7 +36,7 @@ description: "將 V1 外掛的工具與掛鉤移植到 V2 外掛 API。"
 }
 ```
 
-V2 會從 `.opencode/plugin/` 與 `.opencode/plugins/` 探索本機外掛；V2 檔案請使用 `.opencode/plugins/`。
+V2 會從 `.dak/plugin/` 與 `.dak/plugins/` 探索本機外掛；V2 檔案請使用 `.dak/plugins/`。
 設定的本機路徑必須指向目錄。以上述範例而言，請將移植後的實作移到
 `./plugin/local/index.ts`；設定的 `./plugin/local.ts` 檔案會略過，並在日誌中留下警告。
 移動外掛時，請將支援模組保留在外掛旁。本機外掛與套件外掛使用相同的實作
@@ -74,12 +74,12 @@ export default Plugin.define({
 ```
 
 每個 V2 外掛都需要穩定的 `id`。外掛儲存會以此 ID 為範圍，ID 也會在狀態
-與診斷中識別外掛。已發布的外掛應相依於與其目標 OpenCode 版本相容的 `@dak/plugin`
+與診斷中識別外掛。已發布的外掛應相依於與其目標 DAK 版本相容的 `@dak/plugin`
 版本。
 
 ## 移轉上下文
 
-V2 上下文既是 OpenCode 用戶端，也是外掛 API。大多數操作會依功能領域分組，而不是
+V2 上下文既是 DAK 用戶端，也是外掛 API。大多數操作會依功能領域分組，而不是
 放在獨立的 `client` 屬性上。
 
 | V1 | V2 |
@@ -100,7 +100,7 @@ V2 上下文既是 OpenCode 用戶端，也是外掛 API。大多數操作會依
 
 ### 移轉目錄網域
 
-較早版本的外掛透過 `ctx.catalog` 發布供應商與模型。現在 OpenCode 分別透過 `ctx.provider` 和 `ctx.model` 提供這兩個網域，因此呼叫 `ctx.catalog.transform` 的外掛將無法載入。
+較早版本的外掛透過 `ctx.catalog` 發布供應商與模型。現在 DAK 分別透過 `ctx.provider` 和 `ctx.model` 提供這兩個網域，因此呼叫 `ctx.catalog.transform` 的外掛將無法載入。
 
 | 舊版目錄 API | 目前的對應用法 |
 | --- | --- |
@@ -379,7 +379,7 @@ export default {
 }
 ```
 
-OpenCode `1.18.29` 與更新版本支援 V1 物件進入點。若你支援較舊的 V1
+DAK `1.18.29` 與更新版本支援 V1 物件進入點。若你支援較舊的 V1
 版本，請使用不同的套件版本或進入點，並測試你聲稱支援的最舊版本。支援期
 結束後，請移除 V1 實作。
 

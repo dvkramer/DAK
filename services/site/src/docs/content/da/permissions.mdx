@@ -1,6 +1,6 @@
 ---
 title: "Tilladelser"
-description: "Styr, hvad OpenCode-agenter må, med allow-, deny- og ask-regler i en bestemt rækkefølge. Reglerne matcher handlinger og ressourcer som stier og kommandoer."
+description: "Styr, hvad DAK-agenter må, med allow-, deny- og ask-regler i en bestemt rækkefølge. Reglerne matcher handlinger og ressourcer som stier og kommandoer."
 ---
 
 Tilladelser styrer, om en agent må udføre en handling på en ressource.
@@ -8,7 +8,7 @@ Tilladelser styrer, om en agent må udføre en handling på en ressource.
 ## Konfiguration
 
 En almindelig opsætning er at bede om godkendelse, før der køres shellkommandoer, tillade rutinemæssige opslag i Git
-og altid blokere pushes. Tilføj reglerne i denne rækkefølge i `opencode.jsonc`:
+og altid blokere pushes. Tilføj reglerne i denne rækkefølge i `dak.jsonc`:
 
 ```jsonc
 {
@@ -54,7 +54,7 @@ Hver regel kræver tre strengfelter:
 | `deny`  | Blokér handlingen                   |
 | `ask`   | Vent på en beslutning fra klienten  |
 
-Hvis ingen regel matcher, bruger OpenCode `ask`.
+Hvis ingen regel matcher, bruger DAK `ask`.
 
 ## Matchning
 
@@ -85,7 +85,7 @@ Et shellmønster, der slutter med ` *`, matcher også kommandoen uden argumenter
 
 Dette matcher både `git status` og `git status --short`.
 
-OpenCode samler reglerne i rækkefølge og bruger den sidste, der matcher. Konfigurationer med lavere prioritet
+DAK samler reglerne i rækkefølge og bruger den sidste, der matcher. Konfigurationer med lavere prioritet
 indlæses først, efterfulgt af globale regler og til sidst agentregler.
 
 ```jsonc
@@ -98,7 +98,7 @@ indlæses først, efterfulgt af globale regler og til sidst agentregler.
 ```
 
 En handling kan omfatte flere ressourcer, f.eks. hvis en patch ændrer flere
-filer. Hvis bare én ressource giver `deny`, afvises hele handlingen. Hvis ingen afvises, men mindst én giver `ask`, spørger OpenCode. Ellers tillades handlingen.
+filer. Hvis bare én ressource giver `deny`, afvises hele handlingen. Hvis ingen afvises, men mindst én giver `ask`, spørger DAK. Ellers tillades handlingen.
 
 ## Handlinger
 
@@ -143,8 +143,8 @@ Tillad f.eks. én skill og afvis alle andre skills:
 ## Mapper
 
 Hvis en sti ligger uden for både den aktive Location og projektets worktree (forudsat at worktreen ikke er filsystemets rod),
-kontrollerer OpenCode `external_directory` før reglerne for `read` eller `edit`. Standardpolitikken
-tillader `external_directory`, så OpenCode ikke beder om godkendelse til eksterne stier, medmindre du tilføjer en regel.
+kontrollerer DAK `external_directory` før reglerne for `read` eller `edit`. Standardpolitikken
+tillader `external_directory`, så DAK ikke beder om godkendelse til eksterne stier, medmindre du tilføjer en regel.
 Brug følgende for at blive spurgt, hver gang en agent vil tilgå noget uden for projektet:
 
 ```jsonc
@@ -183,17 +183,17 @@ For `external_directory`, `read` og `edit` udvides et indledende `~`, `~/`, `$HO
 Shell-ressourcer forbliver rå kommandotekst og udvides ikke med hjemmemappen.
 
 <Callout type="warning">
-  `shell` kører med værtssystemets brugers filsystem-, proces- og netværksrettigheder. OpenCode kan ikke altid udlede mapperne
+  `shell` kører med værtssystemets brugers filsystem-, proces- og netværksrettigheder. DAK kan ikke altid udlede mapperne
   af kommandoteksten, så brug en snæver liste over tilladte shellkommandoer frem for mønstre, der skal genkende alle farlige kommandoer.
 </Callout>
 
 Relative stier til ændringer kan pege uden for den aktive Location, men stadig inden for
-projektets worktree. OpenCode omsætter eksplicitte eksterne stier til deres kanoniske form, før de matches mod reglerne,
+projektets worktree. DAK omsætter eksplicitte eksterne stier til deres kanoniske form, før de matches mod reglerne,
 så giv kun adgang til mapper, du har tillid til.
 
 ## Scanner
 
-OpenCode bruger sin indbyggede shellscanner til at kontrollere tilladelser i Bash, Zsh, POSIX `sh` og PowerShell. Kommandoer med f.eks. ugyldig syntaks eller dynamisk evaluering som `eval` kan ikke analyseres sikkert. Hvis en afvisningsregel for `shell` gælder, stopper kommandoen med en scannerfejl, fordi underkommandoerne ikke kan kontrolleres mod reglen. Ellers kræves der godkendelse af hele kommandoen som én `shell`-ressource og af `external_directory` `*`. Den anden godkendelse kan kun komme fra brugeren eller en regel, der tillader alle mapper. Ingen af godkendelserne gemmes som mønster.
+DAK bruger sin indbyggede shellscanner til at kontrollere tilladelser i Bash, Zsh, POSIX `sh` og PowerShell. Kommandoer med f.eks. ugyldig syntaks eller dynamisk evaluering som `eval` kan ikke analyseres sikkert. Hvis en afvisningsregel for `shell` gælder, stopper kommandoen med en scannerfejl, fordi underkommandoerne ikke kan kontrolleres mod reglen. Ellers kræves der godkendelse af hele kommandoen som én `shell`-ressource og af `external_directory` `*`. Den anden godkendelse kan kun komme fra brugeren eller en regel, der tillader alle mapper. Ingen af godkendelserne gemmes som mønster.
 
 ```jsonc
 {
@@ -209,7 +209,7 @@ OpenCode bruger sin indbyggede shellscanner til at kontrollere tilladelser i Bas
 }
 ```
 
-OpenCode anvender tilladelsesregler og gemte godkendelsesmønstre på hver udtrukket underkommando og hvert `cd`-mål og forsøger at udlede de relevante mapper. Der er ingen særskilt godkendelsestilstand eller generel begrænsning for ukendte mapper.
+DAK anvender tilladelsesregler og gemte godkendelsesmønstre på hver udtrukket underkommando og hvert `cd`-mål og forsøger at udlede de relevante mapper. Der er ingen særskilt godkendelsestilstand eller generel begrænsning for ukendte mapper.
 
 ## Standarder
 
@@ -229,7 +229,7 @@ Medfølgende agenter tilføjer disse politikker:
 | Agent        | Ekstra politik                                                                 |
 | ------------ | ------------------------------------------------------------------------------- |
 | `build`      | Tillader spørgsmål                                                              |
-| `plan`       | Tillader spørgsmål. Tillader kun at redigere filer under `~/.opencode/plan`. |
+| `plan`       | Tillader spørgsmål. Tillader kun at redigere filer under `~/.dak/plan`. |
 | `general`    | Afviser spørgsmål og start af subagenter                                        |
 | `explore`    | Afviser alt undtagen shellkommandoer, fillæsning, globs, grep, hentning fra nettet, websøgning og adgang til eksterne mapper. Spørger før læsning af `.env`. |
 | `title`      | Afviser alle handlinger                                                         |
@@ -296,7 +296,7 @@ hvordan de håndterer godkendelsesanmodninger; konfigurerede `deny`-regler hånd
 
 ## Politikker
 
-En [politik](/policies) kan blokere en handling, efter at OpenCode har evalueret disse regler og gemte
+En [politik](/policies) kan blokere en handling, efter at DAK har evalueret disse regler og gemte
 godkendelser. Den ændrer `allow` eller `ask` til `deny` og giver aldrig adgang.
 
 ```jsonc

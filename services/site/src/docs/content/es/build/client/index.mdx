@@ -1,9 +1,9 @@
 ---
 title: "JavaScript"
-description: "Conecta tu aplicación a un servidor de OpenCode con @dak/client, el cliente de TypeScript para la API HTTP de OpenCode."
+description: "Conecta tu aplicación a un servidor de DAK con @dak/client, el cliente de TypeScript para la API HTTP de DAK."
 ---
 
-`@dak/client` es el cliente de TypeScript para la API HTTP de OpenCode. Úsalo cuando tu aplicación se conecte a un servidor de OpenCode
+`@dak/client` es el cliente de TypeScript para la API HTTP de DAK. Úsalo cuando tu aplicación se conecte a un servidor de DAK
 a través de la red. Sus tipos y métodos nativos se generan a partir del mismo contrato que la
 [referencia de la API](/build/api). Los tipos RPC de los plugins vienen de las definiciones RPC importadas.
 
@@ -18,7 +18,7 @@ bun add @dak/client
 Crea un cliente con la URL del servidor y luego llama a los métodos agrupados por recurso de la API:
 
 ```ts
-import { OpenCode } from "@dak/client"
+import { DAK } from "@dak/client"
 
 const client = OpenCode.make({
   baseUrl: "http://localhost:4096",
@@ -46,7 +46,7 @@ cancelación local del suscriptor y usan los encabezados del cliente base.
 const client = OpenCode.make({
   baseUrl: "https://opencode.example.com",
   headers: {
-    authorization: `Bearer ${process.env.OPENCODE_TOKEN}`,
+    authorization: `Bearer ${process.env.DAK_TOKEN}`,
   },
 })
 
@@ -90,7 +90,7 @@ for await (const event of client.event.subscribe({ types: ["config.updated"] }))
 Importa el contrato compartido de un plugin y pásalo a `client.rpc`:
 
 ```ts
-import { OpenCode } from "@dak/client"
+import { DAK } from "@dak/client"
 import { Acme } from "opencode-acme-plugin/rpc"
 
 const acme = client.rpc(Acme)
@@ -153,7 +153,7 @@ locales. En una aplicación Node, importa la API de servicio Promise nativa de `
 - `Service.headers(endpoint)` crea los encabezados de autenticación de un cliente.
 
 ```ts
-import { OpenCode } from "@dak/client"
+import { DAK } from "@dak/client"
 import { Service } from "@dak/client/service"
 
 const endpoint = await Service.ensure()
@@ -170,9 +170,9 @@ const info = await client.server.info()
 
 ```ts
 const endpoint = await Service.ensure({
-  file: "/var/run/opencode/service.json",
+  file: "/var/run/dak/service.json",
   version: (version) => version.startsWith("2."),
-  command: ["opencode", "serve", "--service"],
+  command: ["dak", "serve", "--service"],
   onStart(reason, previousVersion) {
     console.log(reason, previousVersion)
   },
@@ -180,4 +180,4 @@ const endpoint = await Service.ensure({
 ```
 
 Omite estas opciones para usar la ruta de registro estándar y
-el comando `opencode serve --service`.
+el comando `dak serve --service`.

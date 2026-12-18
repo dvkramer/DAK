@@ -1,13 +1,13 @@
 ---
 title: "Eklentiler"
-description: "npm paketlerini veya yerel eklenti dizinlerini opencode.json içinde OpenCode'a ekleyin ve eklentileri kimlik ya da joker karakterle etkinleştirin veya devre dışı bırakın."
+description: "npm paketlerini veya yerel eklenti dizinlerini dak.json içinde DAK'a ekleyin ve eklentileri kimlik ya da joker karakterle etkinleştirin veya devre dışı bırakın."
 ---
 
-Yayımlanmış, sürümü belirtilmiş veya namespace altında yayımlanmış paketleri ya da yerel eklenti dizinlerini `opencode.json(c)` dosyasına ekleyin.
+Yayımlanmış, sürümü belirtilmiş veya namespace altında yayımlanmış paketleri ya da yerel eklenti dizinlerini `dak.json(c)` dosyasına ekleyin.
 
 ## Yapılandırma
 
-```jsonc title="opencode.jsonc"
+```jsonc title="dak.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
   "plugins": [
@@ -31,41 +31,41 @@ Yayımlanmış, sürümü belirtilmiş veya namespace altında yayımlanmış pa
 
 Göreli yollar girdiyi içeren yapılandırma dosyasından çözümlenir.
 
-Yapılandırılmış yerel yollar dizin olmalıdır. Tek bir dosyaya işaret eden yol atlanır. OpenCode'un bir dizindeki her
+Yapılandırılmış yerel yollar dizin olmalıdır. Tek bir dosyaya işaret eden yol atlanır. DAK'un bir dizindeki her
 parçayı nasıl bulduğu için [Yükleme](/build/plugins#load) bölümüne bakın.
 
 Geçerli yapılandırma dosyalarındaki eklenti dizileri birbirinin yerine geçmek yerine en düşükten en yüksek önceliğe
 uygulanır.
 
 ```text
-~/.config/opencode/opencode.jsonc
-./opencode.jsonc
-./.opencode/opencode.jsonc
+~/.config/dak/dak.jsonc
+./dak.jsonc
+./.dak/dak.jsonc
 ```
 
 ## Keşif
 
-OpenCode ayrıca keşfedilen her `.opencode/plugins/` dizininden doğrudan `.ts` ve `.js` dosyalarını ve hemen altındaki
+DAK ayrıca keşfedilen her `.dak/plugins/` dizininden doğrudan `.ts` ve `.js` dosyalarını ve hemen altındaki
 eklenti paketi dizinlerini yükler.
 
 ```text
-.opencode/
+.dak/
 └── plugins/
     ├── concise.ts
     ├── reviewer.js
     └── acme-package/
 ```
 
-Genel eklentiler OpenCode yapılandırma dizini altında aynı keşif düzenini kullanır.
+Genel eklentiler DAK yapılandırma dizini altında aynı keşif düzenini kullanır.
 
 ```text
-~/.config/opencode/plugins/
+~/.config/dak/plugins/
 ```
 
-Proje kökündeki `opencode.json(c)` yanındaki bir `plugins/` dizini otomatik olarak keşfedilmez; eklenti dizinlerini açıkça
-yapılandırın veya dizini `.opencode/` altına taşıyın.
+Proje kökündeki `dak.json(c)` yanındaki bir `plugins/` dizini otomatik olarak keşfedilmez; eklenti dizinlerini açıkça
+yapılandırın veya dizini `.dak/` altına taşıyın.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="dak.jsonc"
 {
   "plugins": ["./plugins/local"]
 }
@@ -76,7 +76,7 @@ yapılandırın veya dizini `.opencode/` altına taşıyın.
 Eklenti girdileri sırayla işlenir. Devre dışı bırakmak için bir kimliğin veya joker karakterin başına `-` ekleyin, her
 eklenti için `*` ve bir kimlik önekiyle eşleştirmek için `.*` kullanın. Sonraki bir kimlik bir eklentiyi yeniden etkinleştirir.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="dak.jsonc"
 {
   "plugins": ["*", "-opencode.provider.*", "opencode.provider.openai", "-acme.reviewer"]
 }
@@ -92,13 +92,13 @@ Yeni fork'lara eklenen bildirimi devre dışı bırakmak için `plugins` içine 
 Genel paket eklentilerini CLI ile kurun, listeleyin, denetleyin, güncelleyin veya kaldırın.
 
 ```sh
-opencode plugin add opencode-acme-plugin@1.2.0
-opencode plugin list
-opencode plugin list --builtin
-opencode plugin check
-opencode plugin update
-opencode plugin update opencode-acme-plugin
-opencode plugin remove opencode-acme-plugin@1.2.0
+dak plugin add opencode-acme-plugin@1.2.0
+dak plugin list
+dak plugin list --builtin
+dak plugin check
+dak plugin update
+dak plugin update opencode-acme-plugin
+dak plugin remove opencode-acme-plugin@1.2.0
 ```
 
 `plugin check` sunucu, yalnızca GUI ve yalnızca TUI paket eklentilerini güncellemeler için denetler. `plugin update` eski
@@ -107,7 +107,7 @@ Yerel eklentiler ve tam paket revizyonları atlanır.
 
 Bir paket, neyi izleyeceğini belirttiğinde kendini günceller: `name@latest`, `name@^1.2.0`, `name@~1.2.0`, `name@1.x` veya
 `name@>=1.2.0 <2` gibi bir sürüm aralığı, `github:acme/plugin#main` gibi bir Git dalı ya da bir Git `semver:` aralığı.
-OpenCode bunu başlangıçta ve her 24 saatte bir denetler, daha yeni bir sürüm kurar ve yeniden yükler. Bir aralık yalnızca
+DAK bunu başlangıçta ve her 24 saatte bir denetler, daha yeni bir sürüm kurar ve yeniden yükler. Bir aralık yalnızca
 içindeki sürümlere geçer. Yeni sürüm yüklenemezse önceki sürüm çalışmaya devam eder ve kurulu kalır.
 
 Sürüm belirtilmeden yalnızca paket adı (`name`) veya depo (`github:acme/plugin`) verilirse kurulan sürüm değişmez.
@@ -119,10 +119,10 @@ depoları barındırılan kısayolları, HTTPS veya SSH'yi kullanabilir; mevcut 
 depolar dahil.
 
 ```sh
-opencode plugin add @acme/opencode-plugin@latest
-opencode plugin add github:acme/opencode-plugin
-opencode plugin add git+ssh://git@github.com/acme/opencode-plugin.git#main
-opencode plugin add 'github:acme/plugins#main::path:packages/opencode-plugin'
+dak plugin add @acme/opencode-plugin@latest
+dak plugin add github:acme/opencode-plugin
+dak plugin add git+ssh://git@github.com/acme/opencode-plugin.git#main
+dak plugin add 'github:acme/plugins#main::path:packages/opencode-plugin'
 ```
 
 Dallar, etiketler, tam commit hash'leri ve npm'in `::path:` depo alt dizini seçicileri desteklenir. Yerel yolları doğrudan
@@ -133,20 +133,20 @@ yapılandırın; `plugin add` tarball ve npm takma ad hedeflerini kabul etmez.
 İzlenen yapılandırma dizinlerindeki değişiklikler otomatik olarak yeniden yüklenir. Sunucu başlangıcı önbelleğe alınmış
 paket eklentilerini hemen yükler, eksik paketleri arka planda kurar ve sabitlenmemiş npm ve Git eklentilerini güncellemeler
 için denetler. Tam npm sürümleri ve tam Git commit hash'leri sabit kalır. İzlenmeyen yerel bağımlılıklardaki değişiklikler
-yine de OpenCode'un yeniden başlatılmasını gerektirebilir.
+yine de DAK'un yeniden başlatılmasını gerektirebilir.
 
 ```sh
-touch .opencode/plugins/concise/index.ts
-opencode service restart
+touch .dak/plugins/concise/index.ts
+dak service restart
 ```
 
 ## Desktop
 
-`./gui-experimental` dışa aktaran bir eklenti OpenCode Desktop'a paneller, komutlar veya ayarlar da ekler. Uygulama
-eklentileri kendi çalıştırdığı sunucudan yükler; bu nedenle eklentiyi her pencerede kullanmak için genel `opencode.json(c)`
+`./gui-experimental` dışa aktaran bir eklenti DAK Desktop'a paneller, komutlar veya ayarlar da ekler. Uygulama
+eklentileri kendi çalıştırdığı sunucudan yükler; bu nedenle eklentiyi her pencerede kullanmak için genel `dak.json(c)`
 dosyanızda yapılandırın.
 
-```jsonc title="~/.config/opencode/opencode.jsonc"
+```jsonc title="~/.config/dak/dak.jsonc"
 {
   "plugins": ["opencode-acme-plugin"],
 }

@@ -1,6 +1,6 @@
 ---
 title: "Cloudflare"
-description: "شغّل OpenCode داخل Cloudflare Durable Object بـ@dak/sdk/workerd، مدعومًا بتخزين SQLite للكائن."
+description: "شغّل DAK داخل Cloudflare Durable Object بـ@dak/sdk/workerd، مدعومًا بتخزين SQLite للكائن."
 ---
 
 استخدم `@dak/sdk/workerd` داخل Cloudflare Durable Object. يستخدم هذا الإعداد مخزن SQLite الخاص بالكائن،
@@ -17,7 +17,7 @@ import { OpenCodeWorkerd } from "@dak/sdk/workerd"
 import myPlugin from "./my-plugin"
 
 export class OpenCodeDO {
-  private readonly opencode: Promise<OpenCodeWorkerd.Interface>
+  private readonly dak: Promise<OpenCodeWorkerd.Interface>
 
   constructor(state: DurableObjectState) {
     this.opencode = state.blockConcurrencyWhile(() =>
@@ -30,7 +30,7 @@ export class OpenCodeDO {
   }
 
   async fetch() {
-    const opencode = await this.opencode
+    const dak = await this.opencode
     return Response.json(await opencode.server.info())
   }
 }
@@ -47,7 +47,7 @@ constructor(state: DurableObjectState) {
 }
 ```
 
-يختار Wrangler تطبيقات OpenCode المتوافقة مع Workerd عبر شرط الحزمة `workerd`. وقد يُخرِج Cloudflare
+يختار Wrangler تطبيقات DAK المتوافقة مع Workerd عبر شرط الحزمة `workerd`. وقد يُخرِج Cloudflare
 كائن Durable Object من الذاكرة من دون تحرير موارده أولًا، لذا لا تعتمد سلامة التشغيل على استدعاء `close()`.
 
 ```jsonc title="wrangler.jsonc"
@@ -58,7 +58,7 @@ constructor(state: DurableObjectState) {
 
 ## توجيه الطلبات الصادرة
 
-مرّر `fetch` لتوجيه طلبات HTTP الصادرة من OpenCode (إعدادات OpenCode Console وطلبات النماذج وجلب صفحات الويب
+مرّر `fetch` لتوجيه طلبات HTTP الصادرة من DAK (إعدادات OpenCode Console وطلبات النماذج وجلب صفحات الويب
 والبحث فيها وإعدادات well-known وخوادم MCP البعيدة) عبر معالج مخصّص مثل Service Binding. ويواصل كود الوكيل في
 Code Mode استخدام `globalThis.fetch`.
 
@@ -74,7 +74,7 @@ OpenCodeWorkerd.create({
 
 ## التخصيص
 
-خصّص نسخة OpenCode بتسجيل ملحقات مضمنة مع
+خصّص نسخة DAK بتسجيل ملحقات مضمنة مع
 Worker الخاص بك. ومرّر الملحقات إلى `OpenCodeWorkerd.create()` لتخصيص الوكلاء والنماذج
 والأدوات وغيرها من السلوك:
 

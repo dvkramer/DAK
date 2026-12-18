@@ -1,17 +1,17 @@
 ---
 title: "Tema della CLI"
-description: "Scegli un tema integrato per l'interfaccia del terminale di OpenCode, usa i colori del tuo terminale o aggiungi un tema tuo."
+description: "Scegli un tema integrato per l'interfaccia del terminale di DAK, usa i colori del tuo terminale o aggiungi un tema tuo."
 ---
 
-OpenCode include molti temi integrati per la modalità chiara e scura. Scegline uno nelle impostazioni o combina i tuoi colori.
+DAK include molti temi integrati per la modalità chiara e scura. Scegline uno nelle impostazioni o combina i tuoi colori.
 
 ## Scegliere un tema
 
-Premi `Ctrl+P`, seleziona **Open settings**, poi apri **Theme**. Il tema predefinito è `opencode`. Il precedente predefinito è ancora disponibile come `opencode-classic`.
+Premi `Ctrl+P`, seleziona **Open settings**, poi apri **Theme**. Il tema predefinito è `dak`. Il precedente predefinito è ancora disponibile come `opencode-classic`.
 
 Puoi anche impostare tema e modalità nelle tue [impostazioni globali della CLI](/cli/config):
 
-```json title="~/.config/opencode/cli.json"
+```json title="~/.config/dak/cli.json"
 {
   "$schema": "https://opencode.ai/v2/cli.json",
   "theme": {
@@ -25,7 +25,7 @@ Esegui `/themes` per cambiare tema senza aprire le impostazioni.
 
 ## Colori di sistema
 
-Quando OpenCode riesce a leggere la palette del tuo terminale, il selettore dei temi include il tema `system`. Deriva i colori dal foreground, dallo sfondo e dalla palette ANSI del tuo terminale.
+Quando DAK riesce a leggere la palette del tuo terminale, il selettore dei temi include il tema `system`. Deriva i colori dal foreground, dallo sfondo e dalla palette ANSI del tuo terminale.
 
 Il nome del tema `system` seleziona i colori derivati dal terminale. La modalità `system` segue l'aspetto chiaro o scuro del terminale.
 
@@ -39,21 +39,21 @@ Usa `system` per seguire l'aspetto del terminale, o blocca il tema in modalità 
 | `dark` | Usa sempre i colori scuri del tema. |
 | `light` | Usa sempre i colori chiari del tema. |
 
-Questo corrisponde al campo `mode` dentro `theme` nella configurazione della CLI. Se un tema personalizzato fornisce una sola modalità, OpenCode usa quella quando viene richiesta l'altra.
+Questo corrisponde al campo `mode` dentro `theme` nella configurazione della CLI. Se un tema personalizzato fornisce una sola modalità, DAK usa quella quando viene richiesta l'altra.
 
 ## Aggiungere un tema
 
 Per aggiungere un tema scaricato o ricevuto da qualcun altro, copia il suo file JSON nella directory globale dei temi:
 
 ```bash
-cp theme.json ~/.config/opencode/themes/
+cp theme.json ~/.config/dak/themes/
 ```
 
-Puoi anche mettere il tema nella directory `.opencode/themes` di un progetto per renderlo disponibile solo in quel progetto.
+Puoi anche mettere il tema nella directory `.dak/themes` di un progetto per renderlo disponibile solo in quel progetto.
 
-Il nome del file diventa il nome del tema. Ad esempio, `my-theme.json` compare come `my-theme`. Riavvia OpenCode dopo aver aggiunto il file, poi esegui `/themes` per selezionarlo.
+Il nome del file diventa il nome del tema. Ad esempio, `my-theme.json` compare come `my-theme`. Riavvia DAK dopo aver aggiunto il file, poi esegui `/themes` per selezionarlo.
 
-OpenCode legge solo file `.json`. Un tema più vicino alla directory corrente sostituisce un tema globale o di una directory superiore con lo stesso nome.
+DAK legge solo file `.json`. Un tema più vicino alla directory corrente sostituisce un tema globale o di una directory superiore con lo stesso nome.
 
 ## Usare i temi nei plugin
 
@@ -81,7 +81,7 @@ Un tema separa i token semantici condivisi dalle palette specifiche della modali
 | `base` | L'albero completo dei token condiviso da ogni modalità. |
 | `light`, `dark` | Una palette completa di hue e sovrascritture facoltative dei token per quella modalità. |
 
-Ogni tema fornisce un `base` completo e definisce almeno uno tra `light` e `dark`. Le modalità ereditano dal `base` del file; non ereditano dal tema integrato di OpenCode né l'una dall'altra.
+Ogni tema fornisce un `base` completo e definisce almeno uno tra `light` e `dark`. Le modalità ereditano dal `base` del file; non ereditano dal tema integrato di DAK né l'una dall'altra.
 
 Gli esempi seguenti mostrano solo le sezioni rilevanti per ogni concetto. Usa l'editor dei temi per generare un file completo prima di personalizzarlo.
 

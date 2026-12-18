@@ -1,6 +1,6 @@
 ---
 title: "İzinler"
-description: "OpenCode agent'larının hangi eylemleri hangi kaynaklarda gerçekleştirebileceğini sıralı allow, deny ve ask kurallarıyla belirleyin. Kaynaklar dosya yolu veya komut olabilir."
+description: "DAK agent'larının hangi eylemleri hangi kaynaklarda gerçekleştirebileceğini sıralı allow, deny ve ask kurallarıyla belirleyin. Kaynaklar dosya yolu veya komut olabilir."
 ---
 
 İzinler, bir agent'ın belirli bir kaynak üzerinde bir eylemi gerçekleştirip gerçekleştiremeyeceğini belirler.
@@ -8,7 +8,7 @@ description: "OpenCode agent'larının hangi eylemleri hangi kaynaklarda gerçek
 ## Yapılandırma
 
 Yaygın bir yapılandırmada kabuk komutları çalıştırılmadan önce onay istenir, depoyu inceleyen rutin Git komutlarına izin
-verilir ve push işlemleri her zaman engellenir. Aşağıdaki kuralları bu sırayla `opencode.jsonc` dosyasına ekleyin:
+verilir ve push işlemleri her zaman engellenir. Aşağıdaki kuralları bu sırayla `dak.jsonc` dosyasına ekleyin:
 
 ```jsonc
 {
@@ -54,7 +54,7 @@ Her kuralda dize türünde üç alan bulunmalıdır:
 | `deny`  | İşlemi engeller                     |
 | `ask`   | İstemcinin kararını bekler          |
 
-Hiçbir kural eşleşmezse OpenCode `ask` kullanır.
+Hiçbir kural eşleşmezse DAK `ask` kullanır.
 
 ## Eşleştirme
 
@@ -85,7 +85,7 @@ büyük ve küçük harf ayrımı yapılmaz.
 
 Bu hem `git status` hem de `git status --short` ile eşleşir.
 
-OpenCode kuralları sırayla birleştirir ve son eşleşmeyi kullanır. Düşük öncelikli yapılandırma önce yüklenir, ardından
+DAK kuralları sırayla birleştirir ve son eşleşmeyi kullanır. Düşük öncelikli yapılandırma önce yüklenir, ardından
 genel kurallar ve en son agent kuralları eklenir.
 
 ```jsonc
@@ -193,7 +193,7 @@ izin verin.
 
 ## Kabuk komutu tarayıcısı
 
-OpenCode, Bash, Zsh, POSIX `sh` ve PowerShell komutlarının izinlerini yerleşik kabuk tarayıcısıyla denetler. Sözdizimi
+DAK, Bash, Zsh, POSIX `sh` ve PowerShell komutlarının izinlerini yerleşik kabuk tarayıcısıyla denetler. Sözdizimi
 bozuk komutlar veya `eval` gibi dinamik değerlendirme içeren komutlar güvenli biçimde çözümlenemeyebilir. Geçerli bir
 `shell` ret kuralı varsa alt komutlar bu kurala göre denetlenemediğinden tarayıcı hata verir. Böyle bir kural yoksa iki
 onay gerekir: tek bir `shell` kaynağı olarak komutun tamamı ve `external_directory` için `*`. İkinci onayı yalnızca
@@ -229,12 +229,12 @@ belirlenmeye çalışılır. Bilinmeyen dizinler için ayrı bir onay modu veya 
 ]
 ```
 
-OpenCode ile gelen agent'lar şu politikaları ekler:
+DAK ile gelen agent'lar şu politikaları ekler:
 
 | Agent        | Ek politika                                                                    |
 | ------------ | ------------------------------------------------------------------------------ |
 | `build`      | Sorulara izin verir                                                            |
-| `plan`       | Sorulara izin verir; `~/.opencode/plan` altındaki dosyalar dışındaki düzenlemeleri reddeder |
+| `plan`       | Sorulara izin verir; `~/.dak/plan` altındaki dosyalar dışındaki düzenlemeleri reddeder |
 | `general`    | Soruları ve subagent başlatmayı reddeder                                       |
 | `explore`    | Kabuk komutları, dosya okuma, glob, grep, web'den içerik alma, web araması ve dış dizinlere erişim dışında her şeyi reddeder. `.env` dosyalarını okumak için onay ister. |
 | `title`      | Tüm eylemleri reddeder                                                         |

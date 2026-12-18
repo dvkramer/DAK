@@ -1,9 +1,9 @@
 ---
 title: Présentation du SDK
-description: Hébergez OpenCode dans votre application avec @dak/sdk, qui rend l’API accessible en mémoire sans ouvrir de port HTTP.
+description: Hébergez DAK dans votre application avec @dak/sdk, qui rend l’API accessible en mémoire sans ouvrir de port HTTP.
 ---
 
-`@dak/sdk` héberge OpenCode directement dans votre application. Contrairement au [client réseau](/build/client), il assemble le serveur OpenCode et achemine les appels d’API dans son routeur HTTP en mémoire. Il n’ouvre pas de port HTTP et les appels entre le client et le serveur ne passent pas par le réseau.
+`@dak/sdk` héberge DAK directement dans votre application. Contrairement au [client réseau](/build/client), il assemble le serveur DAK et achemine les appels d’API dans son routeur HTTP en mémoire. Il n’ouvre pas de port HTTP et les appels entre le client et le serveur ne passent pas par le réseau.
 
 Pour Cloudflare Durable Objects, consultez le [guide Cloudflare](/build/sdk/cloudflare).
 
@@ -18,9 +18,9 @@ bun add @dak/sdk
 `OpenCode.create()` renvoie un hôte dont vous gérez explicitement le cycle de vie. Utilisez `await using` pour libérer son routeur, les services de Location, ses fibres et les enregistrements de plugins rattachés à cet hôte :
 
 ```ts
-import { OpenCode } from "@dak/sdk"
+import { DAK } from "@dak/sdk"
 
-await using opencode = await OpenCode.create()
+await using dak = await OpenCode.create()
 const session = await opencode.sessions.create({
   location: { directory: "/workspace" },
 })
@@ -60,11 +60,11 @@ Passez un `AbortSignal` via les options de requête générées, ou quittez l’
 
 ## Personnalisation
 
-Personnalisez votre instance OpenCode en enregistrant des plugins. Passez des plugins à `OpenCode.create()` pour personnaliser les agents, modèles, outils et autres comportements au démarrage de l’hôte embarqué :
+Personnalisez votre instance DAK en enregistrant des plugins. Passez des plugins à `OpenCode.create()` pour personnaliser les agents, modèles, outils et autres comportements au démarrage de l’hôte embarqué :
 
 ```ts
 import { Plugin } from "@dak/plugin"
-import { OpenCode } from "@dak/sdk"
+import { DAK } from "@dak/sdk"
 
 const plugin = Plugin.define({
   id: "customize-agent",
@@ -77,7 +77,7 @@ const plugin = Plugin.define({
   },
 })
 
-await using opencode = await OpenCode.create({ plugins: [plugin] })
+await using dak = await OpenCode.create({ plugins: [plugin] })
 ```
 
 Appelez `await opencode.plugin(plugin)` pour enregistrer un autre plugin après le démarrage.

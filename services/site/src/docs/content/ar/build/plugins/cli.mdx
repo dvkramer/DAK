@@ -1,6 +1,6 @@
 ---
 title: "بناء ملحقات TUI"
-description: "ابنِ جزء TUI من ملحق OpenCode لواجهة الطرفية باستخدام @dak/plugin/tui."
+description: "ابنِ جزء TUI من ملحق DAK لواجهة الطرفية باستخدام @dak/plugin/tui."
 ---
 
 توسّع ملحقات TUI واجهة الطرفية بإضافة أوامر ومسارات ومواضع إدراج وعارضات Markdown وإشعارات وحالة محلية.
@@ -17,12 +17,12 @@ export default Plugin.define({
 })
 ```
 
-واستورد `@dak/plugin/tui` مباشرةً. ويحل OpenCode هذا الاستيراد وقت التشغيل، فلا تحتاج ملحقات TUI المحلية إلى
-مسار مطلق لنسخة OpenCode.
+واستورد `@dak/plugin/tui` مباشرةً. ويحل DAK هذا الاستيراد وقت التشغيل، فلا تحتاج ملحقات TUI المحلية إلى
+مسار مطلق لنسخة DAK.
 
 ## السياق
 
-ويتلقى `setup` الإعداد والبيانات الوصفية للتطبيق والموقع الحالي وعميل OpenCode والبيانات المخزّنة مؤقتًا ورموز السمة
+ويتلقى `setup` الإعداد والبيانات الوصفية للتطبيق والموقع الحالي وعميل DAK والبيانات المخزّنة مؤقتًا ورموز السمة
 وعارض OpenTUI وواجهات UI الموثّقة أدناه.
 
 ```ts
@@ -48,7 +48,7 @@ setup(context) {
 
 ## العميل
 
-`context.client` هو عميل OpenCode المولّد ويستطيع استدعاء الخادم المرتبط، بما في ذلك خادم بعيد.
+`context.client` هو عميل DAK المولّد ويستطيع استدعاء الخادم المرتبط، بما في ذلك خادم بعيد.
 
 ```ts
 const response = await context.client.plugin.list({
@@ -203,7 +203,7 @@ context.data.location.model.invalidate(location)
 
 ```ts
 const result = await context.attention.notify({
-  title: "OpenCode",
+  title: "DAK",
   message: "Session done",
   notification: { when: "blurred" },
   sound: { name: "done", volume: 0.5, when: "always" },
@@ -237,12 +237,12 @@ return () => context.renderer.idle().then(() => style.destroy())
 
 ### ملحقات بُنيت لـOpenTUI 0.5
 
-يشغّل OpenCode الملحقات بـOpenTUI الخاص به. ومنذ OpenTUI 0.6:
+يشغّل DAK الملحقات بـOpenTUI الخاص به. ومنذ OpenTUI 0.6:
 
 - تأخذ `SyntaxStyle.create()` و`SyntaxStyle.fromStyles()` و`SyntaxStyle.fromTheme()` و`TextBuffer.create()` و
   `EditBuffer.create()` مالكًا كوسيطها الأخير. ويأخذه `OptimizedBuffer.create()` في خيار `owner`.
   فمرّر `context.renderer.nativeScene`. ويتجاهل OpenTUI 0.5 الوسيط الإضافي، فيعمل الملحق على إصدارات
-  OpenCode الأقدم.
+  DAK الأقدم.
 - وتأخذ `generateSyntax()` من `@dak/theme/tui` المالك كوسيطها الثاني:
   `generateSyntax(context.theme, context.renderer.nativeScene)`. وإصدارات `@dak/theme` الأقدم تبني النمط
   بلا مالك، فحدّث الحزمة أيضًا.
@@ -307,7 +307,7 @@ context.keymap.layer(() => ({
 - تعطيل الملحق أو إعادة تحميله أو فشل إعداده.
 - إزالة المكوّن أو إنهاء الحساب التفاعلي الذي أنشأها، مثل موضع إدراج أو مسار أو مربع حوار.
 
-يجب أن تكون دالة إنشاء الطبقة خالصة. يقيّمها OpenCode مرة واحدة من دون تتبّع التبعيات للتحقّق من البنية الأولية للأوامر، ثم يعيد تقييمها تفاعليًا. وترمي `layer()` أخطاء البنية الأولية، مثل غياب معرّف أمر في لوحة الأوامر. ويتولّى OpenTUI معالجة أخطاء تحليل اختصارات المفاتيح، بينما يتولّى Solid معالجة أخطاء التحديثات التفاعلية اللاحقة.
+يجب أن تكون دالة إنشاء الطبقة خالصة. يقيّمها DAK مرة واحدة من دون تتبّع التبعيات للتحقّق من البنية الأولية للأوامر، ثم يعيد تقييمها تفاعليًا. وترمي `layer()` أخطاء البنية الأولية، مثل غياب معرّف أمر في لوحة الأوامر. ويتولّى OpenTUI معالجة أخطاء تحليل اختصارات المفاتيح، بينما يتولّى Solid معالجة أخطاء التحديثات التفاعلية اللاحقة.
 
 ```ts
 async setup(context) {
@@ -537,7 +537,7 @@ context.ui.slot({ replace: "home.footer", render: () => <text>New footer</text> 
 ```
 
 واستخدم `home.footer.status` لإضافة محتوى إلى صف التذييل المدمج دون استبداله. وتظهر إسهامات الحالة
-بعد مؤشرات صحة OpenCode وقبل الإصدار.
+بعد مؤشرات صحة DAK وقبل الإصدار.
 
 ```tsx
 context.ui.slot({ append: "home.footer.status", render: () => <text>SYNCED</text> })

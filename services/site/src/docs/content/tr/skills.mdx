@@ -1,11 +1,11 @@
 ---
 title: "Skill'ler"
-description: "OpenCode agent'larına bir görev için yeniden kullanılabilir talimatlar veren, yalnızca görev gerektirdiğinde yüklenen SKILL.md dosyaları yazın."
+description: "DAK agent'larına bir görev için yeniden kullanılabilir talimatlar veren, yalnızca görev gerektirdiğinde yüklenen SKILL.md dosyaları yazın."
 ---
 
-Bir agent'a belirli bir görev için yeniden kullanılabilir talimatlar vermek üzere bir skill oluşturun. `.opencode/skills/<skill-id>` içine bir `SKILL.md` dosyası koyun ve ne zaman kullanılacağını `description` alanında anlatın.
+Bir agent'a belirli bir görev için yeniden kullanılabilir talimatlar vermek üzere bir skill oluşturun. `.dak/skills/<skill-id>` içine bir `SKILL.md` dosyası koyun ve ne zaman kullanılacağını `description` alanında anlatın.
 
-```markdown title=".opencode/skills/git-release/SKILL.md"
+```markdown title=".dak/skills/git-release/SKILL.md"
 ---
 name: Git Release
 description: Prepare release notes, version bumps, and GitHub releases
@@ -19,14 +19,14 @@ description: Prepare release notes, version bumps, and GitHub releases
 4. Run `scripts/changelog.ts` only after the user approves the version.
 ```
 
-OpenCode bu skill'i ilgili olduğunda duyurur. Agent ardından talimatlarını, her skill'i her prompta eklemek yerine `skill` aracıyla yükleyebilir.
+DAK bu skill'i ilgili olduğunda duyurur. Agent ardından talimatlarını, her skill'i her prompta eklemek yerine `skill` aracıyla yükleyebilir.
 
 ## Oluşturma
 
 İlgili betikleri, referansları ve şablonları `SKILL.md` dosyasının yanında tutun:
 
 ```text
-.opencode/skills/
+.dak/skills/
 └── git-release/
     ├── SKILL.md
     ├── scripts/
@@ -39,16 +39,16 @@ Skill içinde yazılan yollar `SKILL.md` dosyasını içeren dizine göredir. Di
 
 ## Keşif
 
-OpenCode şu konumlarda otomatik olarak arama yapar:
+DAK şu konumlarda otomatik olarak arama yapar:
 
 | Kapsam                | Kaynaklar                              |
 | --------------------- | -------------------------------------- |
-| Genel                 | `~/.config/opencode/skills`            |
+| Genel                 | `~/.config/dak/skills`            |
 | Genel uyumluluk       | `~/.claude/skills`, `~/.agents/skills` |
-| Proje                 | `.opencode/skills`                     |
+| Proje                 | `.dak/skills`                     |
 | Proje uyumluluğu      | `.claude/skills`, `.agents/skills`     |
 
-OpenCode, proje kaynaklarını geçerli dizinden dosya sistemi köküne kadar arar ve her düzeyde eşleşen dizinleri dahil eder.
+DAK, proje kaynaklarını geçerli dizinden dosya sistemi köküne kadar arar ve her düzeyde eşleşen dizinleri dahil eder.
 
 Her kaynak iki biçimden birini içerebilir:
 
@@ -61,15 +61,15 @@ skills/
 
 - Markdown dosyaları kaynak kökünde olmalıdır, örneğin `skills/review.md`.
 - Tam olarak `SKILL.md` adını taşıyan dosyalar gruplama dizinlerinde iç içe olabilir, örneğin `skills/git-release/SKILL.md` veya `skills/teams/release/SKILL.md`.
-- `SKILL.md` içeren bir dizin tek bir skill'dir. OpenCode daha fazla skill için onun içinde arama yapmaz.
+- `SKILL.md` içeren bir dizin tek bir skill'dir. DAK daha fazla skill için onun içinde arama yapmaz.
 - Gizli dosya ve dizinler ile `node_modules` atlanır.
 - Arama, kaynak kökünün altı dizin altında durur.
 
 ## Kaynaklar
 
-Herhangi bir `opencode.json` veya `opencode.jsonc` dosyasındaki `skills` dizisiyle daha fazla yerel dizin veya HTTP kataloğu ekleyin:
+Herhangi bir `dak.json` veya `dak.jsonc` dosyasındaki `skills` dizisiyle daha fazla yerel dizin veya HTTP kataloğu ekleyin:
 
-```jsonc title="opencode.jsonc"
+```jsonc title="dak.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
   "skills": [
@@ -83,7 +83,7 @@ Herhangi bir `opencode.json` veya `opencode.jsonc` dosyasındaki `skills` dizisi
 
 | Değer | Çözümleme |
 | ----- | ---------- |
-| Göreli yol | Yapılandırma dosyasından değil, etkin OpenCode çalışma dizininden |
+| Göreli yol | Yapılandırma dosyasından değil, etkin DAK çalışma dizininden |
 | `~/` yolu | Geçerli kullanıcının ana dizininden |
 | Mutlak yol | Olduğu gibi kullanılır |
 | `http://` veya `https://` URL'si | HTTP kataloğu olarak yüklenir |
@@ -108,13 +108,13 @@ HTTP kataloğu, altında `index.json` dosyası bulunan bir base URL'dir:
 }
 ```
 
-Bu girdi için OpenCode her dosyayı `<base-url>/git-release/<file>` adresinden indirir.
+Bu girdi için DAK her dosyayı `<base-url>/git-release/<file>` adresinden indirir.
 
 | Kural | Gereksinim |
 | ---- | ----------- |
 | Yollar | Güvenli, göreli ve aynı kaynakta olmalıdır |
 | Girdi dosyası | `SKILL.md` veya `<name>.md` içermelidir, örneğin `git-release.md` |
-| Güncellemeler | Dosyalar değiştiğinde `version` değerini artırın; böylece OpenCode önbelleğini yeniler |
+| Güncellemeler | Dosyalar değiştiğinde `version` değerini artırın; böylece DAK önbelleğini yeniler |
 
 İndirilen her skill dizini, girdinin adını taşıyan bir kaynak kökü olur; bu nedenle hem `git-release.md` hem de `SKILL.md` aynı `git-release` kimliğine sahiptir.
 
@@ -164,11 +164,11 @@ V2 şu anda bu deseni, 1–64 karakter önerisini, `name` ile dizin arasında e�
 
 ## Öncelik
 
-Skill'ler kimliğe göre seçilir. İki kaynak `git-release` tanımlıyorsa sonra kaydedilen kaynak OpenCode'un yüklediği skill'i sağlar:
+Skill'ler kimliğe göre seçilir. İki kaynak `git-release` tanımlıyorsa sonra kaydedilen kaynak DAK'un yüklediği skill'i sağlar:
 
 ```text
-~/.config/opencode/skills/git-release/SKILL.md  ← lower precedence
-.opencode/skills/git-release/SKILL.md           ← loaded
+~/.config/dak/skills/git-release/SKILL.md  ← lower precedence
+.dak/skills/git-release/SKILL.md           ← loaded
 ```
 
 Kaynaklar düşükten yükseğe öncelikle kaydedilir:
@@ -176,15 +176,15 @@ Kaynaklar düşükten yükseğe öncelikle kaydedilir:
 1. Yerleşik skill'ler
 2. `.claude/skills`, önce genel, sonra en uzak üst dizinden geçerli dizine doğru
 3. `.agents/skills`, önce genel, sonra en uzak üst dizinden geçerli dizine doğru
-4. `~/.config/opencode/skills`
-5. Projeye ait `.opencode/skills` dizinleri, en üst dizinden geçerli dizine doğru
+4. `~/.config/dak/skills`
+5. Projeye ait `.dak/skills` dizinleri, en üst dizinden geçerli dizine doğru
 6. Açık `skills` yapılandırma girdileri, yapılandırma önceliği ve dizi sırasına göre
 
 Daha önceki bir skill'i geçersiz kılmayı amaçlamıyorsanız yinelenen kimliklerden kaçının.
 
 ## Yükleme
 
-OpenCode her model adımında, açıklaması olan ve `opencode/autoinvoke` değeri `false` olmayan izinli skill'leri listeler. Liste yalnızca kimliği, adı ve açıklamayı içerir; Markdown gövdesinin tamamını içermez.
+DAK her model adımında, açıklaması olan ve `opencode/autoinvoke` değeri `false` olmayan izinli skill'leri listeler. Liste yalnızca kimliği, adı ve açıklamayı içerir; Markdown gövdesinin tamamını içermez.
 
 Model bir skill'i, tam kimliğiyle `skill` aracını çağırarak yükler:
 
@@ -194,7 +194,7 @@ Model bir skill'i, tam kimliğiyle `skill` aracını çağırarak yükler:
 }
 ```
 
-OpenCode ardından:
+DAK ardından:
 
 1. O kimlik için geçerli tanımı seçer.
 2. Seçilen agent'ın `skill` iznini denetler.
@@ -209,7 +209,7 @@ Destekleyici dosya içerikleri otomatik olarak yüklenmez. Agent bunları skill 
 
 `skill` eylemini ve kaynak olarak skill kimliğini kullanın. Kurallar sırayla çalışır ve son eşleşen kural kazanır:
 
-```jsonc title="opencode.jsonc"
+```jsonc title="dak.jsonc"
 {
   "permissions": [
     { "action": "skill", "resource": "*", "effect": "allow" },
@@ -232,7 +232,7 @@ Aynı kuralları yalnızca tek bir agent'a uygulamak için `agents.<id>.permissi
 Örneğin bu skill'in kimliği frontmatter adı `Git Release` değil, `release` şeklindedir:
 
 ```text
-.opencode/skills/release/SKILL.md
+.dak/skills/release/SKILL.md
                       └─ ID: release
 ```
 

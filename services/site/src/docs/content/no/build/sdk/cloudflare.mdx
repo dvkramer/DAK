@@ -1,6 +1,6 @@
 ---
 title: "Cloudflare"
-description: "Kjør OpenCode inne i et Cloudflare Durable Object med @dak/sdk/workerd, støttet av objektets SQLite-lagring."
+description: "Kjør DAK inne i et Cloudflare Durable Object med @dak/sdk/workerd, støttet av objektets SQLite-lagring."
 ---
 
 Bruk `@dak/sdk/workerd` inne i et Cloudflare Durable Object. Denne profilen bruker objektets SQLite-lagring,
@@ -17,7 +17,7 @@ import { OpenCodeWorkerd } from "@dak/sdk/workerd"
 import myPlugin from "./my-plugin"
 
 export class OpenCodeDO {
-  private readonly opencode: Promise<OpenCodeWorkerd.Interface>
+  private readonly dak: Promise<OpenCodeWorkerd.Interface>
 
   constructor(state: DurableObjectState) {
     this.opencode = state.blockConcurrencyWhile(() =>
@@ -30,7 +30,7 @@ export class OpenCodeDO {
   }
 
   async fetch() {
-    const opencode = await this.opencode
+    const dak = await this.opencode
     return Response.json(await opencode.server.info())
   }
 }
@@ -47,7 +47,7 @@ constructor(state: DurableObjectState) {
 }
 ```
 
-Wrangler velger OpenCodes Workerd-trygge implementasjoner gjennom `workerd`-pakkebetingelsen. Cloudflare kan kaste ut
+Wrangler velger DAKs Workerd-trygge implementasjoner gjennom `workerd`-pakkebetingelsen. Cloudflare kan kaste ut
 et Durable Object uten å kjøre opprydding, så korrektheten avhenger ikke av at `close()` kalles.
 
 ```jsonc title="wrangler.jsonc"
@@ -58,7 +58,7 @@ et Durable Object uten å kjøre opprydding, så korrektheten avhenger ikke av a
 
 ## Rut utgående forespørsler
 
-Send `fetch` for å rute OpenCodes utgående HTTP-forespørsler (OpenCode Console-konfigurasjon, modellforespørsler, webhenting og
+Send `fetch` for å rute DAKs utgående HTTP-forespørsler (OpenCode Console-konfigurasjon, modellforespørsler, webhenting og
 -søk, well-known-konfigurasjon og eksterne MCP-servere) gjennom en egendefinert behandler som en Service Binding. Agentkode i
 Code Mode fortsetter å bruke `globalThis.fetch`.
 
@@ -74,7 +74,7 @@ OpenCodeWorkerd.create({
 
 ## Tilpass
 
-Tilpass OpenCode-forekomsten din ved å registrere plugins som er pakket sammen med
+Tilpass DAK-forekomsten din ved å registrere plugins som er pakket sammen med
 Workeren. Send plugins til `OpenCodeWorkerd.create()` for å tilpasse agenter, modeller,
 verktøy og annen atferd:
 

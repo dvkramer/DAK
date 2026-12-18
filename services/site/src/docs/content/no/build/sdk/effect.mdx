@@ -1,6 +1,6 @@
 ---
 title: "Effect-SDK"
-description: "Kjør OpenCode i et Effect-program med @dak/sdk/effect, det Effect-native innebygde SDK-et."
+description: "Kjør DAK i et Effect-program med @dak/sdk/effect, det Effect-native innebygde SDK-et."
 ---
 
 `@dak/sdk/effect` er det innebygde SDK-et for Effect. Operasjoner returnerer Effects og Streams med definerte typer.
@@ -15,12 +15,12 @@ bun add @dak/sdk effect@4.0.1
 Lag verten inne i `Effect.scoped`, og bruk deretter de genererte API-gruppene eller `sessions`-aliaset.
 
 ```ts
-import { AbsolutePath, Location, OpenCode } from "@dak/sdk/effect"
+import { AbsolutePath, Location, DAK } from "@dak/sdk/effect"
 import { Effect } from "effect"
 
 const program = Effect.scoped(
   Effect.gen(function* () {
-    const opencode = yield* OpenCode.create()
+    const dak = yield* OpenCode.create()
     const session = yield* opencode.sessions.create({
       location: Location.Ref.make({ directory: AbsolutePath.make("/workspace") }),
     })
@@ -52,14 +52,14 @@ i bakgrunnen.
 import { Effect, Stream } from "effect"
 
 yield* opencode.events.subscribe().pipe(
-  Stream.runForEach((event) => Effect.logInfo("OpenCode event", { type: event.type })),
+  Stream.runForEach((event) => Effect.logInfo("DAK event", { type: event.type })),
   Effect.forkScoped,
 )
 ```
 
 ## Tilpass
 
-Tilpass OpenCode-forekomsten din ved å registrere Effect-plugins. Bruk den innebygde
+Tilpass DAK-forekomsten din ved å registrere Effect-plugins. Bruk den innebygde
 verten til å tilpasse agenter, modeller, verktøy og annen atferd:
 
 ```ts
@@ -90,11 +90,11 @@ hooks, transforms, verktøy og hele pluginkonteksten.
 Bruk `OpenCode.layer()` når den innebygde verten skal være en applikasjonstjeneste.
 
 ```ts
-import { OpenCode } from "@dak/sdk/effect"
+import { DAK } from "@dak/sdk/effect"
 import { Effect } from "effect"
 
 const program = Effect.gen(function* () {
-  const opencode = yield* OpenCode.Service
+  const dak = yield* OpenCode.Service
   return yield* opencode.server.info()
 })
 

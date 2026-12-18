@@ -1,6 +1,6 @@
 ---
 title: "Effect SDK"
-description: "โฮสต์ OpenCode ในโปรแกรม Effect ด้วย @dak/sdk/effect ซึ่งเป็น SDK แบบฝังที่ใช้ Effect โดยตรง"
+description: "โฮสต์ DAK ในโปรแกรม Effect ด้วย @dak/sdk/effect ซึ่งเป็น SDK แบบฝังที่ใช้ Effect โดยตรง"
 ---
 
 `@dak/sdk/effect` เป็น SDK แบบฝังที่ใช้ Effect โดยตรง การดำเนินการคืน Effect และ Stream ที่มีชนิด และการปิด
@@ -15,12 +15,12 @@ bun add @dak/sdk effect@4.0.1
 สร้างโฮสต์ภายใน `Effect.scoped` แล้วใช้กลุ่ม API ที่สร้างขึ้นหรือนามแฝง `sessions`
 
 ```ts
-import { AbsolutePath, Location, OpenCode } from "@dak/sdk/effect"
+import { AbsolutePath, Location, DAK } from "@dak/sdk/effect"
 import { Effect } from "effect"
 
 const program = Effect.scoped(
   Effect.gen(function* () {
-    const opencode = yield* OpenCode.create()
+    const dak = yield* OpenCode.create()
     const session = yield* opencode.sessions.create({
       location: Location.Ref.make({ directory: AbsolutePath.make("/workspace") }),
     })
@@ -51,14 +51,14 @@ const sessions = yield* opencode.sessions.list()
 import { Effect, Stream } from "effect"
 
 yield* opencode.events.subscribe().pipe(
-  Stream.runForEach((event) => Effect.logInfo("OpenCode event", { type: event.type })),
+  Stream.runForEach((event) => Effect.logInfo("DAK event", { type: event.type })),
   Effect.forkScoped,
 )
 ```
 
 ## ปรับแต่ง
 
-ปรับแต่งอินสแตนซ์ OpenCode ของคุณด้วยการลงทะเบียนปลั๊กอิน Effect ใช้โฮสต์
+ปรับแต่งอินสแตนซ์ DAK ของคุณด้วยการลงทะเบียนปลั๊กอิน Effect ใช้โฮสต์
 แบบฝังเพื่อปรับแต่งเอเจนต์ โมเดล เครื่องมือ และพฤติกรรมอื่น
 
 ```ts
@@ -89,11 +89,11 @@ yield* opencode.plugin(plugin)
 ใช้ `OpenCode.layer()` เมื่อโฮสต์แบบฝังควรเป็นบริการของแอป
 
 ```ts
-import { OpenCode } from "@dak/sdk/effect"
+import { DAK } from "@dak/sdk/effect"
 import { Effect } from "effect"
 
 const program = Effect.gen(function* () {
-  const opencode = yield* OpenCode.Service
+  const dak = yield* OpenCode.Service
   return yield* opencode.server.info()
 })
 

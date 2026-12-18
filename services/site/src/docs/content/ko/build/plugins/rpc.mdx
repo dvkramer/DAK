@@ -111,7 +111,7 @@ errors: {
 }
 ```
 
-`rpc.`로 시작하는 오류 이름은 OpenCode가 예약합니다.
+`rpc.`로 시작하는 오류 이름은 DAK가 예약합니다.
 
 ### 이벤트
 
@@ -170,10 +170,10 @@ RPC가 등록되면 HTTP로 또는 다른 플러그인에서 호출할 수 있�
 
 ### HTTP
 
-OpenCode 클라이언트를 만든 다음 `client.rpc`로 RPC의 서브클라이언트를 만드세요.
+DAK 클라이언트를 만든 다음 `client.rpc`로 RPC의 서브클라이언트를 만드세요.
 
 ```ts
-import { OpenCode } from "@dak/client"
+import { DAK } from "@dak/client"
 import { Acme } from "opencode-acme-plugin/rpc"
 
 const client = OpenCode.make({
@@ -186,7 +186,7 @@ const result = await acme.search({ query: "hello" })
 
 ### 플러그인
 
-플러그인에는 이미 OpenCode 클라이언트가 있습니다. 예를 들어 TUI 플러그인은 `context.client`에서 같은 RPC 서브클라이언트를 만들 수 있습니다.
+플러그인에는 이미 DAK 클라이언트가 있습니다. 예를 들어 TUI 플러그인은 `context.client`에서 같은 RPC 서브클라이언트를 만들 수 있습니다.
 
 ```ts title="src/tui.ts"
 import { Plugin } from "@dak/plugin/tui"

@@ -1,9 +1,9 @@
 ---
 title: Client Effect
-description: Appelez l’API HTTP d’OpenCode depuis Effect avec @dak/client/effect, qui renvoie des Effects et Streams typés.
+description: Appelez l’API HTTP de DAK depuis Effect avec @dak/client/effect, qui renvoie des Effects et Streams typés.
 ---
 
-`@dak/client/effect` est le client natif Effect de l’API HTTP d’OpenCode. Il renvoie des Effects et Streams typés et décode les réponses selon les schémas OpenCode.
+`@dak/client/effect` est le client natif Effect de l’API HTTP de DAK. Il renvoie des Effects et Streams typés et décode les réponses selon les schémas DAK.
 
 ```sh
 bun add @dak/client effect@4.0.1
@@ -14,7 +14,7 @@ bun add @dak/client effect@4.0.1
 Créez un client avec l’URL du serveur, puis appelez les méthodes groupées par ressource d’API.
 
 ```ts
-import { AbsolutePath, Location, OpenCode } from "@dak/client/effect"
+import { AbsolutePath, Location, DAK } from "@dak/client/effect"
 import { Effect } from "effect"
 import { FetchHttpClient } from "effect/http"
 
@@ -46,7 +46,7 @@ const client = yield* OpenCode.make({ baseUrl: "https://opencode.example.com" })
   Effect.provideService(
     HttpClient.HttpClient,
     HttpClient.mapRequest(httpClient, (request) =>
-      HttpClientRequest.setHeaders(request, { authorization: `Bearer ${process.env.OPENCODE_TOKEN}` }),
+      HttpClientRequest.setHeaders(request, { authorization: `Bearer ${process.env.DAK_TOKEN}` }),
     ),
   ),
 )
@@ -64,7 +64,7 @@ import { Effect, Stream } from "effect"
 
 yield* client.event
   .subscribe()
-  .pipe(Stream.runForEach((event) => Effect.logInfo("OpenCode event", { type: event.type })))
+  .pipe(Stream.runForEach((event) => Effect.logInfo("DAK event", { type: event.type })))
 ```
 
 Les Streams d’événements natifs et RPC partagent une seule connexion par client, ouverte à la demande. Créer un Stream n’ouvre pas la connexion : elle s’ouvre lorsque vous commencez à lire le flux. L’arrêt d’un consommateur n’affecte pas les autres, et le départ du dernier consommateur ferme la source. La fin de flux ou une défaillance de la source termine les abonnements en cours sans nouvelle tentative ni rejeu automatique. Les consommateurs d’événements natifs qui rejoignent le flux en cours reçoivent le marqueur de connexion courant avant les événements en direct.
@@ -105,7 +105,7 @@ Créez un client authentifié pour le service détecté ou démarré.
 
 ```ts
 import { NodeFileSystem } from "@effect/platform-node"
-import { OpenCode } from "@dak/client/effect"
+import { DAK } from "@dak/client/effect"
 import { Service } from "@dak/client/effect/service"
 import { Effect } from "effect"
 import { FetchHttpClient, HttpClient, HttpClientRequest } from "effect/http"

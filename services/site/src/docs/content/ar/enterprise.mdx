@@ -1,9 +1,9 @@
 ---
 title: "المؤسسات"
-description: "تحكّم في النماذج والمزوّدين والتكاملات التي يمكن لمن في مؤسستك استخدامها في OpenCode."
+description: "تحكّم في النماذج والمزوّدين والتكاملات التي يمكن لمن في مؤسستك استخدامها في DAK."
 ---
 
-استخدم [السياسات](/policies) للتحكم في ما يمكن لـ OpenCode استخدامه على أجهزة مؤسستك. وضعها في إعداد
+استخدم [السياسات](/policies) للتحكم في ما يمكن لـ DAK استخدامه على أجهزة مؤسستك. وضعها في إعداد
 مُدار حتى لا يستطيع المستخدمون والمشاريع تغييرها.
 
 ## النشر
@@ -12,19 +12,19 @@ description: "تحكّم في النماذج والمزوّدين والتكام
 
 | المنصة  | الملف                                                  |
 | ------- | ------------------------------------------------------ |
-| macOS   | `/Library/Application Support/opencode/opencode.json` |
-| Linux   | `/etc/opencode/opencode.json`                         |
-| Windows | `C:\ProgramData\opencode\opencode.json`               |
+| macOS   | `/Library/Application Support/dak/dak.json` |
+| Linux   | `/etc/dak/dak.json`                         |
+| Windows | `C:\ProgramData\dak\dak.json`               |
 
-وعلى macOS، يمكنك أيضًا نشرها بـ MDM كتفضيلات مُدارة لنطاق `ai.opencode.managed`. وعلى Windows، انشرها بدلًا من ذلك
-باستخدام Intune أو Group Policy كقيمة السلسلة `Config` في `HKLM\SOFTWARE\Policies\opencode`: لا يمكن تغييرها إلا
-للمسؤولين، بينما يمكن لأي مستخدم الكتابة إلى `C:\ProgramData\opencode` ما لم تقيّد أذوناته.
+وعلى macOS، يمكنك أيضًا نشرها بـ MDM كتفضيلات مُدارة لنطاق `ai.dak.managed`. وعلى Windows، انشرها بدلًا من ذلك
+باستخدام Intune أو Group Policy كقيمة السلسلة `Config` في `HKLM\SOFTWARE\Policies\dak`: لا يمكن تغييرها إلا
+للمسؤولين، بينما يمكن لأي مستخدم الكتابة إلى `C:\ProgramData\dak` ما لم تقيّد أذوناته.
 راجع [مواقع الإعدادات](/config#locations).
 
-```jsonc title="/etc/opencode/opencode.json"
+```jsonc title="/etc/dak/dak.json"
 {
   "$schema": "https://opencode.ai/config.json",
-  "policies": [{ "action": "integration.use", "resource": "opencode", "effect": "deny" }],
+  "policies": [{ "action": "integration.use", "resource": "dak", "effect": "deny" }],
 }
 ```
 
@@ -37,18 +37,18 @@ description: "تحكّم في النماذج والمزوّدين والتكام
 
 ```jsonc
 {
-  "policies": [{ "action": "integration.use", "resource": "opencode", "effect": "deny" }],
+  "policies": [{ "action": "integration.use", "resource": "dak", "effect": "deny" }],
 }
 ```
 
-فالخطة المجانية هي تكامل `opencode` بلا حساب. أما حسابات Console المسجّلة فهي `opencode#<account>`، لذا
+فالخطة المجانية هي تكامل `dak` بلا حساب. أما حسابات Console المسجّلة فهي `dak#<account>`، لذا
 لا تؤثر فيها هذه العبارة.
 
 يمكن أن تتيح مساحة العمل في Console نماذج مجانية أيضًا. ولحجبها:
 
 - في مساحة عملك، أوقف **Free models** في تبويب Models في Console. راجع
-  [نماذج OpenCode](/console/providers#opencode-models).
-- ولإخفاء النماذج المجانية في كل حساب، اضبط `OPENCODE_DISABLE_FREE_MODELS=1` على خدمة OpenCode. راجع
+  [نماذج DAK](/console/providers#opencode-models).
+- ولإخفاء النماذج المجانية في كل حساب، اضبط `DAK_DISABLE_FREE_MODELS=1` على خدمة DAK. راجع
   [النماذج المجانية](/models#free-models).
 
 ## اشتراط مساحة عمل Console
@@ -59,16 +59,16 @@ description: "تحكّم في النماذج والمزوّدين والتكام
 {
   "policies": [
     { "action": "integration.connect", "resource": "*", "effect": "deny" },
-    { "action": "integration.connect", "resource": "opencode", "effect": "allow" },
+    { "action": "integration.connect", "resource": "dak", "effect": "allow" },
     { "action": "integration.use", "resource": "*", "effect": "deny" },
-    { "action": "integration.use", "resource": "opencode#org_01M3CAP8H43Z49CER6NT0Y3ZF1", "effect": "allow" },
+    { "action": "integration.use", "resource": "dak#org_01M3CAP8H43Z49CER6NT0Y3ZF1", "effect": "allow" },
   ],
 }
 ```
 
 - لا يسرد `/connect` إلا OpenCode Console، فيتمكن الناس من تسجيل الدخول.
 - لا تعمل إلا مساحة عملك. فالخطة المجانية وحسابات Console الشخصية والمؤسسات الأخرى ومفاتيح API من متغيّرات
-  البيئة ومزوّدو `opencode.json` كلها محجوبة.
+  البيئة ومزوّدو `dak.json` كلها محجوبة.
 - وتعمل نماذج مساحة عملك وخوادم MCP والبحث على الويب. فغيّرها في Console دون إعادة نشر السياسة.
 
 واستبدل `org_01M3CAP8H43Z49CER6NT0Y3ZF1` بمعرّف مؤسسة مساحة عملك. ولحجب النماذج المجانية في مساحة العمل
@@ -97,14 +97,14 @@ description: "تحكّم في النماذج والمزوّدين والتكام
 
 ## تقديم الإعدادات من نطاقك
 
-وجّه OpenCode لكل مطوّر عبر بوابة AI الداخلية لشركتك، من دون OpenCode Console. استضف بيانًا على
-`https://<company>/.well-known/opencode`، وليُسجّل كل مطوّر الدخول مرة واحدة.
+وجّه DAK لكل مطوّر عبر بوابة AI الداخلية لشركتك، من دون OpenCode Console. استضف بيانًا على
+`https://<company>/.well-known/dak`، وليُسجّل كل مطوّر الدخول مرة واحدة.
 
 ```bash
-opencode auth login https://ai.company.example
+dak auth login https://ai.company.example
 ```
 
-يجلب OpenCode البيان، ويشغّل أمر تسجيل الدخول الخاص به، ويحفظ مخرجات الأمر كبيانات اعتماد للمطوّر.
+يجلب DAK البيان، ويشغّل أمر تسجيل الدخول الخاص به، ويحفظ مخرجات الأمر كبيانات اعتماد للمطوّر.
 وطالما بقي مسجّلًا للدخول، تُطبّق الإعدادات التي يقدّمها البيان على جهازه.
 
 ### البيان
@@ -131,23 +131,23 @@ opencode auth login https://ai.company.example
 | ----------------------- | ---------------------------------------------------------------------------------------------- |
 | `auth.command`          | مطلوب. البرنامج والوسائط التي تطبع بيانات اعتماد المطوّر.                                     |
 | `auth.env`              | مطلوب. الاسم الذي تستخدمه مراجع `{env:NAME}` لبيانات الاعتماد.                                 |
-| `config`                | إعدادات OpenCode، بالتنسيق نفسه المستخدم في `opencode.json`.                                   |
-| `remote_config.url`     | عنوان URL يعيد إعدادات OpenCode، إما مباشرة وإما بالشكل `{ "config": { ... } }`.                |
+| `config`                | إعدادات DAK، بالتنسيق نفسه المستخدم في `dak.json`.                                   |
+| `remote_config.url`     | عنوان URL يعيد إعدادات DAK، إما مباشرة وإما بالشكل `{ "config": { ... } }`.                |
 | `remote_config.headers` | الترويسات المُرسلة مع ذلك الطلب.                                                               |
 
 عند ضبط كل من `config` و`remote_config`، تتجاوز الإعدادات البعيدة الإعدادات المطابقة. ويُرفض البيان الذي لا يحتوي
-على `auth`، ويفشل `opencode auth login` بالرسالة `No authentication method found`.
+على `auth`، ويفشل `dak auth login` بالرسالة `No authentication method found`.
 
 البيان عام، لذا يستطيع أي شخص قراءة `config`. لا تحتاج معظم الإعدادات إلا إلى `config`، لأن عنوان URL للبوابة
 والسياسات ليسا سريين، ويملأ `{env:NAME}` بيانات اعتماد كل مطوّر. استخدم `remote_config` عندما تكون الإعدادات نفسها
 خاصة أو تختلف باختلاف المطوّر أو الفريق، إذ يمكن لعنوان URL وترويساتها حمل بيانات اعتماد المطوّر.
 
-يغيّر البيان والإعداد البعيد إعدادات OpenCode على كل جهاز يسجّل الدخول، ويمكن لـ`remote_config` إرسال بيانات
+يغيّر البيان والإعداد البعيد إعدادات DAK على كل جهاز يسجّل الدخول، ويمكن لـ`remote_config` إرسال بيانات
 الاعتماد إلى عنوان URL الخاص به. قدّمهما عبر HTTPS من خوادم تتحكم فيها.
 
 ### بيانات الاعتماد
 
-يشغّل OpenCode الأمر `auth.command` مباشرة، من دون shell أو طرفية، لذا لا يمكن للأمر طلب إدخال.
+يشغّل DAK الأمر `auth.command` مباشرة، من دون shell أو طرفية، لذا لا يمكن للأمر طلب إدخال.
 
 - تصبح مخرجاته القياسية، بعد إزالة المسافات المحيطة، بيانات الاعتماد.
 - يظهر الخطأ القياسي للمطوّر أثناء تشغيله.
@@ -166,17 +166,17 @@ opencode auth login https://ai.company.example
 }
 ```
 
-يحفظ OpenCode بيانات الاعتماد مرة واحدة ولا يشغّل الأمر مجددًا. وعندما تنتهي صلاحية المفتاح، يشغّل المطوّر
-`opencode auth login` مرة أخرى.
+يحفظ DAK بيانات الاعتماد مرة واحدة ولا يشغّل الأمر مجددًا. وعندما تنتهي صلاحية المفتاح، يشغّل المطوّر
+`dak auth login` مرة أخرى.
 
 ### السلوك
 
-- لا تُطبّق الإعدادات إلا أثناء تسجيل دخول المطوّر. يزيلها `opencode auth logout https://ai.company.example`،
+- لا تُطبّق الإعدادات إلا أثناء تسجيل دخول المطوّر. يزيلها `dak auth logout https://ai.company.example`،
   وتعود عند أول جلب ناجح بعد تسجيل الدخول مجددًا. ومن دون طرفية تفاعلية، مرّر أيضًا تسمية الحساب أو معرّف بيانات
-  الاعتماد من `opencode auth list`.
-- يجلب OpenCode الإعداد البعيد بعد كل تسجيل دخول، ثم يجلب البيان والإعداد البعيد مجددًا كل 10 دقائق تقريبًا.
-- إذا فشل التحديث، تبقى آخر إعدادات حلّها OpenCode سارية.
-- إذا تعذّر الوصول إلى البيان، يستخدم OpenCode آخر بيان جلبه، حتى بعد إعادة التشغيل.
+  الاعتماد من `dak auth list`.
+- يجلب DAK الإعداد البعيد بعد كل تسجيل دخول، ثم يجلب البيان والإعداد البعيد مجددًا كل 10 دقائق تقريبًا.
+- إذا فشل التحديث، تبقى آخر إعدادات حلّها DAK سارية.
+- إذا تعذّر الوصول إلى البيان، يستخدم DAK آخر بيان جلبه، حتى بعد إعادة التشغيل.
 
 ترتيب إعداداتك أدنى من إعدادات المطوّر، بينما ترتيب سياساتك أعلى من سياساته.
 
@@ -186,7 +186,7 @@ opencode auth login https://ai.company.example
 لجعل بوابتك الخيار الوحيد، اجمع نقطة النهاية مع السياسات المُدارة. معرّف التكامل هو عنوان URL الذي يسجّل
 المطوّر الدخول إليه.
 
-```jsonc title="/etc/opencode/opencode.json"
+```jsonc title="/etc/dak/dak.json"
 {
   "policies": [
     { "action": "integration.connect", "resource": "*", "effect": "deny" },
@@ -211,7 +211,7 @@ opencode auth login https://ai.company.example
 
 ### مثال
 
-يرسل هذا البيان OpenCode عبر بوابة داخلية للشركة متوافقة مع OpenAI على `ai.company.example`.
+يرسل هذا البيان DAK عبر بوابة داخلية للشركة متوافقة مع OpenAI على `ai.company.example`.
 ويمثّل `company-ai token` أداتك التي تسجّل دخول المطوّر وتطبع مفتاحه.
 
 ```json title="https://ai.company.example/.well-known/opencode"
@@ -255,7 +255,7 @@ opencode auth login https://ai.company.example
 وخوادم MCP البعيدة التي تسمّي الهوية رمزها مع كل طلب، وتتحقق منه بوابتك. يعمل أي مزوّد OpenID Connect؛ ويعرض
 [Okta](#okta) أدناه إعدادًا مختبرًا.
 
-```jsonc title="/etc/opencode/opencode.json"
+```jsonc title="/etc/dak/dak.json"
 {
   "$schema": "https://opencode.ai/config.json",
   "identities": {
@@ -291,11 +291,11 @@ opencode auth login https://ai.company.example
   يستخدمها تسجيل الدخول نفسه في `/mcps`.
 - يغطي تسجيل دخول واحد كل مزوّد وخادم MCP يستخدم الهوية. ويظهر كل منها متصلًا بالشكل
   `alice@acme.com · Acme SSO`.
-- يجدّد OpenCode الرمز قبل انتهاء صلاحيته. ومع `offline_access`، لا يحتاج الأشخاص إلى تسجيل الدخول مجددًا إلا
+- يجدّد DAK الرمز قبل انتهاء صلاحيته. ومع `offline_access`، لا يحتاج الأشخاص إلى تسجيل الدخول مجددًا إلا
   عندما يطلب منهم مزوّد الهوية ذلك.
 - تؤدي إزالة تسجيل الدخول من أي منها إلى تسجيل الخروج من جميعها. وحتى يسجّل أحدهم الدخول مجددًا، تفشل الطلبات
   بالرسالة `Sign in to Acme SSO in /connect.`
-- عندما يعمل OpenCode عبر SSH، أو داخل حاوية، أو على خادم بعيد، لا تُحمّل الصفحة بعد تسجيل الدخول. انسخ عنوان URL
+- عندما يعمل DAK عبر SSH، أو داخل حاوية، أو على خادم بعيد، لا تُحمّل الصفحة بعد تسجيل الدخول. انسخ عنوان URL
   الخاص بها والصقه في مطالبة تسجيل الدخول. راجع [المتصفح على جهاز آخر](/mcp-servers#browser-on-another-machine).
 
 ### الهويات
@@ -306,10 +306,10 @@ opencode auth login https://ai.company.example
 | الحقل           | الغرض                                                                                                      |
 | --------------- | ---------------------------------------------------------------------------------------------------------- |
 | `name`          | مطلوب. يظهر في تسجيل الدخول، مثل **Sign in with Acme SSO**، وفي الرسائل.                                   |
-| `issuer`        | مطلوب. عنوان URL للمُصدر. يقرأ OpenCode نقاط نهايته من `/.well-known/openid-configuration`.                |
+| `issuer`        | مطلوب. عنوان URL للمُصدر. يقرأ DAK نقاط نهايته من `/.well-known/openid-configuration`.                |
 | `client_id`     | مطلوب. العميل المسجّل لدى مزوّد الهوية. سجّل عميلًا عامًا.                                                |
 | `client_secret` | لمزوّدي الهوية الذين يطلبونه فقط.                                                                         |
-| `scope`         | القيمة الافتراضية `openid`. أضف `offline_access` كي يتمكن OpenCode من تجديد الرموز.                        |
+| `scope`         | القيمة الافتراضية `openid`. أضف `offline_access` كي يتمكن DAK من تجديد الرموز.                        |
 | `token`         | ترسل `access` (الافتراضية) رمز الوصول، وترسل `id` رمز ID، للبوابات التي تتحقق من رموز ID.                 |
 | `callback_port` | منفذ إعادة التوجيه `http://127.0.0.1:<port>/callback` عندما يحتاج المزوّد إلى منفذ ثابت.                  |
 | `redirect_uri`  | عنوان URI المسجّل لإعادة التوجيه عندما لا يكون `http://127.0.0.1:<port>/callback`.                        |
@@ -326,7 +326,7 @@ opencode auth login https://ai.company.example
 ```
 
 يطبع البرنامج الرمز المجرّد، أو JSON يتضمن `token` و`expires_at` اختياريًا (ISO 8601 أو ثواني Unix).
-ويعمل على الجهاز الذي يشغّل OpenCode، من دون shell. يحتفظ OpenCode بالرمز حتى `expires_at`، أو لمدة 5 دقائق
+ويعمل على الجهاز الذي يشغّل DAK، من دون shell. يحتفظ DAK بالرمز حتى `expires_at`، أو لمدة 5 دقائق
 في غيابه.
 
 ### استخدام هوية
@@ -364,7 +364,7 @@ opencode auth login https://ai.company.example
 
 ## بوابات AI
 
-وجّه OpenCode عبر بوابة AI الخاصة بشركتك، واسمح لكل مطوّر بالوصول إليها من خلال تسجيل دخوله. يدعم OpenCode
+وجّه DAK عبر بوابة AI الخاصة بشركتك، واسمح لكل مطوّر بالوصول إليها من خلال تسجيل دخوله. يدعم DAK
 [LiteLLM](/providers#litellm) و[Kong AI Gateway](/providers#kong-ai-gateway) مباشرة، مع حدود نماذجهما
 وقدراتها؛ ويسرد LiteLLM أيضًا النماذج التي يمكن لكل شخص استخدامها. وتعمل البوابات الأخرى المتوافقة مع OpenAI
 بصفتها [مزوّدين مخصصين](/providers#gateways) يسمّون هوية.
@@ -374,7 +374,7 @@ opencode auth login https://ai.company.example
 باستخدام [تسجيل الدخول إلى الشركة](#company-sign-in)، يتحقق LiteLLM من رمز كل شخص، وتحدد مجموعاته النماذج
 التي يمكنه استخدامها. قدّم هذه الإعدادات إلى كل جهاز:
 
-```jsonc title="/etc/opencode/opencode.json"
+```jsonc title="/etc/dak/dak.json"
 {
   "$schema": "https://opencode.ai/config.json",
   "identities": {
@@ -422,7 +422,7 @@ curl https://ai.company.example/team/new \
   -d '{"team_id": "platform", "models": ["claude-sonnet-5-5", "gpt-6-astra"]}'
 ```
 
-- بعد تسجيل الدخول، يسرد OpenCode نماذج فريق الشخص. وإذا كان الشخص في عدة فرق، يسرد LiteLLM نماذج فريق واحد منها، لكن
+- بعد تسجيل الدخول، يسرد DAK نماذج فريق الشخص. وإذا كان الشخص في عدة فرق، يسرد LiteLLM نماذج فريق واحد منها، لكن
   يمكن للطلبات استخدام نماذج أي من فرقه. ويفشل طلب نموذج لا يملكه أي من فرقه برسالة LiteLLM `team_model_access_denied`.
 - ينشئ LiteLLM المستخدم عند أول استخدام ويحسب الإنفاق للمستخدم والفريق.
 - امنح كل مجموعة تسجّل الدخول فريقًا. عندما لا تطابق أي من مجموعات الشخص فريقًا، يسرد LiteLLM كل النماذج لكنه
@@ -434,7 +434,7 @@ curl https://ai.company.example/team/new \
 [تسجيل الدخول إلى الشركة](#company-sign-in)، يتحقق Kong من رمز كل شخص، ويمكن لمجموعاته تحديد النماذج التي
 يُسمح له باستخدامها. قدّم هذه الإعدادات إلى كل جهاز، مع النماذج التي تقدّمها بوابتك:
 
-```jsonc title="/etc/opencode/opencode.json"
+```jsonc title="/etc/dak/dak.json"
 {
   "$schema": "https://opencode.ai/config.json",
   "identities": {
@@ -509,11 +509,11 @@ curl https://ai.company.example/team/new \
 - يرسل Kong بيانات اعتماد المزوّد إلى الخدمة العليا، لا رمز الشخص، ويسجّل كل طلب مع AI Consumer الخاص به،
   والنموذج، والرموز، والتكلفة.
 - لا تتضمن AI Gateway 2.x نقطة نهاية تسرد النماذج، لذا اسردها ضمن `models` كما ورد أعلاه. أو أضف AI Agent من النوع
-  `http` يقدّم `GET /v1/models` بقائمة نماذج OpenAI خلف استراتيجية المصادقة نفسها؛ وعندها يسرد OpenCode تلك
+  `http` يقدّم `GET /v1/models` بقائمة نماذج OpenAI خلف استراتيجية المصادقة نفسها؛ وعندها يسرد DAK تلك
   النماذج بعد تسجيل الدخول. لا تُرشّح تلك القائمة حسب الوصول، لذا قد يرى الأشخاص نماذج لا يمكنهم استخدامها،
   كما تمرّر استراتيجية المصادقة رمز الشخص افتراضيًا إلى الخدمة العليا للوكيل.
 - بالنسبة إلى البرامج النصية وCI، يمكن لمسار استخدام AI Auth Strategy من النوع `key-auth` بدلًا من ذلك. في
-  `/connect`، يُدخل الأشخاص المفتاح، ويرسله OpenCode في ترويسة `apikey` التي يقرأها key-auth؛ ولا يقبله Kong
+  `/connect`، يُدخل الأشخاص المفتاح، ويرسله DAK في ترويسة `apikey` التي يقرأها key-auth؛ ولا يقبله Kong
   كرمز bearer.
 
 ## تقييد خوادم MCP والأدوات
@@ -537,7 +537,7 @@ curl https://ai.company.example/team/new \
 
 ضع هذا القالب في ملف إعدادات النظام (راجع [النشر](#deploy)).
 
-```jsonc title="/etc/opencode/opencode.json"
+```jsonc title="/etc/dak/dak.json"
 {
   "$schema": "https://opencode.ai/config.json",
   "policies": [
@@ -572,15 +572,15 @@ curl https://ai.company.example/team/new \
 - يجعل `experimental.tool.auto` كل أمر shell يطلب الموافقة، حتى عندما تسمح به قواعد الوكيل.
 
 على Windows، يمكن لأي مستخدم افتراضيًا إضافة ملفات إلى المجلدات ضمن `C:\ProgramData`. وإذا أضاف مستخدم ملف
-`opencode.jsonc` أو مجلد `plugins` بجانب ملفك، فسيُحمّل كإعداد مُدار. قبل نسخ إعداداتك، شغّل هذه الأوامر في
+`dak.jsonc` أو مجلد `plugins` بجانب ملفك، فسيُحمّل كإعداد مُدار. قبل نسخ إعداداتك، شغّل هذه الأوامر في
 Command Prompt بصلاحيات مرتفعة. تحذف المجلد وكل ما وضعه المستخدم فيه (تُزال الوصلة ولا تُتبع)، ثم تنشئه مجددًا،
 وتمنح SYSTEM وAdministrators التحكم الكامل والمستخدمين الآخرين حق القراءة. تعمل معرّفات SID المعروفة في أي لغة
 لـWindows.
 
 ```cmd
-rmdir /S /Q "C:\ProgramData\opencode" & mkdir "C:\ProgramData\opencode" ^
-  && icacls "C:\ProgramData\opencode" /setowner "*S-1-5-32-544" /Q ^
-  && icacls "C:\ProgramData\opencode" /inheritance:r /grant:r "*S-1-5-18:(OI)(CI)(F)" /grant:r "*S-1-5-32-544:(OI)(CI)(F)" /grant:r "*S-1-5-32-545:(OI)(CI)(RX)" /Q
+rmdir /S /Q "C:\ProgramData\dak" & mkdir "C:\ProgramData\dak" ^
+  && icacls "C:\ProgramData\dak" /setowner "*S-1-5-32-544" /Q ^
+  && icacls "C:\ProgramData\dak" /inheritance:r /grant:r "*S-1-5-18:(OI)(CI)(F)" /grant:r "*S-1-5-32-544:(OI)(CI)(F)" /grant:r "*S-1-5-32-545:(OI)(CI)(RX)" /Q
 ```
 
 لا تُضبط الأذونات إلا على المجلد الذي أنشأته هذه الأوامر للتو. إذا ذكر `mkdir` أن المجلد موجود بالفعل، فهذا يعني
@@ -591,7 +591,7 @@ rmdir /S /Q "C:\ProgramData\opencode" & mkdir "C:\ProgramData\opencode" ^
 ### الوصول البعيد
 
 تستمع خدمة الخلفية على `127.0.0.1` وتتطلب كلمة مرور تنشئها عند أول تشغيل. يظل الوصول البعيد معطّلًا حتى يشغّل
-أحدهم `opencode pair --remote` أو `opencode service set remote true`. يقدّم كلا الأمرين OpenCode على الإنترنت
+أحدهم `dak pair --remote` أو `dak service set remote true`. يقدّم كلا الأمرين DAK على الإنترنت
 من خلال عنوان OpenTunnel ضمن `opentunnel.xyz`.
 
 لتعطيل الوصول البعيد، أضف هذه العبارة إلى ملف إعدادات النظام أو تفضيلات MDM المُدارة
@@ -603,25 +603,25 @@ rmdir /S /Q "C:\ProgramData\opencode" & mkdir "C:\ProgramData\opencode" ^
 }
 ```
 
-بعد ذلك يرفض OpenCode روابط الإقران، والأجهزة المقترنة بالفعل، والاتصالات من الأجهزة الأخرى، ولا يشغّل النفق.
+بعد ذلك يرفض DAK روابط الإقران، والأجهزة المقترنة بالفعل، والاتصالات من الأجهزة الأخرى، ولا يشغّل النفق.
 ويستمر عمل CLI وتطبيق سطح المكتب والمحررات على الجهاز نفسه.
 
 تسري الإعدادات المُدارة منذ لحظة بدء الخدمة، قبل اتصالها بـConsole، وتمنع تشغيل النفق. تُحمّل سياسة مساحة عمل
 Console بصورة غير متزامنة بعد بدء التشغيل: وبمجرد تحميلها تحجب الإقران، والجلسات المقترنة، والاتصالات غير
 loopback، لكنها لن تمنع بدء النفق عند إعادة التشغيل — استخدم الإعدادات المُدارة لذلك. بعد نشر عبارة مُدارة أو
-تغييرها، شغّل `opencode service restart` بصفتك كل مستخدم كي توقف نفقًا يعمل وتغلق الاتصالات المفتوحة.
+تغييرها، شغّل `dak service restart` بصفتك كل مستخدم كي توقف نفقًا يعمل وتغلق الاتصالات المفتوحة.
 
 يتجاهل العملاء الأقدم العبارة، وتوجد إعدادات الخدمة في مجلد إعدادات كل مستخدم، حيث يمكن للمستخدمين تغييرها.
 شغّل ما يلي بصفتك كل مستخدم أيضًا:
 
-1. شغّل `opencode service get remote`. إذا طبع `true`، فشغّل `opencode service set remote false`.
-2. شغّل `opencode service get hostname`. إذا طبع عنوانًا غير `127.0.0.1`، فشغّل
-   `opencode service unset hostname`. وبموجب السياسة، ترفض الخدمة المرتبطة بعنوان شبكة حتى عملاءها المحليين.
+1. شغّل `dak service get remote`. إذا طبع `true`، فشغّل `dak service set remote false`.
+2. شغّل `dak service get hostname`. إذا طبع عنوانًا غير `127.0.0.1`، فشغّل
+   `dak service unset hostname`. وبموجب السياسة، ترفض الخدمة المرتبطة بعنوان شبكة حتى عملاءها المحليين.
 3. احجب `opentunnel.xyz` و`*.opentunnel.xyz` في عناصر تحكم الشبكة أو نقاط النهاية لديك. يظل هذا ساريًا حتى إذا
    أعاد مستخدم تشغيل الوصول البعيد.
 
 احجب خدمات الأنفاق الأخرى، مثل ngrok وCloudflare Tunnel، بالطريقة نفسها. يمكنها إتاحة أي منفذ محلي،
-بما في ذلك منفذ OpenCode.
+بما في ذلك منفذ DAK.
 
 ### مساحة عمل Console
 
@@ -641,7 +641,7 @@ loopback، لكنها لن تمنع بدء النفق عند إعادة التش
 - تحقق من سجل الخادم بحثًا عن تحذيرات. فالعبارة التي تفشل في التحقق تُسقط وتبقى البقية سارية.
 - يفشل استدعاء الأداة المحجوب بـ`Blocked by configuration policy`، أو بـ`Blocked by <workspace>'s policy` عندما
   تأتي القاعدة من مساحة عمل Console. ولاختبار حجب المتصفح، اطلب من وكيل في تطبيق سطح المكتب فتح صفحة ويب.
-- شغّل `opencode debug config` لطباعة كل مصدر إعدادات حمّله OpenCode، مع `policies` الخاصة به.
+- شغّل `dak debug config` لطباعة كل مصدر إعدادات حمّله DAK، مع `policies` الخاصة به.
 
 ## الإصدارات
 

@@ -1,11 +1,11 @@
 ---
 title: "Skills"
-description: "Skriv SKILL.md-filer med gjenbrukbare instruksjoner som OpenCode-agenter bare laster inn når de trenger dem til en oppgave."
+description: "Skriv SKILL.md-filer med gjenbrukbare instruksjoner som DAK-agenter bare laster inn når de trenger dem til en oppgave."
 ---
 
-Lag en skill for å gi en agent gjenbrukbare instruksjoner for en bestemt oppgave. Legg en `SKILL.md`-fil i `.opencode/skills/<skill-id>` og beskriv i `description` når den skal brukes.
+Lag en skill for å gi en agent gjenbrukbare instruksjoner for en bestemt oppgave. Legg en `SKILL.md`-fil i `.dak/skills/<skill-id>` og beskriv i `description` når den skal brukes.
 
-```markdown title=".opencode/skills/git-release/SKILL.md"
+```markdown title=".dak/skills/git-release/SKILL.md"
 ---
 name: Git Release
 description: Prepare release notes, version bumps, and GitHub releases
@@ -19,14 +19,14 @@ description: Prepare release notes, version bumps, and GitHub releases
 4. Run `scripts/changelog.ts` only after the user approves the version.
 ```
 
-OpenCode annonserer denne skillen når den er relevant. Agenten kan deretter laste instruksjonene med `skill`-verktøyet i stedet for å legge hver skill i hver prompt.
+DAK annonserer denne skillen når den er relevant. Agenten kan deretter laste instruksjonene med `skill`-verktøyet i stedet for å legge hver skill i hver prompt.
 
 ## Lag
 
 Hold relaterte skript, referanser og maler ved siden av `SKILL.md`:
 
 ```text
-.opencode/skills/
+.dak/skills/
 └── git-release/
     ├── SKILL.md
     ├── scripts/
@@ -39,16 +39,16 @@ Baner som skrives inne i skillen, er relative til katalogen som inneholder `SKIL
 
 ## Oppdagelse
 
-OpenCode søker automatisk i disse plasseringene:
+DAK søker automatisk i disse plasseringene:
 
 | Omfang                | Kilder                                |
 | --------------------- | -------------------------------------- |
-| Globalt               | `~/.config/opencode/skills`            |
+| Globalt               | `~/.config/dak/skills`            |
 | Global kompatibilitet | `~/.claude/skills`, `~/.agents/skills` |
-| Prosjekt              | `.opencode/skills`                     |
+| Prosjekt              | `.dak/skills`                     |
 | Prosjektkompatibilitet | `.claude/skills`, `.agents/skills`     |
 
-OpenCode leter etter prosjektkilder fra gjeldende katalog og opp til roten av filsystemet, og tar med kataloger som samsvarer på hvert nivå.
+DAK leter etter prosjektkilder fra gjeldende katalog og opp til roten av filsystemet, og tar med kataloger som samsvarer på hvert nivå.
 
 Hver kilde kan inneholde skills i begge formater:
 
@@ -61,15 +61,15 @@ skills/
 
 - Markdown-filer må ligge i kildens rot, for eksempel `skills/review.md`.
 - Filer som heter nøyaktig `SKILL.md`, kan ligge nestet i grupperingskataloger, for eksempel `skills/git-release/SKILL.md` eller `skills/teams/release/SKILL.md`.
-- En katalog som inneholder `SKILL.md`, er én skill. OpenCode søker ikke videre inni den etter flere skills.
+- En katalog som inneholder `SKILL.md`, er én skill. DAK søker ikke videre inni den etter flere skills.
 - Skjulte filer og kataloger og `node_modules` hoppes over.
 - Søket stopper seks kataloger under kildens rot.
 
 ## Kilder
 
-Legg til flere lokale kataloger eller HTTP-kataloger med `skills`-matrisen i en `opencode.json` eller `opencode.jsonc`:
+Legg til flere lokale kataloger eller HTTP-kataloger med `skills`-matrisen i en `dak.json` eller `dak.jsonc`:
 
-```jsonc title="opencode.jsonc"
+```jsonc title="dak.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
   "skills": [
@@ -83,7 +83,7 @@ Legg til flere lokale kataloger eller HTTP-kataloger med `skills`-matrisen i en 
 
 | Verdi | Oppløsning |
 | ----- | ---------- |
-| Relativ bane | Fra den aktive OpenCode-arbeidskatalogen, ikke konfigurasjonsfilen |
+| Relativ bane | Fra den aktive DAK-arbeidskatalogen, ikke konfigurasjonsfilen |
 | `~/`-bane | Fra gjeldende brukers hjemmekatalog |
 | Absolutt bane | Brukes som skrevet |
 | `http://`- eller `https://`-URL | Lastes som en HTTP-katalog |
@@ -108,13 +108,13 @@ En HTTP-katalog er en basis-URL med en `index.json`-fil:
 }
 ```
 
-For den oppføringen laster OpenCode ned hver fil fra `<base-url>/git-release/<file>`.
+For den oppføringen laster DAK ned hver fil fra `<base-url>/git-release/<file>`.
 
 | Regel | Krav |
 | ---- | ----------- |
 | Baner | Må være trygge, relative og fra samme opprinnelse |
 | Oppføringsfil | Inkluder `SKILL.md` eller `<name>.md`, for eksempel `git-release.md` |
-| Oppdateringer | Øk `version` når filer endres, slik at OpenCode oppdaterer hurtigbufferen |
+| Oppdateringer | Øk `version` når filer endres, slik at DAK oppdaterer hurtigbufferen |
 
 Hver nedlastede skill-katalog blir en kilderot navngitt etter oppføringen, så både `git-release.md` og `SKILL.md` har ID-en `git-release`.
 
@@ -164,11 +164,11 @@ V2 håndhever for tiden ikke dette mønsteret, anbefalingen om 1–64 tegn, sams
 
 ## Prioritet
 
-Skills velges etter ID. Hvis to kilder definerer `git-release`, leverer kilden som registreres senere, skillen OpenCode laster:
+Skills velges etter ID. Hvis to kilder definerer `git-release`, leverer kilden som registreres senere, skillen DAK laster:
 
 ```text
-~/.config/opencode/skills/git-release/SKILL.md  ← lower precedence
-.opencode/skills/git-release/SKILL.md           ← loaded
+~/.config/dak/skills/git-release/SKILL.md  ← lower precedence
+.dak/skills/git-release/SKILL.md           ← loaded
 ```
 
 Kildene registreres fra lavere til høyere prioritet:
@@ -176,15 +176,15 @@ Kildene registreres fra lavere til høyere prioritet:
 1. Innebygde skills
 2. `.claude/skills`, først globalt og deretter fra øverste overordnede katalog ned mot gjeldende katalog
 3. `.agents/skills`, først globalt og deretter fra øverste overordnede katalog ned mot gjeldende katalog
-4. `~/.config/opencode/skills`
-5. Prosjektets `.opencode/skills`, fra øverste overordnede katalog ned mot gjeldende katalog
+4. `~/.config/dak/skills`
+5. Prosjektets `.dak/skills`, fra øverste overordnede katalog ned mot gjeldende katalog
 6. Eksplisitte `skills`-konfigurasjonsoppføringer, i konfigurasjonsprioritet og matriserekkefølge
 
 Unngå dupliserte ID-er med mindre du vil overstyre en tidligere skill.
 
 ## Innlasting
 
-Ved hvert modelltrinn lister OpenCode tillatte skills som har en beskrivelse og ikke setter `opencode/autoinvoke` til `false`. Listen inneholder bare ID, navn og beskrivelse, ikke hele Markdown-teksten.
+Ved hvert modelltrinn lister DAK tillatte skills som har en beskrivelse og ikke setter `opencode/autoinvoke` til `false`. Listen inneholder bare ID, navn og beskrivelse, ikke hele Markdown-teksten.
 
 Modellen laster en skill ved å kalle `skill`-verktøyet med den eksakte ID-en:
 
@@ -194,7 +194,7 @@ Modellen laster en skill ved å kalle `skill`-verktøyet med den eksakte ID-en:
 }
 ```
 
-OpenCode gjør deretter:
+DAK gjør deretter:
 
 1. Velger gjeldende definisjon for den ID-en.
 2. Sjekker den valgte agentens `skill`-tillatelse.
@@ -209,7 +209,7 @@ Innholdet i støttefiler lastes ikke automatisk. Agenten leser dem når skillen 
 
 Bruk `skill`-handlingen og skill-ID-en som ressurs. Regler kjøres i rekkefølge, og den siste samsvarende regelen vinner:
 
-```jsonc title="opencode.jsonc"
+```jsonc title="dak.jsonc"
 {
   "permissions": [
     { "action": "skill", "resource": "*", "effect": "allow" },
@@ -232,7 +232,7 @@ Legg de samme reglene under `agents.<id>.permissions` for å bruke dem bare på 
 For eksempel er denne skillens ID `release`, ikke frontmatter-navnet `Git Release`:
 
 ```text
-.opencode/skills/release/SKILL.md
+.dak/skills/release/SKILL.md
                       └─ ID: release
 ```
 

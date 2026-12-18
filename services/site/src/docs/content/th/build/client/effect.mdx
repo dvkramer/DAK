@@ -1,10 +1,10 @@
 ---
 title: "ไคลเอนต์ Effect"
-description: "เรียก OpenCode HTTP API จาก Effect ด้วย @dak/client/effect ซึ่งคืน Effect และ Stream ที่มีชนิด"
+description: "เรียก DAK HTTP API จาก Effect ด้วย @dak/client/effect ซึ่งคืน Effect และ Stream ที่มีชนิด"
 ---
 
-`@dak/client/effect` เป็นไคลเอนต์ที่ใช้ Effect โดยตรงสำหรับ OpenCode HTTP API คืน Effect และ Stream ที่มีชนิด
-และถอดรหัสการตอบกลับเป็นค่าตาม schema ของ OpenCode
+`@dak/client/effect` เป็นไคลเอนต์ที่ใช้ Effect โดยตรงสำหรับ DAK HTTP API คืน Effect และ Stream ที่มีชนิด
+และถอดรหัสการตอบกลับเป็นค่าตาม schema ของ DAK
 
 ```sh
 bun add @dak/client effect@4.0.1
@@ -15,7 +15,7 @@ bun add @dak/client effect@4.0.1
 สร้างไคลเอนต์ด้วย URL ของเซิร์ฟเวอร์ แล้วเรียกเมธอดที่จัดกลุ่มตามทรัพยากร API
 
 ```ts
-import { AbsolutePath, Location, OpenCode } from "@dak/client/effect"
+import { AbsolutePath, Location, DAK } from "@dak/client/effect"
 import { Effect } from "effect"
 import { FetchHttpClient } from "effect/http"
 
@@ -49,7 +49,7 @@ const client = yield* OpenCode.make({ baseUrl: "https://opencode.example.com" })
   Effect.provideService(
     HttpClient.HttpClient,
     HttpClient.mapRequest(httpClient, (request) =>
-      HttpClientRequest.setHeaders(request, { authorization: `Bearer ${process.env.OPENCODE_TOKEN}` }),
+      HttpClientRequest.setHeaders(request, { authorization: `Bearer ${process.env.DAK_TOKEN}` }),
     ),
   ),
 )
@@ -67,7 +67,7 @@ import { Effect, Stream } from "effect"
 
 yield* client.event
   .subscribe()
-  .pipe(Stream.runForEach((event) => Effect.logInfo("OpenCode event", { type: event.type })))
+  .pipe(Stream.runForEach((event) => Effect.logInfo("DAK event", { type: event.type })))
 ```
 
 Stream ของอีเวนต์เนทีฟและ RPC ใช้การเชื่อมต่อร่วมกันหนึ่งรายการต่อไคลเอนต์ ระบบจะเชื่อมต่อเมื่อเริ่มอ่าน Stream ไม่ใช่ตอนสร้าง
@@ -120,7 +120,7 @@ bun add @effect/platform-node@4.0.1
 
 ```ts
 import { NodeFileSystem } from "@effect/platform-node"
-import { OpenCode } from "@dak/client/effect"
+import { DAK } from "@dak/client/effect"
 import { Service } from "@dak/client/effect/service"
 import { Effect } from "effect"
 import { FetchHttpClient, HttpClient, HttpClientRequest } from "effect/http"

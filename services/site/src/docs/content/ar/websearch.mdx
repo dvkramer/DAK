@@ -1,19 +1,19 @@
 ---
 title: "البحث على الويب"
-description: "دع OpenCode يبحث على الويب باستخدام Exa أو Firecrawl أو Parallel أو Tavily أو TinyFish أو خطة Claude لديك، واختر المزوّد والأذونات للبحث."
+description: "دع DAK يبحث على الويب باستخدام Exa أو Firecrawl أو Parallel أو Tavily أو TinyFish أو خطة Claude لديك، واختر المزوّد والأذونات للبحث."
 ---
 
-اطلب من OpenCode معلومات حديثة فيستطيع البحث على الويب وقراءة النتائج وتضمين روابط المصادر في استجابته.
+اطلب من DAK معلومات حديثة فيستطيع البحث على الويب وقراءة النتائج وتضمين روابط المصادر في استجابته.
 
 ```text
 Find the latest Bun release and summarize the changes.
 ```
 
-ويطلب منك البحث الأول السماح بالبحث على الويب واختيار مزوّد. ويتذكّر OpenCode اختيارك للجلسات اللاحقة.
+ويطلب منك البحث الأول السماح بالبحث على الويب واختيار مزوّد. ويتذكّر DAK اختيارك للجلسات اللاحقة.
 
 ## المزوّدون
 
-يتضمن OpenCode خمسة مزوّدي بحث:
+يتضمن DAK خمسة مزوّدي بحث:
 
 | المزوّد | المعرّف | متغيّر البيئة |
 | --- | --- | --- |
@@ -23,19 +23,19 @@ Find the latest Bun release and summarize the changes.
 | Tavily | `tavily` | `TAVILY_API_KEY` |
 | TinyFish | `tinyfish` | `TINYFISH_API_KEY` (اختياري) |
 
-واربط حسابًا من TUI بـ `/connect`، أو اضبط متغيّر بيئة المزوّد قبل تشغيل OpenCode.
+واربط حسابًا من TUI بـ `/connect`، أو اضبط متغيّر بيئة المزوّد قبل تشغيل DAK.
 
 ```bash
-$ TAVILY_API_KEY=your-key opencode
+$ TAVILY_API_KEY=your-key dak
 ```
 
 ### Claude Agent
 
 عندما يكون [Claude Agent](/claude-agent) مرتبطًا، يقدّم أيضًا مزوّد بحث بالمعرّف `claude-agent`. فهو يشغّل WebSearch في Claude Code، لذا تُحتسب عمليات البحث على خطة Claude لديك ولا تحتاج مفتاح API للبحث. ويستطيع كل نموذج استخدامه، لا Claude وحده.
 
-ولا يُختار Claude Agent تلقائيًا أبدًا. فاختره في `opencode.jsonc`:
+ولا يُختار Claude Agent تلقائيًا أبدًا. فاختره في `dak.jsonc`:
 
-```jsonc title="opencode.jsonc"
+```jsonc title="dak.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
   "websearch": {
@@ -48,9 +48,9 @@ $ TAVILY_API_KEY=your-key opencode
 
 ## الاختيار
 
-حدّد مزوّدًا في `opencode.jsonc` كي لا يطلب منك OpenCode اختياره.
+حدّد مزوّدًا في `dak.jsonc` كي لا يطلب منك DAK اختياره.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="dak.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
   "websearch": {
@@ -61,7 +61,7 @@ $ TAVILY_API_KEY=your-key opencode
 
 واستخدم `"random"` لاختيار مزوّد متاح تلقائيًا. وتواصل كل جلسة استخدام مزوّدها المختار حتى يبلغ ذلك المزوّد حد المعدل.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="dak.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
   "websearch": {
@@ -77,7 +77,7 @@ $ TAVILY_API_KEY=your-key opencode
 ```text
 Exa returns HTTP 429
 → Exa enters cooldown
-→ OpenCode retries with another provider
+→ DAK retries with another provider
 ```
 
 إذا كان جميع المزوّدين في فترة انتظار بعد بلوغ حد المعدل، يفشل البحث فورًا. عند نقل الجلسة أو إعادة تشغيل خادمها، يُمحى اختيار المزوّد المحفوظ لها؛ أما فترات الانتظار فتشترك فيها جلسات مساحة العمل نفسها.
@@ -86,7 +86,7 @@ Exa returns HTTP 429
 
 تستخدم عمليات البحث على الويب إجراء الإذن `websearch` واستعلام البحث كمورد. واسأل قبل عمليات البحث غير المسموح بها صراحةً.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="dak.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
   "permissions": [
@@ -105,7 +105,7 @@ Exa returns HTTP 429
 
 اضبط `websearch` على `false` لإزالة أداة البحث على الويب من طلبات النموذج.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="dak.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
   "websearch": false,

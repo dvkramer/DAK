@@ -1,6 +1,6 @@
 ---
 title: "Permisos"
-description: "Controla qué pueden hacer los agentes de OpenCode con reglas que se evalúan en orden para permitir, denegar o pedir confirmación según la acción y el recurso, como una ruta o un comando."
+description: "Controla qué pueden hacer los agentes de DAK con reglas que se evalúan en orden para permitir, denegar o pedir confirmación según la acción y el recurso, como una ruta o un comando."
 ---
 
 Los permisos controlan si un agente puede realizar una acción sobre un recurso.
@@ -8,7 +8,7 @@ Los permisos controlan si un agente puede realizar una acción sobre un recurso.
 ## Configurar
 
 Una configuración habitual es preguntar antes de ejecutar comandos de shell, permitir la inspección rutinaria de Git
-y bloquear siempre los push. Agrega estas reglas ordenadas a `opencode.jsonc`:
+y bloquear siempre los push. Agrega estas reglas ordenadas a `dak.jsonc`:
 
 ```jsonc
 {
@@ -54,7 +54,7 @@ Cada regla requiere tres campos de cadena:
 | `deny`  | Bloquea la operación                |
 | `ask`   | Espera una decisión del cliente     |
 
-Si ninguna regla coincide, OpenCode usa `ask`.
+Si ninguna regla coincide, DAK usa `ask`.
 
 ## Coincidencia
 
@@ -85,7 +85,7 @@ Un patrón de shell que termina en ` *` también coincide con el comando sin arg
 
 Esto coincide con `git status` y con `git status --short`.
 
-OpenCode combina las reglas en orden y usa la última coincidencia. La configuración de menor prioridad
+DAK combina las reglas en orden y usa la última coincidencia. La configuración de menor prioridad
 se carga primero, luego se agregan las reglas globales y por último las reglas del agente.
 
 ```jsonc
@@ -141,7 +141,7 @@ Por ejemplo, permite una skill y deniega todas las demás:
 
 ## Directorios
 
-Si una ruta está fuera tanto de la Location activa como del worktree no raíz de su proyecto, OpenCode evalúa primero `external_directory` y luego las reglas `read` o `edit`. La política predeterminada permite `external_directory`, así que OpenCode no pide confirmación para rutas externas a menos que agregues una regla. Para pedir confirmación antes de cualquier acceso fuera del proyecto:
+Si una ruta está fuera tanto de la Location activa como del worktree no raíz de su proyecto, DAK evalúa primero `external_directory` y luego las reglas `read` o `edit`. La política predeterminada permite `external_directory`, así que DAK no pide confirmación para rutas externas a menos que agregues una regla. Para pedir confirmación antes de cualquier acceso fuera del proyecto:
 
 ```jsonc
 {
@@ -186,7 +186,7 @@ así que autoriza solo límites de directorio de confianza.
 
 ## Escáner
 
-Las comprobaciones de permisos de shell usan el escáner de shell integrado de OpenCode para Bash, Zsh, `sh` POSIX y PowerShell. Algunos comandos no se pueden analizar de forma segura, como la sintaxis mal formada o la evaluación dinámica como `eval`. Si se aplica alguna regla `shell` de denegación, ese comando falla con un error del escáner, porque sus subcomandos no se pueden comprobar contra la regla de denegación. De lo contrario, necesita aprobación para el comando completo como un único recurso `shell` y para `external_directory` `*`. Solo una regla que permita todos los directorios, o el usuario, puede conceder la segunda aprobación, y ninguna de las dos aprobaciones se guarda como patrón.
+Las comprobaciones de permisos de shell usan el escáner de shell integrado de DAK para Bash, Zsh, `sh` POSIX y PowerShell. Algunos comandos no se pueden analizar de forma segura, como la sintaxis mal formada o la evaluación dinámica como `eval`. Si se aplica alguna regla `shell` de denegación, ese comando falla con un error del escáner, porque sus subcomandos no se pueden comprobar contra la regla de denegación. De lo contrario, necesita aprobación para el comando completo como un único recurso `shell` y para `external_directory` `*`. Solo una regla que permita todos los directorios, o el usuario, puede conceder la segunda aprobación, y ninguna de las dos aprobaciones se guarda como patrón.
 
 ```jsonc
 {
@@ -222,7 +222,7 @@ Los agentes incluidos agregan estas políticas:
 | Agente       | Política adicional                                                             |
 | ------------ | ------------------------------------------------------------------------------ |
 | `build`      | Permite preguntas                                                              |
-| `plan`       | Permite preguntas; deniega las ediciones excepto los archivos bajo `~/.opencode/plan` |
+| `plan`       | Permite preguntas; deniega las ediciones excepto los archivos bajo `~/.dak/plan` |
 | `general`    | Deniega preguntas y lanzar subagentes                                          |
 | `explore`    | Deniega todo excepto shell, lecturas, globs, grep, consultas a páginas web, búsquedas web y directorios externos; pide confirmación para leer `.env` |
 | `title`      | Deniega todas las acciones                                                     |

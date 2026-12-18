@@ -3,14 +3,14 @@ title: "Comandi della CLI"
 description: "Riferimento per la riga di comando di opencode."
 ---
 
-Ogni comando accetta `--help` per l'elenco completo dei flag, ad esempio `opencode run --help`. Alcuni comandi basati sul server accettano `--standalone` per eseguire un server privato o `--server <url>` per puntarne uno specifico; controlla l'help del comando per i flag supportati.
+Ogni comando accetta `--help` per l'elenco completo dei flag, ad esempio `dak run --help`. Alcuni comandi basati sul server accettano `--standalone` per eseguire un server privato o `--server <url>` per puntarne uno specifico; controlla l'help del comando per i flag supportati.
 
 ## run
 
 Invia un messaggio e stampa la risposta senza aprire l'interfaccia interattiva.
 
 ```bash
-$ opencode run "Explain this repository"
+$ dak run "Explain this repository"
 ```
 
 ### CI
@@ -18,7 +18,7 @@ $ opencode run "Explain this repository"
 Nel flusso di CI, passa la chiave API del provider come segreto e usa la modalità standalone, così il server privato riceve la chiave. Ad esempio, questo job di GitHub Actions esamina il repository dopo il checkout:
 
 ```yaml
-name: OpenCode review
+name: DAK review
 on: [pull_request]
 
 jobs:
@@ -27,7 +27,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: npm install --global @dak/cli
-      - run: opencode run --standalone --model anthropic/claude-sonnet-5-5 "Review this repository for correctness and summarize any issues."
+      - run: dak run --standalone --model anthropic/claude-sonnet-5-5 "Review this repository for correctness and summarize any issues."
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
 ```
@@ -35,55 +35,55 @@ jobs:
 Scegli un modello.
 
 ```bash
-$ opencode run --model anthropic/claude-sonnet-5-5 "Refactor parseToken"
+$ dak run --model anthropic/claude-sonnet-5-5 "Refactor parseToken"
 ```
 
 Continua l'ultima sessione.
 
 ```bash
-$ opencode run --continue "Now handle the expired case"
+$ dak run --continue "Now handle the expired case"
 ```
 
 Emetti JSON delimitato da newline per gli script.
 
 ```bash
-$ opencode run --format json "List the TODO comments"
+$ dak run --format json "List the TODO comments"
 ```
 
 Allega file al messaggio.
 
 ```bash
-$ opencode run --file src/server.ts --file src/client.ts "Review these for bugs"
+$ dak run --file src/server.ts --file src/client.ts "Review these for bugs"
 ```
 
 Esegui con un agente specifico.
 
 ```bash
-$ opencode run --agent build "Fix the failing test"
+$ dak run --agent build "Fix the failing test"
 ```
 
 Continua una sessione specifica.
 
 ```bash
-$ opencode run --session ses_4f2a1c "Check edge cases"
+$ dak run --session ses_4f2a1c "Check edge cases"
 ```
 
 Approva automaticamente i permessi non esplicitamente negati.
 
 ```bash
-$ opencode run --auto "Fix the failing test"
+$ dak run --auto "Fix the failing test"
 ```
 
-Crea la sessione archiviata, così le esecuzioni da script o CI restano fuori dagli elenchi delle sessioni e dalla inbox. La sessione esiste comunque: `opencode session list` la include, e puoi aprirla per ID.
+Crea la sessione archiviata, così le esecuzioni da script o CI restano fuori dagli elenchi delle sessioni e dalla inbox. La sessione esiste comunque: `dak session list` la include, e puoi aprirla per ID.
 
 ```bash
-$ opencode run --archived "Review this diff"
+$ dak run --archived "Review this diff"
 ```
 
 Mostra tutti i sottocomandi e i flag.
 
 ```bash
-$ opencode run --help
+$ dak run --help
 ```
 
 ## mini
@@ -91,31 +91,31 @@ $ opencode run --help
 Avvia l'interfaccia interattiva minimale invece della TUI a schermo intero.
 
 ```bash
-$ opencode mini
+$ dak mini
 ```
 
 Continua l'ultima sessione.
 
 ```bash
-$ opencode mini --continue
+$ dak mini --continue
 ```
 
 Parti con un modello e un prompt iniziale.
 
 ```bash
-$ opencode mini --model anthropic/claude-sonnet-5-5 --prompt "Summarize this repository"
+$ dak mini --model anthropic/claude-sonnet-5-5 --prompt "Summarize this repository"
 ```
 
 Continua una sessione specifica.
 
 ```bash
-$ opencode mini --session ses_4f2a1c
+$ dak mini --session ses_4f2a1c
 ```
 
 Mostra tutti i sottocomandi e i flag.
 
 ```bash
-$ opencode mini --help
+$ dak mini --help
 ```
 
 ## session
@@ -123,49 +123,49 @@ $ opencode mini --help
 Gestisce le sessioni.
 
 ```bash
-$ opencode session list
+$ dak session list
 ```
 
 Limita l'elenco e stampa JSON.
 
 ```bash
-$ opencode session list --max-count 20 --format json
+$ dak session list --max-count 20 --format json
 ```
 
 Elimina una sessione e le sue sessioni figlie.
 
 ```bash
-$ opencode session delete ses_9c1b08
+$ dak session delete ses_9c1b08
 ```
 
 Esporta i dati della sessione come JSON.
 
 ```bash
-$ opencode session export ses_4f2a1c
+$ dak session export ses_4f2a1c
 ```
 
 Oscura i dati sensibili della cronologia della conversazione e dei file durante l'esportazione.
 
 ```bash
-$ opencode session export ses_4f2a1c --sanitize
+$ dak session export ses_4f2a1c --sanitize
 ```
 
 Importa i dati di una sessione da un file JSON o un URL.
 
 ```bash
-$ opencode session import session.json
+$ dak session import session.json
 ```
 
 Importa in una directory specifica.
 
 ```bash
-$ opencode session import session.json --directory ~/code/project
+$ dak session import session.json --directory ~/code/project
 ```
 
 Mostra tutti i sottocomandi e i flag.
 
 ```bash
-$ opencode session --help
+$ dak session --help
 ```
 
 ## auth
@@ -173,50 +173,50 @@ $ opencode session --help
 Gestisce i provider AI e le credenziali.
 
 ```bash
-$ opencode auth list
+$ dak auth list
 ```
 
 Elencali come JSON.
 
 ```bash
-$ opencode auth list --format json
+$ dak auth list --format json
 ```
 
 Accedi a un provider.
 
 ```bash
-$ opencode auth login anthropic
+$ dak auth login anthropic
 ```
 
 Accedi con un metodo di autenticazione specifico.
 
 ```bash
-$ opencode auth login anthropic --method key
+$ dak auth login anthropic --method key
 ```
 
 Esci da un account salvato.
 
 ```bash
-$ opencode auth logout anthropic work
+$ dak auth logout anthropic work
 ```
 
 Cambia l'account attivo per un'integrazione.
 
 ```bash
-$ opencode auth switch anthropic work
+$ dak auth switch anthropic work
 ```
 
 Esporta le credenziali salvate e importale su un'altra macchina. Il file contiene segreti.
 
 ```bash
-$ opencode auth export anthropic > credentials.json
-$ opencode auth import credentials.json
+$ dak auth export anthropic > credentials.json
+$ dak auth import credentials.json
 ```
 
 Mostra tutti i sottocomandi e i flag.
 
 ```bash
-$ opencode auth --help
+$ dak auth --help
 ```
 
 ## models
@@ -224,13 +224,13 @@ $ opencode auth --help
 Elenca ogni modello disponibile.
 
 ```bash
-$ opencode models
+$ dak models
 ```
 
 Mostra tutti i sottocomandi e i flag.
 
 ```bash
-$ opencode models --help
+$ dak models --help
 ```
 
 ## mcp
@@ -238,49 +238,49 @@ $ opencode models --help
 Gestisce i server MCP (Model Context Protocol).
 
 ```bash
-$ opencode mcp list
+$ dak mcp list
 ```
 
 Aggiungi un server remoto.
 
 ```bash
-$ opencode mcp add context7 --url https://mcp.context7.com/mcp
+$ dak mcp add context7 --url https://mcp.context7.com/mcp
 ```
 
 Aggiungi un server locale alla configurazione globale.
 
 ```bash
-$ opencode mcp add everything --global -- npx -y @modelcontextprotocol/server-everything
+$ dak mcp add everything --global -- npx -y @modelcontextprotocol/server-everything
 ```
 
 Aggiungi un server locale con una variabile d'ambiente.
 
 ```bash
-$ opencode mcp add everything --env LOG_LEVEL=debug -- npx -y @modelcontextprotocol/server-everything
+$ dak mcp add everything --env LOG_LEVEL=debug -- npx -y @modelcontextprotocol/server-everything
 ```
 
 Aggiungi un server remoto con un header.
 
 ```bash
-$ opencode mcp add context7 --url https://mcp.context7.com/mcp --header CONTEXT7_API_KEY=secret
+$ dak mcp add context7 --url https://mcp.context7.com/mcp --header CONTEXT7_API_KEY=secret
 ```
 
 Autenticati con un server remoto che supporta OAuth.
 
 ```bash
-$ opencode mcp auth sentry
+$ dak mcp auth sentry
 ```
 
 Rimuovi le credenziali OAuth archiviate per un server.
 
 ```bash
-$ opencode mcp logout sentry
+$ dak mcp logout sentry
 ```
 
 Mostra tutti i sottocomandi e i flag.
 
 ```bash
-$ opencode mcp --help
+$ dak mcp --help
 ```
 
 ## plugin
@@ -288,43 +288,43 @@ $ opencode mcp --help
 Gestisce i plugin.
 
 ```bash
-$ opencode plugin list
+$ dak plugin list
 ```
 
 Includi i plugin server integrati.
 
 ```bash
-$ opencode plugin list --builtin
+$ dak plugin list --builtin
 ```
 
 Installa un plugin e aggiungilo alla configurazione globale.
 
 ```bash
-$ opencode plugin add @example/opencode-tui
+$ dak plugin add @example/opencode-tui
 ```
 
 Controlla gli aggiornamenti dei plugin dei pacchetti.
 
 ```bash
-$ opencode plugin check
+$ dak plugin check
 ```
 
 Aggiorna i plugin dei pacchetti.
 
 ```bash
-$ opencode plugin update
+$ dak plugin update
 ```
 
 Rimuovi un plugin dalla configurazione globale.
 
 ```bash
-$ opencode plugin remove @example/opencode-tui
+$ dak plugin remove @example/opencode-tui
 ```
 
 Mostra tutti i sottocomandi e i flag.
 
 ```bash
-$ opencode plugin --help
+$ dak plugin --help
 ```
 
 ## stats
@@ -332,43 +332,43 @@ $ opencode plugin --help
 Mostra statistiche di utilizzo condivisibili.
 
 ```bash
-$ opencode stats
+$ dak stats
 ```
 
 Mostra gli ultimi 7 giorni.
 
 ```bash
-$ opencode stats --days 7
+$ dak stats --days 7
 ```
 
 Mostra l'utilizzo dei modelli.
 
 ```bash
-$ opencode stats --models
+$ dak stats --models
 ```
 
 Mostra i dettagli di costo e token.
 
 ```bash
-$ opencode stats --cost
+$ dak stats --cost
 ```
 
 Stampa JSON invece di un report.
 
 ```bash
-$ opencode stats --json
+$ dak stats --json
 ```
 
 Mostra solo il progetto corrente.
 
 ```bash
-$ opencode stats --project .
+$ dak stats --project .
 ```
 
 Mostra tutti i sottocomandi e i flag.
 
 ```bash
-$ opencode stats --help
+$ dak stats --help
 ```
 
 ## serve
@@ -376,25 +376,25 @@ $ opencode stats --help
 Avvia il server API e web. Vedi [Web](/cli/web).
 
 ```bash
-$ opencode serve
+$ dak serve
 ```
 
 Associa a tutte le interfacce su una porta fissa.
 
 ```bash
-$ opencode serve --hostname 0.0.0.0 --port 4096
+$ dak serve --hostname 0.0.0.0 --port 4096
 ```
 
 Consenti un client del browser da un'altra origine.
 
 ```bash
-$ opencode serve --cors https://app.example.com
+$ dak serve --cors https://app.example.com
 ```
 
 Mostra tutti i sottocomandi e i flag.
 
 ```bash
-$ opencode serve --help
+$ dak serve --help
 ```
 
 ## pair
@@ -402,13 +402,13 @@ $ opencode serve --help
 Stampa link monouso per accedere al server da un browser o da un'app, oltre al codice QR del primo link. I link scadono dopo 5 minuti e funzionano una sola volta.
 
 ```bash
-$ opencode pair
+$ dak pair
 ```
 
 Usa un URL esterno nei link.
 
 ```bash
-$ opencode pair --url https://dev.example.com
+$ dak pair --url https://dev.example.com
 ```
 
 Abbina da qualsiasi luogo tramite un indirizzo remoto OpenTunnel. Questo espone il
@@ -416,19 +416,19 @@ server a internet, quindi la prima volta che attiva l'accesso remoto lo spiega
 e chiede di accettare. Vedi [Accesso remoto](/cli/web#remote-access).
 
 ```bash
-$ opencode pair --remote
+$ dak pair --remote
 ```
 
 Accetta senza richiesta, ad esempio in uno script senza terminale.
 
 ```bash
-$ opencode pair --remote --yes
+$ dak pair --remote --yes
 ```
 
 Mostra tutti i sottocomandi e i flag.
 
 ```bash
-$ opencode pair --help
+$ dak pair --help
 ```
 
 ## service
@@ -436,61 +436,61 @@ $ opencode pair --help
 Gestisce il server in background. Vedi [Web](/cli/web).
 
 ```bash
-$ opencode service start
+$ dak service start
 ```
 
 Riavvialo.
 
 ```bash
-$ opencode service restart
+$ dak service restart
 ```
 
 Mostra il suo stato.
 
 ```bash
-$ opencode service status
+$ dak service status
 ```
 
 Fermalo.
 
 ```bash
-$ opencode service stop
+$ dak service stop
 ```
 
 Leggi un'impostazione.
 
 ```bash
-$ opencode service get hostname
+$ dak service get hostname
 ```
 
 Imposta un'impostazione.
 
 ```bash
-$ opencode service set hostname 0.0.0.0
+$ dak service set hostname 0.0.0.0
 ```
 
 Consenti un'origine CORS aggiuntiva.
 
 ```bash
-$ opencode service set cors https://app.example.com
+$ dak service set cors https://app.example.com
 ```
 
 Passa una variabile d'ambiente al processo del server.
 
 ```bash
-$ opencode service set env OPENCODE_LOG_LEVEL DEBUG
+$ dak service set env DAK_LOG_LEVEL DEBUG
 ```
 
 Reimposta un'impostazione al suo valore predefinito.
 
 ```bash
-$ opencode service unset hostname
+$ dak service unset hostname
 ```
 
 Mostra tutti i sottocomandi e i flag.
 
 ```bash
-$ opencode service --help
+$ dak service --help
 ```
 
 ## reload
@@ -498,7 +498,7 @@ $ opencode service --help
 Ricarica la configurazione senza riavviare il server. Le sessioni in corso passano ai servizi aggiornati al prossimo cambio di passo.
 
 ```bash
-$ opencode reload
+$ dak reload
 ```
 
 ## api
@@ -506,31 +506,31 @@ $ opencode reload
 Fa una richiesta al server in esecuzione.
 
 ```bash
-$ opencode api GET /api/session
+$ dak api GET /api/session
 ```
 
 Chiama un ID di operazione con un parametro di query.
 
 ```bash
-$ opencode api session.list --param limit=10
+$ dak api session.list --param limit=10
 ```
 
 Invia un corpo JSON.
 
 ```bash
-$ opencode api session.create --data '{"title": "New session"}'
+$ dak api session.create --data '{"title": "New session"}'
 ```
 
 Aggiungi un header di richiesta.
 
 ```bash
-$ opencode api GET /api/session -H "accept: application/json"
+$ dak api GET /api/session -H "accept: application/json"
 ```
 
 Mostra tutti i sottocomandi e i flag.
 
 ```bash
-$ opencode api --help
+$ dak api --help
 ```
 
 ## acp
@@ -538,13 +538,13 @@ $ opencode api --help
 Avvia un server Agent Client Protocol su stdin e stdout per le integrazioni con gli editor. Resta in esecuzione finché il client non chiude la connessione.
 
 ```bash
-$ opencode acp
+$ dak acp
 ```
 
 Mostra tutti i sottocomandi e i flag.
 
 ```bash
-$ opencode acp --help
+$ dak acp --help
 ```
 
 ## debug
@@ -552,82 +552,82 @@ $ opencode acp --help
 Fornisce strumenti di debug e risoluzione dei problemi.
 
 ```bash
-$ opencode debug agents
+$ dak debug agents
 ```
 
 Elenca le fonti di configurazione.
 
 ```bash
-$ opencode debug config
+$ dak debug config
 ```
 
 Scrivi uno heap snapshot del server in background in esecuzione e stampa il suo percorso.
 
 ```bash
-$ opencode debug heap-dump
+$ dak debug heap-dump
 ```
 
 Scrivi lo snapshot in una directory a tua scelta.
 
 ```bash
-$ opencode debug heap-dump --directory ./snapshots
+$ dak debug heap-dump --directory ./snapshots
 ```
 
 Mostra i percorsi globali.
 
 ```bash
-$ opencode debug paths
+$ dak debug paths
 ```
 
 Stampa un singolo percorso.
 
 ```bash
-$ opencode debug paths db
+$ dak debug paths db
 ```
 
 Mostra tutti i sottocomandi e i flag.
 
 ```bash
-$ opencode debug --help
+$ dak debug --help
 ```
 
 ## upgrade
 
-Aggiorna OpenCode all'ultima versione o a una specifica. Alias: `update`.
+Aggiorna DAK all'ultima versione o a una specifica. Alias: `update`.
 
 ```bash
-$ opencode upgrade
+$ dak upgrade
 ```
 
 Aggiorna a una versione specifica con un gestore di pacchetti specifico.
 
 ```bash
-$ opencode upgrade 2.0.21 --method bun
+$ dak upgrade 2.0.21 --method bun
 ```
 
 Mostra tutti i sottocomandi e i flag.
 
 ```bash
-$ opencode upgrade --help
+$ dak upgrade --help
 ```
 
 ## uninstall
 
-Ferma i servizi in background, rimuove la cache globale e disinstalla OpenCode. I dati delle sessioni, la configurazione e
+Ferma i servizi in background, rimuove la cache globale e disinstalla DAK. I dati delle sessioni, la configurazione e
 lo stato non vengono rimossi.
 
 ```bash
-$ opencode uninstall
+$ dak uninstall
 ```
 
 Anteprima di cosa verrebbe rimosso.
 
 ```bash
-$ opencode uninstall --dry-run
+$ dak uninstall --dry-run
 ```
 
 Mostra tutti i sottocomandi e i flag.
 
 ```bash
-$ opencode uninstall --help
+$ dak uninstall --help
 ```

@@ -1,6 +1,6 @@
 ---
 title: "Effect SDK"
-description: "用 @dak/sdk/effect 在 Effect 程序中托管 OpenCode，这是 Effect 原生的嵌入式 SDK。"
+description: "用 @dak/sdk/effect 在 Effect 程序中托管 DAK，这是 Effect 原生的嵌入式 SDK。"
 ---
 
 `@dak/sdk/effect` 是 Effect 原生的嵌入式 SDK。各项操作返回带类型的 Effect 和 Stream；关闭所属的 Scope 时，会释放路由器、Location 服务、fiber 和插件注册。
@@ -14,12 +14,12 @@ bun add @dak/sdk effect@4.0.1
 在 `Effect.scoped` 中创建宿主，然后使用它生成的 API 分组或 `sessions` 别名。
 
 ```ts
-import { AbsolutePath, Location, OpenCode } from "@dak/sdk/effect"
+import { AbsolutePath, Location, DAK } from "@dak/sdk/effect"
 import { Effect } from "effect"
 
 const program = Effect.scoped(
   Effect.gen(function* () {
-    const opencode = yield* OpenCode.create()
+    const dak = yield* OpenCode.create()
     const session = yield* opencode.sessions.create({
       location: Location.Ref.make({ directory: AbsolutePath.make("/workspace") }),
     })
@@ -49,14 +49,14 @@ const sessions = yield* opencode.sessions.list()
 import { Effect, Stream } from "effect"
 
 yield* opencode.events.subscribe().pipe(
-  Stream.runForEach((event) => Effect.logInfo("OpenCode event", { type: event.type })),
+  Stream.runForEach((event) => Effect.logInfo("DAK event", { type: event.type })),
   Effect.forkScoped,
 )
 ```
 
 ## 自定义
 
-通过注册 Effect 插件来自定义你的 OpenCode 实例。借助嵌入式宿主，你可以自定义 agent、模型、工具和其他行为：
+通过注册 Effect 插件来自定义你的 DAK 实例。借助嵌入式宿主，你可以自定义 agent、模型、工具和其他行为：
 
 ```ts
 import { Plugin } from "@dak/plugin/effect"
@@ -85,11 +85,11 @@ yield* opencode.plugin(plugin)
 如果嵌入式宿主需要作为应用服务使用，请使用 `OpenCode.layer()`。
 
 ```ts
-import { OpenCode } from "@dak/sdk/effect"
+import { DAK } from "@dak/sdk/effect"
 import { Effect } from "effect"
 
 const program = Effect.gen(function* () {
-  const opencode = yield* OpenCode.Service
+  const dak = yield* OpenCode.Service
   return yield* opencode.server.info()
 })
 

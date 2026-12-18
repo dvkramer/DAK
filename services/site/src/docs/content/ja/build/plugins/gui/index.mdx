@@ -1,9 +1,9 @@
 ---
 title: "GUI"
-description: "@dak/plugin/gui で OpenCode Desktop 向けの OpenCode プラグインの GUI 部分を作成します。"
+description: "@dak/plugin/gui で DAK Desktop 向けの DAK プラグインの GUI 部分を作成します。"
 ---
 
-GUI プラグインは、GUI プラグイン SDK の `@dak/plugin/gui` を使って、OpenCode Desktop にパネル、コマンド、設定ページ、ネイティブ連携を追加します。[プラグインパッケージ](/build/plugins)の `./gui-experimental` 部分で、単独でも、[サーバー部分](/build/plugins/server)や [TUI 部分](/build/plugins/cli)と並べてもかまいません。
+GUI プラグインは、GUI プラグイン SDK の `@dak/plugin/gui` を使って、DAK Desktop にパネル、コマンド、設定ページ、ネイティブ連携を追加します。[プラグインパッケージ](/build/plugins)の `./gui-experimental` 部分で、単独でも、[サーバー部分](/build/plugins/server)や [TUI 部分](/build/plugins/cli)と並べてもかまいません。
 
 <Callout type="note">
   GUI プラグイン API は実験的で、リリース間で変更される可能性があります。エクスポート名の `-experimental` が、パッケージでそのことを示しています。
@@ -37,7 +37,7 @@ GUI プラグインは 2 つのプロセスで実行できます。
 
 ## パッケージ
 
-プラグインパッケージは、1 つの npm パッケージからサーバー、TUI、GUI のコードを配布できます。`./tui` の隣に `./gui-experimental` のエクスポートを 1 つ追加すると、OpenCode Desktop が各プラグインについて自身のバックグラウンドサーバーからそれを読み込みます。
+プラグインパッケージは、1 つの npm パッケージからサーバー、TUI、GUI のコードを配布できます。`./tui` の隣に `./gui-experimental` のエクスポートを 1 つ追加すると、DAK Desktop が各プラグインについて自身のバックグラウンドサーバーからそれを読み込みます。
 
 ```json title="package.json"
 {
@@ -61,7 +61,7 @@ GUI プラグインは 2 つのプロセスで実行できます。
 
 ユーザーは他のプラグインと同じようにインストールします。GUI 専用のインストール手順はありません。
 
-```jsonc title="opencode.jsonc"
+```jsonc title="dak.jsonc"
 {
   "plugins": ["opencode-acme-plugin"],
 }
@@ -120,7 +120,7 @@ vite build
 - その他の `effect/*`、`solid-js/*`、`@dak/*` モジュールがあるとビルドを失敗させます。アプリがそれを提供しておらず、バンドルしたコピーではアプリのインスタンスを共有できないためです。
 
 ```text
-effect/Schema is not a module the OpenCode app provides to plugin GUIs: effect, @dak/plugin/gui, …
+effect/Schema is not a module the DAK app provides to plugin GUIs: effect, @dak/plugin/gui, …
 ```
 
 代わりに共有のエントリからインポートしてください（例：`import { Schema } from "effect"`）。
@@ -177,10 +177,10 @@ import { readFile } from "node:fs/promises" // The main process; an inert placeh
 
 ## GUI のエントリが読み込まれる場所
 
-OpenCode Desktop は、設定からすでにプラグインを読み込んでいる自身のバックグラウンドサーバーから GUI のエントリを読み込むため、新しいコードの取得元が増えることはありません。すべてのウィンドウで GUI を利用できるようにするには、グローバルの `opencode.json(c)` でプラグインを設定します。
+DAK Desktop は、設定からすでにプラグインを読み込んでいる自身のバックグラウンドサーバーから GUI のエントリを読み込むため、新しいコードの取得元が増えることはありません。すべてのウィンドウで GUI を利用できるようにするには、グローバルの `dak.json(c)` でプラグインを設定します。
 
 <Callout type="note">
-  TUI は `cli.json` からプラグインを読み取りますが、デスクトップアプリは `opencode.json(c)` だけを読み取ります。TUI 部分だけを同梱し、ユーザーが `cli.json` に記載しているパッケージも、`./gui-experimental` を追加した時点で `opencode.json(c)` に記載する必要があります。
+  TUI は `cli.json` からプラグインを読み取りますが、デスクトップアプリは `dak.json(c)` だけを読み取ります。TUI 部分だけを同梱し、ユーザーが `cli.json` に記載しているパッケージも、`./gui-experimental` を追加した時点で `dak.json(c)` に記載する必要があります。
 </Callout>
 
 デスクトップアプリのメインプロセスは、自身だけが持つ認証情報を使って自身のサーバーからプラグインを一覧表示してバンドルを読み取り、同じセットをウィンドウに送ります。ウィンドウがメインプロセスのコードを提供することはできません。
@@ -198,12 +198,12 @@ vite build --watch
 - ローカルディレクトリの `package.json` に `name` と `exports` があれば、その定義から `./gui-experimental` の読み込み先を特定します。なければルートの `gui-experimental.cjs`（または `.js`）を読み込みます。エントリの拡張子は `.cjs` または `.js` に限られ、それ以外のファイルは無視されます。
 - 再ビルドのたびに、すべてのウィンドウとメインプロセスでプラグインの GUI が再読み込みされます。サーバーのエントリは再起動しません。
 - インストール済みパッケージの GUI は、そのバージョンとともにのみ変わります。
-- `opencode.json(c)` でプラグインの `options` を変更すると、プラグインが再読み込みされます。
-- `opencode plugin update` は、更新が完了するとパッケージの GUI を置き換えます。
-- [**Settings > Extensions > Plugins**](/plugins#desktop) にプラグインが表示され、スイッチで GUI をオフにできます。削除するには、`opencode.json(c)` から削除するか、`opencode plugin remove <package>` を実行します。
+- `dak.json(c)` でプラグインの `options` を変更すると、プラグインが再読み込みされます。
+- `dak plugin update` は、更新が完了するとパッケージの GUI を置き換えます。
+- [**Settings > Extensions > Plugins**](/plugins#desktop) にプラグインが表示され、スイッチで GUI をオフにできます。削除するには、`dak.json(c)` から削除するか、`dak plugin remove <package>` を実行します。
 
 <Callout type="note">
-  アプリ内蔵のプラグインには予約済みの ID があります。プラグインの ID が予約済みの ID と同じか、`.` 区切りでその親または子に当たる場合、あるいは `opencode` 名前空間に属する場合、GUI は読み込まれず、**Settings > Extensions > Plugins** に未読み込みとして表示されます。
+  アプリ内蔵のプラグインには予約済みの ID があります。プラグインの ID が予約済みの ID と同じか、`.` 区切りでその親または子に当たる場合、あるいは `dak` 名前空間に属する場合、GUI は読み込まれず、**Settings > Extensions > Plugins** に未読み込みとして表示されます。
 </Callout>
 
 ## GUI プラグインを定義する
@@ -321,13 +321,13 @@ export default Plugin.define({ ...definition, setup, main })
 
 ## 共有コンテキスト
 
-どちらの setup も、サーバー部分や TUI 部分と同様に、プラグインのオプション、OpenCode サーバーのクライアント、アプリのメタデータを受け取ります。
+どちらの setup も、サーバー部分や TUI 部分と同様に、プラグインのオプション、DAK サーバーのクライアント、アプリのメタデータを受け取ります。
 
 ### オプション
 
-`ctx.options` は、プラグインの `opencode.json(c)` エントリの `options` を保持します。サーバー部分が受け取るのと同じ値です。
+`ctx.options` は、プラグインの `dak.json(c)` エントリの `options` を保持します。サーバー部分が受け取るのと同じ値です。
 
-```jsonc title="opencode.jsonc"
+```jsonc title="dak.jsonc"
 {
   "plugins": [{ "package": "opencode-acme-plugin", "options": { "team": "core" } }],
 }
@@ -343,7 +343,7 @@ setup(ctx) {
 
 ### サーバークライアント
 
-`ctx.client` は、プラグインを実行するサーバー（デスクトップアプリ自身のサーバー）の OpenCode クライアントです。サーバー部分をその [RPC](/build/plugins/rpc) を通じて呼び出すのに使用します。
+`ctx.client` は、プラグインを実行するサーバー（デスクトップアプリ自身のサーバー）の DAK クライアントです。サーバー部分をその [RPC](/build/plugins/rpc) を通じて呼び出すのに使用します。
 
 ```ts
 import { Command } from "@dak/plugin/gui"
@@ -370,7 +370,7 @@ ctx.add(Command, () => ({
 if (!ctx.app.packaged) console.log(`Acme on ${ctx.app.name} ${ctx.app.version} (${ctx.app.channel})`)
 ```
 
-- `name` は `"opencode"` で、サーバープラグインの `ctx.app.name` と同じです。
+- `name` は `"dak"` で、サーバープラグインの `ctx.app.name` と同じです。
 - `platform` は Electron アプリと `main` では `"desktop"`、ブラウザのタブでは `"web"` です。
 - `packaged` はデスクトップアプリがパッケージ版として実行されている場合に `true` です。Web では常に `false` です。
 - サーバープラグインは `name`、`version`、`channel` を、TUI プラグインは `version` と `channel` を受け取ります。
@@ -2519,7 +2519,7 @@ interface NotifyResult {
 
 ### 使用量のデータ
 
-セッションのトークン、コスト、プランの数値は、そのサーバーのデータにあります。アプリがヘッダーの「28k · $0.28」に読み取るのと同じリアクティブストアです。opencode のデータベースからではなく、そこから読み取ってください。
+セッションのトークン、コスト、プランの数値は、そのサーバーのデータにあります。アプリがヘッダーの「28k · $0.28」に読み取るのと同じリアクティブストアです。dak のデータベースからではなく、そこから読み取ってください。
 
 ```ts
 import { lastAssistantWithUsage } from "@dak/client/solid"
@@ -3073,7 +3073,7 @@ interface Browser {
 
 ## メインプロセス
 
-OpenCode Desktop では、プラグインの `main` の setup が Electron のメインプロセスでアプリ全体のシングルトンとして 1 回だけ実行されます。Node.js の組み込みモジュール、`electron`、メインのホスト API に完全にアクセスできます。プラグインの [`./gui-experimental` ファイル](#define-the-gui-plugin)で、ウィンドウの `setup` の隣か単独で `Plugin.define` に渡します。
+DAK Desktop では、プラグインの `main` の setup が Electron のメインプロセスでアプリ全体のシングルトンとして 1 回だけ実行されます。Node.js の組み込みモジュール、`electron`、メインのホスト API に完全にアクセスできます。プラグインの [`./gui-experimental` ファイル](#define-the-gui-plugin)で、ウィンドウの `setup` の隣か単独で `Plugin.define` に渡します。
 
 ```tsx title="src/gui.tsx"
 import { Schema } from "effect"
@@ -3130,7 +3130,7 @@ main(ctx) {
 - `ctx.windows` はアプリのウィンドウを一覧表示し、開閉を報告します。
 - `ctx.embeds` は `WebContentsView` をウィンドウのレイアウトに配置します。[埋め込みウェブビュー](#embedded-web-views)を参照してください。
 - `ctx.serverEndpoints.get(id)` は、サーバーの URL と認証情報を返します。デスクトップアプリ自身のサーバーは `"sidecar"` です。
-- `ctx.cli` は、デスクトップアプリが実行する OpenCode CLI を表します。
+- `ctx.cli` は、デスクトップアプリが実行する DAK CLI を表します。
 - `ctx.log.write` はデスクトップのログファイルに書き込みます。
 
 #### リファレンス

@@ -1,6 +1,6 @@
 ---
 title: "การสร้างปลั๊กอิน TUI"
-description: "สร้างส่วน TUI ของปลั๊กอิน OpenCode สำหรับ UI เทอร์มินัลด้วย @dak/plugin/tui"
+description: "สร้างส่วน TUI ของปลั๊กอิน DAK สำหรับ UI เทอร์มินัลด้วย @dak/plugin/tui"
 ---
 
 ปลั๊กอิน TUI ขยาย UI เทอร์มินัลด้วยคำสั่ง เส้นทาง สล็อต ตัวแสดงผล Markdown การแจ้งเตือน และสถานะ
@@ -18,12 +18,12 @@ export default Plugin.define({
 })
 ```
 
-นำเข้า `@dak/plugin/tui` โดยตรง OpenCode จะหาโมดูลนี้ให้ขณะรัน ปลั๊กอิน TUI ในเครื่องจึงไม่ต้องใช้
-พาธสัมบูรณ์ไปยังเช็กเอาต์ OpenCode
+นำเข้า `@dak/plugin/tui` โดยตรง DAK จะหาโมดูลนี้ให้ขณะรัน ปลั๊กอิน TUI ในเครื่องจึงไม่ต้องใช้
+พาธสัมบูรณ์ไปยังเช็กเอาต์ DAK
 
 ## บริบท
 
-`setup` รับการกำหนดค่า ข้อมูลเมตาแอป location ปัจจุบัน ไคลเอนต์ OpenCode ข้อมูลแคช โทเคนธีม
+`setup` รับการกำหนดค่า ข้อมูลเมตาแอป location ปัจจุบัน ไคลเอนต์ DAK ข้อมูลแคช โทเคนธีม
 ตัวแสดงผล OpenTUI และ API UI ที่อธิบายด้านล่าง
 
 ```ts
@@ -49,7 +49,7 @@ setup(context) {
 
 ## ไคลเอนต์
 
-`context.client` เป็นไคลเอนต์ OpenCode ที่สร้างขึ้นและเรียกเซิร์ฟเวอร์ที่เชื่อมต่อได้ รวมถึงเซิร์ฟเวอร์ระยะไกล
+`context.client` เป็นไคลเอนต์ DAK ที่สร้างขึ้นและเรียกเซิร์ฟเวอร์ที่เชื่อมต่อได้ รวมถึงเซิร์ฟเวอร์ระยะไกล
 
 ```ts
 const response = await context.client.plugin.list({
@@ -204,7 +204,7 @@ context.data.location.model.invalidate(location)
 
 ```ts
 const result = await context.attention.notify({
-  title: "OpenCode",
+  title: "DAK",
   message: "Session done",
   notification: { when: "blurred" },
   sound: { name: "done", volume: 0.5, when: "always" },
@@ -238,11 +238,11 @@ return () => context.renderer.idle().then(() => style.destroy())
 
 ### ปลั๊กอินที่สร้างสำหรับ OpenTUI 0.5
 
-OpenCode รันปลั๊กอินด้วย OpenTUI ของตัวเอง ตั้งแต่ OpenTUI 0.6
+DAK รันปลั๊กอินด้วย OpenTUI ของตัวเอง ตั้งแต่ OpenTUI 0.6
 
 - `SyntaxStyle.create()`, `SyntaxStyle.fromStyles()`, `SyntaxStyle.fromTheme()`, `TextBuffer.create()` และ
   `EditBuffer.create()` รับเจ้าของเป็นอาร์กิวเมนต์สุดท้าย `OptimizedBuffer.create()` รับในตัวเลือก `owner`
-  ส่ง `context.renderer.nativeScene` OpenTUI 0.5 เพิกเฉยต่ออาร์กิวเมนต์พิเศษ ปลั๊กอินจึงยังทำงานบน OpenCode
+  ส่ง `context.renderer.nativeScene` OpenTUI 0.5 เพิกเฉยต่ออาร์กิวเมนต์พิเศษ ปลั๊กอินจึงยังทำงานบน DAK
   รุ่นเก่า
 - `generateSyntax()` จาก `@dak/theme/tui` รับเจ้าของเป็นอาร์กิวเมนต์ที่สอง:
   `generateSyntax(context.theme, context.renderer.nativeScene)` `@dak/theme` รุ่นเก่าสร้างสไตล์
@@ -308,7 +308,7 @@ context.keymap.layer(() => ({
 - ปลั๊กอินถูกปิด โหลดใหม่ หรือ setup ล้มเหลว
 - คอมโพเนนต์หรือการคำนวณรีแอกทีฟที่สร้างมัน เช่น สล็อต เส้นทาง หรือกล่องโต้ตอบ ถูก dispose
 
-ฟังก์ชันสร้างเลเยอร์ต้องไม่มีผลข้างเคียง OpenCode จะเรียกครั้งแรกโดยไม่ติดตามค่าที่ฟังก์ชันอ่าน เพื่อตรวจโครงสร้างคำสั่งเริ่มต้น จากนั้นจึงเรียกแบบรีแอกทีฟ หากโครงสร้างเริ่มต้นไม่ถูกต้อง เช่น คำสั่งในพาเลตต์ไม่มี ID `layer()` จะโยนข้อผิดพลาด ส่วนข้อผิดพลาดจากการอ่านรูปแบบคีย์ลัดจัดการโดย OpenTUI และข้อผิดพลาดจากการอัปเดตแบบรีแอกทีฟภายหลังเป็นไปตามกลไกของ Solid
+ฟังก์ชันสร้างเลเยอร์ต้องไม่มีผลข้างเคียง DAK จะเรียกครั้งแรกโดยไม่ติดตามค่าที่ฟังก์ชันอ่าน เพื่อตรวจโครงสร้างคำสั่งเริ่มต้น จากนั้นจึงเรียกแบบรีแอกทีฟ หากโครงสร้างเริ่มต้นไม่ถูกต้อง เช่น คำสั่งในพาเลตต์ไม่มี ID `layer()` จะโยนข้อผิดพลาด ส่วนข้อผิดพลาดจากการอ่านรูปแบบคีย์ลัดจัดการโดย OpenTUI และข้อผิดพลาดจากการอัปเดตแบบรีแอกทีฟภายหลังเป็นไปตามกลไกของ Solid
 
 ```ts
 async setup(context) {
@@ -538,7 +538,7 @@ context.ui.slot({ replace: "home.footer", render: () => <text>New footer</text> 
 ```
 
 ใช้ `home.footer.status` เพื่อเพิ่มเนื้อหาในแถวส่วนท้ายในตัวโดยไม่แทนที่ ส่วนร่วมสถานะจะปรากฏ
-หลังตัวบ่งชี้สุขภาพของ OpenCode และก่อนเวอร์ชัน
+หลังตัวบ่งชี้สุขภาพของ DAK และก่อนเวอร์ชัน
 
 ```tsx
 context.ui.slot({ append: "home.footer.status", render: () => <text>SYNCED</text> })

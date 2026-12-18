@@ -1,27 +1,27 @@
 ---
 title: "الإعدادات"
-description: "اضبط كل إعدادات OpenCode CLI وTUI."
+description: "اضبط كل إعدادات DAK CLI وTUI."
 ---
 
 تتحكم إعدادات CLI في عملاء الطرفية وحدهم. وهي منفصلة عن إعدادات الخادم والمشروع في
-`opencode.json(c)`.
+`dak.json(c)`.
 
 اضغط `Ctrl+P`، ثم اختر **Open settings** لتغيير الإعدادات الشائعة من TUI.
 
-<img src={`${import.meta.env.BASE_URL}assets/cli/settings.png`} alt="OpenCode TUI settings dialog" />
+<img src={`${import.meta.env.BASE_URL}assets/cli/settings.png`} alt="DAK TUI settings dialog" />
 
 ## ملف الإعدادات
 
-يخزّن OpenCode إعدادات CLI في ملف عام واحد:
+يخزّن DAK إعدادات CLI في ملف عام واحد:
 
 ```text
-~/.config/opencode/cli.json
+~/.config/dak/cli.json
 ```
 
-وعندما يكون `$XDG_CONFIG_HOME` مضبوطًا، يستخدم OpenCode:
+وعندما يكون `$XDG_CONFIG_HOME` مضبوطًا، يستخدم DAK:
 
 ```text
-$XDG_CONFIG_HOME/opencode/cli.json
+$XDG_CONFIG_HOME/dak/cli.json
 ```
 
 ولا يوجد ملف إعدادات CLI محلي في المشروع. أضف مخطط JSON المنشور للتحقق والإكمال التلقائي:
@@ -32,7 +32,7 @@ $XDG_CONFIG_HOME/opencode/cli.json
 }
 ```
 
-ويضيف OpenCode `$schema` عندما ينشئ هذا الملف أو يرحّله. وتُعاد التعديلات الصالحة تحميلها أثناء تشغيل TUI.
+ويضيف DAK `$schema` عندما ينشئ هذا الملف أو يرحّله. وتُعاد التعديلات الصالحة تحميلها أثناء تشغيل TUI.
 
 وتُتجاهل الإعدادات غير المعروفة. وأبقِ `$schema` ليشير محررك إلى القيم غير الصالحة.
 
@@ -48,13 +48,13 @@ $XDG_CONFIG_HOME/opencode/cli.json
 
 ## الإعداد المضمّن
 
-اضبط `OPENCODE_CLI_CONFIG_CONTENT` لتطبيق إعدادات CLI من JSON مضمّن:
+اضبط `DAK_CLI_CONFIG_CONTENT` لتطبيق إعدادات CLI من JSON مضمّن:
 
 ```sh
-OPENCODE_CLI_CONFIG_CONTENT='{"tabs":{"mode":"off"}}' opencode
+DAK_CLI_CONFIG_CONTENT='{"tabs":{"mode":"off"}}' dak
 ```
 
-يدمج OpenCode الإعدادات المضمّنة مع إعدادات `cli.json` العام ويعطيها الأولوية. تُدمَج الكائنات المتداخلة، بينما تحلّ المصفوفات والقيم
+يدمج DAK الإعدادات المضمّنة مع إعدادات `cli.json` العام ويعطيها الأولوية. تُدمَج الكائنات المتداخلة، بينما تحلّ المصفوفات والقيم
 المفردة من متغيّر البيئة محل نظيراتها في الملف العام. وتبقى الإعدادات المضمّنة هي المرجع ما دام المتغيّر مضبوطًا.
 
 ## المظهر
@@ -173,7 +173,7 @@ OPENCODE_CLI_CONFIG_CONTENT='{"tabs":{"mode":"off"}}' opencode
 }
 ```
 
-ويبقى الإعداد المنطقي القديم `tabs.enabled` مدعومًا: `true` يعني `on` و`false` يعني `off`. ويقرأه OpenCode دون إعادة كتابة ملف الإعداد.
+ويبقى الإعداد المنطقي القديم `tabs.enabled` مدعومًا: `true` يعني `on` و`false` يعني `off`. ويقرأه DAK دون إعادة كتابة ملف الإعداد.
 
 <div class="docs-table-scroll" role="region" aria-label="Tab settings" tabIndex={0}>
 
@@ -289,7 +289,7 @@ OPENCODE_CLI_CONFIG_CONTENT='{"tabs":{"mode":"off"}}' opencode
 
 ## Mini
 
-تتحكم مجموعة `mini` في [`opencode mini`](/cli#mini)، الواجهة التفاعلية المصغّرة:
+تتحكم مجموعة `mini` في [`dak mini`](/cli#mini)، الواجهة التفاعلية المصغّرة:
 
 ```json title="cli.json"
 {

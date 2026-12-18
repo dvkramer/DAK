@@ -1,10 +1,10 @@
 ---
 title: "ภาพรวม SDK"
-description: "โฮสต์ OpenCode ไว้ในแอปของคุณด้วย @dak/sdk ซึ่งให้บริการ API ในหน่วยความจำโดยไม่เปิดตัวรับการเชื่อมต่อ HTTP"
+description: "โฮสต์ DAK ไว้ในแอปของคุณด้วย @dak/sdk ซึ่งให้บริการ API ในหน่วยความจำโดยไม่เปิดตัวรับการเชื่อมต่อ HTTP"
 ---
 
-`@dak/sdk` โฮสต์ OpenCode ไว้ในแอปของคุณโดยตรง ต่างจาก
-[ไคลเอนต์เครือข่าย](/build/client) ตัวนี้ประกอบเซิร์ฟเวอร์ OpenCode และส่งคำขอ API
+`@dak/sdk` โฮสต์ DAK ไว้ในแอปของคุณโดยตรง ต่างจาก
+[ไคลเอนต์เครือข่าย](/build/client) ตัวนี้ประกอบเซิร์ฟเวอร์ DAK และส่งคำขอ API
 ผ่านเราเตอร์ HTTP ในหน่วยความจำโดยไม่เปิดตัวรับการเชื่อมต่อ HTTP และไม่ต้องรับส่งข้อมูลผ่านเครือข่ายระหว่างไคลเอนต์กับเซิร์ฟเวอร์
 
 สำหรับ Cloudflare Durable Objects ดู[คู่มือ Cloudflare](/build/sdk/cloudflare)
@@ -21,9 +21,9 @@ bun add @dak/sdk
 คืนทรัพยากรของเราเตอร์ บริการ Location และ Fiber พร้อมยกเลิกการลงทะเบียนปลั๊กอินที่ผูกกับขอบเขต
 
 ```ts
-import { OpenCode } from "@dak/sdk"
+import { DAK } from "@dak/sdk"
 
-await using opencode = await OpenCode.create()
+await using dak = await OpenCode.create()
 const session = await opencode.sessions.create({
   location: { directory: "/workspace" },
 })
@@ -68,13 +68,13 @@ for await (const event of opencode.events.subscribe()) {
 
 ## ปรับแต่ง
 
-ปรับแต่งอินสแตนซ์ OpenCode ของคุณด้วยการลงทะเบียนปลั๊กอิน ส่งปลั๊กอินให้
+ปรับแต่งอินสแตนซ์ DAK ของคุณด้วยการลงทะเบียนปลั๊กอิน ส่งปลั๊กอินให้
 `OpenCode.create()` เพื่อปรับแต่งเอเจนต์ โมเดล เครื่องมือ และพฤติกรรมอื่นเมื่อ
 โฮสต์แบบฝังเริ่มทำงาน
 
 ```ts
 import { Plugin } from "@dak/plugin"
-import { OpenCode } from "@dak/sdk"
+import { DAK } from "@dak/sdk"
 
 const plugin = Plugin.define({
   id: "customize-agent",
@@ -87,7 +87,7 @@ const plugin = Plugin.define({
   },
 })
 
-await using opencode = await OpenCode.create({ plugins: [plugin] })
+await using dak = await OpenCode.create({ plugins: [plugin] })
 ```
 
 เรียก `await opencode.plugin(plugin)` เพื่อลงทะเบียนปลั๊กอินอื่นหลังเริ่มทำงาน

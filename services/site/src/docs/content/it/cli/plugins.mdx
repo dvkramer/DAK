@@ -1,11 +1,11 @@
 ---
 title: "Plugin CLI"
-description: "Carica nella CLI i plugin TUI configurati in OpenCode e aggiungi in cli.json i plugin specifici per la CLI e le relative opzioni."
+description: "Carica nella CLI i plugin TUI configurati in DAK e aggiungi in cli.json i plugin specifici per la CLI e le relative opzioni."
 ---
 
-I plugin configurati in `opencode.json(c)` che espongono un componente TUI vengono caricati automaticamente dalla CLI. Per scoprire come
+I plugin configurati in `dak.json(c)` che espongono un componente TUI vengono caricati automaticamente dalla CLI. Per scoprire come
 creare plugin, vedi [Creare plugin](/build/plugins). Non devi aggiungere lo stesso pacchetto a `cli.json`. La CLI
-ottiene l'elenco dei plugin attivi dal server OpenCode collegato, quindi funziona anche quando il server è remoto.
+ottiene l'elenco dei plugin attivi dal server DAK collegato, quindi funziona anche quando il server è remoto.
 
 Usa `cli.json` per i plugin specifici per la CLI. Questi plugin si eseguono in locale nel terminale e restano attivi quando la CLI si collega
 a un server remoto:
@@ -48,15 +48,15 @@ Passa le opzioni dei plugin usando la sintassi a oggetto:
 }
 ```
 
-OpenCode scopre i plugin anche nella directory di configurazione globale e nelle directory `.opencode` dei progetti. Ogni plugin usa
+DAK scopre i plugin anche nella directory di configurazione globale e nelle directory `.dak` dei progetti. Ogni plugin usa
 la stessa struttura di un pacchetto pubblicato, con i punti di ingresso del server e della TUI tenuti insieme.
 
 ```text title="Plugin discovery paths"
 <global-config>/plugins/status/index.ts
 <global-config>/plugins/status/tui.ts
-<project>/.opencode/plugins/status/index.ts
-<project>/.opencode/plugins/status/tui.ts
+<project>/.dak/plugins/status/index.ts
+<project>/.dak/plugins/status/tui.ts
 ```
 
-I plugin trovati in queste directory possono importare direttamente `@dak/plugin/tui`: OpenCode risolve il pacchetto a runtime. Vedi
+I plugin trovati in queste directory possono importare direttamente `@dak/plugin/tui`: DAK risolve il pacchetto a runtime. Vedi
 [Creare plugin TUI](/build/plugins/cli) per gli esempi.

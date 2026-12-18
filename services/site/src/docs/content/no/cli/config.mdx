@@ -1,27 +1,27 @@
 ---
 title: "Innstillinger"
-description: "Konfigurer alle innstillinger for OpenCode CLI og TUI."
+description: "Konfigurer alle innstillinger for DAK CLI og TUI."
 ---
 
 CLI-innstillinger styrer bare terminalklientene. De er separate fra server- og prosjektinnstillingene i
-`opencode.json(c)`.
+`dak.json(c)`.
 
 Trykk `Ctrl+P` og velg **Open settings** for å endre vanlige innstillinger fra TUI-en.
 
-<img src={`${import.meta.env.BASE_URL}assets/cli/settings.png`} alt="OpenCode TUI settings dialog" />
+<img src={`${import.meta.env.BASE_URL}assets/cli/settings.png`} alt="DAK TUI settings dialog" />
 
 ## Konfigurasjonsfil
 
-OpenCode lagrer CLI-innstillingene i én global fil:
+DAK lagrer CLI-innstillingene i én global fil:
 
 ```text
-~/.config/opencode/cli.json
+~/.config/dak/cli.json
 ```
 
-Når `$XDG_CONFIG_HOME` er angitt, bruker OpenCode:
+Når `$XDG_CONFIG_HOME` er angitt, bruker DAK:
 
 ```text
-$XDG_CONFIG_HOME/opencode/cli.json
+$XDG_CONFIG_HOME/dak/cli.json
 ```
 
 Det finnes ingen prosjektlokal CLI-innstillingsfil. Legg til det publiserte JSON-skjemaet for validering og autofullføring:
@@ -32,7 +32,7 @@ Det finnes ingen prosjektlokal CLI-innstillingsfil. Legg til det publiserte JSON
 }
 ```
 
-OpenCode legger til `$schema` når det oppretter eller migrerer denne filen. Gyldige endringer lastes inn på nytt mens TUI-en kjører.
+DAK legger til `$schema` når det oppretter eller migrerer denne filen. Gyldige endringer lastes inn på nytt mens TUI-en kjører.
 
 Ukjente innstillinger ignoreres. Behold `$schema`, slik at editoren markerer ugyldige verdier.
 
@@ -51,13 +51,13 @@ brukes ikke som reserve for innstillinger som mangler i `cli.json`:
 
 ## Inline-konfigurasjon
 
-Angi `OPENCODE_CLI_CONFIG_CONTENT` for å bruke CLI-innstillinger fra inline-JSON:
+Angi `DAK_CLI_CONFIG_CONTENT` for å bruke CLI-innstillinger fra inline-JSON:
 
 ```sh
-OPENCODE_CLI_CONFIG_CONTENT='{"tabs":{"mode":"off"}}' opencode
+DAK_CLI_CONFIG_CONTENT='{"tabs":{"mode":"off"}}' dak
 ```
 
-OpenCode fletter innstillingene fra miljøvariabelen inn i global `cli.json`. Nestede objekter flettes, mens lister og skalarverdier
+DAK fletter innstillingene fra miljøvariabelen inn i global `cli.json`. Nestede objekter flettes, mens lister og skalarverdier
 fra miljøet erstatter globale verdier. Innstillingene fra miljøet har forrang så lenge variabelen er angitt.
 
 ## Utseende
@@ -176,7 +176,7 @@ Konfigurer den vedvarende fanestripen for økter:
 }
 ```
 
-Den eldre boolske innstillingen `tabs.enabled` støttes fortsatt: `true` er `on` og `false` er `off`. OpenCode leser den uten å skrive om konfigurasjonsfilen.
+Den eldre boolske innstillingen `tabs.enabled` støttes fortsatt: `true` er `on` og `false` er `off`. DAK leser den uten å skrive om konfigurasjonsfilen.
 
 <div class="docs-table-scroll" role="region" aria-label="Tab settings" tabIndex={0}>
 
@@ -291,7 +291,7 @@ Konfigurer terminalintegrasjon:
 
 ## Mini
 
-Gruppen `mini` styrer [`opencode mini`](/cli#mini), det minimale interaktive grensesnittet:
+Gruppen `mini` styrer [`dak mini`](/cli#mini), det minimale interaktive grensesnittet:
 
 ```json title="cli.json"
 {

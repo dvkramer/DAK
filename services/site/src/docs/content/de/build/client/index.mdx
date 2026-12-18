@@ -1,11 +1,11 @@
 ---
 title: "JavaScript"
-description: "Verbinde deine Anwendung mit einem OpenCode-Server über @dak/client, den TypeScript-Client für die OpenCode HTTP API."
+description: "Verbinde deine Anwendung mit einem DAK-Server über @dak/client, den TypeScript-Client für die DAK HTTP API."
 ---
 
-`@dak/client` ist der TypeScript-Client für die OpenCode HTTP
+`@dak/client` ist der TypeScript-Client für die DAK HTTP
 API. Nutze ihn, wenn deine Anwendung über das Netzwerk eine Verbindung zu einem
-OpenCode-Server herstellt. Seine nativen Typen und Methoden werden aus demselben
+DAK-Server herstellt. Seine nativen Typen und Methoden werden aus demselben
 Vertrag generiert wie die [API-Referenz](/build/api). Plugin-RPC-Typen stammen aus
 importierten RPC-Definitionen.
 
@@ -21,7 +21,7 @@ Erstelle einen Client mit der Server-URL und rufe dann die nach API-Ressource
 gruppierten Methoden auf:
 
 ```ts
-import { OpenCode } from "@dak/client"
+import { DAK } from "@dak/client"
 
 const client = OpenCode.make({
   baseUrl: "http://localhost:4096",
@@ -50,7 +50,7 @@ die Header des Basis-Clients.
 const client = OpenCode.make({
   baseUrl: "https://opencode.example.com",
   headers: {
-    authorization: `Bearer ${process.env.OPENCODE_TOKEN}`,
+    authorization: `Bearer ${process.env.DAK_TOKEN}`,
   },
 })
 
@@ -97,7 +97,7 @@ for await (const event of client.event.subscribe({ types: ["config.updated"] }))
 Importiere den gemeinsamen Vertrag eines Plugins und übergib ihn an `client.rpc`:
 
 ```ts
-import { OpenCode } from "@dak/client"
+import { DAK } from "@dak/client"
 import { Acme } from "opencode-acme-plugin/rpc"
 
 const acme = client.rpc(Acme)
@@ -166,7 +166,7 @@ Promise-Service-API aus `@dak/client/service`.
 - `Service.headers(endpoint)` erstellt die Authentifizierungs-Header für einen Client.
 
 ```ts
-import { OpenCode } from "@dak/client"
+import { DAK } from "@dak/client"
 import { Service } from "@dak/client/service"
 
 const endpoint = await Service.ensure()
@@ -184,9 +184,9 @@ exakten Wert oder ein Kompatibilitätsprädikat:
 
 ```ts
 const endpoint = await Service.ensure({
-  file: "/var/run/opencode/service.json",
+  file: "/var/run/dak/service.json",
   version: (version) => version.startsWith("2."),
-  command: ["opencode", "serve", "--service"],
+  command: ["dak", "serve", "--service"],
   onStart(reason, previousVersion) {
     console.log(reason, previousVersion)
   },
@@ -194,4 +194,4 @@ const endpoint = await Service.ensure({
 ```
 
 Lass diese Optionen weg, um den Standard-Registrierungspfad und den Befehl
-`opencode serve --service` zu verwenden.
+`dak serve --service` zu verwenden.

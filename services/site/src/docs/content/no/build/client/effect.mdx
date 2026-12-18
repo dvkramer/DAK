@@ -1,10 +1,10 @@
 ---
 title: "Effect-klient"
-description: "Kall OpenCode HTTP-API-et fra Effect med @dak/client/effect, som returnerer typede Effects og Streams."
+description: "Kall DAK HTTP-API-et fra Effect med @dak/client/effect, som returnerer typede Effects og Streams."
 ---
 
-`@dak/client/effect` er klienten for OpenCode HTTP-API-et som er laget for Effect. Den returnerer Effects og Streams med
-definerte typer og dekoder svar til verdier i henhold til OpenCode-skjemaene.
+`@dak/client/effect` er klienten for DAK HTTP-API-et som er laget for Effect. Den returnerer Effects og Streams med
+definerte typer og dekoder svar til verdier i henhold til DAK-skjemaene.
 
 ```sh
 bun add @dak/client effect@4.0.1
@@ -15,7 +15,7 @@ bun add @dak/client effect@4.0.1
 Lag en klient med server-URLen, og kall deretter metoder gruppert etter API-ressurs.
 
 ```ts
-import { AbsolutePath, Location, OpenCode } from "@dak/client/effect"
+import { AbsolutePath, Location, DAK } from "@dak/client/effect"
 import { Effect } from "effect"
 import { FetchHttpClient } from "effect/http"
 
@@ -48,7 +48,7 @@ const client = yield* OpenCode.make({ baseUrl: "https://opencode.example.com" })
   Effect.provideService(
     HttpClient.HttpClient,
     HttpClient.mapRequest(httpClient, (request) =>
-      HttpClientRequest.setHeaders(request, { authorization: `Bearer ${process.env.OPENCODE_TOKEN}` }),
+      HttpClientRequest.setHeaders(request, { authorization: `Bearer ${process.env.DAK_TOKEN}` }),
     ),
   ),
 )
@@ -66,7 +66,7 @@ import { Effect, Stream } from "effect"
 
 yield* client.event
   .subscribe()
-  .pipe(Stream.runForEach((event) => Effect.logInfo("OpenCode event", { type: event.type })))
+  .pipe(Stream.runForEach((event) => Effect.logInfo("DAK event", { type: event.type })))
 ```
 
 Innebygde hendelsesstrømmer og RPC-strømmer deler én tilkobling per klient. Tilkoblingen åpnes først når noen begynner å lese fra
@@ -119,7 +119,7 @@ Lag en autentisert klient for tjenesten du har funnet eller startet.
 
 ```ts
 import { NodeFileSystem } from "@effect/platform-node"
-import { OpenCode } from "@dak/client/effect"
+import { DAK } from "@dak/client/effect"
 import { Service } from "@dak/client/effect/service"
 import { Effect } from "effect"
 import { FetchHttpClient, HttpClient, HttpClientRequest } from "effect/http"

@@ -1,14 +1,14 @@
 ---
 title: "Uprawnienia"
-description: "Kontroluj, co agenci OpenCode mogą robić, za pomocą uporządkowanych reguł allow, deny i ask dopasowywanych do akcji i zasobów, takich jak ścieżki i polecenia."
+description: "Kontroluj, co agenci DAK mogą robić, za pomocą uporządkowanych reguł allow, deny i ask dopasowywanych do akcji i zasobów, takich jak ścieżki i polecenia."
 ---
 
 Uprawnienia kontrolują, czy agent może wykonać akcję na zasobie.
 
 ## Konfiguracja
 
-W typowej konfiguracji OpenCode pyta o zgodę przed wykonaniem poleceń powłoki, pozwala na rutynowe sprawdzanie
-stanu repozytorium Git i zawsze blokuje wypychanie zmian. Dodaj te reguły w podanej kolejności do `opencode.jsonc`:
+W typowej konfiguracji DAK pyta o zgodę przed wykonaniem poleceń powłoki, pozwala na rutynowe sprawdzanie
+stanu repozytorium Git i zawsze blokuje wypychanie zmian. Dodaj te reguły w podanej kolejności do `dak.jsonc`:
 
 ```jsonc
 {
@@ -54,7 +54,7 @@ Każda reguła wymaga trzech pól tekstowych:
 | `deny`  | Zablokuj operację                    |
 | `ask`   | Czekaj na decyzję klienta            |
 
-Jeśli żadna reguła nie pasuje, OpenCode używa `ask`.
+Jeśli żadna reguła nie pasuje, DAK używa `ask`.
 
 ## Dopasowanie
 
@@ -85,7 +85,7 @@ Wzorzec powłoki kończący się na ` *` dopasowuje też polecenie bez argument�
 
 Pasuje to zarówno do `git status`, jak i `git status --short`.
 
-OpenCode łączy reguły po kolei i używa ostatniego dopasowania. Konfiguracja o niższym priorytecie wczytuje się pierwsza,
+DAK łączy reguły po kolei i używa ostatniego dopasowania. Konfiguracja o niższym priorytecie wczytuje się pierwsza,
 następnie dopisywane są reguły globalne, a na końcu reguły agenta.
 
 ```jsonc
@@ -191,7 +191,7 @@ zewnętrzne są kanonizowane przed dopasowaniem, więc autoryzuj tylko zaufane g
 
 ## Skaner
 
-Sprawdzanie uprawnień powłoki używa wbudowanego skanera OpenCode dla Bash, Zsh, POSIX `sh` i PowerShell. Niektórych
+Sprawdzanie uprawnień powłoki używa wbudowanego skanera DAK dla Bash, Zsh, POSIX `sh` i PowerShell. Niektórych
 poleceń nie można bezpiecznie przeanalizować, na przykład błędnej składni lub dynamicznego wykonywania, takiego jak
 `eval`. Jeśli obowiązuje jakakolwiek reguła odmowy `shell`, takie polecenie kończy się błędem skanera, ponieważ nie można
 sprawdzić jego podpoleceń względem reguły odmowy. W przeciwnym razie wymaga zatwierdzenia całego polecenia jako jednego
@@ -212,7 +212,7 @@ drugiego zatwierdzenia, a żadne z zatwierdzeń nie jest zapisywane jako wzorzec
 }
 ```
 
-OpenCode stosuje reguły uprawnień i zapisane wzorce zatwierdzeń oraz próbuje ustalić katalogi dla każdego wyodrębnionego
+DAK stosuje reguły uprawnień i zapisane wzorce zatwierdzeń oraz próbuje ustalić katalogi dla każdego wyodrębnionego
 podpolecenia i katalogu docelowego `cd`. Nie ma dodatkowego trybu zatwierdzania ani ogólnego ograniczenia dla nieznanych katalogów.
 
 ## Domyślne
@@ -233,7 +233,7 @@ Dostarczani agenci dopisują te zasady:
 | Agent        | Dodatkowa zasada                                                               |
 | ------------ | ------------------------------------------------------------------------------ |
 | `build`      | Zezwala na pytania                                                             |
-| `plan`       | Zezwala na pytania; zabrania edycji z wyjątkiem plików w `~/.opencode/plan`    |
+| `plan`       | Zezwala na pytania; zabrania edycji z wyjątkiem plików w `~/.dak/plan`    |
 | `general`    | Zabrania pytań i uruchamiania subagentów                                       |
 | `explore`    | Zabrania wszystkiego z wyjątkiem powłoki, odczytów, globów, grep, pobierania z sieci, wyszukiwania w internecie i zewnętrznych katalogów; pyta o odczyt `.env` |
 | `title`      | Zabrania wszystkich akcji                                                      |
@@ -268,7 +268,7 @@ Wspólne reguły umieść na najwyższym poziomie, a węższe w `agents.<id>.per
 }
 ```
 
-OpenCode dopisuje reguły agenta po regułach globalnych, zamiast zastępować tablicę globalną. Skonfigurowany przez Ciebie subagent korzysta z własnych
+DAK dopisuje reguły agenta po regułach globalnych, zamiast zastępować tablicę globalną. Skonfigurowany przez Ciebie subagent korzysta z własnych
 uprawnień, a nie z podzbioru uprawnień agenta nadrzędnego.
 
 ## Zatwierdzenia

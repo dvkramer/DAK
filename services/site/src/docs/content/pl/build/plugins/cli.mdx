@@ -1,6 +1,6 @@
 ---
 title: "Tworzenie pluginów TUI"
-description: "Zbuduj część TUI pluginu OpenCode dla interfejsu terminalowego za pomocą @dak/plugin/tui."
+description: "Zbuduj część TUI pluginu DAK dla interfejsu terminalowego za pomocą @dak/plugin/tui."
 ---
 
 Pluginy TUI rozszerzają interfejs terminalowy o polecenia, trasy, sloty, renderery Markdown, powiadomienia i stan
@@ -18,12 +18,12 @@ export default Plugin.define({
 })
 ```
 
-Importuj `@dak/plugin/tui` bezpośrednio. OpenCode rozwiązuje ten import w czasie działania, więc lokalne pluginy TUI
-nie potrzebują bezwzględnej ścieżki do checkoutu OpenCode.
+Importuj `@dak/plugin/tui` bezpośrednio. DAK rozwiązuje ten import w czasie działania, więc lokalne pluginy TUI
+nie potrzebują bezwzględnej ścieżki do checkoutu DAK.
 
 ## Kontekst
 
-`setup` otrzymuje konfigurację, metadane aplikacji, bieżącą lokalizację, klienta OpenCode, dane z cache, tokeny motywu,
+`setup` otrzymuje konfigurację, metadane aplikacji, bieżącą lokalizację, klienta DAK, dane z cache, tokeny motywu,
 renderer OpenTUI i opisane poniżej API interfejsu.
 
 ```ts
@@ -49,7 +49,7 @@ setup(context) {
 
 ## Klient
 
-`context.client` to wygenerowany klient OpenCode, który może wywoływać podłączony serwer, w tym zdalny.
+`context.client` to wygenerowany klient DAK, który może wywoływać podłączony serwer, w tym zdalny.
 
 ```ts
 const response = await context.client.plugin.list({
@@ -206,7 +206,7 @@ terminala.
 
 ```ts
 const result = await context.attention.notify({
-  title: "OpenCode",
+  title: "DAK",
   message: "Session done",
   notification: { when: "blurred" },
   sound: { name: "done", volume: 0.5, when: "always" },
@@ -242,12 +242,12 @@ struktura i style mogą się zmienić w dowolnym wydaniu.
 
 ### Pluginy zbudowane dla OpenTUI 0.5
 
-OpenCode uruchamia pluginy z własnym OpenTUI. Od OpenTUI 0.6:
+DAK uruchamia pluginy z własnym OpenTUI. Od OpenTUI 0.6:
 
 - `SyntaxStyle.create()`, `SyntaxStyle.fromStyles()`, `SyntaxStyle.fromTheme()`, `TextBuffer.create()` i
   `EditBuffer.create()` przyjmują właściciela jako ostatni argument. `OptimizedBuffer.create()` przyjmuje go w opcji
   `owner`. Przekaż `context.renderer.nativeScene`. OpenTUI 0.5 ignoruje dodatkowy argument, więc plugin nadal działa na
-  starszych wydaniach OpenCode.
+  starszych wydaniach DAK.
 - `generateSyntax()` z `@dak/theme/tui` przyjmuje właściciela jako drugi argument:
   `generateSyntax(context.theme, context.renderer.nativeScene)`. Starsze wersje `@dak/theme` budują styl bez
   właściciela, więc zaktualizuj też pakiet.
@@ -313,7 +313,7 @@ zdarzeń:
 - Plugin zostaje wyłączony, przeładowany lub nie przejdzie setup.
 - Komponent lub reaktywne obliczenie, które ją utworzyło, takie jak slot, trasa lub okno, zostaje zwolnione.
 
-Fabryka warstwy musi być czysta. OpenCode ocenia ją raz bez śledzenia zależności, aby zwalidować początkowy kształt
+Fabryka warstwy musi być czysta. DAK ocenia ją raz bez śledzenia zależności, aby zwalidować początkowy kształt
 polecenia, a następnie reaktywnie. Błędy początkowego kształtu polecenia, takie jak polecenie palety bez ID, są zgłaszane
 z `layer()`. OpenTUI obsługuje błędy parsowania skrótów. Błędy późniejszych reaktywnych aktualizacji podlegają obsłudze
 błędów Solid.
@@ -552,7 +552,7 @@ context.ui.slot({ replace: "home.footer", render: () => <text>New footer</text> 
 ```
 
 Użyj `home.footer.status`, aby dodać treść do wbudowanego wiersza stopki bez jego zastępowania. Wkłady statusu pojawiają
-się po wskaźnikach kondycji OpenCode i przed wersją.
+się po wskaźnikach kondycji DAK i przed wersją.
 
 ```tsx
 context.ui.slot({ append: "home.footer.status", render: () => <text>SYNCED</text> })

@@ -34,7 +34,7 @@ Omdøb `plugin` til `plugins`. Erstat tuplen med pakkenavn og indstillinger med 
 }
 ```
 
-V2 finder lokale plugins fra både `.opencode/plugin/` og `.opencode/plugins/`; brug `.opencode/plugins/` til V2-filer.
+V2 finder lokale plugins fra både `.dak/plugin/` og `.dak/plugins/`; brug `.dak/plugins/` til V2-filer.
 Konfigurerede lokale stier skal angive mapper. For eksemplet ovenfor skal du flytte den portede implementering til
 `./plugin/local/index.ts`; en konfigureret `./plugin/local.ts`-fil springes over med en advarsel i loggen.
 Behold understøttende moduler ved siden af pluginet, når du flytter det. Lokale plugins og pakkeplugins bruger samme implementerings-
@@ -72,12 +72,12 @@ export default Plugin.define({
 ```
 
 Hvert V2-plugin har brug for et stabilt `id`. Pluginlagring er afgrænset af dette ID, og ID'et identificerer også pluginet i status
-og diagnostik. Publicerede plugins bør afhænge af en version af `@dak/plugin`, der er kompatibel med den OpenCode-release,
+og diagnostik. Publicerede plugins bør afhænge af en version af `@dak/plugin`, der er kompatibel med den DAK-release,
 de målretter.
 
 ## Migrér konteksten
 
-V2-konteksten er både en OpenCode-klient og plugin-API'et. De fleste operationer er grupperet efter domæne i stedet for at
+V2-konteksten er både en DAK-klient og plugin-API'et. De fleste operationer er grupperet efter domæne i stedet for at
 ligge på en separat `client`-egenskab.
 
 | V1                                      | V2                                                                  |
@@ -99,7 +99,7 @@ referencer, skills, lagring, VCS, worktrees og websøgning. Se den [komplette pl
 
 ### Migrér katalogdomænet
 
-Tidligere pluginbuilds gjorde udbydere og modeller tilgængelige via `ctx.catalog`. OpenCode stiller nu `ctx.provider` og
+Tidligere pluginbuilds gjorde udbydere og modeller tilgængelige via `ctx.catalog`. DAK stiller nu `ctx.provider` og
 `ctx.model` til rådighed som separate domæner, så et plugin, der kalder `ctx.catalog.transform`, ikke kan indlæses.
 
 | Tidligere katalog-API                         | Nuværende pendant                                                            |
@@ -370,7 +370,7 @@ export default {
 }
 ```
 
-V1-objekt-entrypoints understøttes i OpenCode `1.18.29` og nyere. Hvis du understøtter ældre V1-releases, skal du bruge separate
+V1-objekt-entrypoints understøttes i DAK `1.18.29` og nyere. Hvis du understøtter ældre V1-releases, skal du bruge separate
 pakkeversioner eller entrypoints og teste den ældste release, du hævder at understøtte. Fjern V1-implementeringen, når din
 supportperiode slutter.
 

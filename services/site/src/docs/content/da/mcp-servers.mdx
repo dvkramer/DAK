@@ -1,26 +1,26 @@
 ---
 title: "MCP-servere"
-description: "Forbind OpenCode til lokale og eksterne Model Context Protocol-servere med opencode mcp add eller i konfigurationen, inklusive OAuth-login."
+description: "Forbind DAK til lokale og eksterne Model Context Protocol-servere med dak mcp add eller i konfigurationen, inklusive OAuth-login."
 ---
 
-OpenCode forbinder til [Model Context Protocol](https://modelcontextprotocol.io/)-servere og eksponerer funktioner som værktøjer, prompts, ressourcer og instruktioner. MCP-værktøjer forbruger modelkontekst, så tilføj kun de servere, du har brug for.
+DAK forbinder til [Model Context Protocol](https://modelcontextprotocol.io/)-servere og eksponerer funktioner som værktøjer, prompts, ressourcer og instruktioner. MCP-værktøjer forbruger modelkontekst, så tilføj kun de servere, du har brug for.
 
 ## Opsætning
 
 Tilføj en ekstern server fra det projekt, der skal bruge den, og kontrollér derefter dens forbindelse:
 
 ```sh
-opencode mcp add context7 --url https://mcp.context7.com/mcp
-opencode mcp list
+dak mcp add context7 --url https://mcp.context7.com/mcp
+dak mcp list
 ```
 
 Kommandoen skriver serveren til projektets [konfiguration](/config). Tilføj `--global` for at gøre den tilgængelig i alle projekter:
 
 ```sh
-opencode mcp add context7 --global --url https://mcp.context7.com/mcp
+dak mcp add context7 --global --url https://mcp.context7.com/mcp
 ```
 
-Eksterne servere bruger OAuth som standard. Hvis listen viser `needs authentication`, skal du åbne OpenCode, køre `/mcps`, vælge serveren og logge ind. En tilsluttet server er klar til, at en agent kan bruge den:
+Eksterne servere bruger OAuth som standard. Hvis listen viser `needs authentication`, skal du åbne DAK, køre `/mcps`, vælge serveren og logge ind. En tilsluttet server er klar til, at en agent kan bruge den:
 
 ```text
 ✓ context7  connected
@@ -30,7 +30,7 @@ Eksterne servere bruger OAuth som standard. Hvis listen viser `needs authenticat
 
 Hvis du vil konfigurere en server manuelt, skal du give den et unikt navn under `mcp.servers`. V2 placerer ikke servernavne direkte under `mcp`.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="dak.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
   "mcp": {
@@ -62,7 +62,7 @@ Servere forbinder automatisk. Brug `disabled`, ikke et `enabled`-felt, for at ho
 
 En projektkonfiguration med højere prioritet erstatter hele serverobjektet med samme navn. Brug forskellige navne til separate forbindelser eller konti; ellers skal du gentage hvert påkrævet felt i tilsidesættelsen:
 
-```jsonc title="opencode.jsonc"
+```jsonc title="dak.jsonc"
 {
   "mcp": {
     "servers": {
@@ -77,21 +77,21 @@ En projektkonfiguration med højere prioritet erstatter hele serverobjektet med 
 
 ## Lokal
 
-En lokal server er en kommando, som OpenCode starter over MCP-stdio-transporten. Tilføj en med en kommando efter `--`:
+En lokal server er en kommando, som DAK starter over MCP-stdio-transporten. Tilføj en med en kommando efter `--`:
 
 ```sh
-opencode mcp add everything -- npx -y @modelcontextprotocol/server-everything
+dak mcp add everything -- npx -y @modelcontextprotocol/server-everything
 ```
 
 Send miljøvariabler med gentagne `--env`-flag:
 
 ```sh
-opencode mcp add everything --env LOG_LEVEL=info -- npx -y @modelcontextprotocol/server-everything
+dak mcp add everything --env LOG_LEVEL=info -- npx -y @modelcontextprotocol/server-everything
 ```
 
 Brug konfiguration til andre procesindstillinger som en arbejdsmappe:
 
-```jsonc title="opencode.jsonc"
+```jsonc title="dak.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
   "mcp": {
@@ -115,7 +115,7 @@ Brug konfiguration til andre procesindstillinger som en arbejdsmappe:
 | `type` | Ja | Skal være `"local"`. |
 | `command` | Ja | Eksekverbar fil efterfulgt af dens argumenter. |
 | `cwd` | Nej | Processens arbejdsmappe. Relative stier fortolkes i forhold til arbejdsområdet, som også er standardmappen. |
-| `environment` | Nej | Strengvariabler, der føjes til OpenCodes nedarvede procesmiljø. |
+| `environment` | Nej | Strengvariabler, der føjes til DAKs nedarvede procesmiljø. |
 | `disabled` | Nej | Forhindrer forbindelse, når den er `true`. Standard er `false`. |
 | `codemode` | Nej | Sæt til `false` for at eksponere værktøjer direkte i stedet for gennem Code Mode. Standard er `true`. |
 | `timeout` | Nej | Tilsidesættelser af timeout pr. server. |
@@ -137,18 +137,18 @@ Brug `{env:NAME}` til miljøsubstitution. Shelludtryk som `$NAME` udvides ikke i
 En ekstern server bruger MCP Streamable HTTP-transporten og kræver en absolut URL:
 
 ```sh
-opencode mcp add context7 --url https://mcp.context7.com/mcp
+dak mcp add context7 --url https://mcp.context7.com/mcp
 ```
 
 Angiv anmodningens headere med et `--header`-flag pr. header. Sæt `{env:NAME}`-referencer i anførselstegn, så shellen ikke fortolker dem:
 
 ```sh
-opencode mcp add context7 --url https://mcp.context7.com/mcp --header 'CONTEXT7_API_KEY={env:CONTEXT7_API_KEY}'
+dak mcp add context7 --url https://mcp.context7.com/mcp --header 'CONTEXT7_API_KEY={env:CONTEXT7_API_KEY}'
 ```
 
 Brug konfiguration til andre indstillinger. Opbevar hemmeligheder i miljøvariabler i stedet for i filen:
 
-```jsonc title="opencode.jsonc"
+```jsonc title="dak.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
   "mcp": {
@@ -191,11 +191,11 @@ Brug kun `oauth: false`, når serveren udelukkende bruger en API-nøgle eller en
 
 ## OAuth
 
-OAuth er aktiveret for eksterne servere, medmindre `oauth` er `false`. OpenCode finder autorisationsserveren, logger ind med PKCE og fornyer tokens. Legitimationsoplysninger gemmes uden for projektkonfigurationen.
+OAuth er aktiveret for eksterne servere, medmindre `oauth` er `false`. DAK finder autorisationsserveren, logger ind med PKCE og fornyer tokens. Legitimationsoplysninger gemmes uden for projektkonfigurationen.
 
 De fleste servere kræver kun URL'en:
 
-```jsonc title="opencode.jsonc"
+```jsonc title="dak.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
   "mcp": {
@@ -212,28 +212,28 @@ De fleste servere kræver kun URL'en:
 Hvis serveren kræver autentificering, skal du køre `/mcps`, vælge den og gennemføre autorisationen i browseren. CLI'en kan starte samme flow:
 
 ```sh
-opencode mcp auth sentry
+dak mcp auth sentry
 ```
 
 ### Browser på en anden maskine
 
-Når OpenCode kører over SSH, i en container eller på en ekstern server, kan browseren ikke nå OpenCode efter login og viser en side, der ikke indlæses. Kopiér sidens URL fra adresselinjen, og indsæt den i loginprompten:
+Når DAK kører over SSH, i en container eller på en ekstern server, kan browseren ikke nå DAK efter login og viser en side, der ikke indlæses. Kopiér sidens URL fra adresselinjen, og indsæt den i loginprompten:
 
 ```text
 http://127.0.0.1:52817/callback?code=...&state=...
 ```
 
-Prompten vises i `/mcps`, i `opencode mcp auth` og i desktop- og webappens logindialog, mens OpenCode venter på browseren.
+Prompten vises i `/mcps`, i `dak mcp auth` og i desktop- og webappens logindialog, mens DAK venter på browseren.
 
 ### Klientregistrering
 
-OpenCode identificerer sig over for autorisationsserveren med den første metode, der gælder:
+DAK identificerer sig over for autorisationsserveren med den første metode, der gælder:
 
 | Metode | Bruges når |
 | --- | --- |
 | Forudregistreret klient | `oauth.client_id` er konfigureret. |
 | [Client ID Metadata Document](https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization#client-id-metadata-documents) (CIMD) | Autorisationsserveren understøtter CIMD og offentlige klienter, og `oauth.redirect_uri` er ikke angivet. |
-| [Dynamic client registration](https://datatracker.ietf.org/doc/html/rfc7591) (DCR) | Ingen af ovenstående gælder. OpenCode registrerer en klient og genbruger den ved senere login, hvor OpenCode lytter på den registrerede port. Hvis porten er optaget, registrerer OpenCode klienten igen. |
+| [Dynamic client registration](https://datatracker.ietf.org/doc/html/rfc7591) (DCR) | Ingen af ovenstående gælder. DAK registrerer en klient og genbruger den ved senere login, hvor DAK lytter på den registrerede port. Hvis porten er optaget, registrerer DAK klienten igen. |
 
 En autorisationsserver tilmelder sig CIMD gennem sine metadata:
 
@@ -245,7 +245,7 @@ En autorisationsserver tilmelder sig CIMD gennem sine metadata:
 }
 ```
 
-Med CIMD sender OpenCode sin metadatadokuments-URL som `client_id` og springer registreringen over:
+Med CIMD sender DAK sin metadatadokuments-URL som `client_id` og springer registreringen over:
 
 ```text
 https://opencode.ai/oauth/opencode/client.json
@@ -257,7 +257,7 @@ Dokumentet tillader disse loopback-redirects uden port:
 - `http://localhost/callback`
 - `http://127.0.0.1/mcp/oauth/callback` for ældre klienter
 
-Autorisationsservere accepterer enhver loopback-port til disse redirects, som [RFC 8252](https://datatracker.ietf.org/doc/html/rfc8252#section-7.3) kræver, så `callback_port` virker med CIMD. En brugerdefineret `redirect_uri` gør ikke, så OpenCode falder tilbage til DCR.
+Autorisationsservere accepterer enhver loopback-port til disse redirects, som [RFC 8252](https://datatracker.ietf.org/doc/html/rfc8252#section-7.3) kræver, så `callback_port` virker med CIMD. En brugerdefineret `redirect_uri` gør ikke, så DAK falder tilbage til DCR.
 
 Hvis autorisationsserveren hverken understøtter CIMD eller DCR, skal du konfigurere en forudregistreret klient.
 
@@ -265,7 +265,7 @@ Hvis autorisationsserveren hverken understøtter CIMD eller DCR, skal du konfigu
 
 Når en udbyder giver dig klientlegitimationsoplysninger, skal du bruge V2's snake_case-OAuth-felter:
 
-```jsonc title="opencode.jsonc"
+```jsonc title="dak.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
   "mcp": {
@@ -290,7 +290,7 @@ Når en udbyder giver dig klientlegitimationsoplysninger, skal du bruge V2's sna
 | --- | --- |
 | `client_id` | Forudregistreret klient-ID. Har forrang over CIMD og DCR. |
 | `client_secret` | Hemmelighed for en fortrolig klient, sendt i token-request-bodyen. Udelad den for offentlige klienter. |
-| `scope` | De scopes, der anmodes om, adskilt med mellemrum. Som standard bruges det scope, serveren angiver, når den afviser en uautentificeret anmodning. OpenCode sender det tildelte scope igen ved fornyelse af tokenet. |
+| `scope` | De scopes, der anmodes om, adskilt med mellemrum. Som standard bruges det scope, serveren angiver, når den afviser en uautentificeret anmodning. DAK sender det tildelte scope igen ved fornyelse af tokenet. |
 | `callback_port` | Lokal callbackport fra `1` til `65535`. Som standard bruges først porten i `redirect_uri`, dernæst porten for en klient registreret ved et tidligere login og til sidst en ledig midlertidig port. |
 | `redirect_uri` | Forudregistreret loopback-URI, hvis sti og port når den lokale callback-lytter. Angivelse deaktiverer CIMD. |
 | `auth_server_metadata_url` | URL til autorisationsserverens OAuth- eller OpenID Connect-metadatadokument. Angiv den, når MCP-serveren ikke publicerer metadata om beskyttede ressourcer, der navngiver dens autorisationsserver. |
@@ -298,14 +298,14 @@ Når en udbyder giver dig klientlegitimationsoplysninger, skal du bruge V2's sna
 Fjern gemte OAuth-legitimationsoplysninger, når du skal logge ind igen eller skifte konto:
 
 ```sh
-opencode mcp logout sentry
+dak mcp logout sentry
 ```
 
 ## Timeouts
 
 Timeouts er positive heltal i millisekunder. Angiv standarder under `mcp.timeout`; en servers `timeout`-objekt tilsidesætter matchende standarder.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="dak.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
   "mcp": {
@@ -335,9 +335,9 @@ Timeouts er positive heltal i millisekunder. Angiv standarder under `mcp.timeout
 
 ## Protokolversion
 
-OpenCode undersøger hver server for 2026-07-28-revisionen som standard og falder tilbage til det klassiske MCP-`initialize`-handshake, når serveren ikke understøtter den. Sæt en servers `protocol` til `legacy` for at springe undersøgelsen over:
+DAK undersøger hver server for 2026-07-28-revisionen som standard og falder tilbage til det klassiske MCP-`initialize`-handshake, når serveren ikke understøtter den. Sæt en servers `protocol` til `legacy` for at springe undersøgelsen over:
 
-```jsonc title="opencode.jsonc"
+```jsonc title="dak.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
   "mcp": {
@@ -362,9 +362,9 @@ Undersøgelse af en ældre lokal server tilføjer en kortvarig ekstra proces og 
 
 ## Delte forbindelser
 
-Én OpenCode-server kan have mange mapper åbne, og hver af dem forbinder til hver MCP-server på egen hånd. Sæt `pool` til `true` for at lade mapper med samme serverindstillinger dele én forbindelse og én værktøjsliste:
+Én DAK-server kan have mange mapper åbne, og hver af dem forbinder til hver MCP-server på egen hånd. Sæt `pool` til `true` for at lade mapper med samme serverindstillinger dele én forbindelse og én værktøjsliste:
 
-```jsonc title="opencode.jsonc"
+```jsonc title="dak.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
   "mcp": {
@@ -381,13 +381,13 @@ Undersøgelse af en ældre lokal server tilføjer en kortvarig ekstra proces og 
 
 - Kun forbindelser på 2026-07-28-revisionen deles. En server, der svarer med en ældre revision, eller en, der er sat til `legacy`, beholder én forbindelse pr. mappe.
 - Mapper deler kun en forbindelse, når alt, der ændrer den, matcher: URL'en, headere, OAuth-indstillinger og den konto, der er logget ind, for en ekstern server, samt kommandoen, arbejdsmappen og miljøet for en lokal. Timeouts og `protocol` skal også matche. Serverens navn behøver ikke, men logins gemmes pr. navn, så en OAuth-server deles kun under samme navn.
-- En lokal server deles kun mellem mapper på denne maskine, ikke dem i et arbejdsområde. Deling på tværs af projekter kræver en fast `cwd`, f.eks. `"~"`. Uden en sådan kører den i hvert projekts mappe, så hvert projekt får sin egen, og OpenCode logger en advarsel.
+- En lokal server deles kun mellem mapper på denne maskine, ikke dem i et arbejdsområde. Deling på tværs af projekter kræver en fast `cwd`, f.eks. `"~"`. Uden en sådan kører den i hvert projekts mappe, så hvert projekt får sin egen, og DAK logger en advarsel.
 - En delt forbindelse har ingen rødder. Når et værktøj beder om input, vises anmodningen i den mappe, der kaldte det.
 - Forbindelsen lukkes, så snart den sidste mappe, der bruger den, lukker eller afbryder serveren.
 
 ## Navne
 
-OpenCode navngiver et værktøj `<server>_<tool>`. Den erstatter andre tegn end bogstaver, tal, `_` og `-` med `_`:
+DAK navngiver et værktøj `<server>_<tool>`. Den erstatter andre tegn end bogstaver, tal, `_` og `-` med `_`:
 
 ```text
 server: context 7
@@ -470,7 +470,7 @@ Tillad f.eks. hver læsning fra `docs`-serveren:
 
 ## Serverinstruktioner
 
-Når en server returnerer instruktioner under initialiseringen, føjer OpenCode dem til systemprompten:
+Når en server returnerer instruktioner under initialiseringen, føjer DAK dem til systemprompten:
 
 ```text
 <mcp_instructions>
@@ -480,13 +480,13 @@ Når en server returnerer instruktioner under initialiseringen, føjer OpenCode 
 </mcp_instructions>
 ```
 
-For servere, der bruger Code Mode, tilføjer OpenCode en linje om, hvor agenten kan finde serverens værktøjer.
+For servere, der bruger Code Mode, tilføjer DAK en linje om, hvor agenten kan finde serverens værktøjer.
 
 En servers instruktioner udelades, når agentens tilladelser afviser alle dens værktøjer. Når de afviser `execute`, vises serverens værktøjer direkte, og dens instruktioner bevares uden Code Mode-linjen.
 
 ## Inputanmodninger
 
-Servere kan bede om input under et kald gennem MCP-elicitation. OpenCode viser anmodningen som en formular eller som et link, der skal åbnes, for URL-anmodninger:
+Servere kan bede om input under et kald gennem MCP-elicitation. DAK viser anmodningen som en formular eller som et link, der skal åbnes, for URL-anmodninger:
 
 ```text
 sentry is requesting input
@@ -496,7 +496,7 @@ Afvisning af formularen annullerer anmodningen.
 
 ## Kontekst
 
-For kald, der foretages på vegne af en session, sender OpenCode session-ID'et i `CallToolRequest.params._meta["ai.opencode/sessionID"]`. Det gælder direkte værktøjer og Code Mode over stdio og Streamable HTTP:
+For kald, der foretages på vegne af en session, sender DAK session-ID'et i `CallToolRequest.params._meta["ai.opencode/sessionID"]`. Det gælder direkte værktøjer og Code Mode over stdio og Streamable HTTP:
 
 ```json
 {
@@ -513,7 +513,7 @@ ID'et er metadata i anmodningen, ikke et værktøjsargument, så modellen kan ik
 
 | Regel | Adfærd |
 | --- | --- |
-| Identitet | Det identificerer den kaldende OpenCode-session, ikke MCP-transportsessionen. |
+| Identitet | Det identificerer den kaldende DAK-session, ikke MCP-transportsessionen. |
 | Tilstedeværelse | Det kan være fraværende for kald uden sessionskontekst. |
 | Sikkerhed | Brug det ikke alene til autentificering eller autorisation. |
 | Privatliv | Eksterne servere modtager det rå ID og kan logge eller opbevare det. |
@@ -523,21 +523,21 @@ ID'et er metadata i anmodningen, ikke et værktøjsargument, så modellen kan ik
 Vis servere og deres aktuelle forbindelsestilstand fra ethvert projekt:
 
 ```sh
-opencode mcp list
+dak mcp list
 ```
 
-Brug `/mcps` i OpenCode til at se, forbinde, afbryde eller autentificere servere. Brug CLI'en til at tilføje servere og administrere OAuth-legitimationsoplysninger:
+Brug `/mcps` i DAK til at se, forbinde, afbryde eller autentificere servere. Brug CLI'en til at tilføje servere og administrere OAuth-legitimationsoplysninger:
 
 ```sh
-opencode mcp add sentry --url https://mcp.sentry.dev/mcp
-opencode mcp auth sentry
-opencode mcp logout sentry
+dak mcp add sentry --url https://mcp.sentry.dev/mcp
+dak mcp auth sentry
+dak mcp logout sentry
 ```
 
-Kør `opencode mcp auth` uden et navn for at vælge blandt de OAuth-kapable servere:
+Kør `dak mcp auth` uden et navn for at vælge blandt de OAuth-kapable servere:
 
 ```sh
-opencode mcp auth
+dak mcp auth
 ```
 
 Hvis du vil fjerne en server, skal du slette dens post fra den projekt- eller globale konfiguration, hvor den blev tilføjet:

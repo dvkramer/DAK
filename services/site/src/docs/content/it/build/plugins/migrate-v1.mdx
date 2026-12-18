@@ -36,7 +36,7 @@ Rinomina `plugin` in `plugins`. Sostituisci una tupla pacchetto-e-opzioni con un
 }
 ```
 
-V2 cerca i plugin locali sia in `.opencode/plugin/` sia in `.opencode/plugins/`. Usa `.opencode/plugins/` per i file V2.
+V2 cerca i plugin locali sia in `.dak/plugin/` sia in `.dak/plugins/`. Usa `.dak/plugins/` per i file V2.
 I percorsi locali configurati devono indicare directory. Per l'esempio sopra, sposta l'implementazione portata in
 `./plugin/local/index.ts`; un file `./plugin/local.ts` configurato viene saltato con un avviso nel log.
 Tieni i moduli di supporto accanto al plugin quando lo sposti. I plugin locali e quelli dei pacchetti usano la stessa API di
@@ -74,12 +74,12 @@ export default Plugin.define({
 ```
 
 Ogni plugin V2 ha bisogno di un `id` stabile. L'archiviazione del plugin è limitata a questo ID, e l'ID identifica anche il plugin
-nello stato e nella diagnostica. I plugin pubblicati dovrebbero dipendere da una versione di `@dak/plugin` compatibile con la release di OpenCode
+nello stato e nella diagnostica. I plugin pubblicati dovrebbero dipendere da una versione di `@dak/plugin` compatibile con la release di DAK
 a cui mirano.
 
 ## Migrare il contesto
 
-Il contesto V2 è sia un client OpenCode sia l'API dei plugin. La maggior parte delle operazioni è raggruppata per dominio invece di
+Il contesto V2 è sia un client DAK sia l'API dei plugin. La maggior parte delle operazioni è raggruppata per dominio invece di
 vivere su una proprietà `client` separata.
 
 | V1                                      | V2                                                                  |
@@ -101,7 +101,7 @@ riferimenti, skill, archiviazione, VCS, worktree e ricerca web. Vedi il [contest
 
 ### Migrare il dominio del catalogo
 
-Nelle build precedenti, i plugin pubblicavano provider e modelli tramite `ctx.catalog`. Ora OpenCode espone `ctx.provider`
+Nelle build precedenti, i plugin pubblicavano provider e modelli tramite `ctx.catalog`. Ora DAK espone `ctx.provider`
 e `ctx.model` come domini distinti, quindi un plugin che chiama `ctx.catalog.transform` non si carica.
 
 | API precedente del catalogo | Equivalente attuale |
@@ -382,7 +382,7 @@ export default {
 }
 ```
 
-Gli entrypoint a oggetto di V1 sono supportati in OpenCode `1.18.29` e successivi. Se supporti release V1 più vecchie, usa
+Gli entrypoint a oggetto di V1 sono supportati in DAK `1.18.29` e successivi. Se supporti release V1 più vecchie, usa
 versioni o entrypoint separati del pacchetto e prova la release più vecchia che dichiari di supportare. Rimuovi l'implementazione V1 quando la tua
 finestra di supporto termina.
 

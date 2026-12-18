@@ -1,6 +1,6 @@
 ---
 title: "Cloudflare"
-description: "用 @dak/sdk/workerd 在 Cloudflare Durable Object 中运行 OpenCode，由该对象的 SQLite 存储提供支持。"
+description: "用 @dak/sdk/workerd 在 Cloudflare Durable Object 中运行 DAK，由该对象的 SQLite 存储提供支持。"
 ---
 
 在 Cloudflare Durable Object 中使用 `@dak/sdk/workerd`。该运行配置使用 Durable Object 自带的 SQLite 存储，持久化保存事件以便在实例被驱逐后恢复，并替换掉运行环境中不可用的本地文件系统和进程服务。
@@ -16,7 +16,7 @@ import { OpenCodeWorkerd } from "@dak/sdk/workerd"
 import myPlugin from "./my-plugin"
 
 export class OpenCodeDO {
-  private readonly opencode: Promise<OpenCodeWorkerd.Interface>
+  private readonly dak: Promise<OpenCodeWorkerd.Interface>
 
   constructor(state: DurableObjectState) {
     this.opencode = state.blockConcurrencyWhile(() =>
@@ -29,7 +29,7 @@ export class OpenCodeDO {
   }
 
   async fetch() {
-    const opencode = await this.opencode
+    const dak = await this.opencode
     return Response.json(await opencode.server.info())
   }
 }
@@ -45,7 +45,7 @@ constructor(state: DurableObjectState) {
 }
 ```
 
-Wrangler 会根据 `workerd` 包导出条件选择 OpenCode 中适用于 Workerd 的实现。Cloudflare 可能会在不执行清理的情况下回收 Durable Object，因此即使没有调用 `close()`，程序也能正确运行。
+Wrangler 会根据 `workerd` 包导出条件选择 DAK 中适用于 Workerd 的实现。Cloudflare 可能会在不执行清理的情况下回收 Durable Object，因此即使没有调用 `close()`，程序也能正确运行。
 
 ```jsonc title="wrangler.jsonc"
 {
@@ -55,7 +55,7 @@ Wrangler 会根据 `workerd` 包导出条件选择 OpenCode 中适用于 Workerd
 
 ## 路由出站请求
 
-传入 `fetch`，即可通过自定义处理程序（例如 Service Binding）路由 OpenCode 的出站 HTTP 请求（OpenCode 控制台配置、模型请求、网页抓取和搜索、well-known 配置，以及远程 MCP 服务器）。Code Mode 中的 agent 代码仍使用 `globalThis.fetch`。
+传入 `fetch`，即可通过自定义处理程序（例如 Service Binding）路由 DAK 的出站 HTTP 请求（DAK 控制台配置、模型请求、网页抓取和搜索、well-known 配置，以及远程 MCP 服务器）。Code Mode 中的 agent 代码仍使用 `globalThis.fetch`。
 
 ```ts
 OpenCodeWorkerd.create({
@@ -69,7 +69,7 @@ OpenCodeWorkerd.create({
 
 ## 自定义
 
-通过注册与 Worker 一起打包的插件来自定义你的 OpenCode 实例。将插件传给 `OpenCodeWorkerd.create()`，即可自定义 agent、模型、工具及其他行为：
+通过注册与 Worker 一起打包的插件来自定义你的 DAK 实例。将插件传给 `OpenCodeWorkerd.create()`，即可自定义 agent、模型、工具及其他行为：
 
 ```ts
 import { Plugin } from "@dak/plugin"

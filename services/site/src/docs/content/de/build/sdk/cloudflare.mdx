@@ -1,6 +1,6 @@
 ---
 title: "Cloudflare"
-description: "Führe OpenCode in einem Cloudflare Durable Object mit @dak/sdk/workerd aus, gestützt auf den SQLite-Speicher des Objekts."
+description: "Führe DAK in einem Cloudflare Durable Object mit @dak/sdk/workerd aus, gestützt auf den SQLite-Speicher des Objekts."
 ---
 
 Nutze `@dak/sdk/workerd` in einem Cloudflare Durable Object. Dieses Profil nutzt dessen SQLite-Speicher.
@@ -18,7 +18,7 @@ import { OpenCodeWorkerd } from "@dak/sdk/workerd"
 import myPlugin from "./my-plugin"
 
 export class OpenCodeDO {
-  private readonly opencode: Promise<OpenCodeWorkerd.Interface>
+  private readonly dak: Promise<OpenCodeWorkerd.Interface>
 
   constructor(state: DurableObjectState) {
     this.opencode = state.blockConcurrencyWhile(() =>
@@ -31,7 +31,7 @@ export class OpenCodeDO {
   }
 
   async fetch() {
-    const opencode = await this.opencode
+    const dak = await this.opencode
     return Response.json(await opencode.server.info())
   }
 }
@@ -49,7 +49,7 @@ constructor(state: DurableObjectState) {
 }
 ```
 
-Wrangler wählt über die Paketbedingung `workerd` die mit Workerd kompatiblen Implementierungen von OpenCode
+Wrangler wählt über die Paketbedingung `workerd` die mit Workerd kompatiblen Implementierungen von DAK
 aus. Cloudflare kann ein Durable Object aus dem Speicher entfernen, ohne die Bereinigung auszuführen. Die
 Implementierung funktioniert daher auch dann korrekt, wenn `close()` nicht aufgerufen wird.
 
@@ -61,7 +61,7 @@ Implementierung funktioniert daher auch dann korrekt, wenn `close()` nicht aufge
 
 ## Ausgehende Anfragen routen
 
-Übergib `fetch`, um die ausgehenden HTTP-Anfragen von OpenCode (OpenCode Console-Konfiguration, Modellanfragen, Web
+Übergib `fetch`, um die ausgehenden HTTP-Anfragen von DAK (OpenCode Console-Konfiguration, Modellanfragen, Web
 Fetch und Websuche, Well-known-Konfiguration und entfernte MCP-Server) über einen eigenen Handler wie eine Service
 Binding zu leiten. Agent-Code im Code Mode verwendet weiterhin `globalThis.fetch`.
 
@@ -77,7 +77,7 @@ OpenCodeWorkerd.create({
 
 ## Anpassen
 
-Passe deine OpenCode-Instanz an, indem du Plugins registrierst, die mit deinem
+Passe deine DAK-Instanz an, indem du Plugins registrierst, die mit deinem
 Worker gebündelt werden. Übergib Plugins an `OpenCodeWorkerd.create()`, um Agenten,
 Modelle, Tools und anderes Verhalten anzupassen:
 

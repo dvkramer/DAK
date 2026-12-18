@@ -295,10 +295,37 @@ built on its MIT-licensed source. The upstream LICENSE and copyright are unchang
   `opencode.ai` schema/site URLs, the published
   `ghcr.io/anomalyco/opencode` image, and the mise registry name
   (`mise use -g opencode` — DAK has no mise package; the npm tabs
-  already install `@dak/cli`). The translated docs and the
-  `console/` tree (upstream Console service docs) follow in later
-  passes. Verified 2026-12-17: the site sitemap test passes
+  already install `@dak/cli`). The translated docs follow in part 6
+  below; the `console/` tree (upstream Console service docs) follows
+  in a later pass. Verified 2026-12-17: the site sitemap test passes
   (9 pass) and `bun run check` passes.
+
+- Site docs, translated (stage 1f, part 6): `OpenCode` -> `DAK` in
+  the site's own voice across all 850 translated V2 docs pages in
+  the 17 locale directories under `services/site/src/docs/content`
+  (`ar`, `br`, `da`, `de`, `es`, `fr`, `it`, `ja`, `ko`, `no`, `pl`,
+  `ru`, `th`, `tr`, `uk`, `zh`, `zht`), excluding each locale's
+  `console/` subtree — same rename and same kept identifiers as the
+  English pass in part 5 (provider/integration IDs, `opencode.db`,
+  the `OpenCode` client namespace, protocol identifiers,
+  `opencode.ai` URLs, the ghcr.io image, the mise registry name).
+  Two fixes the translated word order needed beyond the English
+  script: sentence-final `OpenCode.` (a standalone product name
+  ending a sentence, common in right-to-left and verb-final
+  locales) now becomes `DAK.` while code identifiers
+  (`OpenCode.make`, `OpenCode.create`, `OpenCode.layer`) stay, and
+  French elisions were repaired (`d'OpenCode` -> `de DAK`,
+  `l'OpenCode` -> `le DAK`). Verified 2026-12-17: the site docs
+  test files pass (sitemap, docs-i18n, docs-locales,
+  docs-heading-structure, docs-navigation, docs-route, docs-sources,
+  product-name, docs-ai-examples: 89 pass; the one
+  install-commands failure, about `src/lib/llms.ts` naming the
+  opencode-ai npm package, fails identically on the pre-change
+  tree and belongs to the later non-docs site pass), and
+  `bun run check` passes. Known leftover from part 5: a handful of
+  English pages still end sentences with `OpenCode.` (the English
+  script's code-identifier protection stashed them); they are
+  cleaned up with the remaining site pass.
 
 ## Exceptions: upstream names that stay until a DAK replacement exists
 

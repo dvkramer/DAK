@@ -1,9 +1,9 @@
 ---
 title: JavaScript
-description: Connectez votre application à un serveur OpenCode avec @dak/client, le client TypeScript de l’API HTTP d’OpenCode.
+description: Connectez votre application à un serveur DAK avec @dak/client, le client TypeScript de l’API HTTP de DAK.
 ---
 
-`@dak/client` est le client TypeScript de l’API HTTP d’OpenCode. Utilisez-le lorsque votre application se connecte à un serveur OpenCode via le réseau. Ses types et méthodes natifs sont générés à partir du même contrat que la [référence de l’API](/build/api). Les types RPC des plugins proviennent des définitions RPC importées.
+`@dak/client` est le client TypeScript de l’API HTTP de DAK. Utilisez-le lorsque votre application se connecte à un serveur DAK via le réseau. Ses types et méthodes natifs sont générés à partir du même contrat que la [référence de l’API](/build/api). Les types RPC des plugins proviennent des définitions RPC importées.
 
 ## Installation
 
@@ -16,7 +16,7 @@ bun add @dak/client
 Créez un client avec l’URL du serveur, puis appelez les méthodes groupées par ressource d’API :
 
 ```ts
-import { OpenCode } from "@dak/client"
+import { DAK } from "@dak/client"
 
 const client = OpenCode.make({
   baseUrl: "http://localhost:4096",
@@ -40,7 +40,7 @@ Passez des en-têtes d’authentification ou d’application par défaut à `Ope
 const client = OpenCode.make({
   baseUrl: "https://opencode.example.com",
   headers: {
-    authorization: `Bearer ${process.env.OPENCODE_TOKEN}`,
+    authorization: `Bearer ${process.env.DAK_TOKEN}`,
   },
 })
 
@@ -76,7 +76,7 @@ for await (const event of client.event.subscribe({ types: ["config.updated"] }))
 Importez le contrat partagé d’un plugin et passez-le à `client.rpc` :
 
 ```ts
-import { OpenCode } from "@dak/client"
+import { DAK } from "@dak/client"
 import { Acme } from "opencode-acme-plugin/rpc"
 
 const acme = client.rpc(Acme)
@@ -118,7 +118,7 @@ Les points d’entrée principaux du client sont compatibles avec les navigateur
 - `Service.headers(endpoint)` crée les en-têtes d’authentification d’un client.
 
 ```ts
-import { OpenCode } from "@dak/client"
+import { DAK } from "@dak/client"
 import { Service } from "@dak/client/service"
 
 const endpoint = await Service.ensure()
@@ -134,13 +134,13 @@ const info = await client.server.info()
 
 ```ts
 const endpoint = await Service.ensure({
-  file: "/var/run/opencode/service.json",
+  file: "/var/run/dak/service.json",
   version: (version) => version.startsWith("2."),
-  command: ["opencode", "serve", "--service"],
+  command: ["dak", "serve", "--service"],
   onStart(reason, previousVersion) {
     console.log(reason, previousVersion)
   },
 })
 ```
 
-Omettez ces options pour utiliser le chemin d’enregistrement standard et la commande `opencode serve --service`.
+Omettez ces options pour utiliser le chemin d’enregistrement standard et la commande `dak serve --service`.

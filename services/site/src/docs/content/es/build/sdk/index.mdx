@@ -1,10 +1,10 @@
 ---
 title: "Descripción general del SDK"
-description: "Aloja OpenCode en tu aplicación con @dak/sdk, que atiende las llamadas a la API en memoria sin abrir un puerto HTTP a la escucha."
+description: "Aloja DAK en tu aplicación con @dak/sdk, que atiende las llamadas a la API en memoria sin abrir un puerto HTTP a la escucha."
 ---
 
-`@dak/sdk` aloja OpenCode directamente dentro de tu aplicación. A diferencia del
-[cliente de red](/build/client), ensambla el servidor de OpenCode y enruta las llamadas a la API
+`@dak/sdk` aloja DAK directamente dentro de tu aplicación. A diferencia del
+[cliente de red](/build/client), ensambla el servidor de DAK y enruta las llamadas a la API
 a través de su router HTTP en memoria. No abre un puerto HTTP a la escucha ni añade ningún salto de red
 entre el cliente y el servidor.
 
@@ -22,9 +22,9 @@ bun add @dak/sdk
 liberar su router, los servicios de Location, las fibras y los registros de plugins asociados al ámbito:
 
 ```ts
-import { OpenCode } from "@dak/sdk"
+import { DAK } from "@dak/sdk"
 
-await using opencode = await OpenCode.create()
+await using dak = await OpenCode.create()
 const session = await opencode.sessions.create({
   location: { directory: "/workspace" },
 })
@@ -71,13 +71,13 @@ iteración para cancelar el cuerpo de su respuesta.
 
 ## Personalizar
 
-Personaliza tu instancia de OpenCode registrando plugins. Pasa plugins a
+Personaliza tu instancia de DAK registrando plugins. Pasa plugins a
 `OpenCode.create()` para personalizar agentes, modelos, herramientas y otro comportamiento cuando
 arranca el host integrado:
 
 ```ts
 import { Plugin } from "@dak/plugin"
-import { OpenCode } from "@dak/sdk"
+import { DAK } from "@dak/sdk"
 
 const plugin = Plugin.define({
   id: "customize-agent",
@@ -90,7 +90,7 @@ const plugin = Plugin.define({
   },
 })
 
-await using opencode = await OpenCode.create({ plugins: [plugin] })
+await using dak = await OpenCode.create({ plugins: [plugin] })
 ```
 
 Llama a `await opencode.plugin(plugin)` para registrar otro plugin después del arranque.

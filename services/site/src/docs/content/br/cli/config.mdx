@@ -1,27 +1,27 @@
 ---
 title: "Configurações"
-description: "Ajuste todas as opções da CLI e da TUI do OpenCode."
+description: "Ajuste todas as opções da CLI e da TUI do DAK."
 ---
 
 As configurações da CLI controlam apenas os clientes de terminal. Elas são separadas das configurações do servidor e do projeto em
-`opencode.json(c)`.
+`dak.json(c)`.
 
 Pressione `Ctrl+P` e selecione **Open settings** para mudar configurações comuns pela TUI.
 
-<img src={`${import.meta.env.BASE_URL}assets/cli/settings.png`} alt="OpenCode TUI settings dialog" />
+<img src={`${import.meta.env.BASE_URL}assets/cli/settings.png`} alt="DAK TUI settings dialog" />
 
 ## Arquivo de configuração
 
-O OpenCode guarda as configurações da CLI em um único arquivo global:
+O DAK guarda as configurações da CLI em um único arquivo global:
 
 ```text
-~/.config/opencode/cli.json
+~/.config/dak/cli.json
 ```
 
-Quando `$XDG_CONFIG_HOME` está definido, o OpenCode usa:
+Quando `$XDG_CONFIG_HOME` está definido, o DAK usa:
 
 ```text
-$XDG_CONFIG_HOME/opencode/cli.json
+$XDG_CONFIG_HOME/dak/cli.json
 ```
 
 Não há arquivo local de configurações da CLI no projeto. Adicione o JSON Schema publicado para validação e preenchimento automático:
@@ -32,7 +32,7 @@ Não há arquivo local de configurações da CLI no projeto. Adicione o JSON Sch
 }
 ```
 
-O OpenCode adiciona `$schema` quando cria ou migra este arquivo. Edições válidas recarregam enquanto a TUI está rodando.
+O DAK adiciona `$schema` quando cria ou migra este arquivo. Edições válidas recarregam enquanto a TUI está rodando.
 
 Configurações desconhecidas são ignoradas. Mantenha `$schema` para que o seu editor sinalize valores inválidos.
 
@@ -50,13 +50,13 @@ Depois disso, não mescla as configurações dele com as de `cli.json`:
 
 ## Configuração inline
 
-Defina `OPENCODE_CLI_CONFIG_CONTENT` para aplicar configurações da CLI a partir de JSON inline:
+Defina `DAK_CLI_CONFIG_CONTENT` para aplicar configurações da CLI a partir de JSON inline:
 
 ```sh
-OPENCODE_CLI_CONFIG_CONTENT='{"tabs":{"mode":"off"}}' opencode
+DAK_CLI_CONFIG_CONTENT='{"tabs":{"mode":"off"}}' dak
 ```
 
-O OpenCode mescla as configurações inline sobre o `cli.json` global. Objetos aninhados são mesclados, enquanto arrays e valores
+O DAK mescla as configurações inline sobre o `cli.json` global. Objetos aninhados são mesclados, enquanto arrays e valores
 escalares do ambiente substituem os valores globais. As configurações inline têm precedência enquanto a variável estiver definida.
 
 ## Aparência
@@ -175,7 +175,7 @@ Configure a faixa persistente de abas de sessão:
 }
 ```
 
-A configuração booleana legada `tabs.enabled` continua com suporte: `true` é `on` e `false` é `off`. O OpenCode a lê sem reescrever o arquivo de configuração.
+A configuração booleana legada `tabs.enabled` continua com suporte: `true` é `on` e `false` é `off`. O DAK a lê sem reescrever o arquivo de configuração.
 
 <div class="docs-table-scroll" role="region" aria-label="Tab settings" tabIndex={0}>
 
@@ -291,7 +291,7 @@ Configure a integração com o terminal:
 
 ## Mini
 
-O grupo `mini` controla o [`opencode mini`](/cli#mini), a interface interativa mínima:
+O grupo `mini` controla o [`dak mini`](/cli#mini), a interface interativa mínima:
 
 ```json title="cli.json"
 {

@@ -1,6 +1,6 @@
 ---
 title: "Створення плагінів TUI"
-description: "Створіть частину TUI плагіна OpenCode для термінального інтерфейсу за допомогою @dak/plugin/tui."
+description: "Створіть частину TUI плагіна DAK для термінального інтерфейсу за допомогою @dak/plugin/tui."
 ---
 
 Плагіни TUI розширюють термінальний інтерфейс командами, маршрутами, слотами, рендерерами Markdown, сповіщеннями й локальним
@@ -18,12 +18,12 @@ export default Plugin.define({
 })
 ```
 
-Імпортуйте `@dak/plugin/tui` напряму. OpenCode розв'язує цей імпорт під час виконання, тож локальним плагінам TUI не потрібен
-абсолютний шлях до чекауту OpenCode.
+Імпортуйте `@dak/plugin/tui` напряму. DAK розв'язує цей імпорт під час виконання, тож локальним плагінам TUI не потрібен
+абсолютний шлях до чекауту DAK.
 
 ## Контекст
 
-`setup` отримує конфігурацію, метадані застосунку, поточну Location, клієнт OpenCode, кешовані дані, токени теми,
+`setup` отримує конфігурацію, метадані застосунку, поточну Location, клієнт DAK, кешовані дані, токени теми,
 рендерер OpenTUI та API інтерфейсу, описані нижче.
 
 ```ts
@@ -49,7 +49,7 @@ setup(context) {
 
 ## Клієнт
 
-`context.client` — це згенерований клієнт OpenCode, який може викликати підключений сервер, зокрема віддалений.
+`context.client` — це згенерований клієнт DAK, який може викликати підключений сервер, зокрема віддалений.
 
 ```ts
 const response = await context.client.plugin.list({
@@ -204,7 +204,7 @@ context.data.location.model.invalidate(location)
 
 ```ts
 const result = await context.attention.notify({
-  title: "OpenCode",
+  title: "DAK",
   message: "Session done",
   notification: { when: "blurred" },
   sound: { name: "done", volume: 0.5, when: "always" },
@@ -238,12 +238,12 @@ return () => context.renderer.idle().then(() => style.destroy())
 
 ### Плагіни, створені для OpenTUI 0.5
 
-OpenCode запускає плагіни з власним OpenTUI. Починаючи з OpenTUI 0.6:
+DAK запускає плагіни з власним OpenTUI. Починаючи з OpenTUI 0.6:
 
 - `SyntaxStyle.create()`, `SyntaxStyle.fromStyles()`, `SyntaxStyle.fromTheme()`, `TextBuffer.create()` і
   `EditBuffer.create()` приймають власника останнім аргументом. `OptimizedBuffer.create()` приймає його в опції `owner`.
   Передавайте `context.renderer.nativeScene`. OpenTUI 0.5 ігнорує додатковий аргумент, тож плагін усе одно працює на старіших
-  випусках OpenCode.
+  випусках DAK.
 - `generateSyntax()` з `@dak/theme/tui` приймає власника другим аргументом:
   `generateSyntax(context.theme, context.renderer.nativeScene)`. Старіші версії `@dak/theme` будують стиль
   без власника, тож оновіть і цей пакет.
@@ -308,7 +308,7 @@ context.keymap.layer(() => ({
 - Плагін вимкнено, перезавантажено або він не пройшов setup.
 - Компонент або реактивне обчислення, що його створило, як-от слот, маршрут чи діалог, звільнено.
 
-Фабрика шару має бути чистою. OpenCode обчислює її один раз без відстеження залежностей, щоб перевірити початкову форму команд, а потім — реактивно. Помилки початкової форми команд, як-от команда палітри без ID, викидаються з `layer()`. Помилки розбору прив'язок обробляє OpenTUI. Помилки пізніших реактивних оновлень ідуть через обробку помилок Solid.
+Фабрика шару має бути чистою. DAK обчислює її один раз без відстеження залежностей, щоб перевірити початкову форму команд, а потім — реактивно. Помилки початкової форми команд, як-от команда палітри без ID, викидаються з `layer()`. Помилки розбору прив'язок обробляє OpenTUI. Помилки пізніших реактивних оновлень ідуть через обробку помилок Solid.
 
 ```ts
 async setup(context) {
@@ -539,7 +539,7 @@ context.ui.slot({ replace: "home.footer", render: () => <text>New footer</text> 
 ```
 
 Використовуйте `home.footer.status`, щоб доповнити вбудований нижній рядок, не замінюючи його. Додані елементи стану
-з'являються після індикаторів стану OpenCode й перед номером версії.
+з'являються після індикаторів стану DAK й перед номером версії.
 
 ```tsx
 context.ui.slot({ append: "home.footer.status", render: () => <text>SYNCED</text> })

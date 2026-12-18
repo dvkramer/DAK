@@ -1,9 +1,9 @@
 ---
 title: "GUI"
-description: "Byg GUI-delen af et OpenCode-plugin til OpenCode Desktop med @dak/plugin/gui."
+description: "Byg GUI-delen af et DAK-plugin til DAK Desktop med @dak/plugin/gui."
 ---
 
-Et GUI-plugin tilføjer paneler, kommandoer, indstillingssider og native integrationer til OpenCode Desktop med GUI-plugin-SDK'et,
+Et GUI-plugin tilføjer paneler, kommandoer, indstillingssider og native integrationer til DAK Desktop med GUI-plugin-SDK'et,
 `@dak/plugin/gui`. Det er `./gui-experimental`-delen af en [pluginpakke](/build/plugins), alene eller ved siden af en
 [serverdel](/build/plugins/server) og en [TUI-del](/build/plugins/cli).
 
@@ -42,7 +42,7 @@ Et GUI-plugin kan køre i to processer:
 ## Pakke
 
 En pluginpakke kan levere server-, TUI- og GUI-kode fra én npm-pakke. Tilføj ét `./gui-experimental`-export ved siden af
-`./tui`, og OpenCode Desktop indlæser det for hvert plugin på sin egen baggrundsserver.
+`./tui`, og DAK Desktop indlæser det for hvert plugin på sin egen baggrundsserver.
 
 ```json title="package.json"
 {
@@ -66,7 +66,7 @@ En pluginpakke kan levere server-, TUI- og GUI-kode fra én npm-pakke. Tilføj �
 
 Brugere installerer det som ethvert andet plugin; der er ikke et separat GUI-installationstrin.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="dak.jsonc"
 {
   "plugins": ["opencode-acme-plugin"],
 }
@@ -127,7 +127,7 @@ afhængighed.
 bundlet kopi ville ikke dele appens instans.
 
 ```text
-effect/Schema is not a module the OpenCode app provides to plugin GUIs: effect, @dak/plugin/gui, …
+effect/Schema is not a module the DAK app provides to plugin GUIs: effect, @dak/plugin/gui, …
 ```
 
 Importér i stedet fra det delte entry, f.eks. `import { Schema } from "effect"`.
@@ -187,13 +187,13 @@ import { readFile } from "node:fs/promises" // The main process; an inert placeh
 
 ## Hvor GUI-entries indlæses
 
-OpenCode Desktop indlæser GUI-entries fra sin egen baggrundsserver, som allerede indlæser plugins fra din konfiguration, så
-de tilføjer aldrig en ny kilde til kode. Konfigurer pluginet i den globale `opencode.json(c)` for at gøre dets GUI tilgængeligt i
+DAK Desktop indlæser GUI-entries fra sin egen baggrundsserver, som allerede indlæser plugins fra din konfiguration, så
+de tilføjer aldrig en ny kilde til kode. Konfigurer pluginet i den globale `dak.json(c)` for at gøre dets GUI tilgængeligt i
 hvert vindue.
 
 <Callout type="note">
-  TUI'en læser sine plugins fra `cli.json`, men desktopappen læser kun `opencode.json(c)`. En pakke, der kun leverede
-  en TUI-del, og som brugerne angiver i `cli.json`, skal også angives i `opencode.json(c)`, når den tilføjer
+  TUI'en læser sine plugins fra `cli.json`, men desktopappen læser kun `dak.json(c)`. En pakke, der kun leverede
+  en TUI-del, og som brugerne angiver i `cli.json`, skal også angives i `dak.json(c)`, når den tilføjer
   `./gui-experimental`.
 </Callout>
 
@@ -209,19 +209,19 @@ Indlæs pluginet fra dets lokale mappe, og genbyg ved hver ændring:
 vite build --watch
 ```
 
-- Hvis en lokal mappes `package.json` har `name` og `exports`, bruger OpenCode dem til at finde `./gui-experimental`. Ellers indlæses
+- Hvis en lokal mappes `package.json` har `name` og `exports`, bruger DAK dem til at finde `./gui-experimental`. Ellers indlæses
   `gui-experimental.cjs` (eller `.js`) i roden. Indgangsfilen skal være `.cjs` eller `.js`; alle andre filer ignoreres.
 ignoreres.
 - Hver genbygning genindlæser pluginets GUI i hvert vindue og i hovedprocessen. Server-entryet genstartes ikke.
 - En installeret pakkes GUI ændres kun med dens version.
-- Ændring af pluginets `options` i `opencode.json(c)` genindlæser pluginet.
-- `opencode plugin update` erstatter en pakkes GUI, når opdateringen er færdig.
+- Ændring af pluginets `options` i `dak.json(c)` genindlæser pluginet.
+- `dak plugin update` erstatter en pakkes GUI, når opdateringen er færdig.
 - [**Settings > Extensions > Plugins**](/plugins#desktop) viser pluginet med en kontakt, der slår dets GUI fra. Hvis du vil
-fjerne det, skal du fjerne det fra `opencode.json(c)` eller køre `opencode plugin remove <package>`.
+fjerne det, skal du fjerne det fra `dak.json(c)` eller køre `dak plugin remove <package>`.
 
 <Callout type="note">
   Appens egne plugins reserverer deres id'er. Hvis dit plugins id er et af dem, ligger under et med et `.`, har et
-  under sig eller er i `opencode`-navnerummet, indlæses dets GUI ikke, og **Settings > Extensions > Plugins**
+  under sig eller er i `dak`-navnerummet, indlæses dets GUI ikke, og **Settings > Extensions > Plugins**
   viser det som ikke indlæst.
 </Callout>
 
@@ -353,13 +353,13 @@ export default Plugin.define({ ...definition, setup, main })
 
 ## Delt kontekst
 
-Begge opsætningsfunktioner modtager pluginets indstillinger, en klient til OpenCode-serveren og metadata om appen, ligesom server- og TUI-delene.
+Begge opsætningsfunktioner modtager pluginets indstillinger, en klient til DAK-serveren og metadata om appen, ligesom server- og TUI-delene.
 
 ### Indstillinger
 
-`ctx.options` indeholder `options` fra pluginets `opencode.json(c)`-post: de samme værdier, som serverdelen får.
+`ctx.options` indeholder `options` fra pluginets `dak.json(c)`-post: de samme værdier, som serverdelen får.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="dak.jsonc"
 {
   "plugins": [{ "package": "opencode-acme-plugin", "options": { "team": "core" } }],
 }
@@ -375,7 +375,7 @@ setup(ctx) {
 
 ### Serverklient
 
-`ctx.client` er OpenCode-klienten for serveren, der kører pluginet: desktopappens egen server. Brug den til at kalde
+`ctx.client` er DAK-klienten for serveren, der kører pluginet: desktopappens egen server. Brug den til at kalde
 din serverdel gennem dens [RPC](/build/plugins/rpc).
 
 ```ts
@@ -403,7 +403,7 @@ ctx.add(Command, () => ({
 if (!ctx.app.packaged) console.log(`Acme on ${ctx.app.name} ${ctx.app.version} (${ctx.app.channel})`)
 ```
 
-- `name` er `"opencode"` som i et serverplugins `ctx.app.name`.
+- `name` er `"dak"` som i et serverplugins `ctx.app.name`.
 - `platform` er `"desktop"` i Electron-appen og i `main` og `"web"` i en browserfane.
 - `packaged` er `true`, når desktopappen kører pakket. Den er altid `false` på web.
 - Serverplugins får `name`, `version` og `channel`; TUI-plugins får `version` og `channel`.
@@ -3293,7 +3293,7 @@ interface Browser {
 
 ## Hovedprocessen
 
-I OpenCode Desktop kører et plugins `main`-opsætning én gang i Electrons hovedproces som en singleton for hele appen. Den har fuld adgang til Node.js' indbyggede moduler, `electron` og hovedprocessens værts-API'er. Send den til `Plugin.define` i pluginets [`./gui-experimental`-fil](#define-the-gui-plugin), sammen med vinduets `setup` eller alene.
+I DAK Desktop kører et plugins `main`-opsætning én gang i Electrons hovedproces som en singleton for hele appen. Den har fuld adgang til Node.js' indbyggede moduler, `electron` og hovedprocessens værts-API'er. Send den til `Plugin.define` i pluginets [`./gui-experimental`-fil](#define-the-gui-plugin), sammen med vinduets `setup` eller alene.
 
 ```tsx title="src/gui.tsx"
 import { Schema } from "effect"
@@ -3355,7 +3355,7 @@ derefter; se [Levetider og oprydning](#lifetimes-and-cleanup).
 - `ctx.windows` viser appens vinduer og rapporterer, når et åbnes eller lukkes.
 - `ctx.embeds` placerer en `WebContentsView` i et vindues layout; se [Indlejrede webvisninger](#embedded-web-views).
 - `ctx.serverEndpoints.get(id)` returnerer en servers URL og legitimationsoplysninger. Desktopappens egen server er `"sidecar"`.
-- `ctx.cli` beskriver den OpenCode CLI, desktopappen kører.
+- `ctx.cli` beskriver den DAK CLI, desktopappen kører.
 - `ctx.log.write` skriver til desktop-logfilen.
 
 #### Reference

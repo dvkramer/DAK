@@ -1,11 +1,11 @@
 ---
 title: "Skill"
-description: "Scrivi file SKILL.md che danno agli agenti OpenCode istruzioni riutilizzabili per un'attività, caricate solo quando servono."
+description: "Scrivi file SKILL.md che danno agli agenti DAK istruzioni riutilizzabili per un'attività, caricate solo quando servono."
 ---
 
-Crea una skill per dare a un agente istruzioni riutilizzabili per un'attività specifica. Metti un file `SKILL.md` in `.opencode/skills/<skill-id>` e descrivi quando usarla in `description`.
+Crea una skill per dare a un agente istruzioni riutilizzabili per un'attività specifica. Metti un file `SKILL.md` in `.dak/skills/<skill-id>` e descrivi quando usarla in `description`.
 
-```markdown title=".opencode/skills/git-release/SKILL.md"
+```markdown title=".dak/skills/git-release/SKILL.md"
 ---
 name: Git Release
 description: Prepare release notes, version bumps, and GitHub releases
@@ -19,14 +19,14 @@ description: Prepare release notes, version bumps, and GitHub releases
 4. Run `scripts/changelog.ts` only after the user approves the version.
 ```
 
-OpenCode segnala questa skill quando è rilevante. L'agente può poi caricarne le istruzioni con lo strumento `skill` invece di aggiungere ogni skill a ogni prompt.
+DAK segnala questa skill quando è rilevante. L'agente può poi caricarne le istruzioni con lo strumento `skill` invece di aggiungere ogni skill a ogni prompt.
 
 ## Creazione
 
 Tieni script, riferimenti e template correlati accanto a `SKILL.md`:
 
 ```text
-.opencode/skills/
+.dak/skills/
 └── git-release/
     ├── SKILL.md
     ├── scripts/
@@ -39,16 +39,16 @@ I percorsi scritti dentro la skill sono relativi alla directory che contiene `SK
 
 ## Rilevamento delle skill
 
-OpenCode cerca automaticamente in queste posizioni:
+DAK cerca automaticamente in queste posizioni:
 
 | Ambito                 | Fonti                                  |
 | ---------------------- | -------------------------------------- |
-| Globale                | `~/.config/opencode/skills`            |
+| Globale                | `~/.config/dak/skills`            |
 | Compatibilità globale  | `~/.claude/skills`, `~/.agents/skills` |
-| Progetto               | `.opencode/skills`                     |
+| Progetto               | `.dak/skills`                     |
 | Compatibilità progetto | `.claude/skills`, `.agents/skills`     |
 
-Per le fonti del progetto, OpenCode risale dalla directory corrente fino alla radice del file system e include le directory corrispondenti a ogni livello.
+Per le fonti del progetto, DAK risale dalla directory corrente fino alla radice del file system e include le directory corrispondenti a ogni livello.
 
 Ogni fonte può contenere una delle due forme:
 
@@ -61,15 +61,15 @@ skills/
 
 - I file Markdown devono essere nella radice della fonte, ad esempio `skills/review.md`.
 - I file chiamati esattamente `SKILL.md` possono essere annidati in directory di raggruppamento, ad esempio `skills/git-release/SKILL.md` o `skills/teams/release/SKILL.md`.
-- Una directory che contiene `SKILL.md` è una skill. OpenCode non cerca altre skill al suo interno.
+- Una directory che contiene `SKILL.md` è una skill. DAK non cerca altre skill al suo interno.
 - I file e le directory nascosti e `node_modules` vengono saltati.
 - La ricerca si ferma sei directory sotto la radice della fonte.
 
 ## Fonti
 
-Aggiungi altre directory locali o cataloghi HTTP con l'array `skills` in qualsiasi `opencode.json` o `opencode.jsonc`:
+Aggiungi altre directory locali o cataloghi HTTP con l'array `skills` in qualsiasi `dak.json` o `dak.jsonc`:
 
-```jsonc title="opencode.jsonc"
+```jsonc title="dak.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
   "skills": [
@@ -83,12 +83,12 @@ Aggiungi altre directory locali o cataloghi HTTP con l'array `skills` in qualsia
 
 | Valore | Risoluzione |
 | ----- | ---------- |
-| Percorso relativo | Dalla directory di lavoro attiva di OpenCode, non dal file di configurazione |
+| Percorso relativo | Dalla directory di lavoro attiva di DAK, non dal file di configurazione |
 | Percorso `~/` | Dalla home directory dell'utente corrente |
 | Percorso assoluto | Usato così com'è scritto |
 | URL `http://` o `https://` | Caricato come catalogo HTTP |
 
-OpenCode usa le voci di tutti i file di configurazione che trova. Combina gli array `skills` anziché sostituirli.
+DAK usa le voci di tutti i file di configurazione che trova. Combina gli array `skills` anziché sostituirli.
 
 Anche uno spazio di lavoro [OpenCode Console](/console) collegato può condividere skill.
 
@@ -108,13 +108,13 @@ Un catalogo HTTP è un URL di base con un file `index.json`:
 }
 ```
 
-Per quella voce, OpenCode scarica ogni file da `<base-url>/git-release/<file>`.
+Per quella voce, DAK scarica ogni file da `<base-url>/git-release/<file>`.
 
 | Regola | Requisito |
 | ----- | ---------- |
 | Percorsi | Devono essere sicuri, relativi e sulla stessa origine |
 | File di ingresso | Includi `SKILL.md` o `<name>.md`, ad esempio `git-release.md` |
-| Aggiornamenti | Incrementa `version` quando i file cambiano, così OpenCode aggiorna la cache |
+| Aggiornamenti | Incrementa `version` quando i file cambiano, così DAK aggiorna la cache |
 
 Ogni directory di skill scaricata diventa una radice di fonte chiamata come la voce, quindi sia `git-release.md` sia `SKILL.md` hanno l'ID `git-release`.
 
@@ -164,11 +164,11 @@ V2 al momento non applica questo pattern, la raccomandazione di 1–64 caratteri
 
 ## Precedenza
 
-Le skill sono selezionate per ID. Se due fonti definiscono `git-release`, la fonte registrata dopo fornisce la skill che OpenCode carica:
+Le skill sono selezionate per ID. Se due fonti definiscono `git-release`, la fonte registrata dopo fornisce la skill che DAK carica:
 
 ```text
-~/.config/opencode/skills/git-release/SKILL.md  ← lower precedence
-.opencode/skills/git-release/SKILL.md           ← loaded
+~/.config/dak/skills/git-release/SKILL.md  ← lower precedence
+.dak/skills/git-release/SKILL.md           ← loaded
 ```
 
 Le fonti sono registrate dalla precedenza più bassa alla più alta:
@@ -176,15 +176,15 @@ Le fonti sono registrate dalla precedenza più bassa alla più alta:
 1. Skill integrate
 2. `.claude/skills`, prima globale e poi dall'antenato più lontano verso la directory corrente
 3. `.agents/skills`, prima globale e poi dall'antenato più lontano verso la directory corrente
-4. `~/.config/opencode/skills`
-5. `.opencode/skills` del progetto, dalla directory antenata più lontana fino a quella corrente
+4. `~/.config/dak/skills`
+5. `.dak/skills` del progetto, dalla directory antenata più lontana fino a quella corrente
 6. Voci esplicite della configurazione `skills`, in priorità di configurazione e ordine dell'array
 
 Evita ID duplicati a meno che tu non voglia sovrascrivere una skill precedente.
 
 ## Caricamento
 
-A ogni passo del modello, OpenCode elenca le skill consentite che hanno una description e non impostano `opencode/autoinvoke` su `false`. L'elenco include solo ID, nome e description, non il corpo Markdown completo.
+A ogni passo del modello, DAK elenca le skill consentite che hanno una description e non impostano `opencode/autoinvoke` su `false`. L'elenco include solo ID, nome e description, non il corpo Markdown completo.
 
 Il modello carica una skill chiamando lo strumento `skill` con il suo ID esatto:
 
@@ -194,7 +194,7 @@ Il modello carica una skill chiamando lo strumento `skill` con il suo ID esatto:
 }
 ```
 
-OpenCode poi:
+DAK poi:
 
 1. Seleziona la definizione corrente per quell'ID.
 2. Controlla il permesso `skill` dell'agente selezionato.
@@ -203,13 +203,13 @@ OpenCode poi:
 
 Per caricare una skill da solo, menzionala nel prompt come `@skill-id`.
 
-OpenCode non carica automaticamente il contenuto dei file di supporto. L'agente li legge quando la skill glielo indica. L'elenco di esempio è disponibile per le skill con un `SKILL.md` in una directory, ma non per le skill definite in un singolo file Markdown.
+DAK non carica automaticamente il contenuto dei file di supporto. L'agente li legge quando la skill glielo indica. L'elenco di esempio è disponibile per le skill con un `SKILL.md` in una directory, ma non per le skill definite in un singolo file Markdown.
 
 ## Permessi
 
 Usa l'azione `skill` e l'ID della skill come risorsa. Le regole vengono eseguite in ordine e vince l'ultima corrispondente:
 
-```jsonc title="opencode.jsonc"
+```jsonc title="dak.jsonc"
 {
   "permissions": [
     { "action": "skill", "resource": "*", "effect": "allow" },
@@ -232,7 +232,7 @@ Metti le stesse regole sotto `agents.<id>.permissions` per applicarle a un solo 
 Ad esempio, l'ID di questa skill è `release`, non il nome `Git Release` del frontmatter:
 
 ```text
-.opencode/skills/release/SKILL.md
+.dak/skills/release/SKILL.md
                       └─ ID: release
 ```
 

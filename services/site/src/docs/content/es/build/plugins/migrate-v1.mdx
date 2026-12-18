@@ -36,9 +36,9 @@ Cambia el nombre de `plugin` a `plugins`. Sustituye una tupla de paquete y opcio
 }
 ```
 
-V2 descubre plugins locales tanto en `.opencode/plugin/` como en `.opencode/plugins/`; usa `.opencode/plugins/` para los archivos de V2.
+V2 descubre plugins locales tanto en `.dak/plugin/` como en `.dak/plugins/`; usa `.dak/plugins/` para los archivos de V2.
 Las rutas locales de la configuración deben apuntar a directorios. En el ejemplo anterior, mueve la implementación adaptada a
-`./plugin/local/index.ts`. Si dejas configurado el archivo `./plugin/local.ts`, OpenCode lo ignora y registra una advertencia.
+`./plugin/local/index.ts`. Si dejas configurado el archivo `./plugin/local.ts`, DAK lo ignora y registra una advertencia.
 Al mover el plugin, mantén los módulos auxiliares junto a él. Los plugins locales y los distribuidos como paquetes usan la misma API de
 implementación.
 
@@ -74,12 +74,12 @@ export default Plugin.define({
 ```
 
 Todos los plugins de V2 necesitan un `id` estable. Este ID delimita el almacenamiento del plugin y lo identifica en los datos de estado
-y diagnóstico. Los plugins publicados deberían depender de una versión de `@dak/plugin` compatible con la versión de OpenCode
+y diagnóstico. Los plugins publicados deberían depender de una versión de `@dak/plugin` compatible con la versión de DAK
 a la que apuntan.
 
 ## Migrar el contexto
 
-El contexto de V2 es a la vez un cliente de OpenCode y la API de plugins. La mayoría de las operaciones se agrupan por dominio en lugar de
+El contexto de V2 es a la vez un cliente de DAK y la API de plugins. La mayoría de las operaciones se agrupan por dominio en lugar de
 estar en una propiedad `client` aparte.
 
 | V1                                      | V2                                                                  |
@@ -101,7 +101,7 @@ referencias, skills, almacenamiento, VCS, worktrees y búsqueda web. Consulta el
 
 ### Migrar el dominio del catálogo
 
-Las versiones anteriores de los plugins publicaban proveedores y modelos a través de `ctx.catalog`. OpenCode ahora expone
+Las versiones anteriores de los plugins publicaban proveedores y modelos a través de `ctx.catalog`. DAK ahora expone
 `ctx.provider` y `ctx.model` como dominios separados. Por eso, un plugin que llame a `ctx.catalog.transform` no se carga.
 
 | API del catálogo anterior                     | Equivalente actual                                                           |
@@ -382,7 +382,7 @@ export default {
 }
 ```
 
-Los puntos de entrada de objeto de V1 son compatibles con OpenCode `1.18.29` y posteriores. Si das soporte a versiones de V1 anteriores, usa versiones
+Los puntos de entrada de objeto de V1 son compatibles con DAK `1.18.29` y posteriores. Si das soporte a versiones de V1 anteriores, usa versiones
 o puntos de entrada separados del paquete y prueba la versión más antigua que afirmes admitir. Elimina la implementación de V1 cuando termine tu
 periodo de soporte.
 

@@ -3,14 +3,14 @@ title: "CLI-kommandoer"
 description: "Referanse for opencode-kommandolinjen."
 ---
 
-Hver kommando godtar `--help` for hele flagglisten, for eksempel `opencode run --help`. Enkelte serverbaserte kommandoer godtar `--standalone` for å kjøre en privat server eller `--server <url>` for å peke på en bestemt; sjekk kommandoens hjelp for hvilke flagg den støtter.
+Hver kommando godtar `--help` for hele flagglisten, for eksempel `dak run --help`. Enkelte serverbaserte kommandoer godtar `--standalone` for å kjøre en privat server eller `--server <url>` for å peke på en bestemt; sjekk kommandoens hjelp for hvilke flagg den støtter.
 
 ## run
 
 Sender en melding og skriver ut svaret uten å åpne det interaktive grensesnittet.
 
 ```bash
-$ opencode run "Explain this repository"
+$ dak run "Explain this repository"
 ```
 
 ### CI
@@ -18,7 +18,7 @@ $ opencode run "Explain this repository"
 I CI sender du en leverandør-API-nøkkel som en hemmelighet og bruker frittstående modus, slik at den private serveren mottar den. For eksempel gjennomgår denne GitHub Actions-jobben repositoriet som er sjekket ut:
 
 ```yaml
-name: OpenCode review
+name: DAK review
 on: [pull_request]
 
 jobs:
@@ -27,7 +27,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: npm install --global @dak/cli
-      - run: opencode run --standalone --model anthropic/claude-sonnet-5-5 "Review this repository for correctness and summarize any issues."
+      - run: dak run --standalone --model anthropic/claude-sonnet-5-5 "Review this repository for correctness and summarize any issues."
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
 ```
@@ -35,55 +35,55 @@ jobs:
 Velg en modell.
 
 ```bash
-$ opencode run --model anthropic/claude-sonnet-5-5 "Refactor parseToken"
+$ dak run --model anthropic/claude-sonnet-5-5 "Refactor parseToken"
 ```
 
 Fortsett den siste økten.
 
 ```bash
-$ opencode run --continue "Now handle the expired case"
+$ dak run --continue "Now handle the expired case"
 ```
 
 Skriv ut JSON med én melding per linje, til bruk i skript.
 
 ```bash
-$ opencode run --format json "List the TODO comments"
+$ dak run --format json "List the TODO comments"
 ```
 
 Legg ved filer i meldingen.
 
 ```bash
-$ opencode run --file src/server.ts --file src/client.ts "Review these for bugs"
+$ dak run --file src/server.ts --file src/client.ts "Review these for bugs"
 ```
 
 Kjør med en bestemt agent.
 
 ```bash
-$ opencode run --agent build "Fix the failing test"
+$ dak run --agent build "Fix the failing test"
 ```
 
 Fortsett en bestemt økt.
 
 ```bash
-$ opencode run --session ses_4f2a1c "Check edge cases"
+$ dak run --session ses_4f2a1c "Check edge cases"
 ```
 
 Godta automatisk tillatelser som ikke er eksplisitt avslått.
 
 ```bash
-$ opencode run --auto "Fix the failing test"
+$ dak run --auto "Fix the failing test"
 ```
 
-Opprett økten som arkivert, slik at økter fra skript og CI ikke vises i øktlistene eller innboksen. Økten finnes fortsatt: `opencode session list` viser den, og du kan åpne den via ID.
+Opprett økten som arkivert, slik at økter fra skript og CI ikke vises i øktlistene eller innboksen. Økten finnes fortsatt: `dak session list` viser den, og du kan åpne den via ID.
 
 ```bash
-$ opencode run --archived "Review this diff"
+$ dak run --archived "Review this diff"
 ```
 
 Vis alle underkommandoer og flagg.
 
 ```bash
-$ opencode run --help
+$ dak run --help
 ```
 
 ## mini
@@ -91,31 +91,31 @@ $ opencode run --help
 Starter det minimale interaktive grensesnittet i stedet for den fullskjermede TUI-en.
 
 ```bash
-$ opencode mini
+$ dak mini
 ```
 
 Fortsett den siste økten.
 
 ```bash
-$ opencode mini --continue
+$ dak mini --continue
 ```
 
 Start med en modell og en innledende prompt.
 
 ```bash
-$ opencode mini --model anthropic/claude-sonnet-5-5 --prompt "Summarize this repository"
+$ dak mini --model anthropic/claude-sonnet-5-5 --prompt "Summarize this repository"
 ```
 
 Fortsett en bestemt økt.
 
 ```bash
-$ opencode mini --session ses_4f2a1c
+$ dak mini --session ses_4f2a1c
 ```
 
 Vis alle underkommandoer og flagg.
 
 ```bash
-$ opencode mini --help
+$ dak mini --help
 ```
 
 ## session
@@ -123,49 +123,49 @@ $ opencode mini --help
 Administrerer økter.
 
 ```bash
-$ opencode session list
+$ dak session list
 ```
 
 Begrens listen og skriv ut JSON.
 
 ```bash
-$ opencode session list --max-count 20 --format json
+$ dak session list --max-count 20 --format json
 ```
 
 Slett en økt og dens underordnede økter.
 
 ```bash
-$ opencode session delete ses_9c1b08
+$ dak session delete ses_9c1b08
 ```
 
 Eksporter øktdata som JSON.
 
 ```bash
-$ opencode session export ses_4f2a1c
+$ dak session export ses_4f2a1c
 ```
 
 Fjern sensitive data fra transkripsjon og filer ved eksport.
 
 ```bash
-$ opencode session export ses_4f2a1c --sanitize
+$ dak session export ses_4f2a1c --sanitize
 ```
 
 Importer øktdata fra en JSON-fil eller URL.
 
 ```bash
-$ opencode session import session.json
+$ dak session import session.json
 ```
 
 Importer til en bestemt katalog.
 
 ```bash
-$ opencode session import session.json --directory ~/code/project
+$ dak session import session.json --directory ~/code/project
 ```
 
 Vis alle underkommandoer og flagg.
 
 ```bash
-$ opencode session --help
+$ dak session --help
 ```
 
 ## auth
@@ -173,50 +173,50 @@ $ opencode session --help
 Administrerer AI-leverandører og tilgangsopplysninger.
 
 ```bash
-$ opencode auth list
+$ dak auth list
 ```
 
 List dem som JSON.
 
 ```bash
-$ opencode auth list --format json
+$ dak auth list --format json
 ```
 
 Logg inn på en leverandør.
 
 ```bash
-$ opencode auth login anthropic
+$ dak auth login anthropic
 ```
 
 Logg inn med en bestemt autentiseringsmetode.
 
 ```bash
-$ opencode auth login anthropic --method key
+$ dak auth login anthropic --method key
 ```
 
 Logg ut av en lagret konto.
 
 ```bash
-$ opencode auth logout anthropic work
+$ dak auth logout anthropic work
 ```
 
 Bytt aktiv konto for en integrasjon.
 
 ```bash
-$ opencode auth switch anthropic work
+$ dak auth switch anthropic work
 ```
 
 Eksporter lagrede tilgangsopplysninger og importer dem på en annen maskin. Filen inneholder hemmeligheter.
 
 ```bash
-$ opencode auth export anthropic > credentials.json
-$ opencode auth import credentials.json
+$ dak auth export anthropic > credentials.json
+$ dak auth import credentials.json
 ```
 
 Vis alle underkommandoer og flagg.
 
 ```bash
-$ opencode auth --help
+$ dak auth --help
 ```
 
 ## models
@@ -224,13 +224,13 @@ $ opencode auth --help
 Lister alle tilgjengelige modeller.
 
 ```bash
-$ opencode models
+$ dak models
 ```
 
 Vis alle underkommandoer og flagg.
 
 ```bash
-$ opencode models --help
+$ dak models --help
 ```
 
 ## mcp
@@ -238,49 +238,49 @@ $ opencode models --help
 Administrerer MCP-servere (Model Context Protocol).
 
 ```bash
-$ opencode mcp list
+$ dak mcp list
 ```
 
 Legg til en ekstern server.
 
 ```bash
-$ opencode mcp add context7 --url https://mcp.context7.com/mcp
+$ dak mcp add context7 --url https://mcp.context7.com/mcp
 ```
 
 Legg til en lokal server i den globale konfigurasjonen.
 
 ```bash
-$ opencode mcp add everything --global -- npx -y @modelcontextprotocol/server-everything
+$ dak mcp add everything --global -- npx -y @modelcontextprotocol/server-everything
 ```
 
 Legg til en lokal server med en miljøvariabel.
 
 ```bash
-$ opencode mcp add everything --env LOG_LEVEL=debug -- npx -y @modelcontextprotocol/server-everything
+$ dak mcp add everything --env LOG_LEVEL=debug -- npx -y @modelcontextprotocol/server-everything
 ```
 
 Legg til en ekstern server med en header.
 
 ```bash
-$ opencode mcp add context7 --url https://mcp.context7.com/mcp --header CONTEXT7_API_KEY=secret
+$ dak mcp add context7 --url https://mcp.context7.com/mcp --header CONTEXT7_API_KEY=secret
 ```
 
 Autentiser med en ekstern server som støtter OAuth.
 
 ```bash
-$ opencode mcp auth sentry
+$ dak mcp auth sentry
 ```
 
 Fjern lagrede tilgangsopplysninger for OAuth for en server.
 
 ```bash
-$ opencode mcp logout sentry
+$ dak mcp logout sentry
 ```
 
 Vis alle underkommandoer og flagg.
 
 ```bash
-$ opencode mcp --help
+$ dak mcp --help
 ```
 
 ## plugin
@@ -288,43 +288,43 @@ $ opencode mcp --help
 Administrerer plugins.
 
 ```bash
-$ opencode plugin list
+$ dak plugin list
 ```
 
 Inkluder innebygde serverplugins.
 
 ```bash
-$ opencode plugin list --builtin
+$ dak plugin list --builtin
 ```
 
 Installer en plugin og legg den til i den globale konfigurasjonen.
 
 ```bash
-$ opencode plugin add @example/opencode-tui
+$ dak plugin add @example/opencode-tui
 ```
 
 Se etter oppdateringer for pakkeplugins.
 
 ```bash
-$ opencode plugin check
+$ dak plugin check
 ```
 
 Oppdater pakkeplugins.
 
 ```bash
-$ opencode plugin update
+$ dak plugin update
 ```
 
 Fjern en plugin fra den globale konfigurasjonen.
 
 ```bash
-$ opencode plugin remove @example/opencode-tui
+$ dak plugin remove @example/opencode-tui
 ```
 
 Vis alle underkommandoer og flagg.
 
 ```bash
-$ opencode plugin --help
+$ dak plugin --help
 ```
 
 ## stats
@@ -332,43 +332,43 @@ $ opencode plugin --help
 Viser bruksstatistikk du kan dele.
 
 ```bash
-$ opencode stats
+$ dak stats
 ```
 
 Vis de siste 7 dagene.
 
 ```bash
-$ opencode stats --days 7
+$ dak stats --days 7
 ```
 
 Vis modellbruk.
 
 ```bash
-$ opencode stats --models
+$ dak stats --models
 ```
 
 Vis kostnads- og tokendetaljer.
 
 ```bash
-$ opencode stats --cost
+$ dak stats --cost
 ```
 
 Skriv ut JSON i stedet for en rapport.
 
 ```bash
-$ opencode stats --json
+$ dak stats --json
 ```
 
 Vis bare gjeldende prosjekt.
 
 ```bash
-$ opencode stats --project .
+$ dak stats --project .
 ```
 
 Vis alle underkommandoer og flagg.
 
 ```bash
-$ opencode stats --help
+$ dak stats --help
 ```
 
 ## serve
@@ -376,25 +376,25 @@ $ opencode stats --help
 Starter API- og webserveren. Se [Web](/cli/web).
 
 ```bash
-$ opencode serve
+$ dak serve
 ```
 
 Bind til alle grensesnitt på en fast port.
 
 ```bash
-$ opencode serve --hostname 0.0.0.0 --port 4096
+$ dak serve --hostname 0.0.0.0 --port 4096
 ```
 
 Tillat en nettleserklient med en annen origin.
 
 ```bash
-$ opencode serve --cors https://app.example.com
+$ dak serve --cors https://app.example.com
 ```
 
 Vis alle underkommandoer og flagg.
 
 ```bash
-$ opencode serve --help
+$ dak serve --help
 ```
 
 ## pair
@@ -403,13 +403,13 @@ Skriver ut engangslenker, pluss en QR-kode for den første, som logger en nettle
 app inn på serveren. Lenkene utløper etter 5 minutter og virker én gang.
 
 ```bash
-$ opencode pair
+$ dak pair
 ```
 
 Bruk en ekstern URL i lenkene.
 
 ```bash
-$ opencode pair --url https://dev.example.com
+$ dak pair --url https://dev.example.com
 ```
 
 Par fra hvor som helst gjennom en ekstern OpenTunnel-adresse. Dette eksponerer
@@ -417,19 +417,19 @@ serveren på internett, så første gang den slår på ekstern tilgang, forklare
 dette og ber deg godta. Se [Ekstern tilgang](/cli/web#remote-access).
 
 ```bash
-$ opencode pair --remote
+$ dak pair --remote
 ```
 
 Godta uten spørsmål, for eksempel i et skript uten terminal.
 
 ```bash
-$ opencode pair --remote --yes
+$ dak pair --remote --yes
 ```
 
 Vis alle underkommandoer og flagg.
 
 ```bash
-$ opencode pair --help
+$ dak pair --help
 ```
 
 ## service
@@ -437,61 +437,61 @@ $ opencode pair --help
 Administrerer bakgrunnsserveren. Se [Web](/cli/web).
 
 ```bash
-$ opencode service start
+$ dak service start
 ```
 
 Start den på nytt.
 
 ```bash
-$ opencode service restart
+$ dak service restart
 ```
 
 Vis statusen.
 
 ```bash
-$ opencode service status
+$ dak service status
 ```
 
 Stopp den.
 
 ```bash
-$ opencode service stop
+$ dak service stop
 ```
 
 Les en innstilling.
 
 ```bash
-$ opencode service get hostname
+$ dak service get hostname
 ```
 
 Angi en innstilling.
 
 ```bash
-$ opencode service set hostname 0.0.0.0
+$ dak service set hostname 0.0.0.0
 ```
 
 Tillat en ekstra origin i CORS.
 
 ```bash
-$ opencode service set cors https://app.example.com
+$ dak service set cors https://app.example.com
 ```
 
 Send en miljøvariabel til serverprosessen.
 
 ```bash
-$ opencode service set env OPENCODE_LOG_LEVEL DEBUG
+$ dak service set env DAK_LOG_LEVEL DEBUG
 ```
 
 Tilbakestill en innstilling til standardverdien.
 
 ```bash
-$ opencode service unset hostname
+$ dak service unset hostname
 ```
 
 Vis alle underkommandoer og flagg.
 
 ```bash
-$ opencode service --help
+$ dak service --help
 ```
 
 ## reload
@@ -499,7 +499,7 @@ $ opencode service --help
 Laster inn konfigurasjonen på nytt uten å starte serveren på nytt. Pågående økter tar i bruk de oppdaterte tjenestene ved overgangen til neste trinn.
 
 ```bash
-$ opencode reload
+$ dak reload
 ```
 
 ## api
@@ -507,31 +507,31 @@ $ opencode reload
 Sender en forespørsel til den kjørende serveren.
 
 ```bash
-$ opencode api GET /api/session
+$ dak api GET /api/session
 ```
 
 Kall en operasjons-ID med en spørringsparameter.
 
 ```bash
-$ opencode api session.list --param limit=10
+$ dak api session.list --param limit=10
 ```
 
 Send en JSON-body.
 
 ```bash
-$ opencode api session.create --data '{"title": "New session"}'
+$ dak api session.create --data '{"title": "New session"}'
 ```
 
 Legg til en forespørselsheader.
 
 ```bash
-$ opencode api GET /api/session -H "accept: application/json"
+$ dak api GET /api/session -H "accept: application/json"
 ```
 
 Vis alle underkommandoer og flagg.
 
 ```bash
-$ opencode api --help
+$ dak api --help
 ```
 
 ## acp
@@ -539,13 +539,13 @@ $ opencode api --help
 Starter en Agent Client Protocol-server over stdin og stdout for editorintegrasjoner. Den kjører til klienten lukker tilkoblingen.
 
 ```bash
-$ opencode acp
+$ dak acp
 ```
 
 Vis alle underkommandoer og flagg.
 
 ```bash
-$ opencode acp --help
+$ dak acp --help
 ```
 
 ## debug
@@ -553,82 +553,82 @@ $ opencode acp --help
 Tilbyr feilsøkings- og problemløsningsverktøy.
 
 ```bash
-$ opencode debug agents
+$ dak debug agents
 ```
 
 List konfigurasjonskilder.
 
 ```bash
-$ opencode debug config
+$ dak debug config
 ```
 
 Skriv et heap-snapshot av den kjørende bakgrunnsserveren og skriv ut banen.
 
 ```bash
-$ opencode debug heap-dump
+$ dak debug heap-dump
 ```
 
 Skriv snapshottet til en katalog du velger.
 
 ```bash
-$ opencode debug heap-dump --directory ./snapshots
+$ dak debug heap-dump --directory ./snapshots
 ```
 
 Vis globale baner.
 
 ```bash
-$ opencode debug paths
+$ dak debug paths
 ```
 
 Skriv ut en enkelt bane.
 
 ```bash
-$ opencode debug paths db
+$ dak debug paths db
 ```
 
 Vis alle underkommandoer og flagg.
 
 ```bash
-$ opencode debug --help
+$ dak debug --help
 ```
 
 ## upgrade
 
-Oppgraderer OpenCode til nyeste eller en bestemt versjon. Alias: `update`.
+Oppgraderer DAK til nyeste eller en bestemt versjon. Alias: `update`.
 
 ```bash
-$ opencode upgrade
+$ dak upgrade
 ```
 
 Oppgrader til en bestemt versjon med en bestemt pakkebehandler.
 
 ```bash
-$ opencode upgrade 2.0.21 --method bun
+$ dak upgrade 2.0.21 --method bun
 ```
 
 Vis alle underkommandoer og flagg.
 
 ```bash
-$ opencode upgrade --help
+$ dak upgrade --help
 ```
 
 ## uninstall
 
-Stopper bakgrunnstjenester, fjerner den globale hurtigbufferen og avinstallerer OpenCode. Øktdata, konfigurasjon og
+Stopper bakgrunnstjenester, fjerner den globale hurtigbufferen og avinstallerer DAK. Øktdata, konfigurasjon og
 tilstand fjernes ikke.
 
 ```bash
-$ opencode uninstall
+$ dak uninstall
 ```
 
 Forhåndsvis hva som fjernes.
 
 ```bash
-$ opencode uninstall --dry-run
+$ dak uninstall --dry-run
 ```
 
 Vis alle underkommandoer og flagg.
 
 ```bash
-$ opencode uninstall --help
+$ dak uninstall --help
 ```

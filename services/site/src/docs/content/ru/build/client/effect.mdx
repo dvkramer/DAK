@@ -1,9 +1,9 @@
 ---
 title: "Effect-клиент"
-description: "Вызывайте HTTP API OpenCode из Effect с @dak/client/effect, возвращающим типизированные Effect и Stream."
+description: "Вызывайте HTTP API DAK из Effect с @dak/client/effect, возвращающим типизированные Effect и Stream."
 ---
 
-`@dak/client/effect` — нативный для Effect клиент HTTP API OpenCode. Он возвращает типизированные Effect и Stream и декодирует ответы в значения схем OpenCode.
+`@dak/client/effect` — нативный для Effect клиент HTTP API DAK. Он возвращает типизированные Effect и Stream и декодирует ответы в значения схем DAK.
 
 ```sh
 bun add @dak/client effect@4.0.1
@@ -14,7 +14,7 @@ bun add @dak/client effect@4.0.1
 Создайте клиент с URL сервера, затем вызывайте методы, сгруппированные по ресурсам API.
 
 ```ts
-import { AbsolutePath, Location, OpenCode } from "@dak/client/effect"
+import { AbsolutePath, Location, DAK } from "@dak/client/effect"
 import { Effect } from "effect"
 import { FetchHttpClient } from "effect/http"
 
@@ -46,7 +46,7 @@ const client = yield* OpenCode.make({ baseUrl: "https://opencode.example.com" })
   Effect.provideService(
     HttpClient.HttpClient,
     HttpClient.mapRequest(httpClient, (request) =>
-      HttpClientRequest.setHeaders(request, { authorization: `Bearer ${process.env.OPENCODE_TOKEN}` }),
+      HttpClientRequest.setHeaders(request, { authorization: `Bearer ${process.env.DAK_TOKEN}` }),
     ),
   ),
 )
@@ -64,7 +64,7 @@ import { Effect, Stream } from "effect"
 
 yield* client.event
   .subscribe()
-  .pipe(Stream.runForEach((event) => Effect.logInfo("OpenCode event", { type: event.type })))
+  .pipe(Stream.runForEach((event) => Effect.logInfo("DAK event", { type: event.type })))
 ```
 
 Встроенные потоки событий и потоки RPC используют одно соединение на клиент. Соединение открывается не при создании Stream, а при чтении из него. Остановка одного читателя не мешает остальным; когда останавливается последний, источник закрывается. Конец потока (EOF) или сбой источника завершает текущие подписки без автоматического переподключения и повторной доставки. Читатели встроенных событий, подключившиеся позже, перед новыми событиями получают текущий маркер соединения.
@@ -105,7 +105,7 @@ bun add @effect/platform-node@4.0.1
 
 ```ts
 import { NodeFileSystem } from "@effect/platform-node"
-import { OpenCode } from "@dak/client/effect"
+import { DAK } from "@dak/client/effect"
 import { Service } from "@dak/client/effect/service"
 import { Effect } from "effect"
 import { FetchHttpClient, HttpClient, HttpClientRequest } from "effect/http"

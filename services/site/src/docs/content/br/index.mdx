@@ -1,9 +1,9 @@
 ---
 title: "Introdução"
-description: "Instale o OpenCode, o agente de codificação de código aberto, como CLI, app desktop, app web ou imagem Docker e conecte-se a um provedor de modelos."
+description: "Instale o DAK, o agente de codificação de código aberto, como CLI, app desktop, app web ou imagem Docker e conecte-se a um provedor de modelos."
 ---
 
-OpenCode é um agente de codificação de código aberto. Está disponível no terminal, em um app desktop e em um app web.
+DAK é um agente de codificação de código aberto. Está disponível no terminal, em um app desktop e em um app web.
 
 
 ## CLI
@@ -24,7 +24,7 @@ OpenCode é um agente de codificação de código aberto. Está disponível no t
   ]}
 />
 
-O pacote npm usa um script de pós-instalação para escolher o binário nativo `opencode` da sua plataforma. Os comandos do Bun e do pnpm liberam explicitamente o script necessário; o Vite+ não exige nenhuma flag adicional. O comando do mise exige mise 2026.10.9 ou mais recente; versões anteriores instalam o OpenCode 1.
+O pacote npm usa um script de pós-instalação para escolher o binário nativo `dak` da sua plataforma. Os comandos do Bun e do pnpm liberam explicitamente o script necessário; o Vite+ não exige nenhuma flag adicional. O comando do mise exige mise 2026.10.9 ou mais recente; versões anteriores instalam o DAK 1.
 
 Não oferecemos suporte a gerenciadores de pacotes para Windows.
 
@@ -38,7 +38,7 @@ Baixe o binário independente da CLI para sua plataforma.
 
 ## Desktop
 
-Baixe a versão mais recente do OpenCode Desktop para a sua plataforma.
+Baixe a versão mais recente do DAK Desktop para a sua plataforma.
 
 - **macOS:** [Apple silicon](https://opencode.ai/update/api/latest/desktop/opencode/opencode-desktop-mac-arm64.dmg) · [Intel](https://opencode.ai/update/api/latest/desktop/opencode/opencode-desktop-mac-x64.dmg)
 - **Windows:** [x64](https://opencode.ai/update/api/latest/desktop/opencode/opencode-desktop-win-x64.exe) · [ARM64](https://opencode.ai/update/api/latest/desktop/opencode/opencode-desktop-win-arm64.exe)
@@ -49,10 +49,10 @@ Baixe a versão mais recente do OpenCode Desktop para a sua plataforma.
 
 ## Web
 
-Acesse a interface web do OpenCode com o comando `opencode pair`.
+Acesse a interface web do DAK com o comando `dak pair`.
 
 ```bash
-$ opencode pair
+$ dak pair
 
   Open a link to connect. Links work once and expire in 5 minutes.
 
@@ -68,7 +68,7 @@ na seção [Docker](/cli/web#docker).
 
 ## Conectar
 
-O OpenCode tem suporte integrado a muitos provedores de LLM. Você pode se conectar a eles
+O DAK tem suporte integrado a muitos provedores de LLM. Você pode se conectar a eles
 diretamente [na TUI](/cli/providers) com `/connect`.
 
 Consulte [Provedores](/providers) para configurar provedores personalizados.
@@ -83,7 +83,7 @@ $10/mês que dá acesso aos melhores modelos de codificação.
 
 ## Personalizar
 
-Para personalizar o OpenCode, edite [OpenCode config](/config), [carregue plugins](/plugins), [conecte servidores
+Para personalizar o DAK, edite [DAK config](/config), [carregue plugins](/plugins), [conecte servidores
 MCP](/mcp-servers) ou [crie comandos](/commands). Para temas e atalhos da interface de terminal, consulte as [configurações
 da CLI](/cli/config).
 
@@ -91,6 +91,6 @@ da CLI](/cli/config).
 
 ## Aprender
 
-Se você quer se aprofundar no OpenCode, a Boot.dev criou o excelente curso
-[AI Coding with OpenCode](https://www.boot.dev/courses/learn-ai-coding) após consultar nossa equipe. Todo o material de leitura
+Se você quer se aprofundar no DAK, a Boot.dev criou o excelente curso
+[AI Coding with DAK](https://www.boot.dev/courses/learn-ai-coding) após consultar nossa equipe. Todo o material de leitura
 e todos os vídeos são grátis, mas alguns recursos interativos podem ser pagos.

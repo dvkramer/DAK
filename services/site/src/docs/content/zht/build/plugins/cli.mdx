@@ -1,6 +1,6 @@
 ---
 title: "建置 TUI 外掛"
-description: "使用 @dak/plugin/tui 為終端機介面建置 OpenCode 外掛的 TUI 部分。"
+description: "使用 @dak/plugin/tui 為終端機介面建置 DAK 外掛的 TUI 部分。"
 ---
 
 TUI 外掛會以指令、路由、插槽、Markdown 算繪器、通知與本機狀態擴充終端機介面。
@@ -18,12 +18,12 @@ export default Plugin.define({
 })
 ```
 
-請直接匯入 `@dak/plugin/tui`。OpenCode 會在執行階段解析此匯入，因此本機 TUI 外掛不需要
-指向 OpenCode checkout 的絕對路徑。
+請直接匯入 `@dak/plugin/tui`。DAK 會在執行階段解析此匯入，因此本機 TUI 外掛不需要
+指向 DAK checkout 的絕對路徑。
 
 ## 上下文
 
-`setup` 會接收設定、應用程式中繼資料、目前位置、OpenCode 用戶端、快取資料、主題 token、
+`setup` 會接收設定、應用程式中繼資料、目前位置、DAK 用戶端、快取資料、主題 token、
 OpenTUI 算繪器，以及下列 UI API。
 
 ```ts
@@ -49,7 +49,7 @@ setup(context) {
 
 ## 用戶端
 
-`context.client` 是產生的 OpenCode 用戶端，可以呼叫已連接的伺服器，包括遠端伺服器。
+`context.client` 是產生的 DAK 用戶端，可以呼叫已連接的伺服器，包括遠端伺服器。
 
 ```ts
 const response = await context.client.plugin.list({
@@ -204,7 +204,7 @@ context.data.location.model.invalidate(location)
 
 ```ts
 const result = await context.attention.notify({
-  title: "OpenCode",
+  title: "DAK",
   message: "Session done",
   notification: { when: "blurred" },
   sound: { name: "done", volume: 0.5, when: "always" },
@@ -238,12 +238,12 @@ return () => context.renderer.idle().then(() => style.destroy())
 
 ### 為 OpenTUI 0.5 建置的外掛
 
-OpenCode 會以其自己的 OpenTUI 執行外掛。自 OpenTUI 0.6 起：
+DAK 會以其自己的 OpenTUI 執行外掛。自 OpenTUI 0.6 起：
 
 - `SyntaxStyle.create()`、`SyntaxStyle.fromStyles()`、`SyntaxStyle.fromTheme()`、`TextBuffer.create()` 與
   `EditBuffer.create()` 會將擁有者作為最後一個引數。`OptimizedBuffer.create()` 則在 `owner` 選項中接收。
   請傳入 `context.renderer.nativeScene`。OpenTUI 0.5 會忽略額外的引數，因此外掛仍可在較舊的
-  OpenCode 版本上執行。
+  DAK 版本上執行。
 - `@dak/theme/tui` 的 `generateSyntax()` 會將擁有者作為第二個引數：
   `generateSyntax(context.theme, context.renderer.nativeScene)`。較舊的 `@dak/theme` 版本會在建構樣式時
   不帶擁有者，因此也請更新該套件。
@@ -308,7 +308,7 @@ context.keymap.layer(() => ({
 - 外掛被停用、重新載入或設定失敗。
 - 建立它的元件或反應式計算（例如插槽、路由或對話框）被處置。
 
-建立按鍵對應層的函式必須是純函式。OpenCode 會先在不追蹤相依性的情況下執行一次，以驗證初始指令結構，之後再以反應式方式執行。若初始指令結構有誤（例如指令面板的指令缺少 ID），`layer()` 會擲出錯誤。按鍵繫結的解析錯誤由 OpenTUI 處理，後續反應式更新的錯誤則依 Solid 的機制處理。
+建立按鍵對應層的函式必須是純函式。DAK 會先在不追蹤相依性的情況下執行一次，以驗證初始指令結構，之後再以反應式方式執行。若初始指令結構有誤（例如指令面板的指令缺少 ID），`layer()` 會擲出錯誤。按鍵繫結的解析錯誤由 OpenTUI 處理，後續反應式更新的錯誤則依 Solid 的機制處理。
 
 ```ts
 async setup(context) {
@@ -536,7 +536,7 @@ context.ui.slot({ replace: "home.footer", render: () => <text>New footer</text> 
 ```
 
 使用 `home.footer.status` 將內容加入內建頁尾列，而不必取代它。外掛新增的狀態資訊會出現在
-OpenCode 的健康狀態指示之後、版本之前。
+DAK 的健康狀態指示之後、版本之前。
 
 ```tsx
 context.ui.slot({ append: "home.footer.status", render: () => <text>SYNCED</text> })

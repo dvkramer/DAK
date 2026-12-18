@@ -1,6 +1,6 @@
 ---
 title: "Cloudflare"
-description: "Uruchamiaj OpenCode w Cloudflare Durable Object przez @dak/sdk/workerd, na magazynie SQLite obiektu."
+description: "Uruchamiaj DAK w Cloudflare Durable Object przez @dak/sdk/workerd, na magazynie SQLite obiektu."
 ---
 
 Użyj `@dak/sdk/workerd` w Cloudflare Durable Object. Ten profil korzysta z magazynu SQLite obiektu, zapisuje w nim
@@ -18,7 +18,7 @@ import { OpenCodeWorkerd } from "@dak/sdk/workerd"
 import myPlugin from "./my-plugin"
 
 export class OpenCodeDO {
-  private readonly opencode: Promise<OpenCodeWorkerd.Interface>
+  private readonly dak: Promise<OpenCodeWorkerd.Interface>
 
   constructor(state: DurableObjectState) {
     this.opencode = state.blockConcurrencyWhile(() =>
@@ -31,7 +31,7 @@ export class OpenCodeDO {
   }
 
   async fetch() {
-    const opencode = await this.opencode
+    const dak = await this.opencode
     return Response.json(await opencode.server.info())
   }
 }
@@ -49,7 +49,7 @@ constructor(state: DurableObjectState) {
 }
 ```
 
-Wrangler używa warunku pakietu `workerd`, aby wybrać implementacje OpenCode zgodne z Workerd. Cloudflare może usunąć
+Wrangler używa warunku pakietu `workerd`, aby wybrać implementacje DAK zgodne z Workerd. Cloudflare może usunąć
 instancję Durable Object z pamięci bez zwolnienia jej zasobów, więc poprawne działanie nie zależy od wywołania `close()`.
 
 ```jsonc title="wrangler.jsonc"
@@ -60,7 +60,7 @@ instancję Durable Object z pamięci bez zwolnienia jej zasobów, więc poprawne
 
 ## Kierowanie żądań wychodzących
 
-Przekaż `fetch`, aby kierować wychodzące żądania HTTP OpenCode przez własny handler, na przykład Service Binding.
+Przekaż `fetch`, aby kierować wychodzące żądania HTTP DAK przez własny handler, na przykład Service Binding.
 Obejmuje to żądania dotyczące konfiguracji OpenCode Console, modeli, pobierania stron i wyszukiwania w internecie,
 źródła konfiguracji well-known oraz zdalnych serwerów MCP. Kod agenta w Code Mode nadal używa `globalThis.fetch`.
 
@@ -76,7 +76,7 @@ OpenCodeWorkerd.create({
 
 ## Dostosowywanie
 
-Dostosuj instancję OpenCode, rejestrując pluginy dołączone do Workera. Przekaż pluginy do `OpenCodeWorkerd.create()`,
+Dostosuj instancję DAK, rejestrując pluginy dołączone do Workera. Przekaż pluginy do `OpenCodeWorkerd.create()`,
 aby dostosować agentów, modele, narzędzia i inne zachowania:
 
 ```ts

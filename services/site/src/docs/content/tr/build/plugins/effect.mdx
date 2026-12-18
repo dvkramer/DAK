@@ -3,10 +3,10 @@ title: "Effect eklentileri"
 description: "Sunucu eklentilerini Effect'e özgü eklenti API'siyle yazın."
 ---
 
-`@dak/plugin/effect`, OpenCode eklenti API'sinin Effect'e özgü sürümüdür. Bağlam işlemleri Effect'ler veya Stream'ler
+`@dak/plugin/effect`, DAK eklenti API'sinin Effect'e özgü sürümüdür. Bağlam işlemleri Effect'ler veya Stream'ler
 döndürür, geri çağırmalar Effect döndürür ve eklenti ömrü `Scope` ile temsil edilir.
 
-OpenCode, eklentileri ve `node_modules` bağımlılıklarını yüklerken `effect` (dışa aktarılan `effect/*` alt yolları dahil)
+DAK, eklentileri ve `node_modules` bağımlılıklarını yüklerken `effect` (dışa aktarılan `effect/*` alt yolları dahil)
 ve `@dak/plugin` paketlerini çalışma zamanında sağlar. Eklentinize paketlemek yerine yerel tür denetimi ve test için
 bunları eş/geleştirme bağımlılığı olarak kurun.
 
@@ -14,9 +14,9 @@ bunları eş/geleştirme bağımlılığı olarak kurun.
 bun add --peer @dak/plugin effect@4.0.1
 ```
 
-Otomatik yüklemek için `.opencode/plugins/` içinden bir Effect eklentisi dışa aktarın.
+Otomatik yüklemek için `.dak/plugins/` içinden bir Effect eklentisi dışa aktarın.
 
-```ts title=".opencode/plugins/concise/index.ts"
+```ts title=".dak/plugins/concise/index.ts"
 import { Plugin } from "@dak/plugin/effect"
 import { Effect } from "effect"
 
@@ -30,10 +30,10 @@ export default Plugin.define({
 })
 ```
 
-Yayımlanmış paketler ve `.opencode/plugins/` dışındaki eklenti dizinleri diğer sunucu eklentileriyle aynı `plugins`
+Yayımlanmış paketler ve `.dak/plugins/` dışındaki eklenti dizinleri diğer sunucu eklentileriyle aynı `plugins`
 yapılandırmasını kullanır.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="dak.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
   "plugins": [
@@ -97,8 +97,8 @@ effect: (ctx) =>
 
 ### Bağlam
 
-Bağlam, bağlı OpenCode sunucusu için Effect istemcisini ve eklentiye özgü dönüşümleri, kancaları, depolamayı, yeniden
-yüklemeleri ve seçenekleri sunar. OpenCode'un özel Core hizmetlerini sunmaz.
+Bağlam, bağlı DAK sunucusu için Effect istemcisini ve eklentiye özgü dönüşümleri, kancaları, depolamayı, yeniden
+yüklemeleri ve seçenekleri sunar. DAK'un özel Core hizmetlerini sunmaz.
 
 ```ts
 effect: (ctx) =>
@@ -152,9 +152,9 @@ interface Plugin<R = Scope.Scope> {
 
 ### Seçenekler
 
-Seçenekleri `opencode.json(c)` içinde nesne biçimiyle iletin.
+Seçenekleri `dak.json(c)` içinde nesne biçimiyle iletin.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="dak.jsonc"
 {
   "plugins": [
     {
@@ -183,7 +183,7 @@ export default Plugin.define({
 
 ## Dönüşümler
 
-Dönüşümler durumu bir düzenleyici üzerinden eşzamanlı düzenler. OpenCode dönüşümleri her alanda kayıt sırasına göre
+Dönüşümler durumu bir düzenleyici üzerinden eşzamanlı düzenler. DAK dönüşümleri her alanda kayıt sırasına göre
 uygular. Kaynaklar önce sağlayıcıları ve değişmez model tanımlarını katkı olarak verir; ardından model dönüşümleri etkin
 sağlayıcıların adaylarını düzenler. Kaydı yield etmek onu eklenti kapsamında tutar.
 
@@ -349,7 +349,7 @@ effect: (ctx) =>
 ```
 
 Hesaba özgü keşif için envanteri yüklemek üzere kullanılan bağlantıyı `sourceConnection` olarak iletin. Eklentiniz
-yenilenmiş envanterini yayımlayana kadar başka bir bağlantı seçiliyken OpenCode o sağlayıcıyı dışlar.
+yenilenmiş envanterini yayımlayana kadar başka bir bağlantı seçiliyken DAK o sağlayıcıyı dışlar.
 
 {/* prettier-ignore */}
 ```ts
@@ -421,7 +421,7 @@ effect: (ctx) =>
   }),
 ```
 
-Geri çağırmalar ham model geçersiz kılmalarını düzenler. OpenCode sonucu işlerken sağlayıcı varsayılanları bir kez
+Geri çağırmalar ham model geçersiz kılmalarını düzenler. DAK sonucu işlerken sağlayıcı varsayılanları bir kez
 birleştirilir; değişmemiş okumalar o sonucu yeniden kullanır. `editor.provider`, model dönüşümü çıktısı yerine etkin
 olmayan şablonlar dahil değişmez kaynak tanımlarını okur.
 
@@ -673,8 +673,8 @@ effect: (ctx) =>
   }),
 ```
 
-Bir sunucuyu devre dışı bırakmak ve bağlantısını kesmek için dönüşümde `disabled: true`, etkinleştirmek ve OpenCode'un
-bağlanmasına izin vermek için `disabled: false` ayarlayın. OpenCode sunucu yaşam döngüsünü dönüştürülmüş
+Bir sunucuyu devre dışı bırakmak ve bağlantısını kesmek için dönüşümde `disabled: true`, etkinleştirmek ve DAK'un
+bağlanmasına izin vermek için `disabled: false` ayarlayın. DAK sunucu yaşam döngüsünü dönüştürülmüş
 yapılandırmadan uzlaştırır.
 
 Bir dönüşümün kullandığı harici durum değiştiğinde dönüşümleri yeniden uygulamak ve sunucuları uzlaştırmak için
@@ -933,7 +933,7 @@ effect: (ctx) =>
         id: Skill.ID.make("review"),
         name: Skill.Name.make("Review"),
         description: "Review the current changes",
-        path: Skill.Info.fields.path.make("/workspace/.opencode/skills/review/SKILL.md"),
+        path: Skill.Info.fields.path.make("/workspace/.dak/skills/review/SKILL.md"),
         content: "Review the current changes for correctness and missing tests.",
       }))
       const review = editor.get("review")
@@ -1007,7 +1007,7 @@ Effect `Schema` ile tipli araçlar kaydedin. Yürütücü çözülmüş girdiyi 
 veri içeren bir Effect döndürür.
 
 Düzenleyici `add`, `update` ve `remove` destekler. Dönüşüm geri çağırması eşzamanlıdır: bir Effect veya Promise
-döndürmemelidir. Harici verileri kaydetmeden veya yeniden yüklemeden önce yükleyin. OpenCode etkin dönüşümleri yeni bir
+döndürmemelidir. Harici verileri kaydetmeden veya yeniden yüklemeden önce yükleyin. DAK etkin dönüşümleri yeni bir
 düzenleyicide kayıt sırasına göre yeniden oynatır; aynı etkin araç adı için sonraki geçerli kayıt öncekinin yerini alır.
 
 ```ts
@@ -1126,12 +1126,12 @@ effect: (ctx) =>
 ```
 
 Sağlayıcı geri çağırmaları geçerli konumu, çalışma kopyası kökünü, asıl proje kökünü ve isteğe bağlı depo deposunu alır.
-Diff geri çağırmaları ayrıca seçilen modu, istenen bağlamı ve çıktı bayt bütçesini alır. Depo keşfi OpenCode'un yerleşik
+Diff geri çağırmaları ayrıca seçilen modu, istenen bağlamı ve çıktı bayt bütçesini alır. Depo keşfi DAK'un yerleşik
 Git ve Mercurial algılayıcılarını kullanmaya devam eder.
 
 Sağlayıcılar isteğe bağlı olarak `scope.worktree` içinde bir depo oluşturmak için `init(scope)` uygulayabilir. Başlatma
 sağlayıcıyı algılanan depo türüne göre değil kimliğine göre (varsayılan Git) seçer. Konumda henüz depo olmasa bile `init`
-içeren bir sağlayıcı kaydedin; OpenCode onu çağırmadan önce dizinin var olduğunu ve depo içermediğini denetler, ardından
+içeren bir sağlayıcı kaydedin; DAK onu çağırmadan önce dizinin var olduğunu ve depo içermediğini denetler, ardından
 projeyi yeniden keşfeder. Yeni depo biçimleri yine de bu geri çağırmanın ötesinde keşif desteği gerektirir.
 
 Şemalar: [`Vcs.Info`](/build/api#schema-Vcs.Info), [`Vcs.FileStatus`](/build/api#schema-Vcs.FileStatus),
@@ -1167,7 +1167,7 @@ effect: (ctx) =>
     const websearch = ctx.websearch
     const providers = yield* websearch.providers().pipe(Effect.orDie)
     const results = yield* websearch
-      .query({ query: "OpenCode plugins", providerID: WebSearch.ID.make("internal") })
+      .query({ query: "DAK plugins", providerID: WebSearch.ID.make("internal") })
       .pipe(Effect.orDie)
     yield* Effect.logInfo("websearch", { providers: providers.data.length, results: results.data.results.length })
   }),
@@ -1225,7 +1225,7 @@ effect: (ctx) =>
   Effect.gen(function* () {
     const event = ctx.event
     yield* event.subscribe().pipe(
-      Stream.tap((item) => Effect.logDebug("OpenCode event", { type: item.type })),
+      Stream.tap((item) => Effect.logDebug("DAK event", { type: item.type })),
       Stream.runDrain,
       Effect.forkScoped,
     )
@@ -1260,7 +1260,7 @@ interface EventDomain {
 
 ## Kancalar
 
-Kancalar, işlemler yürütülürken devreye girer. Aynı kancayı birden fazla eklenti kaydedebilir. OpenCode kancaları eklenti sırasıyla çalıştırır; böylece sonraki kancalar önceki değişiklikleri görür. Kayıtlar eklenti kapsamı boyunca etkin kalır.
+Kancalar, işlemler yürütülürken devreye girer. Aynı kancayı birden fazla eklenti kaydedebilir. DAK kancaları eklenti sırasıyla çalıştırır; böylece sonraki kancalar önceki değişiklikleri görür. Kayıtlar eklenti kapsamı boyunca etkin kalır.
 
 ```ts
 effect: (ctx) =>
@@ -1297,7 +1297,7 @@ effect: (ctx) =>
 `context`, `compaction` ve `generate` kancalarındaki mesajlar, saklanan mesajlarının `metadata` değerini salt okunur
 olarak taşır (örneğin bir `prompt` kancasının ayarladığı değer). Bu, modele gönderilmez.
 
-OpenCode'un talimatlarını tutan `system` parçası ayrıca her kaynağı `metadata.experimental.instructions` içinde
+DAK'un talimatlarını tutan `system` parçası ayrıca her kaynağı `metadata.experimental.instructions` içinde
 `{ key, text }` olarak listeler, örneğin `core/date` veya `core/environment`; böylece bir kanca kaynakları ayırt
 edebilir. Liste bir kopyadır: parçanın `text` değerini düzenlemek onu güncellemez. Bu deneyseldir ve değişebilir.
 
@@ -1363,7 +1363,7 @@ effect: (ctx) =>
 
 `experimental.ws.send` ve `experimental.ws.receive` çerçevelerin kendisini sunar: `send`, sağlayıcı sürücüsü giden bir
 çerçeve oluşturduktan sonra; `receive` ise her gelen çerçevede sürücü onu görmeden önce çalışır. Kanca döndüğünde
-`frame` ne tutuyorsa telden geçen veya sürücüye ulaşan odur; OpenCode bunu doğrulamaz.
+`frame` ne tutuyorsa telden geçen veya sürücüye ulaşan odur; DAK bunu doğrulamaz.
 
 ```ts
 effect: (ctx) =>
@@ -1382,8 +1382,8 @@ effect: (ctx) =>
 ```
 
 Bir sağlayıcı hatası için yeniden deneme kararını geçersiz kılın veya gecikmesini milisaniye olarak değiştirin. Kanca,
-OpenCode hatayı sınıflandırıp politikasını önerdikten sonra ama herhangi bir yeniden deneme planlanmadan önce çalışır.
-OpenCode'un sonraki denemeyi dahili olarak nasıl yaptığını sunmaz.
+DAK hatayı sınıflandırıp politikasını önerdikten sonra ama herhangi bir yeniden deneme planlanmadan önce çalışır.
+DAK'un sonraki denemeyi dahili olarak nasıl yaptığını sunmaz.
 
 ```ts
 effect: (ctx) =>
@@ -1404,7 +1404,7 @@ effect: (ctx) =>
   }),
 ```
 
-Başlangıçtaki `decision` OpenCode'un politikasıdır; bu nedenle kancalar normalde sonlandırıcı olan bir sağlayıcı hatasını
+Başlangıçtaki `decision` DAK'un politikasıdır; bu nedenle kancalar normalde sonlandırıcı olan bir sağlayıcı hatasını
 yeniden denenebilir yapabilir veya önerilen bir yeniden denemeyi veto edebilir. Birden fazla kanca kayıt sırasına göre
 çalışır ve sonraki kancalar geçerli kararı görür. Yerleşik azami deneme sayısı kesin bir sınır olarak kalır. `attempt`,
 önerilen fiziksel denemedir; ilk istek `1`. denemedir, bu nedenle ilk yeniden deneme `2`. denemedir. Geçersiz gecikmeler
@@ -1573,18 +1573,18 @@ noktasından dışa aktarın ve `effect` paketini `peerDependency` olarak bildir
 }
 ```
 
-OpenCode, `effect`, dışa aktarılan `effect/*` alt yolları ve `@dak/plugin` (eklentinin `node_modules` içindeki
+DAK, `effect`, dışa aktarılan `effect/*` alt yolları ve `@dak/plugin` (eklentinin `node_modules` içindeki
 bağımlılıklardan gelen içe aktarmalar dahil) içe aktarmalarını ana bilgisayarın çalışma zamanı örneklerine yönlendirir;
 böylece fiber'lar, günlükleyiciler ve `Schema` ayrıştırıcıları tek bir çalışma zamanı kopyasını paylaşır.
 
 - `effect` paketini yayımlanan eklenti çıktısına paketlemeyin. Bir paketleyiciyle derliyorsanız `effect` ve `effect/*`
   paketlerini external olarak işaretleyin.
-- Eklentiler ve `node_modules` bağımlılıkları her zaman ana bilgisayar OpenCode sürümünün `effect` örneğine karşı
-  yürütülür. Hedeflediğiniz OpenCode sürümüyle uyumlu `effect` API'lerini ve modül yollarını kullanın; başka bir `effect`
+- Eklentiler ve `node_modules` bağımlılıkları her zaman ana bilgisayar DAK sürümünün `effect` örneğine karşı
+  yürütülür. Hedeflediğiniz DAK sürümüyle uyumlu `effect` API'lerini ve modül yollarını kullanın; başka bir `effect`
   ana sürümü üzerine kurulmuş bağımlılıklar (örneğin Effect 3) de ana bilgisayarın `effect` paketini alır ve desteklenmez.
 - Yalnızca genel `effect` alt yolları sağlanır. Effect'in özel `internal` modüllerinden birini içe aktaran bir eklenti,
   yolu adlandıran bir hatayla yüklenemez.
-- Derlenmiş OpenCode ikili dosyası, Effect'in HTTP API belge sayfalarının kullandığı Scalar ve Swagger UI varlıklarını
+- Derlenmiş DAK ikili dosyası, Effect'in HTTP API belge sayfalarının kullandığı Scalar ve Swagger UI varlıklarını
   içermez; bu sayfaları bir eklentiden sunmak bunun yerine bir bildirim gösterir.
 
 Paket giriş noktası, bir `effect` işleviyle `Plugin.define` dışa aktarır.
@@ -1603,7 +1603,7 @@ export default Plugin.define({
 })
 ```
 
-Hedeflediğiniz OpenCode sürümüyle uyumlu sürümler kullanın ve yalnızca çalışma alanına bağlanmış bir kopyayı değil kurulu
+Hedeflediğiniz DAK sürümüyle uyumlu sürümler kullanın ve yalnızca çalışma alanına bağlanmış bir kopyayı değil kurulu
 paketi test edin.
 
 ```sh

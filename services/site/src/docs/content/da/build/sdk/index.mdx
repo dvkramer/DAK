@@ -1,9 +1,9 @@
 ---
 title: "SDK-oversigt"
-description: "Kør OpenCode i din app med @dak/sdk, som stiller API'et til rådighed i hukommelsen uden at lytte efter HTTP-trafik."
+description: "Kør DAK i din app med @dak/sdk, som stiller API'et til rådighed i hukommelsen uden at lytte efter HTTP-trafik."
 ---
 
-`@dak/sdk` kører OpenCode direkte i din app. I modsætning til [netværksklienten](/build/client) samler SDK'et OpenCode-serveren og leder API-kald gennem dens HTTP-router i hukommelsen. Det lytter ikke efter HTTP-trafik, og der er ingen ekstra netværksforbindelse mellem klienten og serveren.
+`@dak/sdk` kører DAK direkte i din app. I modsætning til [netværksklienten](/build/client) samler SDK'et DAK-serveren og leder API-kald gennem dens HTTP-router i hukommelsen. Det lytter ikke efter HTTP-trafik, og der er ingen ekstra netværksforbindelse mellem klienten og serveren.
 
 Se [Cloudflare-guiden](/build/sdk/cloudflare), hvis du bruger Cloudflare Durable Objects.
 
@@ -18,9 +18,9 @@ bun add @dak/sdk
 `OpenCode.create()` returnerer en vært, som dit program selv er ansvarligt for. Brug `await using` til at frigive værtens router, Location-tjenester, fibers og pluginregistreringer, der er knyttet til et scope:
 
 ```ts
-import { OpenCode } from "@dak/sdk"
+import { DAK } from "@dak/sdk"
 
-await using opencode = await OpenCode.create()
+await using dak = await OpenCode.create()
 const session = await opencode.sessions.create({
   location: { directory: "/workspace" },
 })
@@ -61,13 +61,13 @@ Send et `AbortSignal` via de genererede indstillinger for anmodningen, eller afb
 
 ## Tilpas
 
-Tilpas din OpenCode-instans ved at registrere plugins. Send plugins til
+Tilpas din DAK-instans ved at registrere plugins. Send plugins til
 `OpenCode.create()` for at tilpasse agenter, modeller, værktøjer og anden adfærd, når
 den indlejrede vært starter:
 
 ```ts
 import { Plugin } from "@dak/plugin"
-import { OpenCode } from "@dak/sdk"
+import { DAK } from "@dak/sdk"
 
 const plugin = Plugin.define({
   id: "customize-agent",
@@ -80,7 +80,7 @@ const plugin = Plugin.define({
   },
 })
 
-await using opencode = await OpenCode.create({ plugins: [plugin] })
+await using dak = await OpenCode.create({ plugins: [plugin] })
 ```
 
 Kald `await opencode.plugin(plugin)` for at registrere endnu et plugin efter start.

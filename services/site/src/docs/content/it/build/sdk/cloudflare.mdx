@@ -1,6 +1,6 @@
 ---
 title: "Cloudflare"
-description: "Esegui OpenCode in un Cloudflare Durable Object con @dak/sdk/workerd usando lo storage SQLite dell'oggetto."
+description: "Esegui DAK in un Cloudflare Durable Object con @dak/sdk/workerd usando lo storage SQLite dell'oggetto."
 ---
 
 Usa `@dak/sdk/workerd` in un Cloudflare Durable Object. Questo profilo usa lo storage SQLite dell'oggetto,
@@ -18,7 +18,7 @@ import { OpenCodeWorkerd } from "@dak/sdk/workerd"
 import myPlugin from "./my-plugin"
 
 export class OpenCodeDO {
-  private readonly opencode: Promise<OpenCodeWorkerd.Interface>
+  private readonly dak: Promise<OpenCodeWorkerd.Interface>
 
   constructor(state: DurableObjectState) {
     this.opencode = state.blockConcurrencyWhile(() =>
@@ -31,7 +31,7 @@ export class OpenCodeDO {
   }
 
   async fetch() {
-    const opencode = await this.opencode
+    const dak = await this.opencode
     return Response.json(await opencode.server.info())
   }
 }
@@ -48,7 +48,7 @@ constructor(state: DurableObjectState) {
 }
 ```
 
-Wrangler seleziona le implementazioni di OpenCode compatibili con Workerd tramite la condizione di pacchetto `workerd`. Cloudflare può rimuovere
+Wrangler seleziona le implementazioni di DAK compatibili con Workerd tramite la condizione di pacchetto `workerd`. Cloudflare può rimuovere
 un Durable Object dalla memoria senza eseguire le operazioni di pulizia: il corretto funzionamento non dipende quindi da una chiamata a `close()`.
 
 ```jsonc title="wrangler.jsonc"
@@ -59,7 +59,7 @@ un Durable Object dalla memoria senza eseguire le operazioni di pulizia: il corr
 
 ## Instradare le richieste in uscita
 
-Passa `fetch` per instradare le richieste HTTP in uscita di OpenCode (configurazione di OpenCode Console, richieste ai modelli, web fetch e
+Passa `fetch` per instradare le richieste HTTP in uscita di DAK (configurazione di OpenCode Console, richieste ai modelli, web fetch e
 ricerca, configurazione well-known e server MCP remoti) attraverso un gestore personalizzato come un Service Binding. Il codice degli agenti in
 Code Mode continua a usare `globalThis.fetch`.
 
@@ -75,7 +75,7 @@ OpenCodeWorkerd.create({
 
 ## Personalizzare
 
-Personalizza la tua istanza di OpenCode registrando plugin inclusi nel tuo
+Personalizza la tua istanza di DAK registrando plugin inclusi nel tuo
 Worker. Passa i plugin a `OpenCodeWorkerd.create()` per personalizzare agenti, modelli,
 strumenti e altri comportamenti:
 

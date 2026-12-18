@@ -36,7 +36,7 @@ Endre navnet `plugin` til `plugins`. Erstatt tuppelen med pakken og alternativen
 }
 ```
 
-V2 oppdager lokale plugins fra både `.opencode/plugin/` og `.opencode/plugins/`; bruk `.opencode/plugins/` for V2-filer.
+V2 oppdager lokale plugins fra både `.dak/plugin/` og `.dak/plugins/`; bruk `.dak/plugins/` for V2-filer.
 Konfigurerte lokale stier må peke til kataloger. I eksempelet ovenfor flytter du den porterte implementasjonen til
 `./plugin/local/index.ts`; en konfigurert `./plugin/local.ts`-fil hoppes over med en advarsel i loggen.
 Behold støttemoduler ved siden av plugin'en når du flytter den. Lokale plugins og pakkeplugins bruker samme implementasjons-
@@ -74,12 +74,12 @@ export default Plugin.define({
 ```
 
 Hver V2-plugin trenger en stabil `id`. Plugin-lagring er avgrenset av denne ID-en, og ID-en identifiserer også plugin'en i status
-og diagnostikk. Publiserte plugins bør avhenge av en versjon av `@dak/plugin` som er kompatibel med OpenCode-utgivelsen
+og diagnostikk. Publiserte plugins bør avhenge av en versjon av `@dak/plugin` som er kompatibel med DAK-utgivelsen
 de sikter mot.
 
 ## Migrer konteksten
 
-V2-konteksten er både en OpenCode-klient og plugin-API-et. De fleste operasjoner er gruppert etter domene i stedet for å
+V2-konteksten er både en DAK-klient og plugin-API-et. De fleste operasjoner er gruppert etter domene i stedet for å
 ligge på en egen `client`-egenskap.
 
 | V1                                      | V2                                                                  |
@@ -101,7 +101,7 @@ referanser, skills, lagring, VCS, worktrees og nettsøk. Se [hele pluginkontekst
 
 ### Migrer katalogdomenet
 
-Tidligere plugin-bygg publiserte leverandører og modeller gjennom `ctx.catalog`. OpenCode har nå to separate domener,
+Tidligere plugin-bygg publiserte leverandører og modeller gjennom `ctx.catalog`. DAK har nå to separate domener,
 `ctx.provider` og `ctx.model`. En plugin som kaller `ctx.catalog.transform`, kan derfor ikke lastes inn.
 
 | Tidligere katalog-API                         | Tilsvarende i dagens API |
@@ -383,7 +383,7 @@ export default {
 }
 ```
 
-V1-objektinngangspunkter støttes i OpenCode `1.18.29` og nyere. Hvis du støtter eldre V1-utgivelser, bruk separate
+V1-objektinngangspunkter støttes i DAK `1.18.29` og nyere. Hvis du støtter eldre V1-utgivelser, bruk separate
 pakkeversjoner eller inngangspunkter og test den eldste utgivelsen du hevder å støtte. Fjern V1-implementasjonen når
 støttevinduet ditt er over.
 

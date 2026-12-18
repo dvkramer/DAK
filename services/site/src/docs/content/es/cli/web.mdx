@@ -1,15 +1,15 @@
 ---
 title: "Web"
-description: "Ejecuta OpenCode en el navegador."
+description: "Ejecuta DAK en el navegador."
 ---
 
-OpenCode sirve la interfaz web desde el mismo servidor que usa la
+DAK sirve la interfaz web desde el mismo servidor que usa la
 TUI. Está disponible de forma predeterminada y protegida con contraseña.
 
 ## Acceso
 
 ```bash
-$ opencode pair
+$ dak pair
 
   Open a link to connect. Links work once and expire in 5 minutes.
 
@@ -19,7 +19,7 @@ $ opencode pair
 ```
 
 Abrir un enlace en un navegador inicia sesión con una cookie de sesión y carga la interfaz
-web. Escanear el código QR desde la aplicación OpenCode, o pegar el enlace en su
+web. Escanear el código QR desde la aplicación DAK, o pegar el enlace en su
 campo de dirección del servidor, conecta la aplicación de la misma forma. Las sesiones duran 30 días;
 cambiar la contraseña del servidor cierra todas las sesiones.
 
@@ -42,29 +42,29 @@ plataforma:
 
 Windows reserva puertos desde 49152 en adelante, y la red reflejada de WSL reserva
 otro bloque por debajo. Imprime la dirección actual con
-`opencode service status`:
+`dak service status`:
 
 ```bash
-$ opencode service status
+$ dak service status
 http://127.0.0.1:49374
 ```
 
-Puedes cambiar esta configuración con el comando `opencode service`.
+Puedes cambiar esta configuración con el comando `dak service`.
 
 ### Acceso remoto
 
 Para conectarte desde cualquier lugar, usa una dirección remota de [OpenTunnel](https://github.com/anomalyco/opentunnel) para emparejar el cliente:
 
 ```bash
-$ opencode pair --remote
+$ dak pair --remote
 ```
 
 La primera vez que activa el acceso remoto, pregunta antes de continuar:
 
 ```text
-▲  This will expose your OpenCode server to the internet.
+▲  This will expose your DAK server to the internet.
 │  Traffic is end-to-end encrypted, and access requires your server password.
-│  To pair locally instead, run `opencode pair` without the --remote flag.
+│  To pair locally instead, run `dak pair` without the --remote flag.
 │
 ◆  Expose your server to the internet?
 │  ● Yes / ○ No
@@ -72,50 +72,50 @@ La primera vez que activa el acceso remoto, pregunta antes de continuar:
 
 Sin un terminal interactivo, el comando falla a menos que pases `--yes` para
 aceptar. Una vez aceptado, las ejecuciones posteriores omiten la pregunta, incluso después de desactivar el acceso remoto
-con `opencode service set remote false`.
+con `dak service set remote false`.
 
 ## Configurar
 
-Define cualquier opción con `opencode service set`:
+Define cualquier opción con `dak service set`:
 
 ```bash
 # Listen on every network interface
-$ opencode service set hostname 0.0.0.0
+$ dak service set hostname 0.0.0.0
 
 # Use a fixed port instead of the channel default
-$ opencode service set port 49374
+$ dak service set port 49374
 
 # Replace the generated password
-$ opencode service set password "a-long-secret"
+$ dak service set password "a-long-secret"
 
 # Allow a web client served from another origin
-$ opencode service set cors https://app.example.com,https://other.example.com
+$ dak service set cors https://app.example.com,https://other.example.com
 
 # Pass an environment variable to the server process
-$ opencode service set env OPENCODE_LOG_LEVEL DEBUG
+$ dak service set env DAK_LOG_LEVEL DEBUG
 ```
 
 Cambiar un ajuste detiene el servidor en segundo plano. Inícialo de nuevo para aplicar la nueva configuración:
 
 ```bash
-$ opencode service start
+$ dak service start
 ```
 
 ## Independiente
 
-`opencode serve` ejecuta el mismo servidor en primer plano en lugar de a través del
+`dak serve` ejecuta el mismo servidor en primer plano en lugar de a través del
 servicio en segundo plano compartido.
 
 ```bash
-$ opencode serve --hostname 0.0.0.0 --port 4096
+$ dak serve --hostname 0.0.0.0 --port 4096
 server listening on http://0.0.0.0:4096
 server password <password>
 ```
 
 Úsalo cuando quieras:
 
-- Ejecutar OpenCode en un host compartido, siempre activo o remoto, y luego conectar clientes con
-  `opencode --server <url>`.
+- Ejecutar DAK en un host compartido, siempre activo o remoto, y luego conectar clientes con
+  `dak --server <url>`.
 - Controlar el nombre de host, el puerto y los orígenes CORS de un solo proceso.
 - Ejecutar bajo un supervisor como systemd, Docker u otro entorno que espere
   un proceso en primer plano.
@@ -124,38 +124,38 @@ server password <password>
 Conecta un cliente con `--server`:
 
 ```bash
-$ opencode --server http://127.0.0.1:4096
+$ dak --server http://127.0.0.1:4096
 ```
 
 ### Autenticación
 
-Define `OPENCODE_PASSWORD` para usar una contraseña fija en lugar de una generada. La
-misma variable da la contraseña a `opencode --server`.
+Define `DAK_PASSWORD` para usar una contraseña fija en lugar de una generada. La
+misma variable da la contraseña a `dak --server`.
 
 ```bash
-$ OPENCODE_PASSWORD="a-long-secret" opencode serve --port 4096
-$ OPENCODE_PASSWORD="a-long-secret" opencode --server http://127.0.0.1:4096
+$ DAK_PASSWORD="a-long-secret" dak serve --port 4096
+$ DAK_PASSWORD="a-long-secret" dak --server http://127.0.0.1:4096
 ```
 
-Otros clientes HTTP usan autenticación básica. El nombre de usuario siempre es `opencode`, y solo
+Otros clientes HTTP usan autenticación básica. El nombre de usuario siempre es `dak`, y solo
 se puede cambiar la contraseña.
 
 ```bash
-$ curl -u opencode:a-long-secret http://127.0.0.1:4096/api/info
+$ curl -u dak:a-long-secret http://127.0.0.1:4096/api/info
 ```
 
-`opencode service set password` solo se aplica al servicio gestionado en segundo plano. `opencode serve` lee
-`OPENCODE_PASSWORD`. Si no está definida, genera una contraseña nueva cada vez que se inicia.
+`dak service set password` solo se aplica al servicio gestionado en segundo plano. `dak serve` lee
+`DAK_PASSWORD`. Si no está definida, genera una contraseña nueva cada vez que se inicia.
 
 ### Docker
 
-Cada versión publica una imagen en `ghcr.io/anomalyco/opencode` con su número de versión como etiqueta. El punto de entrada de la imagen es
-`opencode`, que inicia la TUI, así que pásale `serve`. Configura el servidor para que escuche en `0.0.0.0`: solo se puede acceder a la dirección
+Cada versión publica una imagen en `ghcr.io/anomalyco/dak` con su número de versión como etiqueta. El punto de entrada de la imagen es
+`dak`, que inicia la TUI, así que pásale `serve`. Configura el servidor para que escuche en `0.0.0.0`: solo se puede acceder a la dirección
 predeterminada, `127.0.0.1`, desde dentro del contenedor.
 
 ```bash
-$ docker run -d --name opencode -p 4096:4096 \
-    -e OPENCODE_PASSWORD="a-long-secret" \
+$ docker run -d --name dak -p 4096:4096 \
+    -e DAK_PASSWORD="a-long-secret" \
     -e ANTHROPIC_API_KEY \
     -v opencode-data:/root/.local/share/opencode \
     -v opencode-config:/root/.config/opencode \
@@ -163,7 +163,7 @@ $ docker run -d --name opencode -p 4096:4096 \
     ghcr.io/anomalyco/opencode:<version> serve --hostname 0.0.0.0 --port 4096
 ```
 
-- Define `OPENCODE_PASSWORD` para conservar la misma contraseña al reiniciar.
-- Monta el directorio de datos, `/root/.local/share/opencode`. Contiene la base de datos con tus sesiones. Si no lo montas, las perderás
-  al eliminar el contenedor. Monta el directorio `/root/.config/opencode` para conservar tu configuración global.
-- Comprueba que el servidor está listo con `curl -u opencode:a-long-secret http://127.0.0.1:4096/api/info`.
+- Define `DAK_PASSWORD` para conservar la misma contraseña al reiniciar.
+- Monta el directorio de datos, `/root/.local/share/dak`. Contiene la base de datos con tus sesiones. Si no lo montas, las perderás
+  al eliminar el contenedor. Monta el directorio `/root/.config/dak` para conservar tu configuración global.
+- Comprueba que el servidor está listo con `curl -u dak:a-long-secret http://127.0.0.1:4096/api/info`.

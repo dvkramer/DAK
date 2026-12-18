@@ -1,6 +1,6 @@
 ---
 title: "Bygge TUI-plugins"
-description: "Bygg TUI-delen av en OpenCode-plugin for terminalgrensesnittet med @dak/plugin/tui."
+description: "Bygg TUI-delen av en DAK-plugin for terminalgrensesnittet med @dak/plugin/tui."
 ---
 
 TUI-plugins utvider terminalgrensesnittet med kommandoer, ruter, slots, Markdown-renderere, varsler og lokal tilstand. En
@@ -17,12 +17,12 @@ export default Plugin.define({
 })
 ```
 
-Importer `@dak/plugin/tui` direkte. OpenCode finner modulen ved kjøring, så lokale TUI-plugins trenger ingen
-absolutt sti til en OpenCode-utsjekk.
+Importer `@dak/plugin/tui` direkte. DAK finner modulen ved kjøring, så lokale TUI-plugins trenger ingen
+absolutt sti til en DAK-utsjekk.
 
 ## Kontekst
 
-`setup` mottar konfigurasjon, appmetadata, gjeldende plassering, OpenCode-klienten, bufret data, tematokens, OpenTUI-rendereren
+`setup` mottar konfigurasjon, appmetadata, gjeldende plassering, DAK-klienten, bufret data, tematokens, OpenTUI-rendereren
 og UI-API-ene som er dokumentert nedenfor.
 
 ```ts
@@ -48,7 +48,7 @@ setup(context) {
 
 ## Klient
 
-`context.client` er den genererte OpenCode-klienten og kan kalle den tilkoblede serveren, inkludert en ekstern server.
+`context.client` er den genererte DAK-klienten og kan kalle den tilkoblede serveren, inkludert en ekstern server.
 
 ```ts
 const response = await context.client.plugin.list({
@@ -203,7 +203,7 @@ Oppmerksomhetsforespørsler kan vise et systemvarsel, spille en konfigurert lyd 
 
 ```ts
 const result = await context.attention.notify({
-  title: "OpenCode",
+  title: "DAK",
   message: "Session done",
   notification: { when: "blurred" },
   sound: { name: "done", volume: 0.5, when: "always" },
@@ -237,12 +237,12 @@ struktur og stiler kan endres i enhver utgivelse.
 
 ### Plugins bygget for OpenTUI 0.5
 
-OpenCode kjører plugins med sin egen OpenTUI. Siden OpenTUI 0.6:
+DAK kjører plugins med sin egen OpenTUI. Siden OpenTUI 0.6:
 
 - `SyntaxStyle.create()`, `SyntaxStyle.fromStyles()`, `SyntaxStyle.fromTheme()`, `TextBuffer.create()` og
   `EditBuffer.create()` tar en eier som siste argument. `OptimizedBuffer.create()` tar den i `owner`-alternativet.
   Send `context.renderer.nativeScene`. OpenTUI 0.5 ignorerer det ekstra argumentet, så plugin'en kjører fortsatt på eldre
-  OpenCode-utgivelser.
+  DAK-utgivelser.
 - `generateSyntax()` fra `@dak/theme/tui` tar eieren som andre argument:
   `generateSyntax(context.theme, context.renderer.nativeScene)`. Eldre `@dak/theme`-versjoner bygger stilen
   uten eier, så oppdater pakken også.
@@ -307,7 +307,7 @@ Kall `layer` fra `setup`, også etter en `await`, eller fra en komponent. Hvert 
 - Plugin'en deaktiveres, lastes på nytt eller feiler i oppsettet.
 - Komponenten eller den reaktive beregningen som opprettet det, for eksempel en slot, rute eller dialog, avhendes.
 
-Funksjonen som oppretter laget, må være uten sideeffekter. OpenCode evaluerer den først uten avhengighetssporing for å validere kommandostrukturen, og deretter reaktivt. Hvis strukturen er ugyldig i starten, for eksempel fordi en palettkommando mangler ID, kaster `layer()` en feil. OpenTUI håndterer feil ved tolking av tastebindinger. Feil fra senere reaktive oppdateringer følger Solids feilhåndtering.
+Funksjonen som oppretter laget, må være uten sideeffekter. DAK evaluerer den først uten avhengighetssporing for å validere kommandostrukturen, og deretter reaktivt. Hvis strukturen er ugyldig i starten, for eksempel fordi en palettkommando mangler ID, kaster `layer()` en feil. OpenTUI håndterer feil ved tolking av tastebindinger. Feil fra senere reaktive oppdateringer følger Solids feilhåndtering.
 
 ```ts
 async setup(context) {
@@ -539,7 +539,7 @@ context.ui.slot({ replace: "home.footer", render: () => <text>New footer</text> 
 ```
 
 Bruk `home.footer.status` for å legge innhold til den innebygde bunntekstraden uten å erstatte den. Statusbidrag vises
-etter OpenCodes helseindikatorer og før versjonen.
+etter DAKs helseindikatorer og før versjonen.
 
 ```tsx
 context.ui.slot({ append: "home.footer.status", render: () => <text>SYNCED</text> })

@@ -1,11 +1,11 @@
 ---
 title: "CLI-Plugins"
-description: "Lade TUI-Plugins aus deiner OpenCode-Konfiguration und trage Plugins, die nur in der CLI laufen, samt Optionen in cli.json ein."
+description: "Lade TUI-Plugins aus deiner DAK-Konfiguration und trage Plugins, die nur in der CLI laufen, samt Optionen in cli.json ein."
 ---
 
-Plugins, die in `opencode.json(c)` konfiguriert sind und eine TUI-Komponente bereitstellen, werden von der CLI automatisch
+Plugins, die in `dak.json(c)` konfiguriert sind und eine TUI-Komponente bereitstellen, werden von der CLI automatisch
 geladen. Wie du Plugins baust, erfährst du unter [Plugins bauen](/build/plugins). Du musst dasselbe Paket nicht zu
-`cli.json` hinzufügen. Die CLI bezieht die Liste der aktiven Plugins vom verbundenen OpenCode-Server, daher funktioniert
+`cli.json` hinzufügen. Die CLI bezieht die Liste der aktiven Plugins vom verbundenen DAK-Server, daher funktioniert
 das auch bei einem entfernten Server.
 
 Nutze `cli.json` für Plugins, die nur in der CLI laufen. Diese Plugins laufen lokal im Terminal und bleiben aktiv, wenn die CLI sich mit
@@ -50,16 +50,16 @@ Plugins zu deaktivieren:
 }
 ```
 
-OpenCode entdeckt Plugins außerdem unter dem globalen Konfigurationsverzeichnis und in `.opencode`-Verzeichnissen von
+DAK entdeckt Plugins außerdem unter dem globalen Konfigurationsverzeichnis und in `.dak`-Verzeichnissen von
 Projekten. Jedes Plugin nutzt dieselbe Struktur wie ein veröffentlichtes Paket, mit Server- und TUI-Einstiegspunkten
 zusammen.
 
 ```text title="Plugin discovery paths"
 <global-config>/plugins/status/index.ts
 <global-config>/plugins/status/tui.ts
-<project>/.opencode/plugins/status/index.ts
-<project>/.opencode/plugins/status/tui.ts
+<project>/.dak/plugins/status/index.ts
+<project>/.dak/plugins/status/tui.ts
 ```
 
-Entdeckte Plugins können `@dak/plugin/tui` direkt importieren; OpenCode löst das Paket zur Laufzeit auf. Siehe
+Entdeckte Plugins können `@dak/plugin/tui` direkt importieren; DAK löst das Paket zur Laufzeit auf. Siehe
 [TUI-Plugins bauen](/build/plugins/cli) für Beispiele.

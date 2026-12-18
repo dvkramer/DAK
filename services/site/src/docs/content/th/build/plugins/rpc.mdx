@@ -114,7 +114,7 @@ errors: {
 }
 ```
 
-ชื่อข้อผิดพลาดที่ขึ้นต้นด้วย `rpc.` สงวนไว้โดย OpenCode
+ชื่อข้อผิดพลาดที่ขึ้นต้นด้วย `rpc.` สงวนไว้โดย DAK
 
 ### อีเวนต์
 
@@ -174,11 +174,11 @@ export default Plugin.define({
 
 ### HTTP
 
-สร้างไคลเอนต์ OpenCode แล้วใช้ `client.rpc` เพื่อสร้างไคลเอนต์ย่อยสำหรับ
+สร้างไคลเอนต์ DAK แล้วใช้ `client.rpc` เพื่อสร้างไคลเอนต์ย่อยสำหรับ
 RPC
 
 ```ts
-import { OpenCode } from "@dak/client"
+import { DAK } from "@dak/client"
 import { Acme } from "opencode-acme-plugin/rpc"
 
 const client = OpenCode.make({
@@ -191,7 +191,7 @@ const result = await acme.search({ query: "hello" })
 
 ### ปลั๊กอิน
 
-ปลั๊กอินมีไคลเอนต์ OpenCode อยู่แล้ว ตัวอย่างเช่น ปลั๊กอิน TUI สร้าง
+ปลั๊กอินมีไคลเอนต์ DAK อยู่แล้ว ตัวอย่างเช่น ปลั๊กอิน TUI สร้าง
 ไคลเอนต์ย่อย RPC เดียวกันจาก `context.client` ได้
 
 ```ts title="src/tui.ts"

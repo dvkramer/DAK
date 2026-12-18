@@ -1,9 +1,9 @@
 ---
 title: "はじめに"
-description: "オープンソースのコーディングエージェント OpenCode の CLI、デスクトップアプリ、Web アプリ、Docker イメージの導入方法と、モデルプロバイダーへの接続方法を説明します。"
+description: "オープンソースのコーディングエージェント DAK の CLI、デスクトップアプリ、Web アプリ、Docker イメージの導入方法と、モデルプロバイダーへの接続方法を説明します。"
 ---
 
-OpenCode はオープンソースのコーディングエージェントです。ターミナル、デスクトップアプリ、Web アプリから利用できます。
+DAK はオープンソースのコーディングエージェントです。ターミナル、デスクトップアプリ、Web アプリから利用できます。
 
 
 ## CLI
@@ -24,7 +24,7 @@ OpenCode はオープンソースのコーディングエージェントです�
   ]}
 />
 
-npm パッケージは postinstall スクリプトで、実行環境に合ったネイティブの `opencode` バイナリを選びます。上記の Bun と pnpm のコマンドでは、そのスクリプトの実行を明示的に許可しています。Vite+ では追加のフラグは不要です。mise のコマンドには mise 2026.10.9 以降が必要です。それより古いバージョンでは OpenCode 1 がインストールされます。
+npm パッケージは postinstall スクリプトで、実行環境に合ったネイティブの `dak` バイナリを選びます。上記の Bun と pnpm のコマンドでは、そのスクリプトの実行を明示的に許可しています。Vite+ では追加のフラグは不要です。mise のコマンドには mise 2026.10.9 以降が必要です。それより古いバージョンでは DAK 1 がインストールされます。
 
 Windows のパッケージマネージャーには対応していません。
 
@@ -38,7 +38,7 @@ Windows のパッケージマネージャーには対応していません。
 
 ## デスクトップ
 
-プラットフォーム別の最新 OpenCode Desktop ビルドをダウンロードできます。
+プラットフォーム別の最新 DAK Desktop ビルドをダウンロードできます。
 
 - **macOS:** [Apple silicon](https://opencode.ai/update/api/latest/desktop/opencode/opencode-desktop-mac-arm64.dmg) · [Intel](https://opencode.ai/update/api/latest/desktop/opencode/opencode-desktop-mac-x64.dmg)
 - **Windows:** [x64](https://opencode.ai/update/api/latest/desktop/opencode/opencode-desktop-win-x64.exe) · [ARM64](https://opencode.ai/update/api/latest/desktop/opencode/opencode-desktop-win-arm64.exe)
@@ -49,10 +49,10 @@ Windows のパッケージマネージャーには対応していません。
 
 ## Web
 
-`opencode pair` コマンドで OpenCode の Web インターフェースにアクセスできます。
+`dak pair` コマンドで DAK の Web インターフェースにアクセスできます。
 
 ```bash
-$ opencode pair
+$ dak pair
 
   Open a link to connect. Links work once and expire in 5 minutes.
 
@@ -67,7 +67,7 @@ Docker イメージには、`ghcr.io/anomalyco/opencode:2.0.0` のようにバ�
 
 ## 接続
 
-OpenCode は多くの LLM プロバイダーに標準で対応しています。[TUI](/cli/providers) では `/connect` を使って直接接続できます。
+DAK は多くの LLM プロバイダーに標準で対応しています。[TUI](/cli/providers) では `/connect` を使って直接接続できます。
 
 カスタムプロバイダーを設定するには [プロバイダー](/providers) を参照してください。
 
@@ -79,10 +79,10 @@ OpenCode は多くの LLM プロバイダーに標準で対応しています。
 
 ## カスタマイズ
 
-[OpenCode の設定](/config)の編集、[プラグインの読み込み](/plugins)、[MCP サーバーへの接続](/mcp-servers)、[コマンドの作成](/commands)で、OpenCode を自分好みにカスタマイズできます。ターミナルインターフェースのテーマとキーバインドについては、[CLI の設定](/cli/config)を参照してください。
+[DAK の設定](/config)の編集、[プラグインの読み込み](/plugins)、[MCP サーバーへの接続](/mcp-servers)、[コマンドの作成](/commands)で、DAK を自分好みにカスタマイズできます。ターミナルインターフェースのテーマとキーバインドについては、[CLI の設定](/cli/config)を参照してください。
 
 ---
 
 ## 学習
 
-OpenCode を詳しく学ぶなら、Boot.dev が OpenCode チームの協力を得て作成したコース [AI Coding with OpenCode](https://www.boot.dev/courses/learn-ai-coding) がおすすめです。すべての教材を無料で閲覧・視聴できますが、一部のインタラクティブな機能は有料の場合があります。
+DAK を詳しく学ぶなら、Boot.dev が DAK チームの協力を得て作成したコース [AI Coding with DAK](https://www.boot.dev/courses/learn-ai-coding) がおすすめです。すべての教材を無料で閲覧・視聴できますが、一部のインタラクティブな機能は有料の場合があります。

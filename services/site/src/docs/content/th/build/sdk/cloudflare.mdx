@@ -1,6 +1,6 @@
 ---
 title: "Cloudflare"
-description: "รัน OpenCode ใน Cloudflare Durable Object ด้วย @dak/sdk/workerd โดยใช้ที่เก็บ SQLite ของออบเจกต์"
+description: "รัน DAK ใน Cloudflare Durable Object ด้วย @dak/sdk/workerd โดยใช้ที่เก็บ SQLite ของออบเจกต์"
 ---
 
 ใช้ `@dak/sdk/workerd` ใน Cloudflare Durable Object โดย profile นี้ใช้ที่เก็บ SQLite ของออบเจกต์เพื่อบันทึกอีเวนต์ถาวรและกู้คืนได้เมื่อระบบนำออบเจกต์ออกจากหน่วยความจำ
@@ -17,7 +17,7 @@ import { OpenCodeWorkerd } from "@dak/sdk/workerd"
 import myPlugin from "./my-plugin"
 
 export class OpenCodeDO {
-  private readonly opencode: Promise<OpenCodeWorkerd.Interface>
+  private readonly dak: Promise<OpenCodeWorkerd.Interface>
 
   constructor(state: DurableObjectState) {
     this.opencode = state.blockConcurrencyWhile(() =>
@@ -30,7 +30,7 @@ export class OpenCodeDO {
   }
 
   async fetch() {
-    const opencode = await this.opencode
+    const dak = await this.opencode
     return Response.json(await opencode.server.info())
   }
 }
@@ -47,7 +47,7 @@ constructor(state: DurableObjectState) {
 }
 ```
 
-Wrangler ใช้เงื่อนไขแพ็กเกจ `workerd` เพื่อเลือกส่วนของ OpenCode ที่ทำงานร่วมกับ Workerd ได้ เนื่องจาก Cloudflare อาจนำ Durable Object ออกจากหน่วยความจำโดยไม่รันขั้นตอนคืนทรัพยากร ระบบจึงทำงานได้ถูกต้องแม้ไม่เรียก `close()`
+Wrangler ใช้เงื่อนไขแพ็กเกจ `workerd` เพื่อเลือกส่วนของ DAK ที่ทำงานร่วมกับ Workerd ได้ เนื่องจาก Cloudflare อาจนำ Durable Object ออกจากหน่วยความจำโดยไม่รันขั้นตอนคืนทรัพยากร ระบบจึงทำงานได้ถูกต้องแม้ไม่เรียก `close()`
 
 ```jsonc title="wrangler.jsonc"
 {
@@ -57,7 +57,7 @@ Wrangler ใช้เงื่อนไขแพ็กเกจ `workerd` เพ
 
 ## กำหนดเส้นทางคำขอขาออก
 
-ส่ง `fetch` เพื่อกำหนดเส้นทางคำขอ HTTP ขาออกของ OpenCode (การกำหนดค่า OpenCode Console คำขอโมเดล การดึงและ
+ส่ง `fetch` เพื่อกำหนดเส้นทางคำขอ HTTP ขาออกของ DAK (การกำหนดค่า OpenCode Console คำขอโมเดล การดึงและ
 ค้นหาเว็บ การกำหนดค่า well-known และเซิร์ฟเวอร์ MCP ระยะไกล) ผ่านตัวจัดการกำหนดเองเช่น Service Binding โค้ดเอเจนต์ใน
 Code Mode ยังใช้ `globalThis.fetch`
 
@@ -73,7 +73,7 @@ OpenCodeWorkerd.create({
 
 ## ปรับแต่ง
 
-ปรับแต่งอินสแตนซ์ OpenCode ของคุณด้วยการลงทะเบียนปลั๊กอินที่บันเดิลกับ
+ปรับแต่งอินสแตนซ์ DAK ของคุณด้วยการลงทะเบียนปลั๊กอินที่บันเดิลกับ
 Worker ส่งปลั๊กอินให้ `OpenCodeWorkerd.create()` เพื่อปรับแต่งเอเจนต์ โมเดล
 เครื่องมือ และพฤติกรรมอื่น
 

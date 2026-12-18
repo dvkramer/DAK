@@ -1,13 +1,13 @@
 ---
 title: Autorisations
-description: Contrôlez les actions des agents OpenCode avec des règles allow, deny et ask évaluées dans l’ordre, selon l’action et la ressource, par exemple un chemin ou une commande.
+description: Contrôlez les actions des agents DAK avec des règles allow, deny et ask évaluées dans l’ordre, selon l’action et la ressource, par exemple un chemin ou une commande.
 ---
 
 Les autorisations déterminent si un agent peut effectuer une action sur une ressource.
 
 ## Configuration
 
-Une configuration courante consiste à demander une confirmation avant d’exécuter des commandes shell, à autoriser les inspections Git de routine et à toujours bloquer les push. Ajoutez ces règles ordonnées à `opencode.jsonc` :
+Une configuration courante consiste à demander une confirmation avant d’exécuter des commandes shell, à autoriser les inspections Git de routine et à toujours bloquer les push. Ajoutez ces règles ordonnées à `dak.jsonc` :
 
 ```jsonc
 {
@@ -53,7 +53,7 @@ Chaque règle requiert trois champs de type chaîne :
 | `deny` | Bloque l’opération |
 | `ask` | Attend une décision du client |
 
-Si aucune règle ne correspond, OpenCode utilise `ask`.
+Si aucune règle ne correspond, DAK utilise `ask`.
 
 ## Correspondance
 
@@ -83,7 +83,7 @@ Un motif shell terminé par ` *` correspond aussi à la commande sans arguments�
 
 Ceci correspond à `git status` comme à `git status --short`.
 
-OpenCode combine les règles dans l’ordre et utilise la dernière correspondance. La configuration de priorité inférieure est chargée en premier, les règles globales sont ajoutées ensuite, et les règles d’agent sont ajoutées en dernier.
+DAK combine les règles dans l’ordre et utilise la dernière correspondance. La configuration de priorité inférieure est chargée en premier, les règles globales sont ajoutées ensuite, et les règles d’agent sont ajoutées en dernier.
 
 ```jsonc
 {
@@ -136,7 +136,7 @@ Par exemple, autorisez un skill et refusez tous les autres :
 
 ## Répertoires
 
-Pour un chemin qui se trouve à la fois hors de la Location active et hors du worktree non racine de son projet, OpenCode vérifie `external_directory` avant les règles `read` ou `edit`. La politique par défaut autorise `external_directory` : les chemins externes ne nécessitent donc pas de confirmation, sauf si vous ajoutez une règle. Pour demander une confirmation avant tout accès hors du projet :
+Pour un chemin qui se trouve à la fois hors de la Location active et hors du worktree non racine de son projet, DAK vérifie `external_directory` avant les règles `read` ou `edit`. La politique par défaut autorise `external_directory` : les chemins externes ne nécessitent donc pas de confirmation, sauf si vous ajoutez une règle. Pour demander une confirmation avant tout accès hors du projet :
 
 ```jsonc
 {
@@ -180,7 +180,7 @@ Les chemins de modification relatifs peuvent sortir de la Location active tout e
 
 ## Scanner
 
-Les vérifications d’autorisation shell utilisent le scanner de shell intégré d’OpenCode pour Bash, Zsh, POSIX `sh` et PowerShell. Certaines commandes ne peuvent pas être analysées de façon sûre, par exemple une syntaxe mal formée ou une évaluation dynamique comme `eval`. Si une règle `shell` deny s’applique, une telle commande échoue avec une erreur de scanner, car ses sous-commandes ne peuvent pas être vérifiées par rapport à la règle deny. Sinon, elle nécessite une approbation pour la commande entière comme une seule ressource `shell` et pour `external_directory` `*`. Seule une règle autorisant tous les répertoires, ou l’utilisateur, peut accorder la seconde approbation, et aucune des deux n’est enregistrée comme motif.
+Les vérifications d’autorisation shell utilisent le scanner de shell intégré de DAK pour Bash, Zsh, POSIX `sh` et PowerShell. Certaines commandes ne peuvent pas être analysées de façon sûre, par exemple une syntaxe mal formée ou une évaluation dynamique comme `eval`. Si une règle `shell` deny s’applique, une telle commande échoue avec une erreur de scanner, car ses sous-commandes ne peuvent pas être vérifiées par rapport à la règle deny. Sinon, elle nécessite une approbation pour la commande entière comme une seule ressource `shell` et pour `external_directory` `*`. Seule une règle autorisant tous les répertoires, ou l’utilisateur, peut accorder la seconde approbation, et aucune des deux n’est enregistrée comme motif.
 
 ```jsonc
 {
@@ -196,7 +196,7 @@ Les vérifications d’autorisation shell utilisent le scanner de shell intégr�
 }
 ```
 
-Pour chaque sous-commande extraite et chaque cible de `cd`, OpenCode applique les règles d’autorisation et les motifs d’approbation enregistrés, et tente de déterminer les répertoires utilisés. Il n’existe pas de mode d’approbation supplémentaire ni de restriction globale pour les répertoires inconnus.
+Pour chaque sous-commande extraite et chaque cible de `cd`, DAK applique les règles d’autorisation et les motifs d’approbation enregistrés, et tente de déterminer les répertoires utilisés. Il n’existe pas de mode d’approbation supplémentaire ni de restriction globale pour les répertoires inconnus.
 
 ## Valeurs par défaut
 
@@ -216,7 +216,7 @@ Les agents fournis ajoutent ces politiques :
 | Agent | Politique supplémentaire |
 | --- | --- |
 | `build` | Autorise les questions |
-| `plan` | Autorise les questions ; refuse les modifications sauf les fichiers sous `~/.opencode/plan` |
+| `plan` | Autorise les questions ; refuse les modifications sauf les fichiers sous `~/.dak/plan` |
 | `general` | Refuse les questions et le lancement de subagents |
 | `explore` | Refuse tout sauf shell, lectures, globs, grep, requêtes web, recherches web et répertoires externes ; demande pour les lectures de `.env` |
 | `title` | Refuse toutes les actions |

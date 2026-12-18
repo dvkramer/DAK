@@ -1,14 +1,14 @@
 ---
 title: "Плагіни"
-description: "Додавайте npm-пакети або локальні каталоги плагінів до OpenCode в opencode.json і вмикайте чи вимикайте плагіни за ID або шаблоном."
+description: "Додавайте npm-пакети або локальні каталоги плагінів до DAK в dak.json і вмикайте чи вимикайте плагіни за ID або шаблоном."
 ---
 
 Додавайте опубліковані пакети, пакети з версією, пакети зі скоупом або локальні каталоги плагінів до
-`opencode.json(c)`.
+`dak.json(c)`.
 
 ## Налаштування
 
-```jsonc title="opencode.jsonc"
+```jsonc title="dak.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
   "plugins": [
@@ -33,40 +33,40 @@ description: "Додавайте npm-пакети або локальні кат
 Відносні шляхи обчислюються від файлу конфігурації, що містить запис.
 
 Налаштовані локальні шляхи мають бути каталогами. Шлях до окремого файлу пропускається. Дивіться
-[Завантаження](/build/plugins#load), щоб дізнатися, як OpenCode знаходить кожну частину в каталозі.
+[Завантаження](/build/plugins#load), щоб дізнатися, як DAK знаходить кожну частину в каталозі.
 
 Масиви плагінів із застосовних файлів конфігурації застосовуються від найнижчого до найвищого пріоритету, а не
 замінюють один одного.
 
 ```text
-~/.config/opencode/opencode.jsonc
-./opencode.jsonc
-./.opencode/opencode.jsonc
+~/.config/dak/dak.jsonc
+./dak.jsonc
+./.dak/dak.jsonc
 ```
 
 ## Виявлення
 
-OpenCode також завантажує безпосередні файли `.ts` і `.js` та каталоги пакетів плагінів першого рівня з кожного
-виявленого каталогу `.opencode/plugins/`.
+DAK також завантажує безпосередні файли `.ts` і `.js` та каталоги пакетів плагінів першого рівня з кожного
+виявленого каталогу `.dak/plugins/`.
 
 ```text
-.opencode/
+.dak/
 └── plugins/
     ├── concise.ts
     ├── reviewer.js
     └── acme-package/
 ```
 
-Глобальні плагіни використовують ту саму схему виявлення в каталозі конфігурації OpenCode.
+Глобальні плагіни використовують ту саму схему виявлення в каталозі конфігурації DAK.
 
 ```text
-~/.config/opencode/plugins/
+~/.config/dak/plugins/
 ```
 
-Каталог `plugins/` поруч із `opencode.json(c)` у корені проєкту не виявляється автоматично; налаштуйте його каталоги
-плагінів явно або перемістіть його в `.opencode/`.
+Каталог `plugins/` поруч із `dak.json(c)` у корені проєкту не виявляється автоматично; налаштуйте його каталоги
+плагінів явно або перемістіть його в `.dak/`.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="dak.jsonc"
 {
   "plugins": ["./plugins/local"]
 }
@@ -74,10 +74,10 @@ OpenCode також завантажує безпосередні файли `.t
 
 ## Керування
 
-OpenCode обробляє записи плагінів послідовно. Поставте `-` перед ID або шаблоном, щоб вимкнути відповідні плагіни. Використовуйте `*`
+DAK обробляє записи плагінів послідовно. Поставте `-` перед ID або шаблоном, щоб вимкнути відповідні плагіни. Використовуйте `*`
 для всіх плагінів і `.*` для збігу з префіксом ID. Пізніший ID знову вмикає плагін.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="dak.jsonc"
 {
   "plugins": ["*", "-opencode.provider.*", "opencode.provider.openai", "-acme.reviewer"]
 }
@@ -93,13 +93,13 @@ OpenCode обробляє записи плагінів послідовно. П
 Встановлюйте, перелічуйте, перевіряйте, оновлюйте й видаляйте глобальні пакетні плагіни за допомогою CLI.
 
 ```sh
-opencode plugin add opencode-acme-plugin@1.2.0
-opencode plugin list
-opencode plugin list --builtin
-opencode plugin check
-opencode plugin update
-opencode plugin update opencode-acme-plugin
-opencode plugin remove opencode-acme-plugin@1.2.0
+dak plugin add opencode-acme-plugin@1.2.0
+dak plugin list
+dak plugin list --builtin
+dak plugin check
+dak plugin update
+dak plugin update opencode-acme-plugin
+dak plugin remove opencode-acme-plugin@1.2.0
 ```
 
 `plugin check` перевіряє оновлення для серверних, лише GUI та лише TUI пакетних плагінів. `plugin update` оновлює
@@ -108,7 +108,7 @@ opencode plugin remove opencode-acme-plugin@1.2.0
 
 Пакет оновлюється сам, коли вказує, за чим стежити: `name@latest`, діапазон версій на кшталт `name@^1.2.0`,
 `name@~1.2.0`, `name@1.x` чи `name@>=1.2.0 <2`, гілка Git на кшталт `github:acme/plugin#main` або діапазон `semver:`
-у Git. OpenCode перевіряє його під час запуску й кожні 24 години, встановлює новішу версію та перезавантажує її.
+у Git. DAK перевіряє його під час запуску й кожні 24 години, встановлює новішу версію та перезавантажує її.
 Діапазон переходить лише на версії в його межах. Якщо нова версія не завантажується, попередня продовжує працювати й
 залишається встановленою.
 
@@ -121,10 +121,10 @@ Git-пакетів. Репозиторії Git можуть використов
 репозиторії, доступні через ваші наявні облікові дані Git.
 
 ```sh
-opencode plugin add @acme/opencode-plugin@latest
-opencode plugin add github:acme/opencode-plugin
-opencode plugin add git+ssh://git@github.com/acme/opencode-plugin.git#main
-opencode plugin add 'github:acme/plugins#main::path:packages/opencode-plugin'
+dak plugin add @acme/opencode-plugin@latest
+dak plugin add github:acme/opencode-plugin
+dak plugin add git+ssh://git@github.com/acme/opencode-plugin.git#main
+dak plugin add 'github:acme/plugins#main::path:packages/opencode-plugin'
 ```
 
 Підтримуються гілки, теги, повні хеші комітів і селектори підкаталогу репозиторію npm `::path:`. Локальні шляхи
@@ -135,20 +135,20 @@ opencode plugin add 'github:acme/plugins#main::path:packages/opencode-plugin'
 Зміни в каталогах конфігурації, за якими стежать, перезавантажуються автоматично. Під час запуску сервер одразу
 завантажує кешовані пакетні плагіни, встановлює відсутні пакети у фоні та перевіряє незафіксовані npm- і Git-плагіни
 на оновлення. Точні npm-версії й повні хеші комітів Git залишаються зафіксованими. Зміни в локальних залежностях, за
-якими не стежать, усе ще можуть вимагати перезапуску OpenCode.
+якими не стежать, усе ще можуть вимагати перезапуску DAK.
 
 ```sh
-touch .opencode/plugins/concise/index.ts
-opencode service restart
+touch .dak/plugins/concise/index.ts
+dak service restart
 ```
 
 ## Desktop
 
-Плагін, що експортує `./gui-experimental`, також додає панелі, команди або налаштування в OpenCode Desktop. Застосунок
-завантажує плагіни із сервера, на якому працює, тому налаштуйте плагін у глобальному `opencode.json(c)`, щоб
+Плагін, що експортує `./gui-experimental`, також додає панелі, команди або налаштування в DAK Desktop. Застосунок
+завантажує плагіни із сервера, на якому працює, тому налаштуйте плагін у глобальному `dak.json(c)`, щоб
 використовувати його в кожному вікні.
 
-```jsonc title="~/.config/opencode/opencode.jsonc"
+```jsonc title="~/.config/dak/dak.jsonc"
 {
   "plugins": ["opencode-acme-plugin"],
 }

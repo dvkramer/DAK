@@ -1,9 +1,9 @@
 ---
 title: "Giriş"
-description: "Açık kaynaklı kodlama agent'ı OpenCode'u CLI, masaüstü uygulaması, web uygulaması veya Docker imajı olarak kurun. Ardından bir model sağlayıcısına bağlanın."
+description: "Açık kaynaklı kodlama agent'ı DAK'u CLI, masaüstü uygulaması, web uygulaması veya Docker imajı olarak kurun. Ardından bir model sağlayıcısına bağlanın."
 ---
 
-OpenCode açık kaynaklı bir kodlama agent'ıdır. OpenCode'u terminalden, masaüstü uygulamasından veya web arayüzünden kullanabilirsiniz.
+DAK açık kaynaklı bir kodlama agent'ıdır. DAK'u terminalden, masaüstü uygulamasından veya web arayüzünden kullanabilirsiniz.
 
 
 ## CLI
@@ -24,9 +24,9 @@ OpenCode açık kaynaklı bir kodlama agent'ıdır. OpenCode'u terminalden, masa
   ]}
 />
 
-npm paketi, platformunuza uygun `opencode` ikili dosyasını yükleme sonrası bir betikle seçer. Bun ve pnpm komutları
+npm paketi, platformunuza uygun `dak` ikili dosyasını yükleme sonrası bir betikle seçer. Bun ve pnpm komutları
 bu betiğin çalışmasına açıkça izin verir. Vite+ için ek bir seçenek gerekmez. mise komutu için mise 2026.10.9 veya
-daha yeni bir sürüm gerekir; eski sürümler OpenCode 1'i kurar.
+daha yeni bir sürüm gerekir; eski sürümler DAK 1'i kurar.
 
 Windows paket yöneticileri desteklenmez.
 
@@ -40,7 +40,7 @@ Platformunuza uygun bağımsız CLI dosyasını indirin.
 
 ## Desktop
 
-Platformunuz için en son OpenCode Desktop sürümünü indirin.
+Platformunuz için en son DAK Desktop sürümünü indirin.
 
 - **macOS:** [Apple silicon](https://opencode.ai/update/api/latest/desktop/opencode/opencode-desktop-mac-arm64.dmg) · [Intel](https://opencode.ai/update/api/latest/desktop/opencode/opencode-desktop-mac-x64.dmg)
 - **Windows:** [x64](https://opencode.ai/update/api/latest/desktop/opencode/opencode-desktop-win-x64.exe) · [ARM64](https://opencode.ai/update/api/latest/desktop/opencode/opencode-desktop-win-arm64.exe)
@@ -51,10 +51,10 @@ Platformunuz için en son OpenCode Desktop sürümünü indirin.
 
 ## Web
 
-OpenCode web arayüzüne `opencode pair` komutuyla erişin.
+DAK web arayüzüne `dak pair` komutuyla erişin.
 
 ```bash
-$ opencode pair
+$ dak pair
 
   Open a link to connect. Links work once and expire in 5 minutes.
 
@@ -70,7 +70,7 @@ Docker imajlarının etiketinde sürüm numarası bulunur. Örneğin `ghcr.io/an
 
 ## Bağlanma
 
-OpenCode birçok LLM sağlayıcısını yerleşik olarak destekler. Bunlara `/connect` ile doğrudan
+DAK birçok LLM sağlayıcısını yerleşik olarak destekler. Bunlara `/connect` ile doğrudan
 [TUI içinden](/cli/providers) bağlanabilirsiniz.
 
 Özel sağlayıcıları yapılandırmak için [Sağlayıcılar](/providers) sayfasına bakın.
@@ -83,14 +83,14 @@ En iyi kodlama modellerine erişim sağlayan aylık 10 dolarlık [OpenCode Go](/
 
 ## Kişiselleştirme
 
-[OpenCode config](/config) dosyasını düzenleyerek, [eklenti yükleyerek](/plugins), [MCP
-sunucuları bağlayarak](/mcp-servers) veya [komutlar oluşturarak](/commands) OpenCode'u kendinize göre uyarlayın. Terminal arayüzü temaları ve tuş atamaları için
+[DAK config](/config) dosyasını düzenleyerek, [eklenti yükleyerek](/plugins), [MCP
+sunucuları bağlayarak](/mcp-servers) veya [komutlar oluşturarak](/commands) DAK'u kendinize göre uyarlayın. Terminal arayüzü temaları ve tuş atamaları için
 [CLI ayarlarına](/cli/config) bakın.
 
 ---
 
 ## Öğrenme
 
-OpenCode'u ayrıntılı öğrenmek için Boot.dev'in ekibimize danışarak hazırladığı
-[OpenCode ile AI Kodlama](https://www.boot.dev/courses/learn-ai-coding) kursuna göz atın. Tüm ders metinleri ve videolar
+DAK'u ayrıntılı öğrenmek için Boot.dev'in ekibimize danışarak hazırladığı
+[DAK ile AI Kodlama](https://www.boot.dev/courses/learn-ai-coding) kursuna göz atın. Tüm ders metinleri ve videolar
 ücretsizdir. Bazı etkileşimli özellikler ücretli olabilir.

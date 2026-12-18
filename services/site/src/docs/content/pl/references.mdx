@@ -1,12 +1,12 @@
 ---
 title: "Referencje"
-description: "Udostępnij OpenCode lokalne katalogi i repozytoria Git spoza bieżącego projektu pod aliasami, a następnie dołączaj je do promptów."
+description: "Udostępnij DAK lokalne katalogi i repozytoria Git spoza bieżącego projektu pod aliasami, a następnie dołączaj je do promptów."
 ---
 
-Referencje udostępniają OpenCode katalogi spoza bieżącego projektu pod aliasami. Dodaj referencję w `opencode.json`
-lub `opencode.jsonc`, a gdy będzie potrzebna, dołącz jej alias w aplikacji klienckiej.
+Referencje udostępniają DAK katalogi spoza bieżącego projektu pod aliasami. Dodaj referencję w `dak.json`
+lub `dak.jsonc`, a gdy będzie potrzebna, dołącz jej alias w aplikacji klienckiej.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="dak.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
   "references": {
@@ -102,7 +102,7 @@ Użyj skrótu tekstowego, aby podążać za domyślną gałęzią zdalnego repoz
 }
 ```
 
-Bez `branch` OpenCode przełącza lokalną kopię na domyślną gałąź zdalnego repozytorium i ją odświeża. Nazwy gałęzi mogą zawierać
+Bez `branch` DAK przełącza lokalną kopię na domyślną gałąź zdalnego repozytorium i ją odświeża. Nazwy gałęzi mogą zawierać
 litery, cyfry, `/`, `_`, `.` i `-`, ale nie mogą zaczynać się od `-` ani zawierać `..`.
 
 ```jsonc
@@ -118,7 +118,7 @@ litery, cyfry, `/`, `_`, `.` i `-`, ale nie mogą zaczynać się od `-` ani zawi
 
 ## Przechowywanie
 
-OpenCode normalizuje każde zdalne repozytorium i przechowuje jeden checkout na repozytorium i gałąź w globalnym katalogu
+DAK normalizuje każde zdalne repozytorium i przechowuje jeden checkout na repozytorium i gałąź w globalnym katalogu
 danych. Bez jawnej gałęzi ścieżka ma taki kształt:
 
 ```text
@@ -128,13 +128,13 @@ opencode/repos/<host>/<repository-path>
 W typowej instalacji Linuksa `Effect-TS/effect` jest przechowywane w:
 
 ```text
-~/.local/share/opencode/repos/github.com/Effect-TS/effect
+~/.local/share/dak/repos/github.com/Effect-TS/effect
 ```
 
 Jawna gałąź dodaje zakodowany sufiks `@<branch>`:
 
 ```text
-~/.local/share/opencode/repos/github.com/Effect-TS/effect@main
+~/.local/share/dak/repos/github.com/Effect-TS/effect@main
 ```
 
 ## Odświeżanie
@@ -252,7 +252,7 @@ Read ../product-docs/api.md
 | ------------- | -------- | -------- | --------------------------------------------- |
 | `path`        | Wymagane | Nie      | Ścieżka lokalnego katalogu                    |
 | `repository`  | Nie      | Wymagane | Zdalne repozytorium Git                       |
-| `branch`      | Nie      | Opcjonalne | Gałąź, którą OpenCode pobierze i na którą przełączy lokalną kopię |
+| `branch`      | Nie      | Opcjonalne | Gałąź, którą DAK pobierze i na którą przełączy lokalną kopię |
 | `description` | Opcjonalne | Opcjonalne | Wskazówka opisująca, kiedy agenci powinni jej używać |
 | `hidden`      | Opcjonalne | Opcjonalne | Ukrywa ją w interaktywnych wyborach klienta |
 

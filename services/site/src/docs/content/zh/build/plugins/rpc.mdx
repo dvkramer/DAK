@@ -109,7 +109,7 @@ errors: {
 }
 ```
 
-以 `rpc.` 开头的错误名称由 OpenCode 保留。
+以 `rpc.` 开头的错误名称由 DAK 保留。
 
 ### 事件
 
@@ -167,10 +167,10 @@ RPC 注册后，可以通过 HTTP 调用，也可以在其他插件中调用。
 
 ### HTTP
 
-创建一个 OpenCode 客户端，然后使用 `client.rpc` 为该 RPC 创建子客户端：
+创建一个 DAK 客户端，然后使用 `client.rpc` 为该 RPC 创建子客户端：
 
 ```ts
-import { OpenCode } from "@dak/client"
+import { DAK } from "@dak/client"
 import { Acme } from "opencode-acme-plugin/rpc"
 
 const client = OpenCode.make({
@@ -183,7 +183,7 @@ const result = await acme.search({ query: "hello" })
 
 ### 插件
 
-插件本身已经持有一个 OpenCode 客户端。例如，TUI 插件可以通过 `context.client` 创建同样的 RPC 子客户端：
+插件本身已经持有一个 DAK 客户端。例如，TUI 插件可以通过 `context.client` 创建同样的 RPC 子客户端：
 
 ```ts title="src/tui.ts"
 import { Plugin } from "@dak/plugin/tui"

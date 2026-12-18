@@ -1,9 +1,9 @@
 ---
 title: "Effect SDK"
-description: "استضف OpenCode في برنامج Effect بـ@dak/sdk/effect، وهو SDK المضمّن الأصلي في Effect."
+description: "استضف DAK في برنامج Effect بـ@dak/sdk/effect، وهو SDK المضمّن الأصلي في Effect."
 ---
 
-`@dak/sdk/effect` هو SDK أصليّ في Effect لتضمين OpenCode. تعيد عملياته Effects وStreams محدّدة الأنواع. وعند إغلاق
+`@dak/sdk/effect` هو SDK أصليّ في Effect لتضمين DAK. تعيد عملياته Effects وStreams محدّدة الأنواع. وعند إغلاق
 النطاق (Scope) الذي يملك المضيف، يتحرّر الموجّه وخدمات Location ووحدات التنفيذ الخفيفة (fibers) وتسجيلات الملحقات.
 
 ```sh
@@ -15,12 +15,12 @@ bun add @dak/sdk effect@4.0.1
 أنشئ المضيف داخل `Effect.scoped`، ثم استخدم مجموعات API المولّدة أو الاسم المستعار `sessions`.
 
 ```ts
-import { AbsolutePath, Location, OpenCode } from "@dak/sdk/effect"
+import { AbsolutePath, Location, DAK } from "@dak/sdk/effect"
 import { Effect } from "effect"
 
 const program = Effect.scoped(
   Effect.gen(function* () {
-    const opencode = yield* OpenCode.create()
+    const dak = yield* OpenCode.create()
     const session = yield* opencode.sessions.create({
       location: Location.Ref.make({ directory: AbsolutePath.make("/workspace") }),
     })
@@ -52,14 +52,14 @@ const sessions = yield* opencode.sessions.list()
 import { Effect, Stream } from "effect"
 
 yield* opencode.events.subscribe().pipe(
-  Stream.runForEach((event) => Effect.logInfo("OpenCode event", { type: event.type })),
+  Stream.runForEach((event) => Effect.logInfo("DAK event", { type: event.type })),
   Effect.forkScoped,
 )
 ```
 
 ## التخصيص
 
-خصّص نسخة OpenCode بتسجيل ملحقات Effect. واستخدم المضيف
+خصّص نسخة DAK بتسجيل ملحقات Effect. واستخدم المضيف
 المضمّن لتخصيص الوكلاء والنماذج والأدوات وغيرها من السلوك:
 
 ```ts
@@ -90,11 +90,11 @@ yield* opencode.plugin(plugin)
 استخدم `OpenCode.layer()` عندما ينبغي أن يكون المضيف المضمّن خدمة تطبيق.
 
 ```ts
-import { OpenCode } from "@dak/sdk/effect"
+import { DAK } from "@dak/sdk/effect"
 import { Effect } from "effect"
 
 const program = Effect.gen(function* () {
-  const opencode = yield* OpenCode.Service
+  const dak = yield* OpenCode.Service
   return yield* opencode.server.info()
 })
 

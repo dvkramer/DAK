@@ -113,7 +113,7 @@ errors: {
 }
 ```
 
-وأسماء الأخطاء التي تبدأ بـ`rpc.` محجوزة لـOpenCode.
+وأسماء الأخطاء التي تبدأ بـ`rpc.` محجوزة لـDAK.
 
 ### الأحداث
 
@@ -173,11 +173,11 @@ export default Plugin.define({
 
 ### HTTP
 
-أنشئ عميل OpenCode، ثم استخدم `client.rpc` لإنشاء عميل فرعي
+أنشئ عميل DAK، ثم استخدم `client.rpc` لإنشاء عميل فرعي
 لـRPC:
 
 ```ts
-import { OpenCode } from "@dak/client"
+import { DAK } from "@dak/client"
 import { Acme } from "opencode-acme-plugin/rpc"
 
 const client = OpenCode.make({
@@ -190,7 +190,7 @@ const result = await acme.search({ query: "hello" })
 
 ### الملحق
 
-تملك الملحقات عميل OpenCode أصلًا. مثلًا، يستطيع ملحق TUI إنشاء
+تملك الملحقات عميل DAK أصلًا. مثلًا، يستطيع ملحق TUI إنشاء
 العميل الفرعي نفسه لـRPC من `context.client`:
 
 ```ts title="src/tui.ts"

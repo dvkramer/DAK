@@ -1,9 +1,9 @@
 ---
 title: "JavaScript"
-description: "用 @dak/client 将应用连接到 OpenCode 服务器，这是 OpenCode HTTP API 的 TypeScript 客户端。"
+description: "用 @dak/client 将应用连接到 DAK 服务器，这是 DAK HTTP API 的 TypeScript 客户端。"
 ---
 
-`@dak/client` 是 OpenCode HTTP API 的 TypeScript 客户端。当你的应用通过网络连接到 OpenCode 服务器时，请使用它。它的原生类型和方法与 [API 参考](/build/api) 来自同一份契约。插件 RPC 类型来自导入的 RPC 定义。
+`@dak/client` 是 DAK HTTP API 的 TypeScript 客户端。当你的应用通过网络连接到 DAK 服务器时，请使用它。它的原生类型和方法与 [API 参考](/build/api) 来自同一份契约。插件 RPC 类型来自导入的 RPC 定义。
 
 ## 安装
 
@@ -16,7 +16,7 @@ bun add @dak/client
 使用服务器 URL 创建客户端，然后调用按 API 资源分组的方法：
 
 ```ts
-import { OpenCode } from "@dak/client"
+import { DAK } from "@dak/client"
 
 const client = OpenCode.make({
   baseUrl: "http://localhost:4096",
@@ -40,7 +40,7 @@ await client.session.prompt({
 const client = OpenCode.make({
   baseUrl: "https://opencode.example.com",
   headers: {
-    authorization: `Bearer ${process.env.OPENCODE_TOKEN}`,
+    authorization: `Bearer ${process.env.DAK_TOKEN}`,
   },
 })
 
@@ -76,7 +76,7 @@ for await (const event of client.event.subscribe({ types: ["config.updated"] }))
 导入插件的共享契约并将其传给 `client.rpc`：
 
 ```ts
-import { OpenCode } from "@dak/client"
+import { DAK } from "@dak/client"
 import { Acme } from "opencode-acme-plugin/rpc"
 
 const acme = client.rpc(Acme)
@@ -118,7 +118,7 @@ for await (const event of acme.events.subscribe("updated")) {
 - `Service.headers(endpoint)` 为客户端创建认证请求头。
 
 ```ts
-import { OpenCode } from "@dak/client"
+import { DAK } from "@dak/client"
 import { Service } from "@dak/client/service"
 
 const endpoint = await Service.ensure()
@@ -134,13 +134,13 @@ const info = await client.server.info()
 
 ```ts
 const endpoint = await Service.ensure({
-  file: "/var/run/opencode/service.json",
+  file: "/var/run/dak/service.json",
   version: (version) => version.startsWith("2."),
-  command: ["opencode", "serve", "--service"],
+  command: ["dak", "serve", "--service"],
   onStart(reason, previousVersion) {
     console.log(reason, previousVersion)
   },
 })
 ```
 
-省略这些选项时，会使用标准注册路径和 `opencode serve --service` 命令。
+省略这些选项时，会使用标准注册路径和 `dak serve --service` 命令。
