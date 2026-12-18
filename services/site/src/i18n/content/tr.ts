@@ -41,7 +41,7 @@ export const content = {
     },
     sdk: {
       name: "SDK",
-      body: "OpenCode'u kendi betiklerinizden, CI işlerinizden ve araçlarınızdan yönetin.",
+      body: "DAK'u kendi betiklerinizden, CI işlerinizden ve araçlarınızdan yönetin.",
       action: "Belgeleri oku",
     },
     mini: {
@@ -52,9 +52,9 @@ export const content = {
   },
   productDetails: {
     desktop: {
-      title: "OpenCode | macOS, Windows ve Linux için masaüstü uygulaması",
+      title: "DAK | macOS, Windows ve Linux için masaüstü uygulaması",
       description:
-        "Dilediğiniz kadar OpenCode agent'ını paralel çalıştırın. Her değişikliği yan taraftaki tarayıcıda görün ve istediğiniz cihazdan devam edin. macOS, Windows ve Linux için.",
+        "Dilediğiniz kadar DAK agent'ını paralel çalıştırın. Her değişikliği yan taraftaki tarayıcıda görün ve istediğiniz cihazdan devam edin. macOS, Windows ve Linux için.",
       intro:
         "Birden fazla agent'ı aynı anda çalıştırın, her oturum kendi sekmesinde kalsın. Değişiklik farklarını inceleyin, dilediğiniz satıra yorum bırakın ve sonucu yerleşik tarayıcıda kontrol edin. macOS, Windows ve Linux için.",
       showcase: {
@@ -72,16 +72,16 @@ export const content = {
         },
         "extend-it": {
           title: "Genişletin",
-          body: "Araçlarınızı ve hizmetlerinizi bağlayıp agent'ın bunları kullanmasını sağlayın. Dilerseniz OpenCode'a, kenar çubuğunda kendi arayüzü olan eklentiler yazdırın.",
+          body: "Araçlarınızı ve hizmetlerinizi bağlayıp agent'ın bunları kullanmasını sağlayın. Dilerseniz DAK'a, kenar çubuğunda kendi arayüzü olan eklentiler yazdırın.",
         },
       },
     },
     mobile: {
-      title: "OpenCode | Mobile, kodlama oturumlarınız telefonunuzda",
+      title: "DAK | Mobile, kodlama oturumlarınız telefonunuzda",
       description:
-        "OpenCode oturumlarını telefonunuzdan başlatıp yönlendirin. Agent bilgisayarınızda çalışırken onunla konuşun.",
+        "DAK oturumlarını telefonunuzdan başlatıp yönlendirin. Agent bilgisayarınızda çalışırken onunla konuşun.",
       intro:
-        "Nerede olursanız olun, oturumları telefonunuzdan başlatıp yönlendirin. Oturumu arayarak agent'la konuşun ya da dilediğiniz oturumu açıp kaldığınız yerden devam edin. OpenCode tüm bu işlemlerde kendi bilgisayarınızda çalışır.",
+        "Nerede olursanız olun, oturumları telefonunuzdan başlatıp yönlendirin. Oturumu arayarak agent'la konuşun ya da dilediğiniz oturumu açıp kaldığınız yerden devam edin. DAK tüm bu işlemlerde kendi bilgisayarınızda çalışır.",
       features: {
         "notify-when-done": {
           title: "Bitince haber ver",
@@ -89,7 +89,7 @@ export const content = {
         },
         "pair-from-anywhere": {
           title: "Her yerden eşle",
-          body: "opencode pair --remote ile her ağdan bağlanın.",
+          body: "dak pair --remote ile her ağdan bağlanın.",
         },
         "every-computer": {
           title: "Her bilgisayar",
@@ -105,7 +105,7 @@ export const content = {
         },
         "your-computer": {
           title: "Bilgisayarınız",
-          body: "Kendi makinenizde çalışan OpenCode'a bağlanır.",
+          body: "Kendi makinenizde çalışan DAK'a bağlanır.",
         },
         "share-sheet": {
           title: "Paylaşım menüsü",
@@ -132,9 +132,9 @@ export const content = {
       },
     },
     terminal: {
-      title: "OpenCode | Açık kaynaklı kodlama agent'ı için terminal arayüzü",
+      title: "DAK | Açık kaynaklı kodlama agent'ı için terminal arayüzü",
       description:
-        "OpenCode için her kabukta, editörde veya uzak sunucuda çalışan hızlı bir terminal arayüzü. Ne istediğinizi anlatın, değişiklik farklarını görün ve komutları onaylayın.",
+        "DAK için her kabukta, editörde veya uzak sunucuda çalışan hızlı bir terminal arayüzü. Ne istediğinizi anlatın, değişiklik farklarını görün ve komutları onaylayın.",
       intro:
         "Her kabukta, editörde veya uzak sunucuda çalışan hızlı bir terminal arayüzü. Ne istediğinizi sade bir dille anlatın, değişiklik farklarını anında görün ve hangi komutların otomatik çalışacağını seçin.",
       features: {
@@ -152,7 +152,7 @@ export const content = {
         },
         "one-off-runs": {
           title: "Tek seferlik çalıştırma",
-          body: "opencode run tek bir mesaj gönderir ve yanıtı yazdırır.",
+          body: "dak run tek bir mesaj gönderir ve yanıtı yazdırır.",
         },
         "agents-and-commands": {
           title: "Agent ve komutlar",
@@ -164,11 +164,11 @@ export const content = {
         },
         "any-server": {
           title: "Her sunucu",
-          body: "--server ile bir OpenCode sunucusuna URL üzerinden bağlanın.",
+          body: "--server ile bir DAK sunucusuna URL üzerinden bağlanın.",
         },
         "usage-stats": {
           title: "Kullanım istatistikleri",
-          body: "opencode stats komutu paylaşılabilir kullanım istatistiklerini gösterir.",
+          body: "dak stats komutu paylaşılabilir kullanım istatistiklerini gösterir.",
         },
       },
       showcase: {
@@ -186,16 +186,16 @@ export const content = {
         },
         mini: {
           title: "Mini",
-          body: "opencode mini komutunu çalıştırdığınızda yanıtlar terminalinizin kaydırma geçmişine yazılır.",
+          body: "dak mini komutunu çalıştırdığınızda yanıtlar terminalinizin kaydırma geçmişine yazılır.",
         },
       },
     },
     sdk: {
-      title: "OpenCode | Betikler, CI işleri ve araçlar için TypeScript SDK",
+      title: "DAK | Betikler, CI işleri ve araçlar için TypeScript SDK",
       description:
-        "OpenCode'u kendi betiklerinizden, CI işlerinizden ve araçlarınızdan yönetin. Tipli TypeScript istemcisi oturum oluşturur, prompt gönderir ve her olayı anında aktarır.",
+        "DAK'u kendi betiklerinizden, CI işlerinizden ve araçlarınızdan yönetin. Tipli TypeScript istemcisi oturum oluşturur, prompt gönderir ve her olayı anında aktarır.",
       intro:
-        "OpenCode'u kendi betiklerinizden, CI işlerinizden ve araçlarınızdan yönetin. SDK, OpenCode'u yapılandırmanız ve modellerinizle aynı süreçte çalıştırır. Tipli istemcisi oturum oluşturur, prompt gönderir ve tüm olayları akış olarak iletir.",
+        "DAK'u kendi betiklerinizden, CI işlerinizden ve araçlarınızdan yönetin. SDK, DAK'u yapılandırmanız ve modellerinizle aynı süreçte çalıştırır. Tipli istemcisi oturum oluşturur, prompt gönderir ve tüm olayları akış olarak iletir.",
       features: {
         "typescript-client": {
           title: "TypeScript istemcisi",
@@ -207,7 +207,7 @@ export const content = {
         },
         "any-model": {
           title: "Her model",
-          body: "OpenCode kurulumunuzdaki modelleri kullanır.",
+          body: "DAK kurulumunuzdaki modelleri kullanır.",
         },
         "npm-or-bun": {
           title: "npm ya da Bun",
@@ -215,7 +215,7 @@ export const content = {
         },
         "in-process-host": {
           title: "Süreç içi host",
-          body: "OpenCode'u ağa çıkmadan bellekte çalıştırır.",
+          body: "DAK'u ağa çıkmadan bellekte çalıştırır.",
         },
         "your-plugins": {
           title: "Eklentileriniz",
@@ -227,13 +227,13 @@ export const content = {
         },
         "cloudflare-workers": {
           title: "Cloudflare Workers",
-          body: "OpenCode'u Workers üzerinde bir Cloudflare Durable Object içinde çalıştırın.",
+          body: "DAK'u Workers üzerinde bir Cloudflare Durable Object içinde çalıştırın.",
         },
       },
       showcase: {
         "fix-ci-from-code": {
           title: "CI sorunlarını koddan düzeltin",
-          body: "Kısa bir betik OpenCode'dan başarısız testleri düzeltmesini ister ve testleri yeniden çalıştırır.",
+          body: "Kısa bir betik DAK'dan başarısız testleri düzeltmesini ister ve testleri yeniden çalıştırır.",
         },
         "follow-every-step": {
           title: "Her adımı izleyin",
@@ -241,20 +241,20 @@ export const content = {
         },
         "build-your-own-tools": {
           title: "Kendi araçlarınızı geliştirin",
-          body: "OpenCode'u birkaç satırla botlara, panolara ve iş akışlarına bağlayın.",
+          body: "DAK'u birkaç satırla botlara, panolara ve iş akışlarına bağlayın.",
         },
         "in-your-process": {
           title: "Kendi sürecinizde",
-          body: "OpenCode'u kendi yapılandırmanız ve modellerinizle uygulamanızın sürecinde çalıştırır.",
+          body: "DAK'u kendi yapılandırmanız ve modellerinizle uygulamanızın sürecinde çalıştırır.",
         },
       },
     },
     mini: {
-      title: "OpenCode | Mini, agent için sade bir terminal arayüzü",
+      title: "DAK | Mini, agent için sade bir terminal arayüzü",
       description:
-        "Mini, OpenCode'u sade bir terminal arayüzünde çalıştırır. Yanıtlar terminalin kendi kaydırma geçmişine yazılır. Altta yalnızca prompt ve durum satırı kalır.",
+        "Mini, DAK'u sade bir terminal arayüzünde çalıştırır. Yanıtlar terminalin kendi kaydırma geçmişine yazılır. Altta yalnızca prompt ve durum satırı kalır.",
       intro:
-        "OpenCode için sade bir terminal arayüzü. opencode mini komutunu çalıştırın. Yanıtlar doğrudan terminalin kaydırma geçmişine yazılır. Diğer çıktılarda olduğu gibi yanıtları kaydırarak inceleyebilir, içinde arama yapabilir ve kopyalayabilirsiniz. Altta yalnızca prompt ve durum satırı kalır.",
+        "DAK için sade bir terminal arayüzü. dak mini komutunu çalıştırın. Yanıtlar doğrudan terminalin kaydırma geçmişine yazılır. Diğer çıktılarda olduğu gibi yanıtları kaydırarak inceleyebilir, içinde arama yapabilir ve kopyalayabilirsiniz. Altta yalnızca prompt ve durum satırı kalır.",
       features: {
         "your-scrollback": {
           title: "Kaydırma geçmişi",
@@ -277,7 +277,7 @@ export const content = {
           body: "Son oturuma -c ile, dilediğiniz oturuma -s ile devam edin.",
         },
         "same-opencode": {
-          title: "Aynı OpenCode",
+          title: "Aynı DAK",
           body: "Diğer uygulamalarla aynı sunucu, agent'lar ve modeller.",
         },
         agents: {
@@ -293,7 +293,7 @@ export const content = {
   },
   extensionCard: {
     name: "Eklentiler",
-    body: "OpenCode'u VS Code'da ya da ACP ile Zed ve diğer editörlerde kullanın.",
+    body: "DAK'u VS Code'da ya da ACP ile Zed ve diğer editörlerde kullanın.",
     action: "Kur",
   },
   extensions: {

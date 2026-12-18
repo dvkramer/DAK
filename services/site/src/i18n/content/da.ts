@@ -17,7 +17,7 @@ export const content = {
       body: "En hurtig terminalbrugerflade, der virker i enhver shell, i enhver editor og på enhver fjernserver.",
       action: "Installer",
     },
-    sdk: { body: "Styr OpenCode fra dine egne scripts, CI-jobs og værktøjer.", action: "Læs docs" },
+    sdk: { body: "Styr DAK fra dine egne scripts, CI-jobs og værktøjer.", action: "Læs docs" },
     mini: {
       body: "En enkel terminalbrugerflade. Svarene lander i din scrollback, med én prompt nederst.",
       action: "Installer",
@@ -25,9 +25,9 @@ export const content = {
   },
   productDetails: {
     desktop: {
-      title: "OpenCode | Desktopapp til macOS, Windows og Linux",
+      title: "DAK | Desktopapp til macOS, Windows og Linux",
       description:
-        "Kør så mange OpenCode-agenter parallelt, som du vil, følg alle ændringer i browseren ved siden af, og fortsæt på en hvilken som helst enhed. Til macOS, Windows og Linux.",
+        "Kør så mange DAK-agenter parallelt, som du vil, følg alle ændringer i browseren ved siden af, og fortsæt på en hvilken som helst enhed. Til macOS, Windows og Linux.",
       intro:
         "Kør flere agenter samtidig, hver session i sin egen fane. Gennemgå alle ændringer som diffs, kommentér på de linjer, du vil, og se resultatet i den indbyggede browser. Til macOS, Windows og Linux.",
       showcase: {
@@ -45,16 +45,16 @@ export const content = {
         },
         "extend-it": {
           title: "Udvid den",
-          body: "Forbind dine værktøjer og tjenester, så agenten kan arbejde med hvad som helst. Eller lad OpenCode bygge sine egne plugins med hver sin brugerflade i sidebaren.",
+          body: "Forbind dine værktøjer og tjenester, så agenten kan arbejde med hvad som helst. Eller lad DAK bygge sine egne plugins med hver sin brugerflade i sidebaren.",
         },
       },
     },
     mobile: {
-      title: "OpenCode | Mobile – dine kodningssessioner på telefonen",
+      title: "DAK | Mobile – dine kodningssessioner på telefonen",
       description:
-        "Start og styr OpenCode-sessioner fra din telefon. Tal med agenten, mens den kører på din computer.",
+        "Start og styr DAK-sessioner fra din telefon. Tal med agenten, mens den kører på din computer.",
       intro:
-        "Start og styr sessioner fra telefonen, uanset hvor du er. Ring til en session, og tal med agenten, eller åbn en session, og fortsæt, hvor du slap. OpenCode kører stadig på din egen computer.",
+        "Start og styr sessioner fra telefonen, uanset hvor du er. Ring til en session, og tal med agenten, eller åbn en session, og fortsæt, hvor du slap. DAK kører stadig på din egen computer.",
       features: {
         "notify-when-done": {
           title: "Besked når færdig",
@@ -62,7 +62,7 @@ export const content = {
         },
         "pair-from-anywhere": {
           title: "Par hvor som helst",
-          body: "Forbind fra ethvert netværk med opencode pair --remote.",
+          body: "Forbind fra ethvert netværk med dak pair --remote.",
         },
         "every-computer": { title: "Alle computere", body: "Skift mellem dine parrede computere med ét tryk." },
         "siri-and-shortcuts": {
@@ -70,7 +70,7 @@ export const content = {
           body: "Start et opkald eller en session fra Siri eller Kontrolcenter.",
         },
         "follow-along": { title: "Følg med", body: "Se tidslinjen opdatere, mens agenten arbejder." },
-        "your-computer": { title: "Din computer", body: "Forbinder til OpenCode, der kører på din egen maskine." },
+        "your-computer": { title: "Din computer", body: "Forbinder til DAK, der kører på din egen maskine." },
         "share-sheet": { title: "Delingsmenu", body: "Del hvad som helst med en session uden at åbne appen." },
         "mute-sessions": { title: "Slå lyd fra", body: "Behold en session på listen uden at få dens notifikationer." },
       },
@@ -81,9 +81,9 @@ export const content = {
       },
     },
     terminal: {
-      title: "OpenCode | Terminal-UI til open source-kodningsagenten",
+      title: "DAK | Terminal-UI til open source-kodningsagenten",
       description:
-        "En hurtig terminalbrugerflade til OpenCode, der virker i enhver shell, editor og på enhver fjernserver. Beskriv, hvad du vil have, se alle ændringer som diffs, og godkend kommandoer.",
+        "En hurtig terminalbrugerflade til DAK, der virker i enhver shell, editor og på enhver fjernserver. Beskriv, hvad du vil have, se alle ændringer som diffs, og godkend kommandoer.",
       intro:
         "En hurtig terminalbrugerflade, der virker i enhver shell, editor og på enhver fjernserver. Beskriv med egne ord, hvad du vil have, se hver ændring som et diff med det samme, og vælg, hvilke kommandoer der kører automatisk.",
       features: {
@@ -99,7 +99,7 @@ export const content = {
           title: "Fortsæt senere",
           body: "Fortsæt den seneste session med -c eller en valgfri session med -s.",
         },
-        "one-off-runs": { title: "Enkeltkørsler", body: "opencode run sender én besked og udskriver svaret." },
+        "one-off-runs": { title: "Enkeltkørsler", body: "dak run sender én besked og udskriver svaret." },
         "agents-and-commands": {
           title: "Agenter og kommandoer",
           body: "Skift agent med shift+tab, og åbn kommandolisten med ctrl+p.",
@@ -108,8 +108,8 @@ export const content = {
           title: "Autogodkend",
           body: "Kør med --auto for at tillade alle handlinger, du ikke har afvist.",
         },
-        "any-server": { title: "Enhver server", body: "Opret forbindelse til en OpenCode-server via dens URL med --server." },
-        "usage-stats": { title: "Forbrugsstatistik", body: "opencode stats viser forbrugsstatistik, du kan dele." },
+        "any-server": { title: "Enhver server", body: "Opret forbindelse til en DAK-server via dens URL med --server." },
+        "usage-stats": { title: "Forbrugsstatistik", body: "dak stats viser forbrugsstatistik, du kan dele." },
       },
       showcase: {
         "ask-in-plain-words": {
@@ -124,15 +124,15 @@ export const content = {
           title: "Tilpas terminalen",
           body: "Skift tema med et tastetryk. Vælg mellem standardtemaet, tokyonight og flere andre.",
         },
-        mini: { title: "Mini", body: "Kør opencode mini, så lander svarene direkte i din scrollback." },
+        mini: { title: "Mini", body: "Kør dak mini, så lander svarene direkte i din scrollback." },
       },
     },
     sdk: {
-      title: "OpenCode | TypeScript-SDK til scripts, CI-jobs og værktøjer",
+      title: "DAK | TypeScript-SDK til scripts, CI-jobs og værktøjer",
       description:
-        "Styr OpenCode fra dine egne scripts, CI-jobs og værktøjer. Den typesikre TypeScript-klient opretter sessioner, sender prompts og streamer alle hændelser i realtid.",
+        "Styr DAK fra dine egne scripts, CI-jobs og værktøjer. Den typesikre TypeScript-klient opretter sessioner, sender prompts og streamer alle hændelser i realtid.",
       intro:
-        "Styr OpenCode fra dine egne scripts, CI-jobs og værktøjer. SDK'et kører OpenCode i din proces med din konfiguration og dine modeller. Den typesikre klient opretter sessioner, sender prompts og streamer alle hændelser.",
+        "Styr DAK fra dine egne scripts, CI-jobs og værktøjer. SDK'et kører DAK i din proces med din konfiguration og dine modeller. Den typesikre klient opretter sessioner, sender prompts og streamer alle hændelser.",
       features: {
         "typescript-client": {
           title: "TypeScript-klient",
@@ -142,12 +142,12 @@ export const content = {
           title: "Sessioner fra kode",
           body: "Opret sessioner, og send prompts fra et hvilket som helst script.",
         },
-        "any-model": { title: "Enhver model", body: "Bruger de modeller, du har sat op i OpenCode." },
+        "any-model": { title: "Enhver model", body: "Bruger de modeller, du har sat op i DAK." },
         "npm-or-bun": {
           title: "npm eller bun",
           body: "Installer det med npm i @dak/sdk eller bun add @dak/sdk.",
         },
-        "in-process-host": { title: "In-process-host", body: "Kører OpenCode i hukommelsen, uden at gå via netværket." },
+        "in-process-host": { title: "In-process-host", body: "Kører DAK i hukommelsen, uden at gå via netværket." },
         "your-plugins": {
           title: "Dine plugins",
           body: "Send dine egne plugins med, når du opretter in-process-hosten.",
@@ -158,13 +158,13 @@ export const content = {
         },
         "cloudflare-workers": {
           title: "Cloudflare Workers",
-          body: "Kør OpenCode i et Cloudflare Durable Object på Workers.",
+          body: "Kør DAK i et Cloudflare Durable Object på Workers.",
         },
       },
       showcase: {
         "fix-ci-from-code": {
           title: "Ret CI-fejl fra kode",
-          body: "Et kort script beder OpenCode rette de tests, der fejler, og kører dem igen.",
+          body: "Et kort script beder DAK rette de tests, der fejler, og kører dem igen.",
         },
         "follow-every-step": {
           title: "Følg hvert trin",
@@ -172,20 +172,20 @@ export const content = {
         },
         "build-your-own-tools": {
           title: "Byg dine egne værktøjer",
-          body: "Kobl OpenCode til bots, dashboards og arbejdsgange med få linjer kode.",
+          body: "Kobl DAK til bots, dashboards og arbejdsgange med få linjer kode.",
         },
         "in-your-process": {
           title: "I din proces",
-          body: "Kører OpenCode i din proces med din konfiguration og dine modeller.",
+          body: "Kører DAK i din proces med din konfiguration og dine modeller.",
         },
       },
     },
     mini: {
-      title: "OpenCode | Mini, en minimal terminalbrugerflade til agenten",
+      title: "DAK | Mini, en minimal terminalbrugerflade til agenten",
       description:
-        "Mini kører OpenCode i en enkel terminalbrugerflade. Svarene lander i terminalens egen scrollback, så kun en prompt og en statuslinje bliver stående nederst.",
+        "Mini kører DAK i en enkel terminalbrugerflade. Svarene lander i terminalens egen scrollback, så kun en prompt og en statuslinje bliver stående nederst.",
       intro:
-        "En enkel terminalbrugerflade til OpenCode. Kør opencode mini, så lander svarene direkte i terminalens egen scrollback. Rul, søg og kopiér som med alt andet output. Kun prompten og en statuslinje bliver stående nederst.",
+        "En enkel terminalbrugerflade til DAK. Kør dak mini, så lander svarene direkte i terminalens egen scrollback. Rul, søg og kopiér som med alt andet output. Kun prompten og en statuslinje bliver stående nederst.",
       features: {
         "your-scrollback": { title: "Din scrollback", body: "Svarene vises i terminalens almindelige historik." },
         "one-prompt": { title: "Én prompt", body: "Agent, model, kontekst og pris på én statuslinje." },
@@ -198,7 +198,7 @@ export const content = {
           title: "Fortsæt senere",
           body: "Fortsæt den seneste session med -c eller en valgfri session med -s.",
         },
-        "same-opencode": { title: "Samme OpenCode", body: "Samme server, agenter og modeller som de andre apps." },
+        "same-opencode": { title: "Samme DAK", body: "Samme server, agenter og modeller som de andre apps." },
         agents: { title: "Agenter", body: "Skift agent direkte fra prompten." },
         compact: { title: "Komprimer", body: "Komprimer en lang session med /compact." },
       },
@@ -206,7 +206,7 @@ export const content = {
   },
   extensionCard: {
     name: "Udvidelser",
-    body: "Brug OpenCode i VS Code eller i Zed og andre editorer via ACP.",
+    body: "Brug DAK i VS Code eller i Zed og andre editorer via ACP.",
     action: "Installer",
   },
   extensions: {

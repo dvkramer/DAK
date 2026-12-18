@@ -427,11 +427,34 @@ built on its MIT-licensed source. The upstream LICENSE and copyright are unchang
   slug, the Play package `ai.opencode.mobilecode`), the
   `opencode.ai` docs URL, and a comment naming the upstream
   `anomalyco/opencode-ios` repo. The translated overlays of this
-  copy (`services/site/src/i18n/content/<locale>.ts`) follow in a
-  later pass, like parts 9 -> 10. Verified 2026-12-18: no
+  copy (`services/site/src/i18n/content/<locale>.ts`) follow in
+  part 12 below, like parts 9 -> 10. Verified 2026-12-18: no
   `OpenCode` remains in those two files outside those exceptions,
   the site product-name/meta/i18n tests pass (31 pass), and
   `bun run check` passes.
+
+- Site product copy, translated overlays (stage 1f, part 12):
+  `OpenCode` -> `DAK` in the translated overlays of part 11's copy
+  in all 17 locale files under `services/site/src/i18n/content`,
+  in the `products`, `productDetails`, and `extensionCard`
+  sections only (442 prose/title replacements, plus the
+  `dak run` / `dak stats` / `dak mini` / `dak pair` CLI commands
+  in prose, 80 replacements; Arabic wraps the commands in
+  `\u2066..\u2069` isolate marks and Korean attaches particles to
+  the verb, both handled; the French elision was repaired,
+  `d'OpenCode` -> `de DAK`). Kept: the `"same-opencode"` feature
+  key — a structural overlay/stamp path (`src/i18n/stamps/*.json`
+  name it), not branding. The other sections of these files
+  (`extensions`, `apps`, `getStarted`, `byos`, `brand`, `press`,
+  `download`, `productDownloads`, `pair`, `announcements`)
+  overlay English sources that have not had their own pass yet
+  (`lib/brand-content.ts`, `lib/press-content.ts`, and friends)
+  and follow with those passes. Verified 2026-12-18: no
+  `opencode` remains in the renamed sections outside the kept
+  key, the site i18n/i18n-slices/product-name/meta/nav-locale/
+  language tests pass (39 pass), the full site test suite passes
+  (297 pass; the one `ai-hero-stills` failure fails identically
+  on the pre-change tree), and `bun run check` passes.
 
 ## Exceptions: upstream names that stay until a DAK replacement exists
 

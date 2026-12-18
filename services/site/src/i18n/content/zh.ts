@@ -9,7 +9,7 @@ export const content = {
     },
     mobile: { name: "Mobile", body: "无论身在何处，都能在手机上启动、引导和批准会话。", action: "下载" },
     terminal: { name: "Terminal", body: "快速的终端界面，可在任意 shell、编辑器或远程服务器中使用。", action: "安装" },
-    sdk: { name: "SDK", body: "在你自己的脚本、CI 任务和工具中驱动 OpenCode。", action: "阅读文档" },
+    sdk: { name: "SDK", body: "在你自己的脚本、CI 任务和工具中驱动 DAK。", action: "阅读文档" },
     mini: {
       name: "Mini",
       body: "极简的终端界面，回复直接输出到滚动记录中，下方只有一个提示词输入框。",
@@ -18,9 +18,9 @@ export const content = {
   },
   productDetails: {
     desktop: {
-      title: "OpenCode | 适用于 macOS、Windows 和 Linux 的桌面应用",
+      title: "DAK | 适用于 macOS、Windows 和 Linux 的桌面应用",
       description:
-        "同时运行任意数量的 OpenCode agent，在旁边的浏览器中查看每处改动，并在任意设备上继续。支持 macOS、Windows 和 Linux。",
+        "同时运行任意数量的 DAK agent，在旁边的浏览器中查看每处改动，并在任意设备上继续。支持 macOS、Windows 和 Linux。",
       intro:
         "同时运行多个 agent，每个会话都有独立的标签页。用 diff 审查每处改动，在任意一行添加评论，并在内置浏览器中检查结果。支持 macOS、Windows 和 Linux。",
       showcase: {
@@ -38,22 +38,22 @@ export const content = {
         },
         "extend-it": {
           title: "扩展它",
-          body: "接入你的工具和服务，让 agent 能处理各种工作。或者让 OpenCode 为自己构建插件，在侧边栏里有自己的界面。",
+          body: "接入你的工具和服务，让 agent 能处理各种工作。或者让 DAK 为自己构建插件，在侧边栏里有自己的界面。",
         },
       },
     },
     mobile: {
-      title: "OpenCode | Mobile，手机上的编程会话",
-      description: "在手机上启动并引导 OpenCode 会话。agent 在你的电脑上运行时，你可以直接和它说话。",
+      title: "DAK | Mobile，手机上的编程会话",
+      description: "在手机上启动并引导 DAK 会话。agent 在你的电脑上运行时，你可以直接和它说话。",
       intro:
-        "无论身在何处，都能在手机上启动并引导会话。呼叫会话，和 agent 交谈，或打开任意会话从上次中断处继续，一切都运行在你电脑上的 OpenCode 中。",
+        "无论身在何处，都能在手机上启动并引导会话。呼叫会话，和 agent 交谈，或打开任意会话从上次中断处继续，一切都运行在你电脑上的 DAK 中。",
       features: {
         "notify-when-done": { title: "完成时通知", body: "你启动的会话完成后，会收到一段简短总结。" },
-        "pair-from-anywhere": { title: "随处配对", body: "使用 opencode pair --remote 从任意网络连接。" },
+        "pair-from-anywhere": { title: "随处配对", body: "使用 dak pair --remote 从任意网络连接。" },
         "every-computer": { title: "每台电脑", body: "一键切换已配对的电脑。" },
         "siri-and-shortcuts": { title: "Siri 和快捷指令", body: "通过 Siri 或控制中心发起通话或会话。" },
         "follow-along": { title: "实时跟进", body: "看着时间线随 agent 的工作实时更新。" },
-        "your-computer": { title: "你的电脑", body: "连接到你自己机器上运行的 OpenCode。" },
+        "your-computer": { title: "你的电脑", body: "连接到你自己机器上运行的 DAK。" },
         "share-sheet": { title: "分享菜单", body: "无需打开应用，即可把任何内容分享到会话。" },
         "mute-sessions": { title: "静音会话", body: "将会话保留在列表中，但不接收它的通知。" },
       },
@@ -64,73 +64,73 @@ export const content = {
       },
     },
     terminal: {
-      title: "OpenCode | 开源编程 agent 的终端界面",
+      title: "DAK | 开源编程 agent 的终端界面",
       description:
-        "OpenCode 的快速终端界面，可在任意 shell、编辑器或远程服务器中使用。描述你的需求，以 diff 查看每处编辑，并批准命令。",
+        "DAK 的快速终端界面，可在任意 shell、编辑器或远程服务器中使用。描述你的需求，以 diff 查看每处编辑，并批准命令。",
       intro:
         "快速的终端界面，可在任意 shell、编辑器或远程服务器中使用。用自然语言描述需求，看着每处编辑以 diff 呈现，并选择哪些命令可以自动运行。",
       features: {
         "any-terminal": { title: "任意终端", body: "可在任意 shell、编辑器内置终端或远程服务器中使用。" },
         "diffs-in-the-timeline": { title: "时间线中的 diff", body: "agent 每做一处编辑，都会以 diff 显示在时间线中。" },
         "pick-up-later": { title: "稍后继续", body: "用 -c 继续上一个会话，或用 -s 继续任意会话。" },
-        "one-off-runs": { title: "单次运行", body: "opencode run 发送一条消息并输出回复。" },
+        "one-off-runs": { title: "单次运行", body: "dak run 发送一条消息并输出回复。" },
         "agents-and-commands": { title: "agent 和命令", body: "用 shift+tab 切换 agent，用 ctrl+p 打开所有命令。" },
         "auto-approve": { title: "自动批准", body: "使用 --auto 运行，即可允许所有你未拒绝的操作。" },
-        "any-server": { title: "任意服务器", body: "使用 --server 通过 URL 连接到 OpenCode 服务器。" },
-        "usage-stats": { title: "使用统计", body: "opencode stats 显示可分享的使用统计。" },
+        "any-server": { title: "任意服务器", body: "使用 --server 通过 URL 连接到 DAK 服务器。" },
+        "usage-stats": { title: "使用统计", body: "dak stats 显示可分享的使用统计。" },
       },
       showcase: {
         "ask-in-plain-words": { title: "用自然语言提问", body: "输入你的需求，agent 会在工作时展示计划。" },
         "approve-what-runs": { title: "批准要运行的内容", body: "编辑以 diff 显示，命令会等待你的许可。" },
         "make-it-yours": { title: "随心定制", body: "按一个键就能切换主题，从默认主题到 tokyonight 等。" },
-        mini: { title: "Mini", body: "运行 opencode mini，回复会输出到你自己的滚动记录中。" },
+        mini: { title: "Mini", body: "运行 dak mini，回复会输出到你自己的滚动记录中。" },
       },
     },
     sdk: {
-      title: "OpenCode | 面向脚本、CI 任务和工具的 TypeScript SDK",
+      title: "DAK | 面向脚本、CI 任务和工具的 TypeScript SDK",
       description:
-        "在你自己的脚本、CI 任务和工具中驱动 OpenCode。带类型的 TypeScript 客户端可以创建会话、发送提示词，并实时流式传输每个事件。",
+        "在你自己的脚本、CI 任务和工具中驱动 DAK。带类型的 TypeScript 客户端可以创建会话、发送提示词，并实时流式传输每个事件。",
       intro:
-        "在你自己的脚本、CI 任务和工具中驱动 OpenCode。SDK 在你的进程内运行 OpenCode，使用你的配置和模型。带类型的客户端可以创建会话、发送提示词并流式传输每个事件。",
+        "在你自己的脚本、CI 任务和工具中驱动 DAK。SDK 在你的进程内运行 DAK，使用你的配置和模型。带类型的客户端可以创建会话、发送提示词并流式传输每个事件。",
       features: {
         "typescript-client": { title: "TypeScript 客户端", body: "带类型的请求和事件，值与 @dak/client 相同。" },
         "sessions-from-code": { title: "用代码创建会话", body: "在任意脚本中创建会话并发送提示词。" },
-        "any-model": { title: "任意模型", body: "使用你 OpenCode 配置中已有的模型。" },
+        "any-model": { title: "任意模型", body: "使用你 DAK 配置中已有的模型。" },
         "npm-or-bun": { title: "npm 或 bun", body: "使用 npm i @dak/sdk 或 bun add @dak/sdk 安装。" },
-        "in-process-host": { title: "进程内宿主", body: "在内存中运行 OpenCode，无需经过网络。" },
+        "in-process-host": { title: "进程内宿主", body: "在内存中运行 DAK，无需经过网络。" },
         "your-plugins": { title: "你的插件", body: "创建进程内宿主时传入你自己的插件。" },
         "promise-or-effect": { title: "Promise 或 Effect", body: "Promise API 和 Effect API，返回相同的值。" },
         "cloudflare-workers": {
           title: "Cloudflare Workers",
-          body: "在 Cloudflare Workers 的 Durable Object 中运行 OpenCode。",
+          body: "在 Cloudflare Workers 的 Durable Object 中运行 DAK。",
         },
       },
       showcase: {
-        "in-your-process": { title: "在你的进程内", body: "在你的进程内运行 OpenCode，使用你的配置和模型。" },
+        "in-your-process": { title: "在你的进程内", body: "在你的进程内运行 DAK，使用你的配置和模型。" },
         "fix-ci-from-code": {
           title: "用代码修复 CI",
-          body: "一段简短的脚本让 OpenCode 修复失败的测试，然后重新运行。",
+          body: "一段简短的脚本让 DAK 修复失败的测试，然后重新运行。",
         },
         "follow-every-step": { title: "跟踪每一步", body: "流式传输事件，实时查看 agent 调用的每个工具。" },
         "build-your-own-tools": {
           title: "构建自己的工具",
-          body: "只需几行代码，就能把 OpenCode 接入机器人、仪表盘和工作流。",
+          body: "只需几行代码，就能把 DAK 接入机器人、仪表盘和工作流。",
         },
       },
     },
     mini: {
-      title: "OpenCode | Mini，agent 的极简终端界面",
+      title: "DAK | Mini，agent 的极简终端界面",
       description:
-        "Mini 在极简的终端界面中运行 OpenCode。回复直接输出到终端自身的滚动记录中，下方只保留提示词输入框和一行状态栏。",
+        "Mini 在极简的终端界面中运行 DAK。回复直接输出到终端自身的滚动记录中，下方只保留提示词输入框和一行状态栏。",
       intro:
-        "OpenCode 的极简终端界面。运行 opencode mini，回复会直接输出到终端自身的滚动记录中，你可以像处理其他输出一样滚动、搜索和复制。底部只保留提示词输入框和一行状态栏。",
+        "DAK 的极简终端界面。运行 dak mini，回复会直接输出到终端自身的滚动记录中，你可以像处理其他输出一样滚动、搜索和复制。底部只保留提示词输入框和一行状态栏。",
       features: {
         "your-scrollback": { title: "你的滚动记录", body: "回复就是普通的终端历史。" },
         "one-prompt": { title: "一个输入框", body: "agent、模型、上下文和费用都在一行状态栏中。" },
         permissions: { title: "权限", body: "在输入区域批准编辑和命令。" },
         "how-much-shows": { title: "显示多少内容", body: "思考过程和工具输出可设为精简、默认或全部。" },
         "pick-up-later": { title: "稍后继续", body: "用 -c 继续上一个会话，或用 -s 继续任意会话。" },
-        "same-opencode": { title: "同一个 OpenCode", body: "服务器、agent 和模型与其他应用相同。" },
+        "same-opencode": { title: "同一个 DAK", body: "服务器、agent 和模型与其他应用相同。" },
         agents: { title: "agent", body: "直接在输入框中切换 agent。" },
         compact: { title: "压缩", body: "用 /compact 压缩冗长的会话。" },
       },
@@ -138,7 +138,7 @@ export const content = {
   },
   extensionCard: {
     name: "扩展",
-    body: "在 VS Code 中使用 OpenCode，或通过 ACP 在 Zed 等编辑器中使用。",
+    body: "在 VS Code 中使用 DAK，或通过 ACP 在 Zed 等编辑器中使用。",
     action: "安装",
   },
   extensions: {

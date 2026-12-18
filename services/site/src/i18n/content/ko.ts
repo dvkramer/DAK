@@ -17,7 +17,7 @@ export const content = {
       body: "어떤 셸, 에디터, 원격 서버에서도 동작하는 빠른 터미널 UI입니다.",
       action: "설치",
     },
-    sdk: { name: "SDK", body: "직접 만든 스크립트, CI 작업, 도구에서 OpenCode를 제어하세요.", action: "문서 읽기" },
+    sdk: { name: "SDK", body: "직접 만든 스크립트, CI 작업, 도구에서 DAK를 제어하세요.", action: "문서 읽기" },
     mini: {
       name: "Mini",
       body: "간결한 터미널 인터페이스. 답변은 스크롤백에 쌓이고, 아래에는 프롬프트 하나만 남습니다.",
@@ -26,9 +26,9 @@ export const content = {
   },
   productDetails: {
     desktop: {
-      title: "OpenCode | macOS, Windows, Linux용 Desktop 앱",
+      title: "DAK | macOS, Windows, Linux용 Desktop 앱",
       description:
-        "OpenCode 에이전트를 원하는 만큼 병렬로 실행하세요. 나란히 열린 브라우저에서 모든 변경 사항을 확인하고, 어느 기기에서든 작업을 이어 가세요. macOS, Windows, Linux를 지원합니다.",
+        "DAK 에이전트를 원하는 만큼 병렬로 실행하세요. 나란히 열린 브라우저에서 모든 변경 사항을 확인하고, 어느 기기에서든 작업을 이어 가세요. macOS, Windows, Linux를 지원합니다.",
       intro:
         "여러 에이전트를 동시에 실행하고 세션마다 별도 탭에서 작업하세요. 변경 사항을 모두 diff로 검토하고 원하는 줄에 댓글을 달 수 있습니다. 결과는 내장 브라우저에서 확인하세요. macOS, Windows, Linux를 지원합니다.",
       showcase: {
@@ -46,21 +46,21 @@ export const content = {
         },
         "extend-it": {
           title: "확장하기",
-          body: "도구와 서비스를 연결해 에이전트가 무엇이든 다룰 수 있게 하세요. 또는 OpenCode가 스스로 플러그인을 만들게 하고, 사이드바에 전용 UI를 띄우세요.",
+          body: "도구와 서비스를 연결해 에이전트가 무엇이든 다룰 수 있게 하세요. 또는 DAK가 스스로 플러그인을 만들게 하고, 사이드바에 전용 UI를 띄우세요.",
         },
       },
     },
     mobile: {
-      title: "OpenCode | Mobile, 코딩 세션을 휴대폰에서",
+      title: "DAK | Mobile, 코딩 세션을 휴대폰에서",
       description:
-        "휴대폰에서 OpenCode 세션을 시작하고 작업을 조율하세요. 컴퓨터에서 실행 중인 에이전트와 대화할 수 있습니다.",
+        "휴대폰에서 DAK 세션을 시작하고 작업을 조율하세요. 컴퓨터에서 실행 중인 에이전트와 대화할 수 있습니다.",
       intro:
-        "어디서든 휴대폰으로 세션을 시작하고 작업을 조율하세요. 세션에 전화를 걸어 에이전트와 대화하거나 멈춘 곳에서 작업을 이어 가세요. OpenCode는 내 컴퓨터에서 계속 실행됩니다.",
+        "어디서든 휴대폰으로 세션을 시작하고 작업을 조율하세요. 세션에 전화를 걸어 에이전트와 대화하거나 멈춘 곳에서 작업을 이어 가세요. DAK는 내 컴퓨터에서 계속 실행됩니다.",
       features: {
         "notify-when-done": { title: "완료 알림", body: "시작한 세션이 끝나면 짧은 요약을 받아 보세요." },
         "pair-from-anywhere": {
           title: "어디서나 페어링",
-          body: "opencode pair --remote로 어떤 네트워크에서든 연결하세요.",
+          body: "dak pair --remote로 어떤 네트워크에서든 연결하세요.",
         },
         "every-computer": { title: "모든 컴퓨터", body: "페어링한 컴퓨터 사이를 한 번의 탭으로 전환하세요." },
         "siri-and-shortcuts": { title: "Siri와 단축어", body: "Siri나 제어 센터에서 통화나 세션을 시작하세요." },
@@ -68,7 +68,7 @@ export const content = {
           title: "실시간 확인",
           body: "에이전트가 일하는 동안 타임라인이 업데이트되는 모습을 지켜보세요.",
         },
-        "your-computer": { title: "내 컴퓨터", body: "내 컴퓨터에서 실행 중인 OpenCode에 연결합니다." },
+        "your-computer": { title: "내 컴퓨터", body: "내 컴퓨터에서 실행 중인 DAK에 연결합니다." },
         "share-sheet": { title: "공유 시트", body: "앱을 열지 않고도 무엇이든 세션으로 공유하세요." },
         "mute-sessions": { title: "세션 무음", body: "알림은 받지 않고 세션을 목록에 남겨 두세요." },
       },
@@ -79,9 +79,9 @@ export const content = {
       },
     },
     terminal: {
-      title: "OpenCode | 오픈 소스 코딩 에이전트를 위한 터미널 UI",
+      title: "DAK | 오픈 소스 코딩 에이전트를 위한 터미널 UI",
       description:
-        "어떤 셸, 에디터, 원격 서버에서도 동작하는 빠른 OpenCode 터미널 UI입니다. 원하는 작업을 설명하고, 수정 사항을 하나씩 diff로 확인하고, 명령어를 승인하세요.",
+        "어떤 셸, 에디터, 원격 서버에서도 동작하는 빠른 DAK 터미널 UI입니다. 원하는 작업을 설명하고, 수정 사항을 하나씩 diff로 확인하고, 명령어를 승인하세요.",
       intro:
         "어떤 셸, 에디터, 원격 서버에서도 동작하는 빠른 터미널 UI입니다. 원하는 작업을 일상적인 말로 설명하고 변경 사항을 실시간으로 diff에서 확인하세요. 자동으로 실행할 명령어도 직접 정할 수 있습니다.",
       features: {
@@ -91,14 +91,14 @@ export const content = {
           body: "에이전트가 편집할 때마다 타임라인에 diff로 표시됩니다.",
         },
         "pick-up-later": { title: "나중에 이어 하기", body: "-c로 마지막 세션을, -s로 원하는 세션을 이어 가세요." },
-        "one-off-runs": { title: "일회성 실행", body: "opencode run은 메시지 하나를 보내고 답변을 출력합니다." },
+        "one-off-runs": { title: "일회성 실행", body: "dak run은 메시지 하나를 보내고 답변을 출력합니다." },
         "agents-and-commands": {
           title: "에이전트와 명령어",
           body: "shift+tab으로 에이전트를 전환하고 ctrl+p로 전체 명령어 목록을 여세요.",
         },
         "auto-approve": { title: "자동 승인", body: "--auto로 실행하면 거부하지 않은 모든 작업을 허용합니다." },
-        "any-server": { title: "모든 서버", body: "--server로 URL을 지정해 OpenCode 서버에 연결하세요." },
-        "usage-stats": { title: "사용 통계", body: "opencode stats는 공유할 수 있는 사용 통계를 보여 줍니다." },
+        "any-server": { title: "모든 서버", body: "--server로 URL을 지정해 DAK 서버에 연결하세요." },
+        "usage-stats": { title: "사용 통계", body: "dak stats는 공유할 수 있는 사용 통계를 보여 줍니다." },
       },
       showcase: {
         "ask-in-plain-words": {
@@ -107,15 +107,15 @@ export const content = {
         },
         "approve-what-runs": { title: "실행할 것만 승인", body: "변경 사항은 diff로 표시되며, 명령어는 승인한 뒤에만 실행됩니다." },
         "make-it-yours": { title: "내 취향대로", body: "키 한 번으로 기본 테마, tokyonight 등 원하는 테마로 전환하세요." },
-        mini: { title: "Mini", body: "opencode mini를 실행하면 답변이 내 스크롤백에 출력됩니다." },
+        mini: { title: "Mini", body: "dak mini를 실행하면 답변이 내 스크롤백에 출력됩니다." },
       },
     },
     sdk: {
-      title: "OpenCode | 스크립트, CI 작업, 도구용 TypeScript SDK",
+      title: "DAK | 스크립트, CI 작업, 도구용 TypeScript SDK",
       description:
-        "직접 만든 스크립트, CI 작업, 도구에서 OpenCode를 제어하세요. 타입을 제공하는 TypeScript 클라이언트로 세션을 만들고 프롬프트를 보내며 모든 이벤트를 실시간으로 스트리밍할 수 있습니다.",
+        "직접 만든 스크립트, CI 작업, 도구에서 DAK를 제어하세요. 타입을 제공하는 TypeScript 클라이언트로 세션을 만들고 프롬프트를 보내며 모든 이벤트를 실시간으로 스트리밍할 수 있습니다.",
       intro:
-        "직접 만든 스크립트, CI 작업, 도구에서 OpenCode를 제어하세요. SDK는 기존 설정과 모델을 그대로 써서 작업 중인 프로세스 안에서 OpenCode를 실행합니다. 타입을 제공하는 클라이언트로 세션을 만들고 프롬프트를 보내며 모든 이벤트를 스트리밍할 수 있습니다.",
+        "직접 만든 스크립트, CI 작업, 도구에서 DAK를 제어하세요. SDK는 기존 설정과 모델을 그대로 써서 작업 중인 프로세스 안에서 DAK를 실행합니다. 타입을 제공하는 클라이언트로 세션을 만들고 프롬프트를 보내며 모든 이벤트를 스트리밍할 수 있습니다.",
       features: {
         "typescript-client": {
           title: "TypeScript 클라이언트",
@@ -125,27 +125,27 @@ export const content = {
           title: "코드로 세션 생성",
           body: "어떤 스크립트에서든 세션을 만들고 프롬프트를 보내세요.",
         },
-        "any-model": { title: "모든 모델", body: "OpenCode 설정에 있는 모델을 그대로 사용합니다." },
+        "any-model": { title: "모든 모델", body: "DAK 설정에 있는 모델을 그대로 사용합니다." },
         "npm-or-bun": { title: "npm 또는 bun", body: "npm i @dak/sdk 또는 bun add @dak/sdk로 설치하세요." },
         "in-process-host": {
           title: "인프로세스 호스트",
-          body: "네트워크를 거치지 않고 메모리에서 OpenCode를 실행합니다.",
+          body: "네트워크를 거치지 않고 메모리에서 DAK를 실행합니다.",
         },
         "your-plugins": { title: "내 플러그인", body: "인프로세스 호스트를 만들 때 직접 만든 플러그인을 넘기세요." },
         "promise-or-effect": { title: "Promise 또는 Effect", body: "같은 값을 돌려주는 Promise API와 Effect API." },
         "cloudflare-workers": {
           title: "Cloudflare Workers",
-          body: "Workers의 Cloudflare Durable Object 안에서 OpenCode를 실행하세요.",
+          body: "Workers의 Cloudflare Durable Object 안에서 DAK를 실행하세요.",
         },
       },
       showcase: {
         "in-your-process": {
           title: "내 프로세스 안에서",
-          body: "기존 설정과 모델을 그대로 써서 작업 중인 프로세스 안에서 OpenCode를 실행합니다.",
+          body: "기존 설정과 모델을 그대로 써서 작업 중인 프로세스 안에서 DAK를 실행합니다.",
         },
         "fix-ci-from-code": {
           title: "코드로 CI 고치기",
-          body: "짧은 스크립트가 OpenCode에게 실패한 테스트를 고치게 한 뒤 다시 실행합니다.",
+          body: "짧은 스크립트가 DAK에게 실패한 테스트를 고치게 한 뒤 다시 실행합니다.",
         },
         "follow-every-step": {
           title: "모든 단계 추적",
@@ -153,23 +153,23 @@ export const content = {
         },
         "build-your-own-tools": {
           title: "나만의 도구 만들기",
-          body: "몇 줄의 코드로 OpenCode를 봇, 대시보드, 워크플로에 연결하세요.",
+          body: "몇 줄의 코드로 DAK를 봇, 대시보드, 워크플로에 연결하세요.",
         },
       },
     },
     mini: {
-      title: "OpenCode | 에이전트를 위한 미니멀 터미널 인터페이스, Mini",
+      title: "DAK | 에이전트를 위한 미니멀 터미널 인터페이스, Mini",
       description:
-        "Mini는 미니멀한 터미널 인터페이스에서 OpenCode를 실행합니다. 답변은 터미널 자체의 스크롤백에 출력되고, 아래에는 프롬프트와 상태 줄만 남습니다.",
+        "Mini는 미니멀한 터미널 인터페이스에서 DAK를 실행합니다. 답변은 터미널 자체의 스크롤백에 출력되고, 아래에는 프롬프트와 상태 줄만 남습니다.",
       intro:
-        "OpenCode를 위한 미니멀한 터미널 인터페이스입니다. opencode mini를 실행하면 답변이 터미널 자체의 스크롤백에 바로 출력되므로, 다른 출력처럼 스크롤하고, 검색하고, 복사할 수 있습니다. 아래에는 프롬프트와 상태 줄만 남습니다.",
+        "DAK를 위한 미니멀한 터미널 인터페이스입니다. dak mini를 실행하면 답변이 터미널 자체의 스크롤백에 바로 출력되므로, 다른 출력처럼 스크롤하고, 검색하고, 복사할 수 있습니다. 아래에는 프롬프트와 상태 줄만 남습니다.",
       features: {
         "your-scrollback": { title: "터미널 스크롤백", body: "답변이 다른 터미널 출력과 함께 기록됩니다." },
         "one-prompt": { title: "프롬프트 하나", body: "에이전트, 모델, 컨텍스트, 비용을 상태 줄 하나에." },
         permissions: { title: "권한", body: "프롬프트 영역에서 편집과 명령어를 허용하세요." },
         "how-much-shows": { title: "표시 수준", body: "추론 과정과 도구 출력의 표시 수준을 최소, 기본, 전체 중에서 고르세요." },
         "pick-up-later": { title: "나중에 이어 하기", body: "-c로 마지막 세션을, -s로 원하는 세션을 이어 가세요." },
-        "same-opencode": { title: "같은 OpenCode", body: "다른 앱과 같은 서버, 에이전트, 모델." },
+        "same-opencode": { title: "같은 DAK", body: "다른 앱과 같은 서버, 에이전트, 모델." },
         agents: { title: "에이전트", body: "프롬프트에서 바로 에이전트를 바꾸세요." },
         compact: { title: "압축", body: "/compact로 긴 세션을 압축하세요." },
       },
@@ -177,7 +177,7 @@ export const content = {
   },
   extensionCard: {
     name: "확장 프로그램",
-    body: "VS Code에서 바로 쓰거나 ACP로 Zed 등 다른 에디터에 OpenCode를 연결하세요.",
+    body: "VS Code에서 바로 쓰거나 ACP로 Zed 등 다른 에디터에 DAK를 연결하세요.",
     action: "설치",
   },
   extensions: {

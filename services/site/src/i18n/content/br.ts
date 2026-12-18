@@ -41,7 +41,7 @@ export const content = {
     },
     sdk: {
       name: "SDK",
-      body: "Controle o OpenCode pelos seus scripts, jobs de CI e ferramentas.",
+      body: "Controle o DAK pelos seus scripts, jobs de CI e ferramentas.",
       action: "Ver docs",
     },
     mini: {
@@ -52,9 +52,9 @@ export const content = {
   },
   productDetails: {
     desktop: {
-      title: "OpenCode | Desktop para macOS, Windows e Linux",
+      title: "DAK | Desktop para macOS, Windows e Linux",
       description:
-        "Execute quantos agentes do OpenCode quiser em paralelo, acompanhe cada mudança no navegador ao lado e retome as sessões em qualquer dispositivo. Para macOS, Windows e Linux.",
+        "Execute quantos agentes do DAK quiser em paralelo, acompanhe cada mudança no navegador ao lado e retome as sessões em qualquer dispositivo. Para macOS, Windows e Linux.",
       intro:
         "Rode vários agentes ao mesmo tempo, cada sessão na sua própria aba. Revise cada mudança como diff, comente qualquer linha e confira o resultado no navegador integrado. Para macOS, Windows e Linux.",
       showcase: {
@@ -72,16 +72,16 @@ export const content = {
         },
         "extend-it": {
           title: "Vá além com plugins",
-          body: "Conecte suas ferramentas e serviços para o agente trabalhar com o que você precisar. Ou peça ao OpenCode para criar os próprios plugins, com interface na barra lateral.",
+          body: "Conecte suas ferramentas e serviços para o agente trabalhar com o que você precisar. Ou peça ao DAK para criar os próprios plugins, com interface na barra lateral.",
         },
       },
     },
     mobile: {
-      title: "OpenCode | Mobile, suas sessões de código no celular",
+      title: "DAK | Mobile, suas sessões de código no celular",
       description:
-        "Inicie e conduza sessões do OpenCode pelo celular. Fale com o agente enquanto ele roda no seu computador.",
+        "Inicie e conduza sessões do DAK pelo celular. Fale com o agente enquanto ele roda no seu computador.",
       intro:
-        "Inicie e conduza sessões pelo celular, de onde estiver. Faça uma chamada na sessão para falar com o agente ou abra qualquer sessão para retomar de onde parou. Tudo com OpenCode rodando no seu computador.",
+        "Inicie e conduza sessões pelo celular, de onde estiver. Faça uma chamada na sessão para falar com o agente ou abra qualquer sessão para retomar de onde parou. Tudo com DAK rodando no seu computador.",
       showcase: {
         voice: {
           title: "Voz",
@@ -98,9 +98,9 @@ export const content = {
       },
     },
     terminal: {
-      title: "OpenCode | Interface de terminal do agente de codificação de código aberto",
+      title: "DAK | Interface de terminal do agente de codificação de código aberto",
       description:
-        "Uma interface de terminal rápida para o OpenCode que funciona em qualquer shell, editor ou servidor remoto. Descreva o que quer, veja cada edição como diff e aprove comandos.",
+        "Uma interface de terminal rápida para o DAK que funciona em qualquer shell, editor ou servidor remoto. Descreva o que quer, veja cada edição como diff e aprove comandos.",
       intro:
         "Uma interface de terminal rápida para qualquer shell, editor ou servidor remoto. Descreva o que quer com suas próprias palavras, acompanhe cada edição no diff e escolha quais comandos rodam automaticamente.",
       features: {
@@ -118,7 +118,7 @@ export const content = {
         },
         "one-off-runs": {
           title: "Execuções avulsas",
-          body: "opencode run envia uma mensagem e imprime a resposta.",
+          body: "dak run envia uma mensagem e imprime a resposta.",
         },
         "agents-and-commands": {
           title: "Agentes e comandos",
@@ -130,11 +130,11 @@ export const content = {
         },
         "any-server": {
           title: "Qualquer servidor",
-          body: "Conecte-se a um servidor OpenCode pela URL com --server.",
+          body: "Conecte-se a um servidor DAK pela URL com --server.",
         },
         "usage-stats": {
           title: "Estatísticas de uso",
-          body: "opencode stats mostra estatísticas de uso para compartilhar.",
+          body: "dak stats mostra estatísticas de uso para compartilhar.",
         },
       },
       showcase: {
@@ -152,16 +152,16 @@ export const content = {
         },
         mini: {
           title: "Mini",
-          body: "Execute opencode mini e veja as respostas no histórico de rolagem do seu terminal.",
+          body: "Execute dak mini e veja as respostas no histórico de rolagem do seu terminal.",
         },
       },
     },
     sdk: {
-      title: "OpenCode | SDK TypeScript para scripts, jobs de CI e ferramentas",
+      title: "DAK | SDK TypeScript para scripts, jobs de CI e ferramentas",
       description:
-        "Controle o OpenCode pelos seus scripts, jobs de CI e ferramentas. O cliente TypeScript tipado cria sessões, envia prompts e transmite cada evento em tempo real.",
+        "Controle o DAK pelos seus scripts, jobs de CI e ferramentas. O cliente TypeScript tipado cria sessões, envia prompts e transmite cada evento em tempo real.",
       intro:
-        "Controle o OpenCode pelos seus scripts, jobs de CI e ferramentas. O SDK roda o OpenCode dentro do seu processo, com sua configuração e seus modelos, e o cliente tipado cria sessões, envia prompts e transmite cada evento.",
+        "Controle o DAK pelos seus scripts, jobs de CI e ferramentas. O SDK roda o DAK dentro do seu processo, com sua configuração e seus modelos, e o cliente tipado cria sessões, envia prompts e transmite cada evento.",
       features: {
         "typescript-client": {
           title: "Cliente TypeScript",
@@ -173,7 +173,7 @@ export const content = {
         },
         "any-model": {
           title: "Qualquer modelo",
-          body: "Usa os modelos da sua configuração do OpenCode.",
+          body: "Usa os modelos da sua configuração do DAK.",
         },
         "npm-or-bun": {
           title: "npm ou bun",
@@ -181,7 +181,7 @@ export const content = {
         },
         "in-process-host": {
           title: "Host no processo",
-          body: "Roda o OpenCode na memória, sem passar pela rede.",
+          body: "Roda o DAK na memória, sem passar pela rede.",
         },
         "your-plugins": {
           title: "Seus plugins",
@@ -193,13 +193,13 @@ export const content = {
         },
         "cloudflare-workers": {
           title: "Cloudflare Workers",
-          body: "Rode o OpenCode em um Durable Object da Cloudflare no Workers.",
+          body: "Rode o DAK em um Durable Object da Cloudflare no Workers.",
         },
       },
       showcase: {
         "fix-ci-from-code": {
           title: "Corrija o CI pelo código",
-          body: "Um script curto pede ao OpenCode para corrigir os testes que falharam e executa os testes de novo.",
+          body: "Um script curto pede ao DAK para corrigir os testes que falharam e executa os testes de novo.",
         },
         "follow-every-step": {
           title: "Acompanhe cada passo",
@@ -207,20 +207,20 @@ export const content = {
         },
         "build-your-own-tools": {
           title: "Crie suas ferramentas",
-          body: "Integre o OpenCode a bots, dashboards e fluxos de trabalho com poucas linhas.",
+          body: "Integre o DAK a bots, dashboards e fluxos de trabalho com poucas linhas.",
         },
         "in-your-process": {
           title: "No seu processo",
-          body: "Roda o OpenCode no seu processo, com sua configuração e seus modelos.",
+          body: "Roda o DAK no seu processo, com sua configuração e seus modelos.",
         },
       },
     },
     mini: {
-      title: "OpenCode | Mini, uma interface de terminal minimalista para o agente",
+      title: "DAK | Mini, uma interface de terminal minimalista para o agente",
       description:
-        "O Mini roda OpenCode em uma interface de terminal minimalista. As respostas vão para o histórico de rolagem do terminal. Só o prompt e a linha de status ficam na parte de baixo.",
+        "O Mini roda DAK em uma interface de terminal minimalista. As respostas vão para o histórico de rolagem do terminal. Só o prompt e a linha de status ficam na parte de baixo.",
       intro:
-        "Uma interface de terminal minimalista para OpenCode. Execute opencode mini e as respostas vão direto para o histórico de rolagem do terminal. Você pode rolar, buscar e copiar como em qualquer outra saída. Só o prompt e uma linha de status ficam na parte de baixo.",
+        "Uma interface de terminal minimalista para DAK. Execute dak mini e as respostas vão direto para o histórico de rolagem do terminal. Você pode rolar, buscar e copiar como em qualquer outra saída. Só o prompt e uma linha de status ficam na parte de baixo.",
       features: {
         "your-scrollback": {
           title: "Seu histórico de rolagem",
@@ -243,7 +243,7 @@ export const content = {
           body: "Retome a última sessão com -c, ou qualquer uma com -s.",
         },
         "same-opencode": {
-          title: "Mesmo OpenCode",
+          title: "Mesmo DAK",
           body: "O mesmo servidor, agentes e modelos dos outros apps.",
         },
         agents: {
@@ -259,7 +259,7 @@ export const content = {
   },
   extensionCard: {
     name: "Extensões",
-    body: "Use o OpenCode no VS Code, ou no Zed e em outros editores via ACP.",
+    body: "Use o DAK no VS Code, ou no Zed e em outros editores via ACP.",
     action: "Instalar",
   },
   extensions: {

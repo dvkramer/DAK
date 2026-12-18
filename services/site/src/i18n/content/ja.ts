@@ -19,7 +19,7 @@ export const content = {
     },
     sdk: {
       name: "SDK",
-      body: "スクリプト、CI ジョブ、独自のツールから OpenCode を操作できます。",
+      body: "スクリプト、CI ジョブ、独自のツールから DAK を操作できます。",
       action: "ドキュメントを読む",
     },
     mini: {
@@ -30,9 +30,9 @@ export const content = {
   },
   productDetails: {
     desktop: {
-      title: "OpenCode | macOS、Windows、Linux 向けデスクトップアプリ",
+      title: "DAK | macOS、Windows、Linux 向けデスクトップアプリ",
       description:
-        "OpenCode のエージェントを好きなだけ並行実行。すべての変更を隣のブラウザで確認でき、どのデバイスでも続きから再開できます。macOS、Windows、Linux に対応。",
+        "DAK のエージェントを好きなだけ並行実行。すべての変更を隣のブラウザで確認でき、どのデバイスでも続きから再開できます。macOS、Windows、Linux に対応。",
       intro:
         "セッションごとにタブを開き、複数のエージェントを同時に実行できます。すべての変更を差分で確認し、どの行にもコメントでき、結果は内蔵ブラウザで確認できます。macOS、Windows、Linux に対応。",
       showcase: {
@@ -50,21 +50,21 @@ export const content = {
         },
         "extend-it": {
           title: "自分仕様に拡張",
-          body: "ツールやサービスを接続して、エージェントにできることを広げましょう。OpenCode にプラグインを作らせ、その専用 UI をサイドバーに表示することもできます。",
+          body: "ツールやサービスを接続して、エージェントにできることを広げましょう。DAK にプラグインを作らせ、その専用 UI をサイドバーに表示することもできます。",
         },
       },
     },
     mobile: {
-      title: "OpenCode | Mobile でコーディングセッションを手のひらに",
+      title: "DAK | Mobile でコーディングセッションを手のひらに",
       description:
-        "スマートフォンから OpenCode のセッションを始めて、指示を出せます。手元のコンピューターで作業するエージェントと、そのまま話せます。",
+        "スマートフォンから DAK のセッションを始めて、指示を出せます。手元のコンピューターで作業するエージェントと、そのまま話せます。",
       intro:
-        "どこからでも、スマートフォンでセッションを始めて指示を出せます。セッションを開いて作業を再開したり、通話でエージェントと話したり。OpenCode はすべて自分のコンピューター上で動きます。",
+        "どこからでも、スマートフォンでセッションを始めて指示を出せます。セッションを開いて作業を再開したり、通話でエージェントと話したり。DAK はすべて自分のコンピューター上で動きます。",
       features: {
         "notify-when-done": { title: "完了を通知", body: "開始したセッションが終わると、短い要約が届きます。" },
         "pair-from-anywhere": {
           title: "どこからでも接続",
-          body: "opencode pair --remote で、どのネットワークからでも接続できます。",
+          body: "dak pair --remote で、どのネットワークからでも接続できます。",
         },
         "every-computer": { title: "すべてのPC", body: "ペアリングしたコンピューターをワンタップで切り替えられます。" },
         "siri-and-shortcuts": {
@@ -72,7 +72,7 @@ export const content = {
           body: "Siriやコントロールセンターから通話やセッションを開始できます。",
         },
         "follow-along": { title: "進捗を追う", body: "エージェントの作業に合わせてタイムラインが更新されます。" },
-        "your-computer": { title: "自分のPC", body: "自分のマシンで動くOpenCodeに接続します。" },
+        "your-computer": { title: "自分のPC", body: "自分のマシンで動くDAKに接続します。" },
         "share-sheet": { title: "共有シート", body: "アプリを開かずに、何でもセッションに共有できます。" },
         "mute-sessions": { title: "ミュート", body: "通知を受け取らずに、セッションをリストに残せます。" },
       },
@@ -83,9 +83,9 @@ export const content = {
       },
     },
     terminal: {
-      title: "OpenCode | オープンソースのコーディングエージェントをターミナルで",
+      title: "DAK | オープンソースのコーディングエージェントをターミナルで",
       description:
-        "どのシェル、エディター、リモートサーバーでも動く、OpenCode の高速なターミナル UI。やりたいことを伝え、変更を差分で確認し、コマンドの実行を承認できます。",
+        "どのシェル、エディター、リモートサーバーでも動く、DAK の高速なターミナル UI。やりたいことを伝え、変更を差分で確認し、コマンドの実行を承認できます。",
       intro:
         "どのシェル、エディター、リモートサーバーでも動く高速なターミナル UI。普段の言葉で依頼すると、編集のたびに差分を確認できます。どのコマンドを自動実行するかも選べます。",
       features: {
@@ -101,7 +101,7 @@ export const content = {
           title: "後から再開",
           body: "-c で前回のセッションを、-s で任意のセッションを再開できます。",
         },
-        "one-off-runs": { title: "単発で実行", body: "opencode run でメッセージを 1 件送り、返答を出力できます。" },
+        "one-off-runs": { title: "単発で実行", body: "dak run でメッセージを 1 件送り、返答を出力できます。" },
         "agents-and-commands": {
           title: "エージェントとコマンド",
           body: "shift+tab でエージェントを切り替え、ctrl+p ですべてのコマンドを開けます。",
@@ -110,8 +110,8 @@ export const content = {
           title: "自動承認",
           body: "--auto を付けて実行すると、拒否していないすべての操作を許可します。",
         },
-        "any-server": { title: "任意のサーバー", body: "--server で URL を指定して OpenCode サーバーに接続できます。" },
-        "usage-stats": { title: "使用量の統計", body: "opencode stats で、共有可能な使用量の統計を表示できます。" },
+        "any-server": { title: "任意のサーバー", body: "--server で URL を指定して DAK サーバーに接続できます。" },
+        "usage-stats": { title: "使用量の統計", body: "dak stats で、共有可能な使用量の統計を表示できます。" },
       },
       showcase: {
         "ask-in-plain-words": {
@@ -126,15 +126,15 @@ export const content = {
           title: "自分好みに",
           body: "デフォルトや tokyonight など、キー 1 つでテーマを切り替えられます。",
         },
-        mini: { title: "Mini", body: "opencode mini を実行すると、返答がターミナルのスクロールバックに出力されます。" },
+        mini: { title: "Mini", body: "dak mini を実行すると、返答がターミナルのスクロールバックに出力されます。" },
       },
     },
     sdk: {
-      title: "OpenCode | スクリプト、CI ジョブ、ツール向けの TypeScript SDK",
+      title: "DAK | スクリプト、CI ジョブ、ツール向けの TypeScript SDK",
       description:
-        "スクリプト、CI ジョブ、独自のツールから OpenCode を操作できます。型付き TypeScript クライアントでセッションを作成し、プロンプトを送り、すべてのイベントをリアルタイムに受け取れます。",
+        "スクリプト、CI ジョブ、独自のツールから DAK を操作できます。型付き TypeScript クライアントでセッションを作成し、プロンプトを送り、すべてのイベントをリアルタイムに受け取れます。",
       intro:
-        "スクリプト、CI ジョブ、独自のツールから OpenCode を操作できます。SDK はお使いの設定とモデルで OpenCode をプロセス内で実行します。型付きクライアントでセッションを作成し、プロンプトを送り、すべてのイベントをストリーミングで受け取れます。",
+        "スクリプト、CI ジョブ、独自のツールから DAK を操作できます。SDK はお使いの設定とモデルで DAK をプロセス内で実行します。型付きクライアントでセッションを作成し、プロンプトを送り、すべてのイベントをストリーミングで受け取れます。",
       features: {
         "typescript-client": {
           title: "TypeScript クライアント",
@@ -144,14 +144,14 @@ export const content = {
           title: "コードからセッションを作成",
           body: "どのスクリプトからでもセッションを作成し、プロンプトを送れます。",
         },
-        "any-model": { title: "任意のモデル", body: "OpenCode の設定にあるモデルをそのまま使います。" },
+        "any-model": { title: "任意のモデル", body: "DAK の設定にあるモデルをそのまま使います。" },
         "npm-or-bun": {
           title: "npm または Bun",
           body: "npm i @dak/sdk または bun add @dak/sdk でインストールできます。",
         },
         "in-process-host": {
           title: "インプロセスホスト",
-          body: "ネットワークを介さず、メモリ内で OpenCode を実行します。",
+          body: "ネットワークを介さず、メモリ内で DAK を実行します。",
         },
         "your-plugins": {
           title: "自分のプラグイン",
@@ -160,13 +160,13 @@ export const content = {
         "promise-or-effect": { title: "Promise または Effect", body: "Promise API と Effect API は同じ値を返します。" },
         "cloudflare-workers": {
           title: "Cloudflare Workers",
-          body: "Workers 上の Cloudflare Durable Object 内で OpenCode を実行できます。",
+          body: "Workers 上の Cloudflare Durable Object 内で DAK を実行できます。",
         },
       },
       showcase: {
         "fix-ci-from-code": {
           title: "コードで CI を修正",
-          body: "短いスクリプトで、失敗したテストを OpenCode に修正させ、再実行できます。",
+          body: "短いスクリプトで、失敗したテストを DAK に修正させ、再実行できます。",
         },
         "follow-every-step": {
           title: "すべてのステップを追う",
@@ -174,20 +174,20 @@ export const content = {
         },
         "build-your-own-tools": {
           title: "独自のツールを作る",
-          body: "数行のコードで、ボット、ダッシュボード、ワークフローに OpenCode を組み込めます。",
+          body: "数行のコードで、ボット、ダッシュボード、ワークフローに DAK を組み込めます。",
         },
         "in-your-process": {
           title: "プロセス内で実行",
-          body: "お使いの設定とモデルで、OpenCode をプロセス内で実行します。",
+          body: "お使いの設定とモデルで、DAK をプロセス内で実行します。",
         },
       },
     },
     mini: {
-      title: "OpenCode | Mini、エージェントのための最小限のターミナル UI",
+      title: "DAK | Mini、エージェントのための最小限のターミナル UI",
       description:
-        "Mini は、必要最小限のターミナル UI で OpenCode を実行します。返答はターミナルのスクロールバックに出力され、画面下部には入力欄とステータス行だけが残ります。",
+        "Mini は、必要最小限のターミナル UI で DAK を実行します。返答はターミナルのスクロールバックに出力され、画面下部には入力欄とステータス行だけが残ります。",
       intro:
-        "OpenCode のための必要最小限のターミナル UI。opencode mini を実行すると、返答はターミナルのスクロールバックに直接出力されます。通常の出力と同じようにスクロール、検索、コピーでき、画面下部には入力欄とステータス行だけが残ります。",
+        "DAK のための必要最小限のターミナル UI。dak mini を実行すると、返答はターミナルのスクロールバックに直接出力されます。通常の出力と同じようにスクロール、検索、コピーでき、画面下部には入力欄とステータス行だけが残ります。",
       features: {
         "your-scrollback": { title: "スクロールバック", body: "返答は通常のターミナル履歴になります。" },
         "one-prompt": {
@@ -203,7 +203,7 @@ export const content = {
           title: "後から再開",
           body: "-c で前回のセッションを、-s で任意のセッションを再開できます。",
         },
-        "same-opencode": { title: "いつもの OpenCode", body: "ほかのアプリと同じサーバー、エージェント、モデルが使えます。" },
+        "same-opencode": { title: "いつもの DAK", body: "ほかのアプリと同じサーバー、エージェント、モデルが使えます。" },
         agents: { title: "エージェント", body: "入力欄から直接エージェントを切り替えられます。" },
         compact: { title: "コンパクション", body: "/compact で長いセッションを圧縮できます。" },
       },
@@ -211,7 +211,7 @@ export const content = {
   },
   extensionCard: {
     name: "拡張機能",
-    body: "OpenCode を VS Code で。Zed などのエディターでも ACP 経由で使えます。",
+    body: "DAK を VS Code で。Zed などのエディターでも ACP 経由で使えます。",
     action: "インストール",
   },
   extensions: {

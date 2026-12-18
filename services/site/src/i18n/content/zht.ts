@@ -13,7 +13,7 @@ export const content = {
       body: "快速的終端機介面，可在任何 shell、編輯器或遠端伺服器中使用。",
       action: "安裝",
     },
-    sdk: { name: "SDK", body: "用你自己的指令碼、CI 工作和工具操作 OpenCode。", action: "閱讀文件" },
+    sdk: { name: "SDK", body: "用你自己的指令碼、CI 工作和工具操作 DAK。", action: "閱讀文件" },
     mini: {
       name: "Mini",
       body: "極簡終端機介面。回覆直接輸出到捲動歷史，下方只留一個輸入框。",
@@ -22,9 +22,9 @@ export const content = {
   },
   productDetails: {
     desktop: {
-      title: "OpenCode Desktop｜適用於 macOS、Windows 和 Linux",
+      title: "DAK Desktop｜適用於 macOS、Windows 和 Linux",
       description:
-        "想同時執行多少個 OpenCode agent 都可以。在一旁的瀏覽器查看每項變更，再換到任何裝置繼續。適用於 macOS、Windows 和 Linux。",
+        "想同時執行多少個 DAK agent 都可以。在一旁的瀏覽器查看每項變更，再換到任何裝置繼續。適用於 macOS、Windows 和 Linux。",
       intro:
         "同時執行多個 agent，每個工作階段各有一個分頁。透過 Diff 審查每項變更、在任一行留言，再用內建瀏覽器確認結果。支援 macOS、Windows 和 Linux。",
       showcase: {
@@ -41,24 +41,24 @@ export const content = {
           body: "在任何裝置啟動 agent，再到桌面應用程式、終端機或手機上接著做。",
         },
         "extend-it": {
-          title: "擴充 OpenCode",
-          body: "連接自己的工具和服務，讓 agent 處理各種工作。也能請 OpenCode 自己寫外掛，在側邊欄提供專屬介面。",
+          title: "擴充 DAK",
+          body: "連接自己的工具和服務，讓 agent 處理各種工作。也能請 DAK 自己寫外掛，在側邊欄提供專屬介面。",
         },
       },
     },
     mobile: {
-      title: "OpenCode Mobile｜在手機上繼續編碼工作階段",
+      title: "DAK Mobile｜在手機上繼續編碼工作階段",
       description:
-        "從手機啟動 OpenCode 工作階段，也能隨時調整方向。agent 在電腦上工作時，你可以直接和它對話。",
+        "從手機啟動 DAK 工作階段，也能隨時調整方向。agent 在電腦上工作時，你可以直接和它對話。",
       intro:
-        "無論身在何處，都能用手機啟動工作階段、調整方向。發起語音通話，直接和 agent 對話，或開啟任一工作階段接著做。一切都由你電腦上的 OpenCode 執行。",
+        "無論身在何處，都能用手機啟動工作階段、調整方向。發起語音通話，直接和 agent 對話，或開啟任一工作階段接著做。一切都由你電腦上的 DAK 執行。",
       features: {
         "notify-when-done": { title: "完成時通知", body: "你啟動的工作階段完成後，會收到一段簡短摘要。" },
-        "pair-from-anywhere": { title: "隨處配對", body: "使用 opencode pair --remote 從任何網路連線。" },
+        "pair-from-anywhere": { title: "隨處配對", body: "使用 dak pair --remote 從任何網路連線。" },
         "every-computer": { title: "切換電腦", body: "點一下就能切換到其他已配對的電腦。" },
         "siri-and-shortcuts": { title: "Siri 與捷徑", body: "透過 Siri 或控制中心發起通話或工作階段。" },
         "follow-along": { title: "即時掌握進度", body: "agent 工作時，時間軸會同步更新。" },
-        "your-computer": { title: "你的電腦", body: "連線到你自己電腦上執行的 OpenCode。" },
+        "your-computer": { title: "你的電腦", body: "連線到你自己電腦上執行的 DAK。" },
         "share-sheet": { title: "分享選單", body: "不用開啟應用程式，就能將任何內容分享到工作階段。" },
         "mute-sessions": { title: "將工作階段設為靜音", body: "保留清單中的工作階段，但不再收到它的通知。" },
       },
@@ -69,73 +69,73 @@ export const content = {
       },
     },
     terminal: {
-      title: "OpenCode｜開源編碼 agent 的終端機介面",
+      title: "DAK｜開源編碼 agent 的終端機介面",
       description:
-        "OpenCode 的快速終端機介面，支援任何 shell、編輯器或遠端伺服器。描述需求、用 Diff 查看每項變更，再核准指令。",
+        "DAK 的快速終端機介面，支援任何 shell、編輯器或遠端伺服器。描述需求、用 Diff 查看每項變更，再核准指令。",
       intro:
         "快速的終端機介面，支援任何 shell、編輯器或遠端伺服器。用平常說話的方式描述需求，即時查看每項變更的 Diff，再決定哪些指令可自動執行。",
       features: {
         "any-terminal": { title: "任何終端機", body: "可在任何 shell、編輯器的終端機或遠端伺服器中使用。" },
         "diffs-in-the-timeline": { title: "在時間軸查看 Diff", body: "agent 每次編輯後，都會立即在時間軸顯示 Diff。" },
         "pick-up-later": { title: "稍後繼續", body: "用 -c 繼續上一個工作階段，或用 -s 繼續任何工作階段。" },
-        "one-off-runs": { title: "單次執行", body: "opencode run 傳送一則訊息並輸出回覆。" },
+        "one-off-runs": { title: "單次執行", body: "dak run 傳送一則訊息並輸出回覆。" },
         "agents-and-commands": { title: "agent 與指令", body: "按 shift+tab 切換 agent，按 ctrl+p 開啟指令面板查看所有指令。" },
         "auto-approve": { title: "自動核准", body: "以 --auto 執行，即可允許所有你未拒絕的動作。" },
-        "any-server": { title: "任何伺服器", body: "使用 --server 透過 URL 連線到 OpenCode 伺服器。" },
-        "usage-stats": { title: "用量統計", body: "opencode stats 會顯示可分享的用量統計。" },
+        "any-server": { title: "任何伺服器", body: "使用 --server 透過 URL 連線到 DAK 伺服器。" },
+        "usage-stats": { title: "用量統計", body: "dak stats 會顯示可分享的用量統計。" },
       },
       showcase: {
         "ask-in-plain-words": { title: "用日常語言提問", body: "輸入你的需求，agent 會在工作時展示計畫。" },
         "approve-what-runs": { title: "由你核准要執行的指令", body: "變更會以 Diff 顯示，指令要你核准後才會執行。" },
         "make-it-yours": { title: "自訂你的終端機介面", body: "用快捷鍵切換主題，可選預設、tokyonight 等多款主題。" },
-        mini: { title: "Mini", body: "執行 opencode mini，回覆會直接輸出到終端機的捲動歷史。" },
+        mini: { title: "Mini", body: "執行 dak mini，回覆會直接輸出到終端機的捲動歷史。" },
       },
     },
     sdk: {
-      title: "OpenCode｜適用於指令碼、CI 工作與工具的 TypeScript SDK",
+      title: "DAK｜適用於指令碼、CI 工作與工具的 TypeScript SDK",
       description:
-        "用自己的指令碼、CI 工作或工具操作 OpenCode。具型別的 TypeScript 用戶端可建立工作階段、傳送提示詞，並即時串流每個事件。",
+        "用自己的指令碼、CI 工作或工具操作 DAK。具型別的 TypeScript 用戶端可建立工作階段、傳送提示詞，並即時串流每個事件。",
       intro:
-        "用自己的指令碼、CI 工作或工具操作 OpenCode。SDK 在同一個處理程序內執行 OpenCode，沿用你的設定和模型。具型別的用戶端能建立工作階段、傳送提示詞，並串流每個事件。",
+        "用自己的指令碼、CI 工作或工具操作 DAK。SDK 在同一個處理程序內執行 DAK，沿用你的設定和模型。具型別的用戶端能建立工作階段、傳送提示詞，並串流每個事件。",
       features: {
         "typescript-client": { title: "TypeScript 用戶端", body: "具型別的請求和事件，與 @dak/client 的值相同。" },
         "sessions-from-code": { title: "用程式碼建立工作階段", body: "透過任一指令碼建立工作階段並傳送提示詞。" },
-        "any-model": { title: "任何模型", body: "使用你的 OpenCode 設定中的任何模型。" },
+        "any-model": { title: "任何模型", body: "使用你的 DAK 設定中的任何模型。" },
         "npm-or-bun": { title: "npm 或 bun", body: "使用 npm i @dak/sdk 或 bun add @dak/sdk 安裝。" },
-        "in-process-host": { title: "在同一處理程序內執行", body: "在記憶體中執行 OpenCode，不必經過網路。" },
+        "in-process-host": { title: "在同一處理程序內執行", body: "在記憶體中執行 DAK，不必經過網路。" },
         "your-plugins": { title: "使用自訂外掛", body: "建立同一處理程序內的主機時，可傳入自己的外掛。" },
         "promise-or-effect": { title: "Promise 或 Effect", body: "Promise API 和 Effect API，回傳相同的值。" },
         "cloudflare-workers": {
           title: "Cloudflare Workers",
-          body: "在 Workers 上的 Cloudflare Durable Object 中執行 OpenCode。",
+          body: "在 Workers 上的 Cloudflare Durable Object 中執行 DAK。",
         },
       },
       showcase: {
-        "in-your-process": { title: "在你的處理程序內", body: "在你的處理程序內執行 OpenCode，使用你的設定和模型。" },
+        "in-your-process": { title: "在你的處理程序內", body: "在你的處理程序內執行 DAK，使用你的設定和模型。" },
         "fix-ci-from-code": {
           title: "用程式碼修復 CI",
-          body: "用一小段指令碼請 OpenCode 修正失敗的測試，再重新執行測試。",
+          body: "用一小段指令碼請 DAK 修正失敗的測試，再重新執行測試。",
         },
         "follow-every-step": { title: "追蹤每一步", body: "串流事件，即時查看 agent 呼叫的每個工具。" },
         "build-your-own-tools": {
           title: "打造自己的工具",
-          body: "只要幾行程式碼，就能將 OpenCode 整合進機器人、儀表板和工作流程。",
+          body: "只要幾行程式碼，就能將 DAK 整合進機器人、儀表板和工作流程。",
         },
       },
     },
     mini: {
-      title: "OpenCode Mini｜agent 的極簡終端機介面",
+      title: "DAK Mini｜agent 的極簡終端機介面",
       description:
-        "Mini 在極簡終端機介面執行 OpenCode。回覆直接輸出到終端機的捲動歷史，下方只留輸入框和一行狀態列。",
+        "Mini 在極簡終端機介面執行 DAK。回覆直接輸出到終端機的捲動歷史，下方只留輸入框和一行狀態列。",
       intro:
-        "OpenCode 的極簡終端機介面。執行 opencode mini，回覆會直接輸出到終端機的捲動歷史，就像其他輸出一樣能捲動、搜尋和複製。底部只留輸入框和一行狀態列。",
+        "DAK 的極簡終端機介面。執行 dak mini，回覆會直接輸出到終端機的捲動歷史，就像其他輸出一樣能捲動、搜尋和複製。底部只留輸入框和一行狀態列。",
       features: {
         "your-scrollback": { title: "原生捲動歷史", body: "回覆會直接成為終端機歷史的一部分。" },
         "one-prompt": { title: "一個輸入框", body: "agent、模型、上下文和費用都在一行狀態列中。" },
         permissions: { title: "權限", body: "直接在輸入區核准編輯和指令。" },
         "how-much-shows": { title: "自訂顯示內容", body: "思考過程和工具輸出可選擇精簡、預設或完整顯示。" },
         "pick-up-later": { title: "稍後繼續", body: "用 -c 繼續上一個工作階段，或用 -s 繼續任何工作階段。" },
-        "same-opencode": { title: "同一個 OpenCode", body: "伺服器、agent 和模型與其他應用程式相同。" },
+        "same-opencode": { title: "同一個 DAK", body: "伺服器、agent 和模型與其他應用程式相同。" },
         agents: { title: "agent", body: "直接在輸入框中切換 agent。" },
         compact: { title: "壓縮", body: "用 /compact 壓縮冗長的工作階段。" },
       },
@@ -143,7 +143,7 @@ export const content = {
   },
   extensionCard: {
     name: "擴充功能",
-    body: "在 VS Code 中使用 OpenCode，或透過 ACP 在 Zed 等編輯器中使用。",
+    body: "在 VS Code 中使用 DAK，或透過 ACP 在 Zed 等編輯器中使用。",
     action: "安裝",
   },
   extensions: {

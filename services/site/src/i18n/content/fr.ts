@@ -18,7 +18,7 @@ export const content = {
       action: "Installer",
     },
     sdk: {
-      body: "Pilotez OpenCode depuis vos scripts, vos tâches CI et vos outils.",
+      body: "Pilotez DAK depuis vos scripts, vos tâches CI et vos outils.",
       action: "Lire la doc",
     },
     mini: {
@@ -28,9 +28,9 @@ export const content = {
   },
   productDetails: {
     desktop: {
-      title: "OpenCode | Application Desktop pour macOS, Windows et Linux",
+      title: "DAK | Application Desktop pour macOS, Windows et Linux",
       description:
-        "Faites tourner autant d’agents OpenCode que vous voulez en parallèle, suivez chaque modification dans le navigateur à leurs côtés et reprenez vos sessions sur n’importe quel appareil. Pour macOS, Windows et Linux.",
+        "Faites tourner autant d’agents DAK que vous voulez en parallèle, suivez chaque modification dans le navigateur à leurs côtés et reprenez vos sessions sur n’importe quel appareil. Pour macOS, Windows et Linux.",
       intro:
         "Lancez plusieurs agents en parallèle, une session par onglet. Examinez chaque diff, commentez n’importe quelle ligne et vérifiez le résultat dans le navigateur intégré. Pour macOS, Windows et Linux.",
       showcase: {
@@ -48,16 +48,16 @@ export const content = {
         },
         "extend-it": {
           title: "Ajoutez vos extensions",
-          body: "Connectez vos outils et services pour que l’agent puisse s’en servir. OpenCode peut aussi créer ses propres plugins, avec leur interface dans la barre latérale.",
+          body: "Connectez vos outils et services pour que l’agent puisse s’en servir. DAK peut aussi créer ses propres plugins, avec leur interface dans la barre latérale.",
         },
       },
     },
     mobile: {
-      title: "OpenCode | Mobile, vos sessions de code sur votre téléphone",
+      title: "DAK | Mobile, vos sessions de code sur votre téléphone",
       description:
-        "Lancez et pilotez vos sessions OpenCode depuis votre téléphone. Parlez à l’agent pendant qu’il travaille sur votre ordinateur.",
+        "Lancez et pilotez vos sessions DAK depuis votre téléphone. Parlez à l’agent pendant qu’il travaille sur votre ordinateur.",
       intro:
-        "Lancez et pilotez vos sessions depuis votre téléphone, où que vous soyez. Appelez une session pour parler à l’agent, ou rouvrez n’importe quelle session pour reprendre là où vous en étiez. OpenCode continue de tourner sur votre propre ordinateur.",
+        "Lancez et pilotez vos sessions depuis votre téléphone, où que vous soyez. Appelez une session pour parler à l’agent, ou rouvrez n’importe quelle session pour reprendre là où vous en étiez. DAK continue de tourner sur votre propre ordinateur.",
       showcase: {
         voice: {
           title: "Voix",
@@ -74,9 +74,9 @@ export const content = {
       },
     },
     terminal: {
-      title: "OpenCode | Interface terminal de l’agent de code open source",
+      title: "DAK | Interface terminal de l’agent de code open source",
       description:
-        "Une interface terminal rapide pour OpenCode, compatible avec tous les shells, éditeurs et serveurs distants. Décrivez ce que vous voulez, examinez chaque diff et approuvez les commandes.",
+        "Une interface terminal rapide pour DAK, compatible avec tous les shells, éditeurs et serveurs distants. Décrivez ce que vous voulez, examinez chaque diff et approuvez les commandes.",
       intro:
         "Une interface terminal rapide, compatible avec tous les shells, éditeurs et serveurs distants. Décrivez ce que vous voulez avec vos mots, suivez chaque diff et choisissez les commandes qui peuvent s’exécuter automatiquement.",
       features: {
@@ -94,7 +94,7 @@ export const content = {
         },
         "one-off-runs": {
           title: "Exécutions ponctuelles",
-          body: "opencode run envoie un message et affiche la réponse.",
+          body: "dak run envoie un message et affiche la réponse.",
         },
         "agents-and-commands": {
           title: "Agents et commandes",
@@ -106,11 +106,11 @@ export const content = {
         },
         "any-server": {
           title: "Tout serveur",
-          body: "Connectez-vous à un serveur OpenCode par URL avec --server.",
+          body: "Connectez-vous à un serveur DAK par URL avec --server.",
         },
         "usage-stats": {
           title: "Statistiques d’utilisation",
-          body: "opencode stats affiche les statistiques d’utilisation que vous pouvez partager.",
+          body: "dak stats affiche les statistiques d’utilisation que vous pouvez partager.",
         },
       },
       showcase: {
@@ -128,16 +128,16 @@ export const content = {
         },
         mini: {
           title: "Mini",
-          body: "Lancez opencode mini pour voir les réponses dans l’historique de défilement de votre terminal.",
+          body: "Lancez dak mini pour voir les réponses dans l’historique de défilement de votre terminal.",
         },
       },
     },
     sdk: {
-      title: "OpenCode | SDK TypeScript pour vos scripts, tâches CI et outils",
+      title: "DAK | SDK TypeScript pour vos scripts, tâches CI et outils",
       description:
-        "Pilotez OpenCode depuis vos scripts, vos tâches CI et vos outils. Le client TypeScript typé crée des sessions, envoie des prompts et transmet chaque événement en temps réel.",
+        "Pilotez DAK depuis vos scripts, vos tâches CI et vos outils. Le client TypeScript typé crée des sessions, envoie des prompts et transmet chaque événement en temps réel.",
       intro:
-        "Pilotez OpenCode depuis vos scripts, vos tâches CI et vos outils. Le SDK exécute OpenCode dans votre processus avec votre configuration et vos modèles. Son client typé crée des sessions, envoie des prompts et transmet chaque événement.",
+        "Pilotez DAK depuis vos scripts, vos tâches CI et vos outils. Le SDK exécute DAK dans votre processus avec votre configuration et vos modèles. Son client typé crée des sessions, envoie des prompts et transmet chaque événement.",
       features: {
         "typescript-client": {
           title: "Client TypeScript",
@@ -149,7 +149,7 @@ export const content = {
         },
         "any-model": {
           title: "Tout modèle",
-          body: "Utilise les modèles configurés dans OpenCode.",
+          body: "Utilise les modèles configurés dans DAK.",
         },
         "npm-or-bun": {
           title: "npm ou bun",
@@ -157,7 +157,7 @@ export const content = {
         },
         "in-process-host": {
           title: "Hôte dans votre processus",
-          body: "Exécute OpenCode en mémoire, sans passer par le réseau.",
+          body: "Exécute DAK en mémoire, sans passer par le réseau.",
         },
         "your-plugins": {
           title: "Vos plugins",
@@ -169,13 +169,13 @@ export const content = {
         },
         "cloudflare-workers": {
           title: "Cloudflare Workers",
-          body: "Exécutez OpenCode dans un Cloudflare Durable Object sur Workers.",
+          body: "Exécutez DAK dans un Cloudflare Durable Object sur Workers.",
         },
       },
       showcase: {
         "fix-ci-from-code": {
           title: "Corriger la CI par le code",
-          body: "Un court script demande à OpenCode de corriger les tests en échec, puis les relance.",
+          body: "Un court script demande à DAK de corriger les tests en échec, puis les relance.",
         },
         "follow-every-step": {
           title: "Suivre chaque étape",
@@ -183,20 +183,20 @@ export const content = {
         },
         "build-your-own-tools": {
           title: "Créez vos outils",
-          body: "Intégrez OpenCode à vos bots, tableaux de bord et processus en quelques lignes de code.",
+          body: "Intégrez DAK à vos bots, tableaux de bord et processus en quelques lignes de code.",
         },
         "in-your-process": {
           title: "Dans votre processus",
-          body: "Exécute OpenCode dans votre processus, avec votre configuration et vos modèles.",
+          body: "Exécute DAK dans votre processus, avec votre configuration et vos modèles.",
         },
       },
     },
     mini: {
-      title: "OpenCode | Mini, l’interface terminal épurée de l’agent",
+      title: "DAK | Mini, l’interface terminal épurée de l’agent",
       description:
-        "Mini exécute OpenCode dans une interface terminal épurée. Les réponses s’affichent dans l’historique de défilement du terminal. Seuls un prompt et une ligne d’état restent en bas.",
+        "Mini exécute DAK dans une interface terminal épurée. Les réponses s’affichent dans l’historique de défilement du terminal. Seuls un prompt et une ligne d’état restent en bas.",
       intro:
-        "L’interface terminal épurée d’OpenCode. Lancez opencode mini pour afficher les réponses directement dans l’historique de défilement de votre terminal. Vous pouvez les faire défiler, les rechercher et les copier comme n’importe quelle sortie. Seuls le prompt et une ligne d’état restent en bas.",
+        "L’interface terminal épurée de DAK. Lancez dak mini pour afficher les réponses directement dans l’historique de défilement de votre terminal. Vous pouvez les faire défiler, les rechercher et les copier comme n’importe quelle sortie. Seuls le prompt et une ligne d’état restent en bas.",
       features: {
         "your-scrollback": {
           title: "Votre historique de défilement",
@@ -219,7 +219,7 @@ export const content = {
           body: "Reprenez la dernière session avec -c, ou n’importe laquelle avec -s.",
         },
         "same-opencode": {
-          title: "Le même OpenCode",
+          title: "Le même DAK",
           body: "Le même serveur, les mêmes agents et les mêmes modèles que dans les autres applications.",
         },
         agents: {
@@ -235,7 +235,7 @@ export const content = {
   },
   extensionCard: {
     name: "Extensions",
-    body: "Utilisez OpenCode dans VS Code, ou dans Zed et d’autres éditeurs via ACP.",
+    body: "Utilisez DAK dans VS Code, ou dans Zed et d’autres éditeurs via ACP.",
     action: "Installer",
   },
   extensions: {
