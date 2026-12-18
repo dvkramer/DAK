@@ -395,8 +395,23 @@ built on its MIT-licensed source. The upstream LICENSE and copyright are unchang
   it is the factual publisher record for the upstream site.
   Verified 2026-12-17: the site i18n/meta/robots/changelog/legal/
   product-name tests pass (53 pass) and `bun run check` passes.
-  The other locales' i18n files follow in a later pass, like the
-  docs locales did.
+
+- Site i18n, other locales (stage 1f, part 10): the same pass as
+  part 9 applied to all 18 remaining locale files in
+  `services/site/src/i18n` (`ar`, `br`, `bs`, `da`, `de`, `es`,
+  `fr`, `it`, `ja`, `ko`, `no`, `pl`, `ru`, `th`, `tr`, `uk`,
+  `zh`, `zht`; 1,275 lines): standalone `OpenCode` -> `DAK` in the
+  home/download/brand/changelog/product strings, the `dak` CLI
+  word in the `temp.title` strings and prose, and French elisions
+  repaired (`d'OpenCode` -> `de DAK`, `l'OpenCode` -> `le DAK`).
+  Kept as the same documented exceptions as part 9: the OpenCode
+  Models / Go / Go Plus / Console service names, the `@opencode`
+  X handle, "OpenCode V1" in the V1-docs notice (its V2 reference
+  now says DAK V2), and the `opencode.ai` URLs. Verified
+  2026-12-18: no `OpenCode` remains in those files outside those
+  exceptions, the site i18n/i18n-slices/product-name/nav-locale/
+  language/meta/robots tests pass (44 pass), and `bun run check`
+  passes.
 
 ## Exceptions: upstream names that stay until a DAK replacement exists
 
