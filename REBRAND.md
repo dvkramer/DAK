@@ -120,6 +120,20 @@ built on its MIT-licensed source. The upstream LICENSE and copyright are unchang
   the remaining `OpenCode` hits in those files are exactly those
   exception lines, and `bun run check` passes.
 
+- VS Code extension (`sdks/vscode`, stage 1f part 4): the extension
+  package is now `dak` ("DAK for VS Code"), its commands are
+  `dak.openTerminal` / `dak.openNewTerminal` /
+  `dak.addFilepathToTerminal` under the `DAK` category, the terminal
+  it opens is named `dak` and runs the `dak` CLI, the publish script
+  packages `dist/dak.vsix`, and the README and repository links point
+  at DAK / dvkramer/DAK. The extension icons already resolve through
+  symlinks to the Kramer `packages/identity` marks, so no art change
+  was needed. The marketplace `publisher` stays `sst-dev` (documented
+  exception below: DAK has no marketplace publisher identity yet).
+  Verified 2026-12-17: no `opencode` string remains in
+  `sdks/vscode`, `bun install` succeeds, and `bun run check-types`
+  and `bun run compile` pass.
+
 - Kramer OS look (stage 3): the app icon set and identity marks are
   built from the Kramer OS logo (`~/workspace/kramer-os/assets/logo-alpha.png`:
   the silver/blue Kramer "K" on the Kramer dark navy `#131620`). The
@@ -343,6 +357,10 @@ references, not branding.
   stay as a documented exception below: they locate the upstream
   CLI installs that exist today, and DAK ships no bundled CLI yet.
 
+- The VS Code extension's marketplace `publisher` (`sst-dev` in
+  `sdks/vscode/package.json`): the upstream marketplace publishing
+  identity. DAK has no marketplace publisher account yet; it changes
+  when DAK publishes the extension itself.
 - `opencode-worker`: the machine worker binary referenced by
   `packages/core/src/machine/*` and `packages/cli` machine handlers.
   It is a separately built Rust binary that is not produced by this
