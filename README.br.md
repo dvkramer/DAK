@@ -1,7 +1,7 @@
 <p align="center">
   <a href="https://github.com/dvkramer/DAK">
     <picture>
-      <img src="packages/identity/mark.svg" width="96" alt="Logo do OpenCode">
+      <img src="packages/identity/mark.svg" width="96" alt="Logo do DAK">
     </picture>
   </a>
 </p>
@@ -37,7 +37,7 @@
   <a href="README.vi.md">Tiếng Việt</a>
 </p>
 
-[![OpenCode Terminal UI](services/site/public/v1/docs/assets/lander/screenshot.png)](https://opencode.ai)
+[![DAK Terminal UI](services/site/public/v1/docs/assets/lander/screenshot.png)](https://opencode.ai)
 
 ---
 
@@ -82,7 +82,7 @@ O script de instalação instala o OpenCode em `$HOME/.opencode/bin`.
 
 ### Agents
 
-O OpenCode inclui dois agents integrados, que você pode alternar com a tecla `Tab`.
+O DAK inclui dois agents integrados, que você pode alternar com a tecla `Tab`.
 
 - **build** - Padrão, agent com acesso total para trabalho de desenvolvimento
 - **plan** - Agent somente leitura para análise e exploração de código
@@ -97,11 +97,11 @@ Saiba mais sobre [agents](https://opencode.ai/docs/agents).
 
 ### Documentação
 
-Para mais informações sobre como configurar o OpenCode, [**veja nossa documentação**](https://opencode.ai/docs).
+Para mais informações sobre como configurar o DAK, [**veja nossa documentação**](https://opencode.ai/docs).
 
 ### Contribuir
 
-Se você tem interesse em contribuir com o OpenCode, leia os [contributing docs](./CONTRIBUTING.md) antes de enviar um pull request.
+Se você tem interesse em contribuir com o DAK, leia os [contributing docs](./CONTRIBUTING.md) antes de enviar um pull request.
 
 ### Construindo com OpenCode
 

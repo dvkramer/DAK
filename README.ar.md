@@ -1,7 +1,7 @@
 <p align="center">
   <a href="https://github.com/dvkramer/DAK">
     <picture>
-      <img src="packages/identity/mark.svg" width="96" alt="شعار OpenCode">
+      <img src="packages/identity/mark.svg" width="96" alt="شعار DAK">
     </picture>
   </a>
 </p>
@@ -37,7 +37,7 @@
   <a href="README.vi.md">Tiếng Việt</a>
 </p>
 
-[![OpenCode Terminal UI](services/site/public/v1/docs/assets/lander/screenshot.png)](https://opencode.ai)
+[![DAK Terminal UI](services/site/public/v1/docs/assets/lander/screenshot.png)](https://opencode.ai)
 
 ---
 
@@ -82,7 +82,7 @@ brew install --cask opencode-desktop
 
 ### Agents
 
-يتضمن OpenCode وكيليْن (Agents) مدمجين يمكنك التبديل بينهما باستخدام زر `Tab`.
+يتضمن DAK وكيليْن (Agents) مدمجين يمكنك التبديل بينهما باستخدام زر `Tab`.
 
 - **build** - الافتراضي، وكيل بصلاحيات كاملة لاعمال التطوير
 - **plan** - وكيل للقراءة فقط للتحليل واستكشاف الكود
@@ -97,11 +97,11 @@ brew install --cask opencode-desktop
 
 ### التوثيق
 
-لمزيد من المعلومات حول كيفية ضبط OpenCode، [**راجع التوثيق**](https://opencode.ai/docs).
+لمزيد من المعلومات حول كيفية ضبط DAK، [**راجع التوثيق**](https://opencode.ai/docs).
 
 ### المساهمة
 
-اذا كنت مهتما بالمساهمة في OpenCode، يرجى قراءة [contributing docs](./CONTRIBUTING.md) قبل ارسال pull request.
+اذا كنت مهتما بالمساهمة في DAK، يرجى قراءة [contributing docs](./CONTRIBUTING.md) قبل ارسال pull request.
 
 ### البناء فوق OpenCode
 

@@ -106,6 +106,20 @@ built on its MIT-licensed source. The upstream LICENSE and copyright are unchang
   files parse, and `cargo check -p dak-i18n` passes (run from
   `packages/desktop`).
 
+- Root docs prose (stage 1f, part 3): `OpenCode` -> `DAK` in the
+  root documentation's own voice (106 replacements in 25 files):
+  `README.md` and all 21 translated READMEs (screenshot alt text,
+  the build-from-source line, Agents, Documentation, and
+  Contributing prose, and the logo alt texts the header pass
+  missed), `CONTRIBUTING.md`, `SECURITY.md`, and the bug-report
+  issue template's version label. Left as documented exceptions
+  below: each README's desktop-download line and install-directory
+  line (they describe the upstream install route DAK does not
+  publish yet), the closing "Building on OpenCode" attribution
+  section, and the `opencode.ai` links. Verified 2026-12-17:
+  the remaining `OpenCode` hits in those files are exactly those
+  exception lines, and `bun run check` passes.
+
 - Kramer OS look (stage 3): the app icon set and identity marks are
   built from the Kramer OS logo (`~/workspace/kramer-os/assets/logo-alpha.png`:
   the silver/blue Kramer "K" on the Kramer dark navy `#131620`). The
@@ -339,6 +353,12 @@ references, not branding.
   Homebrew, because DAK publishes no install builds yet. Renaming
   their binary or package names now would break the only working
   install route; they change when DAK publishes its own builds.
+  This covers, in every README, the desktop-download line
+  (`opencode.ai/download`), the install-directory line
+  (`$HOME/.opencode/bin`), and the download-table artifact names.
+  The closing "Building on OpenCode" README section also stays
+  verbatim in every translation: it is the upstream attribution /
+  community note, not DAK branding.
 
 ## Deliberately still upstream naming (later passes)
 
