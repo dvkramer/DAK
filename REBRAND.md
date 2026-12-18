@@ -413,6 +413,26 @@ built on its MIT-licensed source. The upstream LICENSE and copyright are unchang
   language/meta/robots tests pass (44 pass), and `bun run check`
   passes.
 
+- Site product copy, English (stage 1f, part 11): `OpenCode` -> `DAK`
+  in the site's product pages' own voice in
+  `services/site/src/component/site/product-details.ts` (25 prose
+  and title replacements, plus the `dak run` / `dak stats` /
+  `dak mini` / `dak pair` CLI commands in prose) and the prose in
+  `product-data.ts` (the SDK and Extensions card bodies and the
+  `dak mini` / `dak acp` comment references). Kept as documented
+  exceptions below: the `sdkSnippet` code sample's `OpenCode` /
+  `OpenCode.create()` (the real `@dak/sdk` client namespace, same
+  keep as the docs pass), the functional upstream store URLs
+  (marketplace `sst-dev.opencode`, the App Store `/app/opencode/`
+  slug, the Play package `ai.opencode.mobilecode`), the
+  `opencode.ai` docs URL, and a comment naming the upstream
+  `anomalyco/opencode-ios` repo. The translated overlays of this
+  copy (`services/site/src/i18n/content/<locale>.ts`) follow in a
+  later pass, like parts 9 -> 10. Verified 2026-12-18: no
+  `OpenCode` remains in those two files outside those exceptions,
+  the site product-name/meta/i18n tests pass (31 pass), and
+  `bun run check` passes.
+
 ## Exceptions: upstream names that stay until a DAK replacement exists
 
 Renaming these today would break installs or point users at packages and

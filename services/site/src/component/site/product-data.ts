@@ -62,7 +62,7 @@ export const products = [
   {
     slug: "sdk",
     name: "SDK",
-    body: "Drive OpenCode from your own scripts, CI jobs and tools.",
+    body: "Drive DAK from your own scripts, CI jobs and tools.",
     action: "Read docs",
   },
 ] as const satisfies readonly {
@@ -75,7 +75,7 @@ export const products = [
 
 /**
  * The products /product lists after the carousel's four, in this order. Copy follows each one's
- * README and docs: Mini is `opencode mini` (packages/tui/src/mini).
+ * README and docs: Mini is `dak mini` (packages/tui/src/mini).
  */
 export const moreProducts = [
   {
@@ -109,12 +109,12 @@ export const allProductPages = [...products, ...moreProducts]
 export const productPages = allProductPages.filter((product) => product.slug !== "mini")
 
 /**
- * Settings › Extensions card: OpenCode inside editors. The VS Code extension is sdks/vscode
- * (publisher sst-dev); Zed and other ACP clients run `opencode acp` (docs: /cli/acp).
+ * Settings › Extensions card: DAK inside editors. The VS Code extension is sdks/vscode
+ * (publisher sst-dev); Zed and other ACP clients run `dak acp` (docs: /cli/acp).
  */
 export const extensions = {
   name: "Extensions",
-  body: "Use OpenCode inside VS Code, or in Zed and other editors through ACP.",
+  body: "Use DAK inside VS Code, or in Zed and other editors through ACP.",
   action: "Install",
   href: "https://marketplace.visualstudio.com/items?itemName=sst-dev.opencode",
 }
