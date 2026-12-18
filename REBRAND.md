@@ -260,6 +260,22 @@ built on its MIT-licensed source. The upstream LICENSE and copyright are unchang
   after the rename (pre-existing formatting drift, not a rename
   regression).
 
+- Repo's own project config directory: `.opencode/` -> `.dak/`
+  (git mv, all 43 files), its config is now `.dak/dak.jsonc`
+  (was `opencode.jsonc`), the dev skill is `.dak/skills/dak-dev`
+  (was `opencode-dev`; its state-path and `dak service` references
+  now use the DAK names), and every self-reference to the old path
+  in the moved tree, the root `AGENTS.md`, and `.oxlintrc.json`
+  now points at `.dak/`. This matches stage 1d: DAK's config
+  discovery reads `.dak/` only, so the repo's own config, skills,
+  commands, and themes were not being loaded under the old name.
+  The `$schema` URLs in `dak.jsonc` / `tui.json`
+  (`https://opencode.ai/config.json`, `.../tui.json`) stay: they
+  are functional schema endpoints hosted by the upstream service
+  and no DAK-hosted schema exists yet. The translator agent and
+  glossary files moved unchanged in content; they are translation
+  data for the services/site docs, renamed with that stage.
+
 ## Exceptions: upstream names that stay until a DAK replacement exists
 
 Renaming these today would break installs or point users at packages and

@@ -1,29 +1,29 @@
 ---
-name: opencode-dev
-description: Use when interactively running, debugging, or verifying opencode's own CLI/TUI or server during development in this repo — starting the dev TUI, driving it with termctrl, hitting the server/API directly, reading log files, or attaching Bun's inspector.
+name: dak-dev
+description: Use when interactively running, debugging, or verifying DAK's own CLI/TUI or server during development in this repo — starting the dev TUI, driving it with termctrl, hitting the server/API directly, reading log files, or attaching Bun's inspector.
 ---
 
-# Debugging opencode itself
+# Debugging DAK itself
 
 Workflow for interactively exercising the CLI/TUI and server while developing in this repo. All commands below run from `packages/cli` unless noted otherwise.
 
 ## Server/client model
 
-opencode is a client/server system, not a single monolithic process:
+DAK is a client/server system, not a single monolithic process:
 
 - **Server process** runs the Effect HTTP API (`packages/server`) and owns all domain state: sessions, database, plugins, permissions, Location services. It's started by the `serve` command (`packages/cli/src/commands/handlers/serve.ts`).
 - **TUI process** is a separate process that runs no application logic itself — it's an HTTP/SSE client of the server via `@dak/client` (`OpenCode.make`).
-- **Discovery**: CLI processes find the shared server through a JSON registration file at `~/.local/state/opencode/service.json` (or `service-local.json` for the local/dev channel) containing `{id, version, url, pid, password}`; the password is used for HTTP Basic auth. Before reusing a registration, the client calls `GET /api/info` to confirm the server is alive, is the registered PID, and is version-compatible. `opencode service status` prints the registered URL.
-- **Sharing**: because of this registration/health-check dance, many concurrent `opencode`/TUI invocations converge on one shared background daemon rather than each spawning their own. If no compatible healthy daemon is found, a new one is spawned detached (`serve --service`) and registers itself.
+- **Discovery**: CLI processes find the shared server through a JSON registration file at `~/.local/state/dak/service.json` (or `service-local.json` for the local/dev channel) containing `{id, version, url, pid, password}`; the password is used for HTTP Basic auth. Before reusing a registration, the client calls `GET /api/info` to confirm the server is alive, is the registered PID, and is version-compatible. `dak service status` prints the registered URL.
+- **Sharing**: because of this registration/health-check dance, many concurrent `dak`/TUI invocations converge on one shared background daemon rather than each spawning their own. If no compatible healthy daemon is found, a new one is spawned detached (`serve --service`) and registers itself.
 - **`bun dev service start|status|stop|restart`** manages this shared background daemon's lifecycle directly — useful when you need to force a fresh server, confirm one is running, or kill a stuck one.
-- **Standalone mode** (`--standalone`) opts a single invocation out of the shared daemon: it spawns a private one-off `serve --stdio --port 0` child tied to that invocation's lifetime, with its own random password. Use this to isolate a debugging session from your other running opencode sessions.
+- **Standalone mode** (`--standalone`) opts a single invocation out of the shared daemon: it spawns a private one-off `serve --stdio --port 0` child tied to that invocation's lifetime, with its own random password. Use this to isolate a debugging session from your other running DAK sessions.
 - Every log line is tagged `role=server` or `role=cli` and a per-process `run=<id>`, so you can distinguish server-side and client-side activity in one shared log file (see "Logs" below) even when both roles are interleaved from concurrent processes.
 
 ## Starting the dev TUI
 
 - `packages/cli` is the CLI and TUI entrypoint. `bun dev` from `packages/cli` and the repository-root `bun dev` both run `packages/cli/src/index.ts`.
 - `bun dev` connects to the shared local-channel background service (`service-local.json`), starting it if needed. Every worktree on the machine shares that service. Add `--standalone` for a private server tied to this one process.
-- Use `bun run dev:live` from the repository root to run this worktree's TUI against the installed `opencode` background server and your real sessions.
+- Use `bun run dev:live` from the repository root to run this worktree's TUI against the installed `dak` background server and your real sessions.
 
 ## Interactive debugging with termctrl
 
@@ -31,9 +31,9 @@ opencode is a client/server system, not a single monolithic process:
 - Use a dedicated session name and do not reuse or kill an unrelated session.
 
 ```bash
-termctrl start opencode-dev --host opentui --cols 112 --rows 34 -- bun dev
-termctrl wait opencode-dev "Ask anything" --timeout 20000
-termctrl show opencode-dev
+termctrl start dak-dev --host opentui --cols 112 --rows 34 -- bun dev
+termctrl wait dak-dev "Ask anything" --timeout 20000
+termctrl show dak-dev
 ```
 
 - Wait for visible text before interacting instead of relying on fixed sleeps. Use the text expected from the screen under test, such as `Ask anything` or `Connect a provider`.
@@ -55,7 +55,7 @@ termctrl save opencode-dev --format png --out /tmp/opencode/tui.png
 
 ```bash
 termctrl resize opencode-dev --cols 100 --rows 30
-termctrl show opencode-dev
+termctrl show dak-dev
 ```
 
 - Source changes may require restarting the process. Use `termctrl restart opencode-dev` rather than assuming the running TUI reloaded the change. Restarting the TUI does not restart the shared background service, so run `bun dev service restart` after server-side changes, or use `--standalone`.
@@ -84,7 +84,7 @@ bun dev api <operationId> --param key=value
 
 ## Auditing installed `opencode` sessions
 
-Installed (released) sessions use `~/.local/share/opencode/opencode.db` and `~/.local/share/opencode/log/opencode.log`. A local/dev checkout uses `opencode-local.db` and `opencode-local.log` instead, and `DAK_DB` overrides the database. Run `opencode service status` before `opencode api`, because `opencode api` starts a server when none is healthy.
+Installed (released) sessions use `~/.local/share/opencode/opencode.db` and `~/.local/share/opencode/log/opencode.log`. A local/dev checkout uses `opencode-local.db` and `opencode-local.log` instead, and `DAK_DB` overrides the database. Run `dak service status` before `opencode api`, because `opencode api` starts a server when none is healthy.
 
 For a supplied `ses_...` ID, compare three sources:
 
