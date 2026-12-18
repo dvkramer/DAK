@@ -10,7 +10,7 @@ new=$(realpath "$1")
 branch=catalog-refresh
 title="chore(ai): refresh models.dev catalogs"
 ts_dir=packages/ai/src/providers/catalog
-rs_dir=packages/ai-rs/crates/opencode-ai/catalog
+rs_dir=packages/ai-rs/crates/dak-ai/catalog
 : "${GH_REPO:?}"
 git=(git -c core.hooksPath=/dev/null -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com')
 
@@ -85,7 +85,7 @@ fi
 changed=$("${git[@]}" diff --name-only origin/dev HEAD)
 [ -n "$changed" ] || fail "the commit changes no files"
 while IFS= read -r changed_file; do
-  [[ "$changed_file" =~ ^packages/(ai/src/providers|ai-rs/crates/opencode-ai)/catalog/[a-z0-9-]+.json$ ]] ||
+  [[ "$changed_file" =~ ^packages/(ai/src/providers|ai-rs/crates/dak-ai)/catalog/[a-z0-9-]+.json$ ]] ||
     fail "the commit changes an unexpected file: $changed_file"
 done <<< "$changed"
 
@@ -93,7 +93,7 @@ done <<< "$changed"
 
 if [ -z "$pr" ]; then
   body=$(cat <<'BODY'
-Refreshes the bundled models.dev provider catalogs for both `@dak/ai` (`packages/ai/src/providers/catalog/*.json`) and `opencode-ai` (`packages/ai-rs/crates/opencode-ai/catalog/*.json`) using `bun run --cwd packages/ai catalog`.
+Refreshes the bundled models.dev provider catalogs for both `@dak/ai` (`packages/ai/src/providers/catalog/*.json`) and `dak-ai` (`packages/ai-rs/crates/dak-ai/catalog/*.json`) using `bun run --cwd packages/ai catalog`.
 
 Auto-merge is disabled; an agent or human merges this PR once CI is green.
 BODY
