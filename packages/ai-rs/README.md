@@ -1,26 +1,26 @@
-# opencode-ai
+# dak-ai
 
 Schema-first multi-provider AI SDK for Rust (Rust port of `@dak/ai`).  
 Supports text generation, streaming, tool loops, prompt caching, WebSocket mode, provider compaction, images, video, speech, transcription, decisions, and embeddings across 38 providers. Extraction is [experimental](#experimental).
 
 ## Quick start
 
-Add `opencode-ai` to `Cargo.toml` (lean default features enable only `rustls-ring`, `openai`, `anthropic`, `google`, `openai-compatible`, and `catalog`; opt into `all-providers`, `all-media`, `full`, or individual provider/modality features as needed, or pass `default-features = false` for minimal builds):
+Add `dak-ai` to `Cargo.toml` (lean default features enable only `rustls-ring`, `openai`, `anthropic`, `google`, `openai-compatible`, and `catalog`; opt into `all-providers`, `all-media`, `full`, or individual provider/modality features as needed, or pass `default-features = false` for minimal builds):
 
 ```toml
 [dependencies]
-opencode-ai = "0.1"
+dak-ai = "0.1"
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 ```
 
-`opencode_ai::ai` provides top-level async helpers backed by a lazy shared HTTP `Client`, or construct a `Client` directly with `Client::default_http()` / `Client::builder()`. Credentials belong to the provider: without `.api_key(...)`, each provider reads its environment variables (such as `OPENAI_API_KEY`) when a request is sent; `.no_auth()` sends none.
+`dak_ai::ai` provides top-level async helpers backed by a lazy shared HTTP `Client`, or construct a `Client` directly with `Client::default_http()` / `Client::builder()`. Credentials belong to the provider: without `.api_key(...)`, each provider reads its environment variables (such as `OPENAI_API_KEY`) when a request is sent; `.no_auth()` sends none.
 
 ### Text
 
 <!-- quickstart: text -->
 ```rust
-use opencode_ai::providers::openai::OpenAi;
-use opencode_ai::{Client, Request, Result};
+use dak_ai::providers::openai::OpenAi;
+use dak_ai::{Client, Request, Result};
 
 #[tokio::main]
 async fn main() -> Result<()> {
@@ -43,8 +43,8 @@ async fn main() -> Result<()> {
 
 <!-- quickstart: generate -->
 ```rust
-use opencode_ai::providers::openai::OpenAi;
-use opencode_ai::{Client, Request, Result};
+use dak_ai::providers::openai::OpenAi;
+use dak_ai::{Client, Request, Result};
 
 #[tokio::main]
 async fn main() -> Result<()> {
@@ -75,8 +75,8 @@ async fn main() -> Result<()> {
 
 <!-- quickstart: stream -->
 ```rust
-use opencode_ai::providers::openai::OpenAi;
-use opencode_ai::{Client, Request, Result, StreamEvent};
+use dak_ai::providers::openai::OpenAi;
+use dak_ai::{Client, Request, Result, StreamEvent};
 
 #[tokio::main]
 async fn main() -> Result<()> {
@@ -110,8 +110,8 @@ Or fold the stream directly into a `TextResponse` with `collect_response`:
 
 <!-- quickstart: collect -->
 ```rust
-use opencode_ai::providers::openai::OpenAi;
-use opencode_ai::{Client, Request, Result};
+use dak_ai::providers::openai::OpenAi;
+use dak_ai::{Client, Request, Result};
 
 #[tokio::main]
 async fn main() -> Result<()> {
@@ -133,8 +133,8 @@ async fn main() -> Result<()> {
 
 <!-- quickstart: conversation -->
 ```rust
-use opencode_ai::providers::openai::OpenAi;
-use opencode_ai::{Client, Message, Request, Result};
+use dak_ai::providers::openai::OpenAi;
+use dak_ai::{Client, Message, Request, Result};
 
 #[tokio::main]
 async fn main() -> Result<()> {
@@ -165,8 +165,8 @@ Build structured canonical messages with typed parts (add `serde_json = "1"` to 
 
 <!-- quickstart: messages -->
 ```rust
-use opencode_ai::providers::openai::OpenAi;
-use opencode_ai::{
+use dak_ai::providers::openai::OpenAi;
+use dak_ai::{
     AssistantContentPart, CacheHint, CacheMessagesPolicy, CachePolicy, CachePolicyObject,
     CompactionPart, Message, ReasoningEffort, ReasoningPart, Request, SystemPart, TextPart,
     ToolCallPart, ToolDefinition, ToolResultPart, ToolResultValue, UserContentPart,
@@ -220,7 +220,7 @@ fn main() {
 }
 ```
 
-The topic sections below show focused excerpts (assuming `client` and `provider` from above); complete runnable examples live in `crates/opencode-ai/examples/`.
+The topic sections below show focused excerpts (assuming `client` and `provider` from above); complete runnable examples live in `crates/dak-ai/examples/`.
 
 ## Custom client, middleware & timeouts
 
@@ -426,7 +426,7 @@ let response = client
         Request::prompt(model, "What is 12 times 7? Use the calculator.")
             .tools([calculate])
             .tool_choice(ToolChoice::required())
-            .reasoning_effort(opencode_ai::ReasoningEffort::Low),
+            .reasoning_effort(dak_ai::ReasoningEffort::Low),
     )
     .await?;
 let inputs: Vec<Value> = response
@@ -456,7 +456,7 @@ let build_req = |messages: Vec<Message>| {
     Request::messages(model.clone(), messages)
         .system(system)
         .tools([weather.clone()])
-        .reasoning_effort(opencode_ai::ReasoningEffort::Low)
+        .reasoning_effort(dak_ai::ReasoningEffort::Low)
 };
 
 let mut messages = vec![Message::user(
@@ -948,7 +948,7 @@ Decision models answer typed `predicate`, `choice`, and `score` questions over t
 
 <!-- example: media_decisions#decisions -->
 ```rust
-use opencode_ai::providers::openai;
+use dak_ai::providers::openai;
 
 let photo = MediaAsset::from_file(photo_path).await?;
 let response = client
@@ -990,7 +990,7 @@ Embedding models turn text or media values into vectors in input order:
 
 <!-- example: media_embeddings#embeddings -->
 ```rust
-use opencode_ai::providers::openai;
+use dak_ai::providers::openai;
 
 let response = client
     .embed(
@@ -1064,7 +1064,7 @@ let request = Request::messages(
         Message::user("I like seafood and old trams."),
     ],
 )
-.reasoning_effort(opencode_ai::ReasoningEffort::Low);
+.reasoning_effort(dak_ai::ReasoningEffort::Low);
 
 // One call to /responses/compact. `replacement` replaces the whole input window; don't append it.
 assert!(client.can_compact(&request, CompactionMechanism::Endpoint));
@@ -1086,7 +1086,7 @@ let messages = vec![
     Message::user("I like seafood and old trams."),
 ];
 let request = Request::messages(provider.model("gpt-5.4-mini"), messages.clone())
-    .reasoning_effort(opencode_ai::ReasoningEffort::Low);
+    .reasoning_effort(dak_ai::ReasoningEffort::Low);
 
 assert!(client.can_compact(&request, CompactionMechanism::Trigger));
 // A streamed checkpoint: one encrypted CompactionPart, not a replacement window. You choose what history to keep.
@@ -1166,7 +1166,7 @@ let with_header = provider
     .model("gpt-4.1-mini");
 ```
 
-Define a custom provider with `Provider::builder` and reusable wire APIs from `opencode_ai::apis`:
+Define a custom provider with `Provider::builder` and reusable wire APIs from `dak_ai::apis`:
 
 <!-- example: providers_provider_make#provider-make -->
 ```rust
@@ -1212,7 +1212,7 @@ let answers = vec![
 | Category | Features |
 | --- | --- |
 | **Bundles** | `all-providers`, `all-media`, `full` (`rustls-ring` + `catalog` + `all-providers` + `all-media` + `websocket` + `experimental`) |
-| **Opt-in capabilities** | `testing` (enables `opencode_ai::testing`: `TestLlm`, `TestClient`, `compile_request`) |
+| **Opt-in capabilities** | `testing` (enables `dak_ai::testing`: `TestLlm`, `TestClient`, `compile_request`) |
 | **Transport & TLS** | `reqwest-transport`, `rustls-ring` *(default)*, `native-tls`, `websocket`, `catalog` *(default)* |
 | **Modalities** | `image`, `video`, `speech`, `transcription`, `embedding`, `decision`, `experimental` *(Cloudflare Clairic extraction)* |
 | **Built-in providers** | `openai` *(default)*, `anthropic` *(default)*, `google` *(default)*, `openai-compatible` *(default)*, `alibaba`, `amazon-bedrock`, `anthropic-compatible`, `assemblyai`, `azure`, `baseten`, `byteplus`, `cartesia`, `cerebras`, `cloudflare-ai-gateway`, `cloudflare-workers-ai`, `cohere`, `deepgram`, `deepinfra`, `deepseek`, `digitalocean`, `elevenlabs`, `fireworks`, `google-vertex`, `groq`, `meta`, `minimax`, `mistral`, `moonshot`, `openai-responses`, `opencode`, `openrouter`, `togetherai`, `typesafe-ai`, `venice`, `vercel-ai-gateway`, `volcengine`, `xai`, `zai`, `zai-coding-plan` |
@@ -1260,11 +1260,11 @@ let overlaid = client
 
 ## Experimental
 
-Enable the opt-in `experimental` Cargo feature for `opencode_ai::experimental` (Cloudflare Workers AI Clairic structured extraction). Experimental APIs may change without compatibility guarantees.
+Enable the opt-in `experimental` Cargo feature for `dak_ai::experimental` (Cloudflare Workers AI Clairic structured extraction). Experimental APIs may change without compatibility guarantees.
 
 ## Testing
 
-Enable the opt-in `testing` Cargo feature (`features = ["testing"]`) to use `opencode_ai::testing` (`TestLlm` for scripted language/compaction flows, `TestClient` for partial `Client` stubs, and `compile_request` to inspect wire payloads without sending), or plug a custom `Transport` into `Client::builder().transport(...)`:
+Enable the opt-in `testing` Cargo feature (`features = ["testing"]`) to use `dak_ai::testing` (`TestLlm` for scripted language/compaction flows, `TestClient` for partial `Client` stubs, and `compile_request` to inspect wire payloads without sending), or plug a custom `Transport` into `Client::builder().transport(...)`:
 
 <!-- example: testing_fake_fetch#fake-fetch -->
 ```rust
@@ -1329,11 +1329,11 @@ let answer = client
 
 ## Running examples & tests
 
-All 54 examples in `crates/opencode-ai/examples/` carry `#[cfg(test)]` tests that replay the shared cassettes in `packages/ai/test/fixtures/recordings/` offline with no API keys required. The workspace test suite also includes `tear-pbt` property tests (`src/property_tests.rs` and `tests/protocol_properties.rs`) verifying decoder invariance across arbitrary chunk boundaries:
+All 54 examples in `crates/dak-ai/examples/` carry `#[cfg(test)]` tests that replay the shared cassettes in `packages/ai/test/fixtures/recordings/` offline with no API keys required. The workspace test suite also includes `tear-pbt` property tests (`src/property_tests.rs` and `tests/protocol_properties.rs`) verifying decoder invariance across arbitrary chunk boundaries:
 
 ```bash
 cargo test --locked --workspace --all-features --examples
 cargo test --locked --workspace --all-features
 ```
 
-Every `<!-- quickstart: <region> -->` and `<!-- example: <name>#<region> -->` block in this README is compile-checked and verified against `crates/opencode-ai-replay/tests/readme_snippets.rs` and `crates/opencode-ai/examples/<name>.rs`. See `packages/ai-rs/AGENTS.md` for fuzzing (`packages/ai-rs/fuzz/`) and the crates.io trusted-publishing release workflow (`.github/workflows/release-ai-rs.yml`).
+Every `<!-- quickstart: <region> -->` and `<!-- example: <name>#<region> -->` block in this README is compile-checked and verified against `crates/dak-ai-replay/tests/readme_snippets.rs` and `crates/dak-ai/examples/<name>.rs`. See `packages/ai-rs/AGENTS.md` for fuzzing (`packages/ai-rs/fuzz/`) and the crates.io trusted-publishing release workflow (`.github/workflows/release-ai-rs.yml`).

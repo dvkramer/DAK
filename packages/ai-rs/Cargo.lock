@@ -166,6 +166,62 @@ dependencies = [
 ]
 
 [[package]]
+name = "dak-ai"
+version = "0.1.1"
+dependencies = [
+ "base64",
+ "bytes",
+ "dak-ai-replay",
+ "futures-core",
+ "futures-util",
+ "regex",
+ "reqwest",
+ "ring",
+ "rustls",
+ "rustls-platform-verifier",
+ "schemars",
+ "serde",
+ "serde_json",
+ "tear-pbt",
+ "thiserror",
+ "tokio",
+ "tokio-tungstenite",
+ "url",
+]
+
+[[package]]
+name = "dak-ai-bench"
+version = "0.1.1"
+dependencies = [
+ "bytes",
+ "dak-ai",
+ "dak-ai-replay",
+ "divan",
+ "futures-util",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "dak-ai-replay"
+version = "0.1.1"
+dependencies = [
+ "base64",
+ "bytes",
+ "dak-ai",
+ "futures-util",
+ "regex",
+ "ring",
+ "schemars",
+ "serde",
+ "serde_json",
+ "thiserror",
+ "tokio",
+ "tokio-tungstenite",
+ "url",
+]
+
+[[package]]
 name = "data-encoding"
 version = "2.11.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -741,62 +797,6 @@ name = "once_cell"
 version = "1.21.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50"
-
-[[package]]
-name = "opencode-ai"
-version = "0.1.1"
-dependencies = [
- "base64",
- "bytes",
- "futures-core",
- "futures-util",
- "opencode-ai-replay",
- "regex",
- "reqwest",
- "ring",
- "rustls",
- "rustls-platform-verifier",
- "schemars",
- "serde",
- "serde_json",
- "tear-pbt",
- "thiserror",
- "tokio",
- "tokio-tungstenite",
- "url",
-]
-
-[[package]]
-name = "opencode-ai-bench"
-version = "0.1.1"
-dependencies = [
- "bytes",
- "divan",
- "futures-util",
- "opencode-ai",
- "opencode-ai-replay",
- "serde_json",
- "tokio",
-]
-
-[[package]]
-name = "opencode-ai-replay"
-version = "0.1.1"
-dependencies = [
- "base64",
- "bytes",
- "futures-util",
- "opencode-ai",
- "regex",
- "ring",
- "schemars",
- "serde",
- "serde_json",
- "thiserror",
- "tokio",
- "tokio-tungstenite",
- "url",
-]
 
 [[package]]
 name = "openssl"

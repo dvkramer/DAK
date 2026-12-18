@@ -54,9 +54,9 @@ one file join, so a snippet can include the imports. Then:
 - A block in `README.md` preceded by `<!-- example: <topic>/<file>#<id> -->` is that region;
   `bun script/examples.ts readme` refreshes them and the test fails when one is stale.
 
-## Parity with `opencode-ai` (Rust)
+## Parity with `dak-ai` (Rust)
 
-Every Promise example here has a Rust twin in `packages/ai-rs/crates/opencode-ai/examples/<topic>_<name>.rs` with the
+Every Promise example here has a Rust twin in `packages/ai-rs/crates/dak-ai/examples/<topic>_<name>.rs` with the
 same `#region` ids and shared cassettes. Intentional differences:
 
 - **TypeScript-only:** `testing/test-ai.effect.ts`, `testing/test-llm.effect.ts` (Effect-only test doubles), and

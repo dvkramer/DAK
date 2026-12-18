@@ -232,6 +232,34 @@ built on its MIT-licensed source. The upstream LICENSE and copyright are unchang
   U.5 tool-info parity fixture, whose expected label is now
   "Web Search via DAK").
 
+- ai-rs workspace (`packages/ai-rs`): every crate is renamed
+  `opencode-ai*` → `dak-ai*` (`dak-ai`, `dak-ai-bench`,
+  `dak-ai-replay`, plus the `dak-ai-fuzz` fuzz package), including
+  their directories, Rust module paths (`dak_ai`), both `Cargo.lock`
+  files, the catalog sync scripts, the root and `packages/ai`
+  AGENTS/README references, the site docs' Rust page
+  (`cargo add dak-ai`, `use dak_ai::…`, docs.rs link), and the
+  check/release/catalog-refresh workflows (the release workflow now
+  publishes the `dak-ai` crate name). The workspace `repository`
+  metadata now points at dvkramer/DAK. Verified 2026-12-17:
+  `cargo metadata` resolves the three `dak-ai*` packages,
+  `cargo check --workspace --all-features` passes, `cargo clippy
+  --locked --workspace --all-targets --all-features -- -D warnings`
+  is clean, the full workspace test suite passes (46 test binaries,
+  0 failures) including `cargo test -p dak-ai --examples`, and
+  `cargo doc -p dak-ai` builds with `-D warnings`. One deliberate
+  exception inside the renamed tree: the two bedrock-converse replay
+  tests keep inserting the request-metadata value `suite:
+  "opencode-ai"`, because that string is recorded data in the shared
+  cassette store (`packages/ai/test/fixtures/recordings`, recorded
+  by the TypeScript side, which sets the same value); changing it
+  makes the Rust replay diverge from the shared cassettes. Also
+  unchanged: the `@opencode-ai/*` npm scope accepted as a legacy
+  specifier by `packages/core` (a different, external package scope),
+  and `cargo fmt --check` fails on this workspace both before and
+  after the rename (pre-existing formatting drift, not a rename
+  regression).
+
 ## Exceptions: upstream names that stay until a DAK replacement exists
 
 Renaming these today would break installs or point users at packages and

@@ -136,6 +136,38 @@ dependencies = [
 ]
 
 [[package]]
+name = "dak-ai"
+version = "0.1.1"
+dependencies = [
+ "base64",
+ "bytes",
+ "futures-core",
+ "futures-util",
+ "regex",
+ "reqwest",
+ "ring",
+ "rustls",
+ "rustls-platform-verifier",
+ "schemars",
+ "serde",
+ "serde_json",
+ "thiserror",
+ "tokio",
+ "tokio-tungstenite",
+ "url",
+]
+
+[[package]]
+name = "dak-ai-fuzz"
+version = "0.0.0"
+dependencies = [
+ "base64",
+ "dak-ai",
+ "libfuzzer-sys",
+ "serde_json",
+]
+
+[[package]]
 name = "data-encoding"
 version = "2.11.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -638,38 +670,6 @@ name = "once_cell"
 version = "1.21.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50"
-
-[[package]]
-name = "opencode-ai"
-version = "0.1.0"
-dependencies = [
- "base64",
- "bytes",
- "futures-core",
- "futures-util",
- "regex",
- "reqwest",
- "ring",
- "rustls",
- "rustls-platform-verifier",
- "schemars",
- "serde",
- "serde_json",
- "thiserror",
- "tokio",
- "tokio-tungstenite",
- "url",
-]
-
-[[package]]
-name = "opencode-ai-fuzz"
-version = "0.0.0"
-dependencies = [
- "base64",
- "libfuzzer-sys",
- "opencode-ai",
- "serde_json",
-]
 
 [[package]]
 name = "openssl-probe"

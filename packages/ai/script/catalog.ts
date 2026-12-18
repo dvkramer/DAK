@@ -1,7 +1,7 @@
 #!/usr/bin/env bun
 /**
  * Writes each provider's bundled models (`src/providers/catalog/<provider>.json`) from the models.dev v2 catalog
- * and syncs the byte-identical Rust copies in `packages/ai-rs/crates/opencode-ai/catalog/`.
+ * and syncs the byte-identical Rust copies in `packages/ai-rs/crates/dak-ai/catalog/`.
  *
  *   bun run catalog [path-or-url]
  *   bun script/catalog.ts [path-or-url]
