@@ -51,7 +51,15 @@ def overlay(root, branding):
             continue
         source = path.read_text(encoding="utf-8")
         changed = re.sub(r"(?<![\w.-])\.opencode(?=[/\\\"'`\s]|$)", ".dak", source)
-        changed = re.sub(r"\bopencode\.jsonc?\b", lambda m: m.group().replace("opencode", "dak"), changed)
+        # A path may reference a real repository asset (for example the default TUI theme).
+        # Preserve internal filenames rather than renaming an import without its asset.
+        def config_name(match):
+            value = match.group()
+            if value.startswith(("./", "../")) and (path.parent / value).is_file():
+                return value
+            return value.replace("opencode.json", "dak.json")
+
+        changed = re.sub(r"(?<![\w.-])(?:\.\.?/(?:[\w.-]+/)*)?opencode\.jsonc?\b", config_name, changed)
         changed = changed.replace("/etc/opencode", "/etc/dak")
         if rel.endswith("/config/discovery.ts") and changed == source:
             raise RuntimeError("Project configuration discovery no longer matches the overlay")
