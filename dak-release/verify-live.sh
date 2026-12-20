@@ -5,7 +5,7 @@ package=$(realpath "$1")
 index=$(realpath "$2")
 base=https://dvkramer.github.io/DAK/apt
 tmp=$(mktemp -d)
-trap 'rm -rf "$tmp"' EXIT
+trap 'sudo rm -rf -- "$tmp"' EXIT
 chmod 755 "$tmp"
 mkdir -p "$tmp/root" "$tmp/lists/partial"
 dpkg-deb -x "$package" "$tmp/root"
@@ -28,11 +28,23 @@ for file in Packages Packages.gz dak-desktop-linux-amd64.deb; do
   cmp "$index/$file" "$tmp/$file"
 done
 cmp "$package" "$tmp/dak-desktop-linux-amd64.deb"
-# APT itself must accept the deployed signed metadata using the package's key.
-printf 'deb [arch=amd64 signed-by=%s] %s ./\n' "$keyring" "$base" > "$tmp/dak.list"
-options=(-o "Dir::Etc::sourcelist=$tmp/dak.list" -o Dir::Etc::sourceparts=- -o "Dir::State::lists=$tmp/lists" -o APT::Get::List-Cleanup=false)
+# Test the actual installed Deb822 source and key, not an extracted package
+# tree whose root permissions may prevent APT's sandbox user from reading it.
+sudo apt-get install -y "$package"
+installed_key=/usr/share/keyrings/dak-archive-keyring.gpg
+installed_source=/etc/apt/sources.list.d/dak.sources
+cmp "$keyring" "$installed_key"
+sudo -u _apt test -r "$installed_key"
+grep -Fx "Signed-By: $installed_key" "$installed_source"
+grep -Fx "URIs: $base" "$installed_source"
+options=(-o "Dir::Etc::sourcelist=$installed_source" -o Dir::Etc::sourceparts=- -o "Dir::State::lists=$tmp/lists" -o APT::Get::List-Cleanup=false)
 sudo apt-get "${options[@]}" -o APT::Update::Error-Mode=any update
-candidate=$(apt-cache "${options[@]}" policy dak-desktop | awk '/Candidate:/ {print $2}')
 expected=$(dpkg-deb -f "$package" Version)
+[[ $(dpkg-query -W -f='${Version}' dak-desktop) == "$expected" ]]
+candidate=$(apt-cache "${options[@]}" policy dak-desktop | awk '/Candidate:/ {print $2}')
 [[ $candidate == "$expected" ]]
+# Confirm APT found this version in the live archive, not just dpkg's status.
+apt-cache "${options[@]}" madison dak-desktop | awk -F '|' -v ver="$expected" -v url="$base" '
+  {gsub(/^[[:space:]]+|[[:space:]]+$/, "", $2); if ($2==ver && index($3,url)) found=1}
+  END {exit !found}'
 printf 'Verified live DAK %s, signed index, and downloadable package at %s\n' "$expected" "$base"

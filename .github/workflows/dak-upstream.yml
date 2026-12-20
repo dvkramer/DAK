@@ -69,7 +69,7 @@ jobs:
           exists=false
           if gh release view "$release" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then exists=true; fi
           build=true
-          if [[ $exists == true && $REBUILD != true && $GITHUB_EVENT_NAME != push ]]; then build=false; fi
+          if [[ $exists == true && $REBUILD != true && ( $GITHUB_REF == refs/heads/dev || $GITHUB_EVENT_NAME != push ) ]]; then build=false; fi
           for key in tag sha version revision release build exists publishable; do printf '%s=%s\n' "$key" "${!key}" >> "$GITHUB_OUTPUT"; done
           printf 'Upstream %s (%s); DAK package %s-%s; build=%s\n' "$tag" "$sha" "$version" "$revision" "$build" >> "$GITHUB_STEP_SUMMARY"
 
