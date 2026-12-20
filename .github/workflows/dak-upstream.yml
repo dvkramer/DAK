@@ -108,7 +108,14 @@ jobs:
       - name: Install pinned JS dependencies
         working-directory: source
         run: bun install --frozen-lockfile
+      - name: Restore branded web build
+        id: web-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: source/packages/desktop/target/web
+          key: dak-web-${{ needs.plan.outputs.sha }}-${{ hashFiles('dak-release/overlay.py', 'packages/identity/mark*', 'packages/desktop/apps/desktop/assets/icon*/**') }}
       - name: Install web build toolchain
+        if: steps.web-cache.outputs.cache-hit != 'true'
         working-directory: source/packages/desktop
         run: |
           sudo apt-get update
@@ -119,8 +126,15 @@ jobs:
           [[ $version =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
           cargo install wasm-bindgen-cli --version "$version" --locked
       - name: Build branded embedded web UI
+        if: steps.web-cache.outputs.cache-hit != 'true'
         working-directory: source/packages/desktop
         run: pwsh -NoProfile scripts/web.ps1 -NoServe -FastRelease
+      - name: Save branded web build before compiling CLI
+        if: steps.web-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: source/packages/desktop/target/web
+          key: ${{ steps.web-cache.outputs.cache-primary-key }}
       - name: Build baseline x86-64 CLI
         working-directory: source
         run: |
@@ -139,7 +153,8 @@ jobs:
           if-no-files-found: error
 
   desktop:
-    needs: [plan, cli]
+    needs: plan
+    if: needs.plan.outputs.build == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 150
     env:
@@ -169,16 +184,25 @@ jobs:
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: ${{ steps.bun.outputs.version }}
+      - name: Restore native build
+        id: native-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: source/packages/desktop/target/release-thin/opencode-desktop
+          key: dak-native-${{ needs.plan.outputs.sha }}-${{ hashFiles('dak-release/overlay.py', 'packages/identity/mark*', 'packages/desktop/apps/desktop/assets/icon*/**') }}
       - name: Install native build dependencies
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends clang cmake pkg-config nasm binutils zstd jq \
             libfontconfig1-dev libxkbcommon-dev libwayland-dev libx11-dev libxcb1-dev libdbus-1-dev libudev-dev libssl-dev \
             libvulkan1 mesa-vulkan-drivers libgl1 libegl1
-          cd source/packages/desktop
-          rustup toolchain install
-          bash scripts/setup-linux-zig-cc.sh --glibc 2.31 --mode desktop
+          if [[ '${{ steps.native-cache.outputs.cache-hit }}' != true ]]; then
+            cd source/packages/desktop
+            rustup toolchain install
+            bash scripts/setup-linux-zig-cc.sh --glibc 2.31 --mode desktop
+          fi
       - name: Build native desktop with verified upstream engine digests
+        if: steps.native-cache.outputs.cache-hit != 'true'
         working-directory: source/packages/desktop
         run: |
           set -euo pipefail
@@ -189,14 +213,57 @@ jobs:
           for pin in "$b" "$c" "$o"; do [[ $pin =~ ^[0-9a-f]{64}$ ]]; done
           export OPENCODE_BROWSER_ENGINE_TRUST="sha256:$b" OPENCODE_BROWSER_CEF_TRUST="sha256:$c" OPENCODE_OFFICE_ENGINE_TRUST="sha256:$o"
           cargo build --locked -p opencode-desktop --profile release-thin
+      - name: Cache native desktop
+        if: steps.native-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: source/packages/desktop/target/release-thin/opencode-desktop
+          key: ${{ steps.native-cache.outputs.cache-primary-key }}
+      - name: Save native desktop for packaging
+        run: |
+          install -Dm755 source/packages/desktop/target/release-thin/opencode-desktop "$RUNNER_TEMP/dak-native/dak-desktop"
+          "$RUNNER_TEMP/dak-native/dak-desktop" --version | grep -F "dak $OPENCODE_VERSION"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dak-native
+          path: ${{ runner.temp }}/dak-native/dak-desktop
+          compression-level: 0
+          if-no-files-found: error
+
+  package:
+    needs: [plan, cli, desktop]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      OPENCODE_VERSION: ${{ needs.plan.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: anomalyco/opencode
+          ref: ${{ needs.plan.outputs.sha }}
+          path: source
+          persist-credentials: false
+      - name: Apply packaging identity
+        run: python3 dak-release/overlay.py source .
+      - name: Install packaging and software-rendering dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libvulkan1 mesa-vulkan-drivers libgl1 libegl1
       - uses: actions/download-artifact@v4
         with:
           name: dak-cli
           path: ${{ runner.temp }}/dak-cli
+      - uses: actions/download-artifact@v4
+        with:
+          name: dak-native
+          path: ${{ runner.temp }}/dak-native
       - name: Assemble .deb
         env:
           REVISION: ${{ needs.plan.outputs.revision }}
-        run: bash dak-release/package.sh source source/packages/desktop/target/release-thin/opencode-desktop "$RUNNER_TEMP/dak-cli/dak" "$OPENCODE_VERSION" "$REVISION" dist
+        run: bash dak-release/package.sh source "$RUNNER_TEMP/dak-native/dak-desktop" "$RUNNER_TEMP/dak-cli/dak" "$OPENCODE_VERSION" "$REVISION" dist
       - name: Verify installed package
         run: bash dak-release/smoke.sh dist/dak-desktop-linux-amd64.deb "$OPENCODE_VERSION"
       - name: Record provenance
@@ -216,7 +283,7 @@ jobs:
           if-no-files-found: error
 
   publish:
-    needs: [plan, desktop]
+    needs: [plan, package]
     if: github.ref == 'refs/heads/dev' && needs.plan.outputs.exists == 'false' && needs.plan.outputs.publishable == 'true'
     runs-on: ubuntu-24.04
     permissions:
