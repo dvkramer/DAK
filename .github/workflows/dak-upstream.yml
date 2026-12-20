@@ -342,3 +342,5 @@ jobs:
           path: site
       - id: deploy
         uses: actions/deploy-pages@v4
+      - name: Verify live signed archive and package
+        run: bash dak-release/verify-live.sh dist/dak-desktop-linux-amd64.deb site/apt

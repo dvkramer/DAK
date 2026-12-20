@@ -8,6 +8,21 @@ sudo apt-get install -y "$package"
 test -f /usr/share/applications/ai.dak.desktop.desktop
 test -x /usr/share/dak-desktop/opencode-cli
 test "$(readlink -f /usr/bin/dak)" = /usr/share/dak-desktop/opencode-cli
+# Verify the archive trust files actually installed by this package.
+release_dir=$(cd "$(dirname "$0")" && pwd)
+if [[ -f "$release_dir/archive-fingerprint" ]]; then
+  expected=$(tr -d '[:space:]' < "$release_dir/archive-fingerprint")
+  keyring=/usr/share/keyrings/dak-archive-keyring.gpg
+  [[ -r "$keyring" && $expected =~ ^[0-9A-F]{40}$ ]]
+  actual=$(gpg --batch --no-options --with-colons --show-keys "$keyring" |
+    awk -F: '$1=="pub"{n++} $1=="fpr"&&!seen{print $10;seen=1} END{if(n!=1)exit 1}')
+  [[ $actual == "$expected" ]]
+  grep -Fx 'URIs: https://dvkramer.github.io/DAK/apt' /etc/apt/sources.list.d/dak.sources
+  grep -Fx "Signed-By: $keyring" /etc/apt/sources.list.d/dak.sources
+  grep -Fx 'Package: dak-desktop' /etc/apt/preferences.d/dak
+  grep -Fx 'Pin-Priority: -1' /etc/apt/preferences.d/dak
+  grep -F 'origin=Kramer OS,label=DAK,site=dvkramer.github.io' /etc/apt/apt.conf.d/53dak-unattended-upgrades
+fi
 home=$(mktemp -d)
 server_pid=''
 cleanup() {
