@@ -1,0 +1,274 @@
+name: DAK upstream release
+
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+    inputs:
+      upstream_tag:
+        description: 'Optional stable OpenCode tag (for example v2.6.6); blank follows latest'
+        type: string
+        required: false
+      rebuild:
+        description: 'Build even if this package version is already published (never overwrite release assets)'
+        type: boolean
+        default: false
+  push:
+    branches: [dev, upstream-pipeline]
+    paths: ['dak-release/**', '.github/workflows/dak-upstream.yml']
+
+permissions:
+  contents: read
+concurrency:
+  group: dak-upstream-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      tag: ${{ steps.plan.outputs.tag }}
+      sha: ${{ steps.plan.outputs.sha }}
+      version: ${{ steps.plan.outputs.version }}
+      revision: ${{ steps.plan.outputs.revision }}
+      release: ${{ steps.plan.outputs.release }}
+      build: ${{ steps.plan.outputs.build }}
+      exists: ${{ steps.plan.outputs.exists }}
+      publishable: ${{ steps.plan.outputs.publishable }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - id: plan
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REQUESTED: ${{ inputs.upstream_tag }}
+          REBUILD: ${{ inputs.rebuild }}
+        run: |
+          set -euo pipefail
+          latest=$(gh api repos/anomalyco/opencode/releases/latest --jq .tag_name)
+          if [[ -z "$REQUESTED" ]]; then
+            tag=$latest
+          else
+            tag=$REQUESTED
+          fi
+          [[ $tag =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          release_info=$(gh api "repos/anomalyco/opencode/releases/tags/$tag")
+          jq -e --arg tag "$tag" '.tag_name == $tag and .draft == false and .prerelease == false' <<< "$release_info" >/dev/null
+          refs=$(git ls-remote --tags https://github.com/anomalyco/opencode.git "refs/tags/$tag" "refs/tags/$tag^{}")
+          sha=$(awk '/\^\{\}$/ {print $1}' <<< "$refs")
+          [[ -n $sha ]] || sha=$(awk 'NR == 1 {print $1}' <<< "$refs")
+          [[ $sha =~ ^[0-9a-f]{40}$ ]]
+          version=${tag#v}
+          revision=$(tr -d '[:space:]' < dak-release/revision)
+          [[ $revision =~ ^[1-9][0-9]*$ ]]
+          release="dak-v$version-r$revision"
+          publishable=false
+          [[ $tag != "$latest" ]] || publishable=true
+          exists=false
+          if gh release view "$release" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then exists=true; fi
+          build=true
+          if [[ $exists == true && $REBUILD != true && $GITHUB_EVENT_NAME != push ]]; then build=false; fi
+          for key in tag sha version revision release build exists publishable; do printf '%s=%s\n' "$key" "${!key}" >> "$GITHUB_OUTPUT"; done
+          printf 'Upstream %s (%s); DAK package %s-%s; build=%s\n' "$tag" "$sha" "$version" "$revision" "$build" >> "$GITHUB_STEP_SUMMARY"
+
+  cli:
+    needs: plan
+    if: needs.plan.outputs.build == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    env:
+      OPENCODE_VERSION: ${{ needs.plan.outputs.version }}
+      OPENCODE_CHANNEL: latest
+      OPENCODE_RUNE_VERSION: ${{ needs.plan.outputs.version }}
+      OPENCODE_RUNE_BUILD_CHANNEL: stable
+      OPENCODE_RUNE_WINDOW_TITLE: DAK
+      OPENCODE_RUNE_BUNDLE_ID: ai.dak.desktop
+      OPENCODE_RUNE_URL_SCHEME: dak
+      CARGO_INCREMENTAL: '0'
+      CARGO_BUILD_JOBS: '2'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: anomalyco/opencode
+          ref: ${{ needs.plan.outputs.sha }}
+          path: source
+          persist-credentials: false
+      - name: Apply overlay
+        run: python3 dak-release/overlay.py source .
+      - id: bun
+        run: echo "version=$(node -p 'require("./source/package.json").packageManager.split("@").pop()')" >> "$GITHUB_OUTPUT"
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: ${{ steps.bun.outputs.version }}
+      - name: Install pinned JS dependencies
+        working-directory: source
+        run: bun install --frozen-lockfile
+      - name: Install web build toolchain
+        working-directory: source/packages/desktop
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends clang cmake pkg-config libssl-dev nasm
+          rustup toolchain install
+          rustup target add wasm32-unknown-unknown
+          version=$(awk '/^name = "wasm-bindgen"$/ {getline; gsub(/"/, "", $3); print $3; exit}' Cargo.lock)
+          [[ $version =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          cargo install wasm-bindgen-cli --version "$version" --locked
+      - name: Build branded embedded web UI
+        working-directory: source/packages/desktop
+        run: pwsh -NoProfile scripts/web.ps1 -NoServe -FastRelease
+      - name: Build baseline x86-64 CLI
+        working-directory: source
+        run: |
+          cd packages/cli
+          bun run build --single --baseline
+          bin=$(find dist -type f -path '*/bin/opencode' -print)
+          test -f "$bin"
+          install -Dm755 "$bin" "$RUNNER_TEMP/dak-cli/dak"
+          "$RUNNER_TEMP/dak-cli/dak" --version | grep -F "$OPENCODE_VERSION"
+          "$RUNNER_TEMP/dak-cli/dak" --help | grep -F 'DAK command line interface'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dak-cli
+          path: ${{ runner.temp }}/dak-cli/dak
+          compression-level: 0
+          if-no-files-found: error
+
+  desktop:
+    needs: [plan, cli]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    env:
+      OPENCODE_VERSION: ${{ needs.plan.outputs.version }}
+      OPENCODE_CHANNEL: latest
+      OPENCODE_RUNE_VERSION: ${{ needs.plan.outputs.version }}
+      OPENCODE_RUNE_BUILD_CHANNEL: stable
+      OPENCODE_RUNE_WINDOW_TITLE: DAK
+      OPENCODE_RUNE_BUNDLE_ID: ai.dak.desktop
+      OPENCODE_RUNE_URL_SCHEME: dak
+      CARGO_INCREMENTAL: '0'
+      CARGO_BUILD_JOBS: '2'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: anomalyco/opencode
+          ref: ${{ needs.plan.outputs.sha }}
+          path: source
+          persist-credentials: false
+      - name: Apply overlay
+        run: python3 dak-release/overlay.py source .
+      - id: bun
+        run: echo "version=$(node -p 'require("./source/package.json").packageManager.split("@").pop()')" >> "$GITHUB_OUTPUT"
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: ${{ steps.bun.outputs.version }}
+      - name: Install native build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends clang cmake pkg-config nasm binutils zstd jq \
+            libfontconfig1-dev libxkbcommon-dev libwayland-dev libx11-dev libxcb1-dev libdbus-1-dev libudev-dev libssl-dev \
+            libvulkan1 mesa-vulkan-drivers libgl1 libegl1
+          cd source/packages/desktop
+          rustup toolchain install
+          bash scripts/setup-linux-zig-cc.sh --glibc 2.31 --mode desktop
+      - name: Build native desktop with verified upstream engine digests
+        working-directory: source/packages/desktop
+        run: |
+          set -euo pipefail
+          pins=$(bash ../../.github/release/engine-feed.sh --resolve-linux-pins x64)
+          b=$(sed -n 's/^browser_wrapper_sha256=//p' <<< "$pins")
+          c=$(sed -n 's/^browser_cef_sha256=//p' <<< "$pins")
+          o=$(sed -n 's/^office_sha256=//p' <<< "$pins")
+          for pin in "$b" "$c" "$o"; do [[ $pin =~ ^[0-9a-f]{64}$ ]]; done
+          export OPENCODE_BROWSER_ENGINE_TRUST="sha256:$b" OPENCODE_BROWSER_CEF_TRUST="sha256:$c" OPENCODE_OFFICE_ENGINE_TRUST="sha256:$o"
+          cargo build --locked -p opencode-desktop --profile release-thin
+      - uses: actions/download-artifact@v4
+        with:
+          name: dak-cli
+          path: ${{ runner.temp }}/dak-cli
+      - name: Assemble .deb
+        env:
+          REVISION: ${{ needs.plan.outputs.revision }}
+        run: bash dak-release/package.sh source source/packages/desktop/target/release-thin/opencode-desktop "$RUNNER_TEMP/dak-cli/dak" "$OPENCODE_VERSION" "$REVISION" dist
+      - name: Verify installed package
+        run: bash dak-release/smoke.sh dist/dak-desktop-linux-amd64.deb "$OPENCODE_VERSION"
+      - name: Record provenance
+        env:
+          UPSTREAM_TAG: ${{ needs.plan.outputs.tag }}
+          UPSTREAM_SHA: ${{ needs.plan.outputs.sha }}
+          REVISION: ${{ needs.plan.outputs.revision }}
+        run: |
+          jq -n --arg tag "$UPSTREAM_TAG" --arg commit "$UPSTREAM_SHA" --arg overlay "$GITHUB_SHA" --arg package "$OPENCODE_VERSION-$REVISION" \
+            '{upstream:"anomalyco/opencode", upstream_tag:$tag, upstream_commit:$commit, dak_overlay_commit:$overlay, package_version:$package}' > dist/provenance.json
+          (cd dist && sha256sum dak-desktop-linux-amd64.deb provenance.json > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dak-linux-amd64
+          path: dist/
+          compression-level: 0
+          if-no-files-found: error
+
+  publish:
+    needs: [plan, desktop]
+    if: github.ref == 'refs/heads/dev' && needs.plan.outputs.exists == 'false' && needs.plan.outputs.publishable == 'true'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dak-linux-amd64
+          path: dist
+      - name: Publish immutable DAK release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE: ${{ needs.plan.outputs.release }}
+          UPSTREAM_TAG: ${{ needs.plan.outputs.tag }}
+        run: |
+          (cd dist && sha256sum -c SHA256SUMS)
+          gh release create "$RELEASE" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest \
+            --title "DAK ${RELEASE#dak-v}" --notes "Linux amd64 package built from OpenCode $UPSTREAM_TAG. See provenance.json and SHA256SUMS." dist/*
+
+  apt:
+    needs: [plan, publish]
+    if: always() && !cancelled() && github.ref == 'refs/heads/dev' && vars.DAK_APT_ENABLED == 'true' && needs.plan.result == 'success' && needs.plan.outputs.publishable == 'true' && (needs.publish.result == 'success' || needs.plan.outputs.exists == 'true')
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Download published DAK release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE: ${{ needs.plan.outputs.release }}
+        run: |
+          gh release download "$RELEASE" --repo "$GITHUB_REPOSITORY" --dir dist
+          (cd dist && sha256sum -c SHA256SUMS)
+      - name: Build signed APT repository
+        env:
+          DAK_APT_SIGNING_KEY: ${{ secrets.DAK_APT_SIGNING_KEY }}
+          DAK_APT_FINGERPRINT: ${{ vars.DAK_APT_FINGERPRINT }}
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y apt-utils dpkg-dev gnupg
+          bash dak-release/sign-apt.sh dist/dak-desktop-linux-amd64.deb site/apt
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v4
