@@ -1,113 +1,55 @@
 <p align="center">
-  <a href="https://github.com/dvkramer/DAK">
-    <picture>
-      <img src="packages/identity/mark.svg" width="96" alt="DAK logo">
-    </picture>
-  </a>
+  <img src="packages/identity/mark.svg" width="112" alt="DAK">
 </p>
-<p align="center">DAK — Daniel Agent Kramer. The open source AI coding agent.</p>
-<p align="center">
-  <a href="https://github.com/dvkramer/DAK/actions/workflows/release.yml"><img alt="Build status" src="https://img.shields.io/github/actions/workflow/status/dvkramer/DAK/release.yml?style=flat-square&branch=dev" /></a>
-</p>
-<p align="center">DAK is a rebrand of <a href="https://github.com/anomalyco/opencode">opencode</a>, built on its MIT-licensed source. See <a href="REBRAND.md">REBRAND.md</a> for what has been renamed and what still carries upstream naming. The install instructions below still reference upstream opencode packages until DAK publishes its own builds.</p>
+
+<h1 align="center">DAK</h1>
+
+<p align="center"><strong>Daniel Agent Kramer</strong><br>Open-source AI coding agent for Kramer OS.</p>
 
 <p align="center">
-  <a href="README.md">English</a> |
-  <a href="README.zh.md">简体中文</a> |
-  <a href="README.zht.md">繁體中文</a> |
-  <a href="README.ko.md">한국어</a> |
-  <a href="README.de.md">Deutsch</a> |
-  <a href="README.es.md">Español</a> |
-  <a href="README.fr.md">Français</a> |
-  <a href="README.it.md">Italiano</a> |
-  <a href="README.da.md">Dansk</a> |
-  <a href="README.ja.md">日本語</a> |
-  <a href="README.pl.md">Polski</a> |
-  <a href="README.ru.md">Русский</a> |
-  <a href="README.bs.md">Bosanski</a> |
-  <a href="README.ar.md">العربية</a> |
-  <a href="README.no.md">Norsk</a> |
-  <a href="README.br.md">Português (Brasil)</a> |
-  <a href="README.th.md">ไทย</a> |
-  <a href="README.tr.md">Türkçe</a> |
-  <a href="README.uk.md">Українська</a> |
-  <a href="README.bn.md">বাংলা</a> |
-  <a href="README.gr.md">Ελληνικά</a> |
-  <a href="README.vi.md">Tiếng Việt</a>
+  <a href="https://github.com/dvkramer/DAK/releases">Releases</a> ·
+  <a href="https://github.com/dvkramer/DAK/issues">Issues</a> ·
+  <a href="https://github.com/dvkramer/DAK/actions">Builds</a>
 </p>
 
-[![DAK Terminal UI](services/site/public/v1/docs/assets/lander/screenshot.png)](https://opencode.ai)
+## Your AI development environment
 
----
+DAK brings a native desktop workspace, terminal-based coding agent, and local web interface to Kramer OS. Work on files, run commands, review changes, connect model providers, and extend the agent with skills and MCP servers.
 
-### Installation
+- **DAK Desktop:** Native Rust desktop application with a built-in terminal and code review.
+- **DAK CLI:** Run `dak` from a terminal in your project.
+- **DAK Web:** Run `dak serve` to use the embedded interface in a browser.
+- **Models:** Choose a supported provider and connect your own account or API key.
 
-```bash
-# YOLO
-curl -fsSL https://opencode.ai/v2/install | bash
+## Install DAK
 
-# Package managers
-npm i -g @dak/cli@latest      # or bun/pnpm/yarn
-brew install anomalyco/tap/opencode-v2 # macOS and Linux (recommended, always up to date)
-brew install opencode              # macOS and Linux (official brew formula, updated less)
-sudo pacman -S opencode            # Arch Linux (Stable)
-paru -S opencode-beta              # Arch Linux (Latest from AUR)
-mise use -g opencode               # Any OS
-nix run github:anomalyco/opencode  # Nix
+DAK is distributed as its own native Linux amd64 package, `dak-desktop`. It does not require a separate OpenCode installation.
+
+Download `dak-desktop-linux-amd64.deb` from [DAK Releases](https://github.com/dvkramer/DAK/releases), once the first release has completed, and install it on Kramer OS or a compatible Ubuntu system:
+
+```sh
+sudo apt install ./dak-desktop-linux-amd64.deb
 ```
 
-> [!TIP]
-> Remove versions older than 0.1.x before installing.
+Launch **DAK** from the application menu, or run:
 
-### Desktop App (BETA)
-
-OpenCode is also available as a desktop application. Download it from [opencode.ai/download](https://opencode.ai/download).
-
-| Platform              | Download                           |
-| --------------------- | ---------------------------------- |
-| macOS (Apple Silicon) | `opencode-desktop-mac-arm64.dmg`   |
-| macOS (Intel)         | `opencode-desktop-mac-x64.dmg`     |
-| Windows               | `opencode-desktop-win-x64.exe`     |
-| Linux                 | `.deb`, `.rpm`, or `.AppImage`     |
-
-```bash
-# macOS (Homebrew)
-brew install --cask opencode-desktop
+```sh
+dak-desktop
+dak --help
 ```
 
-To build DAK (Rune) from source or try `dev` desktop builds, see [`packages/desktop`](./packages/desktop).
+The distribution workflow is being validated; a downloadable package is not available until the first successful release.
 
-#### Installation Directory
+## Configuration
 
-The install script installs OpenCode to `$HOME/.opencode/bin`.
+DAK stores user configuration in `~/.config/dak/dak.json` (or `dak.jsonc`), project configuration in `dak.json` or `.dak/`, and managed system defaults in `/etc/dak/`. Provider credentials belong to the individual user, not the operating-system image.
 
-### Agents
+## Releases and development
 
-DAK includes two built-in agents you can switch between with the `Tab` key.
+DAK follows stable upstream releases, applying its own identity and packaging overlay every week. The release pipeline builds the desktop app, terminal agent, and embedded web UI from source and publishes a versioned Debian package after installation and smoke checks pass.
 
-- **build** - Default, full-access agent for development work
-- **plan** - Read-only agent for analysis and code exploration
-  - Denies file edits by default
-  - Asks permission before running bash commands
-  - Ideal for exploring unfamiliar codebases or planning changes
+See the [DAK distribution pipeline](https://github.com/dvkramer/DAK/tree/upstream-pipeline/dak-release) for maintainer documentation and the [first release workflow PR](https://github.com/dvkramer/DAK/pull/1) for current validation status.
 
-Also included is a **general** subagent for complex searches and multistep tasks.
-This is used internally and can be invoked using `@general` in messages.
+## License
 
-Learn more about [agents](https://opencode.ai/docs/agents).
-
-### Documentation
-
-For more info on how to configure DAK, [**head over to our docs**](https://opencode.ai/docs).
-
-### Contributing
-
-If you're interested in contributing to DAK, please read our [contributing docs](./CONTRIBUTING.md) before submitting a pull request.
-
-### Building on OpenCode
-
-If you are working on a project that's related to OpenCode and is using "opencode" as part of its name, for example "opencode-dashboard" or "opencode-mobile", please add a note to your README to clarify that it is not built by the OpenCode team and is not affiliated with us in any way.
-
----
-
-**Join our community** [Discord](https://discord.gg/opencode) | [X.com](https://x.com/opencode)
+DAK is an independent downstream of [OpenCode](https://github.com/anomalyco/opencode) by Anomaly. The upstream MIT license and copyright notices are preserved in [LICENSE](LICENSE). DAK is not an official OpenCode distribution. Third-party model services remain independently operated.
