@@ -6,15 +6,16 @@ out=${2:?output directory}
 : "${DAK_APT_SIGNING_KEY:?Configure a dedicated APT signing key secret}"
 : "${DAK_APT_FINGERPRINT:?Configure its public fingerprint}"
 [[ $DAK_APT_FINGERPRINT =~ ^[A-Fa-f0-9]{40}$ ]]
+# Create the isolated GnuPG home before inspecting or importing any keys.
+export GNUPGHOME=$(mktemp -d)
+trap 'rm -rf "$GNUPGHOME"' EXIT
+chmod 700 "$GNUPGHOME"
 release_dir=$(cd "$(dirname "$0")" && pwd)
 expected=$(tr -d '[:space:]' < "$release_dir/archive-fingerprint")
 [[ $DAK_APT_FINGERPRINT == "$expected" ]]
 actual=$(gpg --batch --with-colons --show-keys "$release_dir/archive-public.asc" |
   awk -F: '$1=="pub"{n++} $1=="fpr"&&!seen{print $10;seen=1} END{if(n!=1)exit 1}')
 [[ $actual == "$expected" ]]
-export GNUPGHOME=$(mktemp -d)
-trap 'rm -rf "$GNUPGHOME"' EXIT
-chmod 700 "$GNUPGHOME"
 printf '%s\n' "$DAK_APT_SIGNING_KEY" | gpg --batch --import
 unset DAK_APT_SIGNING_KEY
 gpg --batch --list-secret-keys "$DAK_APT_FINGERPRINT" >/dev/null

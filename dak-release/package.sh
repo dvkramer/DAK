@@ -48,14 +48,18 @@ printf '%s\n' '/etc/dak/dak.json' > "$stage/DEBIAN/conffiles"
 # builds made before archive provisioning can still be tested offline.
 release_dir=$(cd "$(dirname "$0")" && pwd)
 if [[ -e "$release_dir/archive-public.asc" || -e "$release_dir/archive-fingerprint" ]]; then
+  # GnuPG requires an existing home even for read-only --show-keys.
+  gpg_home=$(mktemp -d)
+  chmod 700 "$gpg_home"
+  trap 'rm -rf "$stage" "$gpg_home"' EXIT
   expected=$(tr -d '[:space:]' < "$release_dir/archive-fingerprint")
   [[ $expected =~ ^[A-F0-9]{40}$ ]]
-  actual=$(gpg --batch --no-options --with-colons --show-keys "$release_dir/archive-public.asc" |
+  actual=$(gpg --homedir "$gpg_home" --batch --no-options --with-colons --show-keys "$release_dir/archive-public.asc" |
     awk -F: '$1=="pub"{n++} $1=="fpr"&&!seen{print $10;seen=1} END{if(n!=1)exit 1}')
   [[ $actual == "$expected" ]]
   mkdir -p "$stage/usr/share/keyrings" "$stage/etc/apt/sources.list.d" \
     "$stage/etc/apt/preferences.d" "$stage/etc/apt/apt.conf.d"
-  gpg --batch --dearmor < "$release_dir/archive-public.asc" > "$stage/usr/share/keyrings/dak-archive-keyring.gpg"
+  gpg --homedir "$gpg_home" --batch --no-options --dearmor < "$release_dir/archive-public.asc" > "$stage/usr/share/keyrings/dak-archive-keyring.gpg"
   chmod 644 "$stage/usr/share/keyrings/dak-archive-keyring.gpg"
   cat > "$stage/etc/apt/sources.list.d/dak.sources" <<'EOF'
 Types: deb

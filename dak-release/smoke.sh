@@ -8,13 +8,21 @@ sudo apt-get install -y "$package"
 test -f /usr/share/applications/ai.dak.desktop.desktop
 test -x /usr/share/dak-desktop/opencode-cli
 test "$(readlink -f /usr/bin/dak)" = /usr/share/dak-desktop/opencode-cli
+home=$(mktemp -d)
+server_pid=''
+cleanup() {
+  if [[ -n $server_pid ]]; then kill "$server_pid" 2>/dev/null || true; wait "$server_pid" 2>/dev/null || true; fi
+  rm -rf "$home"
+}
+trap cleanup EXIT
 # Verify the archive trust files actually installed by this package.
 release_dir=$(cd "$(dirname "$0")" && pwd)
 if [[ -f "$release_dir/archive-fingerprint" ]]; then
   expected=$(tr -d '[:space:]' < "$release_dir/archive-fingerprint")
   keyring=/usr/share/keyrings/dak-archive-keyring.gpg
   [[ -r "$keyring" && $expected =~ ^[0-9A-F]{40}$ ]]
-  actual=$(gpg --batch --no-options --with-colons --show-keys "$keyring" |
+  mkdir -m 700 "$home/gnupg"
+  actual=$(gpg --homedir "$home/gnupg" --batch --no-options --with-colons --show-keys "$keyring" |
     awk -F: '$1=="pub"{n++} $1=="fpr"&&!seen{print $10;seen=1} END{if(n!=1)exit 1}')
   [[ $actual == "$expected" ]]
   grep -Fx 'URIs: https://dvkramer.github.io/DAK/apt' /etc/apt/sources.list.d/dak.sources
@@ -23,13 +31,6 @@ if [[ -f "$release_dir/archive-fingerprint" ]]; then
   grep -Fx 'Pin-Priority: -1' /etc/apt/preferences.d/dak
   grep -F 'origin=Kramer OS,label=DAK,site=dvkramer.github.io' /etc/apt/apt.conf.d/53dak-unattended-upgrades
 fi
-home=$(mktemp -d)
-server_pid=''
-cleanup() {
-  if [[ -n $server_pid ]]; then kill "$server_pid" 2>/dev/null || true; wait "$server_pid" 2>/dev/null || true; fi
-  rm -rf "$home"
-}
-trap cleanup EXIT
 export HOME="$home" XDG_CONFIG_HOME="$home/config" XDG_DATA_HOME="$home/data" XDG_STATE_HOME="$home/state" XDG_CACHE_HOME="$home/cache"
 mkdir -p "$XDG_CONFIG_HOME" "$XDG_DATA_HOME" "$XDG_STATE_HOME" "$XDG_CACHE_HOME"
 export OPENCODE_DISABLE_AUTOUPDATE=1
