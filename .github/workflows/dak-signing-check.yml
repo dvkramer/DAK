@@ -1,0 +1,33 @@
+name: DAK signing key check
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev]
+    paths: ['.github/workflows/dak-signing-check.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    environment: github-pages
+    steps:
+      - name: Sign and independently verify a test message
+        env:
+          DAK_APT_SIGNING_KEY: ${{ secrets.DAK_APT_SIGNING_KEY }}
+          DAK_APT_FINGERPRINT: ${{ vars.DAK_APT_FINGERPRINT }}
+        run: |
+          set -euo pipefail
+          [[ "$DAK_APT_FINGERPRINT" =~ ^[A-F0-9]{40}$ ]]
+          export GNUPGHOME=$(mktemp -d)
+          chmod 700 "$GNUPGHOME"
+          trap 'rm -rf "$GNUPGHOME"' EXIT
+          printf '%s\n' "$DAK_APT_SIGNING_KEY" | gpg --batch --import
+          unset DAK_APT_SIGNING_KEY
+          actual=$(gpg --batch --with-colons --list-secret-keys | awk -F: '$1=="sec"{n++} $1=="fpr"&&!seen{print $10;seen=1} END{if(n!=1)exit 1}')
+          [[ "$actual" == "$DAK_APT_FINGERPRINT" ]]
+          printf 'DAK archive signing check\n' > "$GNUPGHOME/message"
+          gpg --batch --yes --local-user "$actual" --clearsign -o "$GNUPGHOME/message.asc" "$GNUPGHOME/message"
+          gpg --batch --export "$actual" > "$GNUPGHOME/public.gpg"
+          gpgv --keyring "$GNUPGHOME/public.gpg" "$GNUPGHOME/message.asc"
+          echo "DAK archive signing verified with fingerprint $actual" >> "$GITHUB_STEP_SUMMARY"
