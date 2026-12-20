@@ -14,7 +14,7 @@ on:
         type: boolean
         default: false
   push:
-    branches: [dev]
+    branches: [dev, upstream-pipeline]
     paths: ['dak-release/**', '.github/workflows/dak-upstream.yml']
 
 permissions:
