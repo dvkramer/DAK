@@ -43,6 +43,45 @@ MimeType=x-scheme-handler/dak;
 EOF
 printf '%s\n' '{"update":"disable"}' > "$stage/etc/dak/dak.json"
 printf '%s\n' '/etc/dak/dak.json' > "$stage/DEBIAN/conffiles"
+
+# Release packages carry the dedicated DAK archive key and source. Preview
+# builds made before archive provisioning can still be tested offline.
+release_dir=$(cd "$(dirname "$0")" && pwd)
+if [[ -e "$release_dir/archive-public.asc" || -e "$release_dir/archive-fingerprint" ]]; then
+  expected=$(tr -d '[:space:]' < "$release_dir/archive-fingerprint")
+  [[ $expected =~ ^[A-F0-9]{40}$ ]]
+  actual=$(gpg --batch --no-options --with-colons --show-keys "$release_dir/archive-public.asc" |
+    awk -F: '$1=="pub"{n++} $1=="fpr"&&!seen{print $10;seen=1} END{if(n!=1)exit 1}')
+  [[ $actual == "$expected" ]]
+  mkdir -p "$stage/usr/share/keyrings" "$stage/etc/apt/sources.list.d" \
+    "$stage/etc/apt/preferences.d" "$stage/etc/apt/apt.conf.d"
+  gpg --batch --dearmor < "$release_dir/archive-public.asc" > "$stage/usr/share/keyrings/dak-archive-keyring.gpg"
+  chmod 644 "$stage/usr/share/keyrings/dak-archive-keyring.gpg"
+  cat > "$stage/etc/apt/sources.list.d/dak.sources" <<'EOF'
+Types: deb
+URIs: https://dvkramer.github.io/DAK/apt
+Suites: ./
+Architectures: amd64
+Signed-By: /usr/share/keyrings/dak-archive-keyring.gpg
+EOF
+  cat > "$stage/etc/apt/preferences.d/dak" <<'EOF'
+# Only DAK can be installed from this archive.
+Package: dak-desktop
+Pin: origin "dvkramer.github.io"
+Pin-Priority: 700
+
+Package: *
+Pin: origin "dvkramer.github.io"
+Pin-Priority: -1
+EOF
+  cat > "$stage/etc/apt/apt.conf.d/53dak-unattended-upgrades" <<'EOF'
+// Allow DAK through the system's existing automatic-update policy.
+Unattended-Upgrade::Origins-Pattern:: "origin=Kramer OS,label=DAK,site=dvkramer.github.io";
+EOF
+  printf '%s\n' /etc/apt/sources.list.d/dak.sources /etc/apt/preferences.d/dak \
+    /etc/apt/apt.conf.d/53dak-unattended-upgrades >> "$stage/DEBIAN/conffiles"
+fi
+
 cat > "$stage/DEBIAN/control" <<EOF
 Package: dak-desktop
 Version: $version-$revision
@@ -51,7 +90,7 @@ Maintainer: Kramer OS <26096660+dvkramer@users.noreply.github.com>
 Section: devel
 Priority: optional
 Depends: libc6, libgcc-s1, libstdc++6, libasound2t64 | libasound2, libfontconfig1, libxkbcommon0, libwayland-client0, libx11-6, libnss3, libnspr4, libatk1.0-0t64 | libatk1.0-0, libatk-bridge2.0-0t64 | libatk-bridge2.0-0, libcups2t64 | libcups2, libdrm2, libdbus-1-3, libxcomposite1, libxdamage1, libxrandr2, libgbm1, libpango-1.0-0, libcairo2, libvulkan1
-Recommends: mesa-vulkan-drivers
+Recommends: mesa-vulkan-drivers, unattended-upgrades
 Homepage: https://github.com/dvkramer/DAK
 Description: Daniel Agent Kramer, the native AI coding agent for Kramer OS
  Includes the native Rune desktop, terminal CLI and local agent server.

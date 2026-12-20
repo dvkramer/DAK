@@ -12,33 +12,30 @@ Only edit the small `dak-release/` directory and existing identity artwork. If a
 
 GitHub may require enabling Actions on this fork before scheduled jobs run. The workflow uses GitHub-hosted Ubuntu runners, with no upstream AWS credentials, signing accounts, private runners or npm publishing credentials. Source builds are intentionally independent of the fork's inherited release workflow. Native and web builds can take substantial runner time. This first version targets Kramer OS's amd64 architecture only.
 
-## Kramer OS installation
+## Install DAK on Linux
 
-The package owns `/usr/bin/dak`, `/usr/bin/dak-desktop`, the DAK application launcher, icon and `/etc/dak/dak.json`. It runs as the logged-in user. No model API credentials are shipped in the OS. A live ISO build can obtain the release asset and its checksum from a pinned DAK release tag, verify the checksum and install the `.deb` inside the rootfs; installed users keep their own config in `~/.config/dak`.
-
-For initial testing after the first successful release:
+Download the `dak-desktop-linux-amd64.deb` from [DAK Releases](https://github.com/dvkramer/DAK/releases) after validation and publication. This single package includes DAK Desktop, DAK CLI, the local web interface, and the signed DAK update source:
 
 ```sh
-gh release download dak-v2.6.6-r1 --repo dvkramer/DAK --pattern '*.deb' --pattern SHA256SUMS --pattern provenance.json
-sha256sum -c SHA256SUMS
 sudo apt install ./dak-desktop-linux-amd64.deb
 dak --version
 dak-desktop
 ```
 
-## APT updates (one-time setup)
+Updates appear through APT; the normal system automatic-update service may install DAK updates if enabled. DAK's source is pinned to the `dak-desktop` package only, and DAK respects the machine's update settings. Users do not need a separate OpenCode installation or a GitHub account. No application auto-updater changes the installed binaries outside APT.
 
-The APT deployment is deliberately opt-in: the system must never trust unsigned update indexes. Generate a dedicated release-signing OpenPGP key offline, keep its backup private, and configure:
+## Signed release channel
 
-- GitHub Pages → Build and deployment → Source: GitHub Actions.
-- Actions repository variable `DAK_APT_ENABLED=true`.
-- Actions repository variable `DAK_APT_FINGERPRINT` equal to the signing key's 40-character primary fingerprint.
-- Actions secret `DAK_APT_SIGNING_KEY` containing the ASCII-armored dedicated secret key (a CI-usable key without a passphrase). Do not commit it.
+The dedicated public archive key and pinned fingerprint live in this directory. The private key is stored only in GitHub's encrypted `github-pages` environment secret `DAK_APT_SIGNING_KEY`, which is restricted to deployments from the default `dev` branch. Its environment variable `DAK_APT_FINGERPRINT` must match the committed fingerprint. A repository variable `DAK_APT_ENABLED=true` enables distribution and the Pages deployment uses GitHub Actions as its publishing source.
 
-When enabled, the release workflow builds a signed flat APT repo, exports its public key and deploys to GitHub Pages. The public key fingerprint must be checked against the known offline fingerprint before any Kramer OS image trusts it. Install the verified key under `/usr/share/keyrings/dak-archive-keyring.gpg`, then use the dedicated source:
+Public archive fingerprint: `D91EE13AB0F36C3C56484EAE9AF3359948F9CA5C`.
+
+Each successful stable DAK build creates a release and signs the flat APT index. The last published archive remains available when subsequent upstream builds fail. A package manager verifies both the signed index and the package hash. Securely retain the original archive signing key backup; do not rotate or replace the key without an explicit migration plan for installed clients.
+
+APT source:
 
 ```text
 deb [arch=amd64 signed-by=/usr/share/keyrings/dak-archive-keyring.gpg] https://dvkramer.github.io/DAK/apt ./
 ```
 
-After `sudo apt update`, install or upgrade `dak-desktop` normally. Keep that same key across releases and rotate it explicitly if it is compromised. No other repository or package is affected. The release and APT jobs are isolated from upstream source execution; only the APT job has access to the dedicated signing secret.
+The package itself installs the repository and dedicated keyring, so a user normally does not need to add this manually. If using the raw repository to bootstrap a system image, pin and verify the public key before trusting it.

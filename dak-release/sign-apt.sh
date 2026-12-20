@@ -6,6 +6,12 @@ out=${2:?output directory}
 : "${DAK_APT_SIGNING_KEY:?Configure a dedicated APT signing key secret}"
 : "${DAK_APT_FINGERPRINT:?Configure its public fingerprint}"
 [[ $DAK_APT_FINGERPRINT =~ ^[A-Fa-f0-9]{40}$ ]]
+release_dir=$(cd "$(dirname "$0")" && pwd)
+expected=$(tr -d '[:space:]' < "$release_dir/archive-fingerprint")
+[[ $DAK_APT_FINGERPRINT == "$expected" ]]
+actual=$(gpg --batch --with-colons --show-keys "$release_dir/archive-public.asc" |
+  awk -F: '$1=="pub"{n++} $1=="fpr"&&!seen{print $10;seen=1} END{if(n!=1)exit 1}')
+[[ $actual == "$expected" ]]
 export GNUPGHOME=$(mktemp -d)
 trap 'rm -rf "$GNUPGHOME"' EXIT
 chmod 700 "$GNUPGHOME"
@@ -26,3 +32,8 @@ gpg --batch --yes --local-user "$DAK_APT_FINGERPRINT" --armor --detach-sign -o R
 gpg --batch --export "$DAK_APT_FINGERPRINT" > dak-archive-keyring.gpg
 gpgv --keyring "$(pwd)/dak-archive-keyring.gpg" InRelease
 touch ../.nojekyll
+cat > ../index.html <<'EOF'
+<!doctype html><html lang="en"><meta charset="utf-8"><title>DAK packages</title>
+<h1>DAK package archive</h1><p><a href="https://github.com/dvkramer/DAK/releases">Download DAK</a></p>
+<p>APT archive: <code>https://dvkramer.github.io/DAK/apt ./</code></p></html>
+EOF

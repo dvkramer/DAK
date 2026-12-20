@@ -284,7 +284,7 @@ jobs:
 
   publish:
     needs: [plan, package]
-    if: github.ref == 'refs/heads/dev' && needs.plan.outputs.exists == 'false' && needs.plan.outputs.publishable == 'true'
+    if: github.ref == 'refs/heads/dev' && needs.plan.outputs.exists == 'false' && needs.plan.outputs.publishable == 'true' && vars.DAK_APT_ENABLED == 'true'
     runs-on: ubuntu-24.04
     permissions:
       contents: write
@@ -300,6 +300,9 @@ jobs:
           UPSTREAM_TAG: ${{ needs.plan.outputs.tag }}
         run: |
           (cd dist && sha256sum -c SHA256SUMS)
+          dpkg-deb -c dist/dak-desktop-linux-amd64.deb > "$RUNNER_TEMP/dak-package-files"
+          grep -F './usr/share/keyrings/dak-archive-keyring.gpg' "$RUNNER_TEMP/dak-package-files"
+          grep -F './etc/apt/sources.list.d/dak.sources' "$RUNNER_TEMP/dak-package-files"
           gh release create "$RELEASE" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest \
             --title "DAK ${RELEASE#dak-v}" --notes "Linux amd64 package built from OpenCode $UPSTREAM_TAG. See provenance.json and SHA256SUMS." dist/*
 
