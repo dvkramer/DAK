@@ -23,9 +23,14 @@ function targetedHandler(target, skippedStatus = 404) {
   const handler = makeHandler({env, fetcher:async (url, options) => {
     if (JSON.parse(options.body).model !== target) return new Response(null, {status:skippedStatus});
     const signal = AbortSignal.any([options.signal, AbortSignal.timeout(45_000)]);
-    const response = await fetch(url, {...options, signal});
-    upstreamStatus = response.status;
-    return response;
+    try {
+      const response = await fetch(url, {...options, signal});
+      upstreamStatus = response.status;
+      return response;
+    } catch (error) {
+      upstreamStatus = 0; // Transport or startup failure, never print the exception.
+      throw error;
+    }
   }});
   return {handler, status:() => upstreamStatus};
 }
@@ -44,7 +49,7 @@ async function request(targeted, model, body) {
     const upstream = targeted.status();
     const error = new Error("DAK Free live test " + model + " returned " + response.status +
       " (" + (failure.error?.code ?? "unknown") + "), Google HTTP " + (upstream ?? "unreachable"));
-    error.upstreamStatus = upstream;
+    error.upstreamStatus = upstream === 200 && failure.error?.code === "upstream_unavailable" ? 0 : upstream;
     throw error;
   }
   assert.equal(response.headers.get("x-dak-model-used"), model);
@@ -80,7 +85,7 @@ async function probeStream(model) {
   return tool;
 }
 
-const unavailable = new Set([408, 429, 500, 502, 503, 504]);
+const unavailable = new Set([0, 408, 429, 500, 502, 503, 504]);
 const toolsByModel = new Map();
 for (const model of MODELS) {
   try { toolsByModel.set(model.id, await probeStream(model.id)); }
@@ -127,3 +132,35 @@ for (const model of toolsByModel.keys()) {
 console.log("DAK Free LIVE SMOKE PASSED: " + toolsByModel.size + "/" + MODELS.length +
   " Gemini streams, real tool round trip with " + verifiedModel +
   (crossModel ? ", cross-model fallback to " + crossModel : ", cross-model check temporarily unavailable"));
+
+// Regression for a real desktop session: first answer works but the next
+// message remains in Working. Use the real router, not targeted model mocks.
+const conversationHandler = makeHandler({env});
+async function conversationalTurn(messages) {
+  const response = await conversationHandler(new Request("https://dak.invalid/v1/chat/completions", {
+    method:"POST",
+    headers:{"content-type":"application/json","x-vercel-ip-country":"US",
+      "x-dak-free-consent":"2026-12-20","x-dak-free-effort":"low"},
+    body:JSON.stringify({model:"dak-free",messages,stream:true,max_tokens:512}),
+  }));
+  assert.equal(response.status, 200, "Live conversation turn failed");
+  const model = response.headers.get("x-dak-model-used");
+  assert.ok(MODELS.some(m => m.id === model), "Unexpected routed model");
+  const events = (await response.text()).split(/\r?\n\r?\n/)
+    .map(event => event.split(/\r?\n/).filter(line => line.startsWith("data:"))
+      .map(line => line.slice(5).trimStart()).join("\n")).filter(Boolean);
+  assert.equal(events.at(-1), "[DONE]", "Conversation stream did not finish");
+  let answer = "";
+  for (const event of events.slice(0,-1).map(frame=>JSON.parse(frame))) {
+    assert.ok(!event.error, "Conversation stream was interrupted");
+    answer += event.choices?.[0]?.delta?.content ?? "";
+  }
+  assert.ok(answer.trim(), "Conversation turn returned no text");
+  return {answer, model};
+}
+const history = [{role:"user",content:"Remember the word WILLOW. Reply exactly READY."}];
+const first = await conversationalTurn(history);
+history.push({role:"assistant",content:first.answer}, {role:"user",content:"What word did I ask you to remember? Reply with only the word."});
+const second = await conversationalTurn(history);
+assert.match(second.answer, /WILLOW/i, "Follow-up ignored previous context");
+console.log(`DAK Free TWO-TURN LIVE STREAM PASSED: ${first.model} -> ${second.model}`);

@@ -10,7 +10,7 @@ test("disabled when key or enable flag absent",async()=>{assert.equal((await mak
 test("requiring a supported region and affirmative notice",async()=>{const h=makeHandler({env,fetcher:never});assert.equal((await h(req(base,{"x-vercel-ip-country":"GB"}))).status,403);assert.equal((await h(req(base,{"x-dak-free-consent":""}))).status,403)});
 test("blocks wrong models, nonfunction tools, multimedia and excessive choices",async()=>{const h=makeHandler({env,fetcher:never});for(const b of [{...base,model:"gemini-other"},{...base,tools:[{type:"google_search"}]},{...base,messages:[{role:"user",content:[{type:"image_url",image_url:{url:"https://example.com/x"}}]}]},{...base,n:2}])assert.equal((await h(req(b))).status,400)});
 test("uses fixed endpoint and server key, forwards tool calls and unbuffered SSE",async()=>{const tools=[{type:"function",function:{name:"read",parameters:{type:"object"}}}];const h=makeHandler({env,fetcher:async(url,options)=>{assert.equal(url,"https://generativelanguage.googleapis.com/v1beta/openai/chat/completions");assert.equal(options.headers.authorization,"Bearer server-only-test-key");const b=JSON.parse(options.body);assert.equal(b.model,"gemini-helium");assert.deepEqual(b.tools,tools);assert.equal(b.max_tokens,8192);assert.equal(b.extra_body,undefined);return new Response("data: test\n\ndata: [DONE]\n\n",{headers:{"content-type":"text/event-stream"}})}});const r=await h(req({...base,tools,stream:true,max_tokens:100000,extra_body:{google:{grounding:true}}},{"authorization":"Bearer attacker"}));assert.equal(r.status,200);assert.equal(r.headers.get("cache-control"),"no-store");assert.match(await r.text(),/DONE/)});
-test("does not leak upstream error body",async()=>{const h=makeHandler({env,fetcher:async()=>new Response("provider-secret",{status:429})});const r=await h(req());assert.equal(r.status,429);assert.match(await r.text(),/quota_exhausted/);});
+test("does not leak upstream error body or trigger repeated desktop retries",async()=>{const h=makeHandler({env,fetcher:async()=>new Response("provider-secret",{status:429,headers:{"retry-after":"3600"}})});const r=await h(req());assert.equal(r.status,429);assert.equal(r.headers.get("x-should-retry"),"false");assert.match(await r.text(),/quota_exhausted/);});
 test("stable model inventory and health",async()=>{const h=makeHandler({env,fetcher:never});const r=await h(new Request("https://dak.example/v1/models"));assert.equal((await r.json()).data[0].id,"dak-free");assert.equal((await (await h(new Request("https://dak.example/health"))).json()).ready,true)});
 
 const completion = (model = "dak-free") => Response.json({model, choices:[]});
@@ -124,12 +124,73 @@ test("an interrupted generation is never replayed after a partial stream", async
     requests.push(JSON.parse(options.body).model);
     return new Response(upstream.readable,{headers:{"content-type":"text/event-stream"}});
   }});
-  const r = await h(req({...base,stream:true}));
-  const reader = r.body.getReader();
-  const ready = reader.read();
+  const pending = h(req({...base,stream:true}));
   await writer.write(new TextEncoder().encode('data: {"choices":[{"delta":{"content":"partial"}}]}\n\n'));
-  assert.match(new TextDecoder().decode((await ready).value), /partial/);
+  const r = await pending;
+  const reader = r.body.getReader();
+  assert.match(new TextDecoder().decode((await reader.read()).value), /partial/);
   await writer.abort(new Error("Generation interrupted"));
-  await assert.rejects(reader.read(), /Generation interrupted/);
+  const error = new TextDecoder().decode((await reader.read()).value);
+  assert.match(error, /response interrupted/);
+  assert.match(error, /"code":422/);
+  assert.equal((await reader.read()).done, true);
   assert.deepEqual(requests, ["gemini-helium"]);
+});
+
+const fastStartup = Object.fromEntries(["minimal","low","medium","high","xhigh"].map(e => [e, 35]));
+const goodStream = () => new Response('data: {"choices":[{"delta":{"content":"ok"}}]}\n\ndata: [DONE]\n\n', {headers:{"content-type":"text/event-stream"}});
+
+test("falls back when a model stalls before HTTP headers", async () => {
+  const attempted = [];
+  const h = makeHandler({env, startup:fastStartup, fetcher:async (_url, opts) => {
+    attempted.push(JSON.parse(opts.body).model);
+    return attempted.length === 1 ? new Promise(() => {}) : goodStream();
+  }});
+  const r = await h(req({...base,stream:true}));
+  assert.equal(r.headers.get("x-dak-model-used"), MODELS[1].id);
+  assert.match(await r.text(), /DONE/);
+  assert.deepEqual(attempted, MODELS.slice(0, 2).map(m => m.id));
+});
+
+test("falls back when headers arrive but the first SSE data never arrives", async () => {
+  const attempted = [];
+  const h = makeHandler({env, startup:fastStartup, fetcher:async (_url, opts) => {
+    attempted.push(JSON.parse(opts.body).model);
+    if (attempted.length > 1) return goodStream();
+    return new Response(new ReadableStream({start(c) { c.enqueue(new TextEncoder().encode(': keepalive\n\n')); }}), {headers:{"content-type":"text/event-stream"}});
+  }});
+  const r = await h(req({...base,stream:true}));
+  assert.equal(r.headers.get("x-dak-model-used"), MODELS[1].id);
+  assert.match(await r.text(), /DONE/);
+  assert.equal(attempted.length, 2);
+});
+
+test("terminates an active idle stream instead of leaving the UI working forever", async () => {
+  const h = makeHandler({env, streamIdleMs:25, fetcher:async () => new Response(new ReadableStream({start(c) {
+    c.enqueue(new TextEncoder().encode('data: {"choices":[{"delta":{"content":"partial"}}]}\n\n'));
+  }}),{headers:{"content-type":"text/event-stream"}})});
+  const r = await h(req({...base,stream:true}));
+  const text = await r.text();
+  assert.match(text, /partial/);
+  assert.match(text, /response interrupted/);
+  assert.match(text, /"code":422/);
+});
+
+test("exhausted candidates give a terminal response within the routing budget", async () => {
+  const h = makeHandler({env, startup:fastStartup, startupBudgetMs:100, fetcher:async () => new Promise(() => {})});
+  const r = await h(req({...base,stream:true}));
+  assert.equal(r.status, 503);
+  assert.equal(r.headers.get("x-should-retry"),"false");
+});
+
+test("a follow-up keeps the complete assistant conversation history across fallback", async () => {
+  const messages = [{role:"user",content:"Remember ORANGE"},{role:"assistant",content:"I will remember ORANGE"},{role:"user",content:"What was it?"}];
+  const h = makeHandler({env,fetcher:async (_url, opts) => {
+    const b = JSON.parse(opts.body);
+    assert.deepEqual(b.messages,messages);
+    return b.model === MODELS[0].id ? new Response(null,{status:503}) : goodStream();
+  }});
+  const r = await h(req({...base,messages,stream:true}));
+  assert.equal(r.headers.get("x-dak-model-used"), MODELS[1].id);
+  assert.match(await r.text(), /DONE/);
 });

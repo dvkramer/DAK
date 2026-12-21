@@ -22,6 +22,71 @@ function labelEvent(event, model) {
   }).join("\n");
 }
 
+// A real fetch observes AbortSignal, but a body read (or an intermediary) may
+// still be waiting. Bound the read explicitly and detach its abort listener.
+export async function untilAbort(promise, signal) {
+  if (signal.aborted) throw signal.reason;
+  let onAbort;
+  try {
+    return await Promise.race([promise, new Promise((_, reject) => {
+      onAbort = () => reject(signal.reason);
+      signal.addEventListener("abort", onAbort, {once:true});
+    })]);
+  } finally { signal.removeEventListener("abort", onAbort); }
+}
+
+// Do not commit the HTTP 200 until an actual SSE data frame arrives. This
+// permits another model to be tried when Google sends headers then stalls.
+// After committing a frame, never replay a partial generation on another model.
+export async function primeStream(response, signal, idleMs) {
+  const reader = response.body.getReader();
+  const decoder = new TextDecoder();
+  let first;
+  try {
+    for (;;) {
+      const {done, value} = await untilAbort(reader.read(), signal);
+      if (done) throw new Error("Gemini stream ended before data");
+      const text = decoder.decode(value);
+      // The labeling transform emits complete SSE events. Discard keepalives
+      // while choosing the route, rather than treating them as a model reply.
+      if (!/^data:/m.test(text)) continue;
+      first = value;
+      break;
+    }
+  } catch (error) {
+    void reader.cancel().catch(() => {});
+    throw error;
+  }
+  let doneMarker = false;
+  const record = value => {
+    if (/^data:\s*\[DONE\]\s*$/m.test(decoder.decode(value))) doneMarker = true;
+    return value;
+  };
+  const stream = new ReadableStream({
+    start(controller) { controller.enqueue(record(first)); },
+    async pull(controller) {
+      if (doneMarker) { controller.close(); void reader.cancel().catch(() => {}); return; }
+      try {
+        const {done, value} = await untilAbort(reader.read(), AbortSignal.any([signal, AbortSignal.timeout(idleMs)]));
+        if (done) throw new Error("Gemini stream ended before completion");
+        controller.enqueue(record(value));
+      } catch {
+        void reader.cancel().catch(() => {});
+        // A partial response must not be silently retried by the client.
+        // The OpenAI-compatible client treats numeric 422 in an SSE error as
+        // terminal; the message describes the interruption, not invalid input.
+        controller.enqueue(new TextEncoder().encode('data: ' + JSON.stringify({error:{
+          code:422, type:"dak_free_error",
+          message:"DAK Free response interrupted. Send a new message to continue, or choose another provider.",
+        }}) + '\n\ndata: [DONE]\n\n'));
+        controller.close();
+      }
+    },
+    cancel(reason) { return reader.cancel(reason); },
+  });
+  return new Response(stream, {headers:response.headers});
+}
+
 export async function labelCompletion(response, streaming, model, headers) {
   const type = response.headers.get("content-type") ?? "";
   if (!response.body || !type.includes(streaming ? "text/event-stream" : "application/json")) {

@@ -1,5 +1,5 @@
 import {candidates, effortFor, preferences, routingMetadata} from "./routing.js";
-import {labelCompletion} from "./response.js";
+import {labelCompletion, primeStream, untilAbort} from "./response.js";
 
 const UPSTREAM = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions";
 export const MODEL_ID = "dak-free";
@@ -8,12 +8,15 @@ const MAX_OUTPUT = {minimal:8192, low:8192, medium:8192, high:16384, xhigh:32768
 const RETRYABLE = new Set([408, 404, 429, 500, 502, 503, 504]);
 const CONSENT = "2026-12-20";
 const HEADERS = { "cache-control": "no-store", "x-content-type-options": "nosniff" };
+const STARTUP = {minimal:15_000, low:15_000, medium:22_000, high:32_000, xhigh:40_000};
 
 function json(value, status = 200, headers = {}) {
   return Response.json(value, {status, headers: {...HEADERS, ...headers}});
 }
 function error(status, message, code, headers = {}) {
-  return json({error: {message, type: "dak_free_error", code}}, status, headers);
+  // The router already attempts every eligible available model. A client's
+  // automatic retries (especially long quota resets) must not restart that loop.
+  return json({error: {message, type: "dak_free_error", code}}, status, {"x-should-retry":"false", ...headers});
 }
 function settings(env) {
   return {
@@ -60,7 +63,8 @@ function retrySeconds(header, now, fallback) {
   const seconds = /^\d+$/.test(header) ? Number(header) : (Date.parse(header) - now) / 1000;
   return Number.isFinite(seconds) ? Math.max(1, Math.ceil(seconds)) : fallback;
 }
-export function makeHandler({env=process.env, fetcher=fetch, now=Date.now} = {}) {
+export function makeHandler({env=process.env, fetcher=fetch, now=Date.now,
+  startup=STARTUP, startupBudgetMs=120_000, streamIdleMs=50_000, totalMs=240_000} = {}) {
   // Cooldown is local to a warm function. Google's project limits stay authoritative.
   const cooldowns = new Map();
   return async function handler(req) {
@@ -94,10 +98,13 @@ export function makeHandler({env=process.env, fetcher=fetch, now=Date.now} = {})
     catch { return error(400, "Use a DAK Free tier from 0 to 4 and a supported reasoning effort.", "invalid_preference"); }
 
     const models = candidates(preference.tier);
-    const signal = AbortSignal.any([req.signal, AbortSignal.timeout(240_000)]);
+    const signal = AbortSignal.any([req.signal, AbortSignal.timeout(totalMs)]);
+    const started = performance.now();
     let quotaReset = Infinity;
-    for (const model of models) {
+    for (const [index, model] of models.entries()) {
       if (signal.aborted) break;
+      const remaining = startupBudgetMs - (performance.now() - started);
+      if (remaining <= 0) break;
       const time = now();
       const prior = cooldowns.get(model.id);
       if (prior?.until > time) {
@@ -110,27 +117,39 @@ export function makeHandler({env=process.env, fetcher=fetch, now=Date.now} = {})
       const cap = MAX_OUTPUT[effort];
       const body = {...request.body, model:model.id, n:1, reasoning_effort:effort, max_tokens:Math.min(request.output ?? cap, cap)};
       let response;
+      // Reserve part of the budget for lower candidates; a single silent model
+      // must not consume the whole routing deadline. Once selected, its stream
+      // gets the separate request-wide and idle limits instead.
+      const attempt = new AbortController();
+      const attemptSignal = AbortSignal.any([signal, attempt.signal]);
+      const deadline = Math.max(1, Math.min(startup[effort], remaining / (models.length - index)));
+      const timer = setTimeout(() => attempt.abort(new Error("Model startup deadline")), deadline);
       try {
-        response = await fetcher(UPSTREAM, {
+        response = await untilAbort(fetcher(UPSTREAM, {
           method:"POST",
           headers:{authorization:"Bearer "+cfg.key, "content-type":"application/json", accept:body.stream ? "text/event-stream" : "application/json"},
-          body:JSON.stringify(body), redirect:"error", signal,
-        });
+          body:JSON.stringify(body), redirect:"error", signal:attemptSignal,
+        }), attemptSignal);
+        if (response.ok) {
+          const headers = {
+            ...HEADERS, "x-dak-model-used":model.id, "x-dak-effort-used":effort,
+            "x-dak-tier-requested":String(preference.tier), "x-dak-fallback":String(model.id !== models[0].id),
+          };
+          const completion = await untilAbort(labelCompletion(response, body.stream, model.id, headers), attemptSignal);
+          if (completion) return body.stream ? await primeStream(completion, attemptSignal, streamIdleMs) : completion;
+          attempt.abort();
+          cooldowns.set(model.id, {status:503, until:now() + 5000});
+          continue;
+        }
       } catch {
-        // Avoid logging provider error messages, request data, or credentials.
+        // Record only operational status; never log prompts, upstream messages,
+        // conversation history, or credentials.
+        if (!signal.aborted) console.info(`DAK route ${model.id}: ${attempt.signal.aborted ? "startup_timeout" : "transport_error"}`);
+        attempt.abort();
+        cooldowns.set(model.id, {status:503, until:now() + 5000});
         continue;
-      }
-      if (response.ok) {
-        const headers = {
-          ...HEADERS, "x-dak-model-used":model.id, "x-dak-effort-used":effort,
-          "x-dak-tier-requested":String(preference.tier), "x-dak-fallback":String(model.id !== models[0].id),
-        };
-        // Once a successful stream starts, never replay it on another model.
-        const completion = await labelCompletion(response, body.stream, model.id, headers);
-        if (completion) return completion;
-        continue;
-      }
-      await response.body?.cancel().catch(() => {});
+      } finally { clearTimeout(timer); }
+      void response.body?.cancel().catch(() => {});
       if (!RETRYABLE.has(response.status)) {
         return response.status === 400
           ? error(400, "Gemini rejected this request. Try a shorter conversation or another provider.", "upstream_invalid_request")
