@@ -134,6 +134,28 @@ export default Runtime.handler(Commands.commands.{command}, () => Effect.fail(ne
     write_json(themes, data)
     replace(root, desktop + "crates/opencode-ui/src/themes.rs", 'name: "OpenCode".into()', 'name: "DAK".into()')
 
+    # Replace the hardcoded OpenCode pixel wordmark and leftover CLI hints with DAK.
+    oc_rects = """    const RECTS: [(f32, f32, f32, f32, bool); 40] = [
+        (0., 6., 24., 6., false), (0., 12., 6., 24., false), (18., 12., 6., 24., false), (6., 30., 12., 6., false), (6., 18., 12., 12., true),
+        (30., 6., 24., 6., false), (30., 12., 6., 30., false), (48., 12., 6., 24., false), (36., 30., 12., 6., false), (36., 18., 12., 12., true),
+        (60., 6., 24., 6., false), (60., 12., 6., 24., false), (78., 12., 6., 12., false), (66., 18., 12., 6., false), (66., 30., 18., 6., false), (66., 24., 18., 6., true),
+        (90., 6., 18., 6., false), (90., 12., 6., 24., false), (108., 12., 6., 24., false), (96., 18., 12., 18., true),
+        (120., 6., 24., 6., false), (120., 12., 6., 18., false), (120., 30., 24., 6., false), (126., 18., 18., 12., true),
+        (150., 6., 24., 6., false), (150., 12., 6., 24., false), (168., 12., 6., 24., false), (156., 30., 12., 6., false), (156., 18., 12., 12., true),
+        (180., 6., 18., 6., false), (198., 0., 6., 36., false), (180., 12., 6., 24., false), (186., 30., 12., 6., false), (186., 18., 12., 12., true),
+        (210., 6., 24., 6., false), (210., 12., 6., 24., false), (228., 12., 6., 12., false), (216., 18., 12., 6., false), (216., 30., 18., 6., false), (216., 24., 18., 6., true),
+    ];"""
+    dak_rects = """    const RECTS: [(f32, f32, f32, f32, bool); 16] = [
+        (75., 6., 18., 6., false), (93., 12., 6., 18., false), (75., 12., 6., 24., false), (81., 30., 12., 6., false), (81., 18., 12., 12., true),
+        (105., 6., 24., 6., false), (105., 12., 6., 24., false), (123., 12., 6., 24., false), (111., 18., 12., 6., false), (111., 24., 12., 12., true),
+        (135., 6., 6., 30., false), (141., 18., 6., 6., false), (147., 12., 6., 6., false), (153., 6., 6., 6., false), (147., 24., 6., 6., false), (153., 30., 6., 6., false),
+    ];"""
+    replace(root, desktop + "features/egg/src/view.rs", oc_rects, dak_rects)
+    replace(root, app + "src/workspace/servers/connect_screen/view.rs", oc_rects, dak_rects)
+    replace(root, app + "src/workspace/servers/connect_screen/view.rs", 'label("OpenCode")', 'label("DAK")')
+    replace(root, app + "src/workspace/servers/connect_screen/view.rs", 'text("opencode pair")', 'text("dak pair")')
+    replace(root, app + "src/shell/view/home.rs", 'const SERVE_CMD: &str = "opencode serve --service";', 'const SERVE_CMD: &str = "dak serve --service";')
+
     # Copy only identity artwork: never copy the old downstream implementation.
     for rel in (app + "assets/icon", app + "assets/icon-prod", app + "assets/icon-dev"):
         if not (branding / rel).is_dir():
