@@ -1,0 +1,241 @@
+"""Add the DAK Free router controls to the native desktop snapshot."""
+
+from pathlib import Path
+import shutil
+
+
+def apply(root, replace):
+    desktop = "packages/desktop/"
+    pickers = desktop + "crates/opencode-pickers/src/"
+    app = desktop + "apps/desktop/src/"
+    replace(root, pickers + "lib.rs", "mod chrome;\n", "mod chrome;\npub mod dak_free;\n")
+    replace(
+        root, pickers + "lib.rs",
+        "    pub header_menu: workspace::HeaderMenu,\n",
+        "    pub header_menu: workspace::HeaderMenu,\n"
+        "    pub(crate) dak_free_preview: Option<dak_free::Preferences>,\n",
+    )
+    shutil.copyfile(Path(__file__).with_name("dak-free-controls.rs"), root / pickers / "dak_free.rs")
+
+    replace(
+        root, pickers + "view.rs",
+        "    let default = is_default_effort(variant);\n",
+        """    if super::dak_free::is_router(&s.selection().model) {
+        let button = trigger(s, p, Kind::Effort, super::dak_free::TRIGGER_LABEL, p.muted, chevron)
+            .label_static(super::dak_free::TITLE)
+            .has_popup(rune::HasPopup::Dialog);
+        return effort_trigger_wrap(button, true);
+    }
+    let default = is_default_effort(variant);
+""",
+    )
+    replace(
+        root, pickers + "view.rs",
+        "    let active = s.picker_active();\n    let selected = s.picker_current(kind);\n",
+        """    if kind == Kind::Effort {
+        let model = s.selection().model;
+        if super::dak_free::is_router(&model) {
+            return super::dak_free::popover(s, p, &model);
+        }
+    }
+    let active = s.picker_active();
+    let selected = s.picker_current(kind);
+""",
+    )
+    replace(
+        root, pickers + "drawer.rs",
+        "fn menu<S: PickerHost>(s: &S, p: &Pal, kind: Kind) -> El {\n",
+        """fn menu<S: PickerHost>(s: &S, p: &Pal, kind: Kind) -> El {
+    if kind == Kind::Effort {
+        let model = s.selection().model;
+        if super::dak_free::is_router(&model) {
+            return super::dak_free::controls(s, p, &model);
+        }
+    }
+""",
+    )
+    replace(
+        root, pickers + "host.rs",
+        "        let item_keys: Vec<String> = if menu::MenuKind::from_kind(kind).is_some() {\n",
+        """        let is_router_preferences = kind == Kind::Effort && super::dak_free::is_router(&self.selection().model);
+        let item_keys: Vec<String> = if menu::MenuKind::from_kind(kind).is_some() && !is_router_preferences {
+""",
+    )
+    replace(
+        root, pickers + "host.rs",
+        "        let eff = menu::step(&mut pk.menu, menu::Event::Open { kind, gesture, items: &item_keys });\n",
+        "        let eff = menu::step(&mut pk.menu, menu::Event::Open { kind, gesture, items: &item_keys });\n"
+        "        pk.dak_free_preview = None;\n",
+    )
+    replace(
+        root, pickers + "host.rs",
+        "        self.apply_menu_effect(eff, tx);\n        if opening_model {\n",
+        """        self.apply_menu_effect(eff, tx);
+        if is_router_preferences && self.pickers().open() == Some(Kind::Effort)
+            && (self.picker_uses_drawer(kind) || matches!(gesture, menu::Gesture::Keyboard(_)))
+        {
+            tx.focus(super::dak_free::TIER_KEY, matches!(gesture, menu::Gesture::Keyboard(_)));
+        }
+        if opening_model {
+""",
+    )
+    replace(
+        root, pickers + "host.rs",
+        "            st.provider_filter = None;\n",
+        "            st.provider_filter = None;\n"
+        "            st.dak_free_preview = None;\n",
+    )
+    replace(
+        root, pickers + "host/keys.rs",
+        "    if let Some(open) = s.pickers().open() {\n",
+        """    if let Some(open) = s.pickers().open() {
+        if open == Kind::Effort && crate::dak_free::is_router(&s.selection().model) {
+            if matches!(nav_tx(ev, tx), Some(Nav::Close)) {
+                s.close_picker_with(menu::CloseReason::Escape, tx);
+                return true;
+            }
+            // Leave Tab and arrows to the native sliders and focus traversal.
+            return false;
+        }
+""",
+    )
+    replace(
+        root, pickers + "host/keys.rs",
+        "    let cycle = match () {\n",
+        """    if Bind::Variant.matches_tx(ev, tx) && s.has_effort() && crate::dak_free::is_router(&s.selection().model) {
+        s.open_picker_with(Kind::Effort, menu::Gesture::Keyboard(menu::EntryFocus::First), tx);
+        return true;
+    }
+    let cycle = match () {
+""",
+    )
+    replace(
+        root, pickers + "host.rs",
+        "        let Some(now) = self.model_effort(key) else { return false };\n",
+        '        if key == "dak-free:dak-free" { return false; }\n'
+        "        let Some(now) = self.model_effort(key) else { return false };\n",
+    )
+    replace(
+        root, pickers + "flyout.rs",
+        "    Some(match i {\n",
+        """    if crate::dak_free::is_router_id(model.provider(), model.id()) {
+        return Some("effort-favorite".into());
+    }
+    Some(match i {
+""",
+    )
+    replace(
+        root, pickers + "flyout.rs",
+        "    for effort in std::iter::once(String::new()).chain(model.variants.iter().filter(|v| !is_default_effort(v)).cloned()) {\n",
+        """    let show_variants = !crate::dak_free::is_router_id(model.provider(), model.id());
+    for effort in std::iter::once(String::new())
+        .chain(model.variants.iter().filter(|v| !is_default_effort(v)).cloned())
+        .take(if show_variants { usize::MAX } else { 0 })
+    {
+""",
+    )
+    replace(
+        root, pickers + "flyout.rs",
+        '    list = list.child(separator(p, "effort-separator"));\n',
+        '    if show_variants { list = list.child(separator(p, "effort-separator")); }\n',
+    )
+    replace(
+        root, pickers + "host/keys.rs",
+        "    let count = model.variants.len() + 2;\n",
+        """    let count = if crate::dak_free::is_router_id(model.provider(), model.id()) {
+        1
+    } else {
+        model.variants.len() + 2
+    };
+""",
+    )
+
+    # Keep the model selector as-is and expose Tune in both composer layouts.
+    toolbar = app + "shell/view/composer/toolbar.rs"
+    replace(
+        root, toolbar,
+        "        let (has_effort, badge_stamp) = if presets {\n            (false, None)\n",
+        """        let is_router = opencode_pickers::dak_free::is_router(&selected.model);
+        let (has_effort, badge_stamp) = if presets {
+            (is_router && s.has_effort(), None)
+""",
+    )
+    replace(
+        root, toolbar,
+        '            let default_effort = model.variant.is_empty() || model.variant == "default";\n'
+        "            let effort_w = self.has_effort.then(|| {\n"
+        "                let effort: Cow<'static, str> = if model::is_default_effort(&model.variant) {\n",
+        """            let is_router = opencode_pickers::dak_free::is_router(model);
+            let default_effort = !is_router && model::is_default_effort(&model.variant);
+            let effort_w = self.has_effort.then(|| {
+                let effort: Cow<'static, str> = if is_router {
+                    Cow::Borrowed(opencode_pickers::dak_free::TRIGGER_LABEL)
+                } else if model::is_default_effort(&model.variant) {
+""",
+    )
+    replace(
+        root, toolbar,
+        "        out.push(hidden(opencode_pickers::presets::view::trigger(s, p, fold.chevrons).shrink().min_w(0.0)));\n",
+        "        out.push(hidden(opencode_pickers::presets::view::trigger(s, p, fold.chevrons).shrink().min_w(0.0)));\n"
+        "        if effort_shows {\n"
+        "            out.push(hidden(opencode_pickers::view::effort_trigger(s, p, &model.variant, fold.chevrons)));\n"
+        "        }\n",
+    )
+    # Keep the preset composer from showing encoded combinations as reasoning levels.
+    preset_view = pickers + "presets/view.rs"
+    replace(
+        root, preset_view,
+        "    if let Some(variant) = cur.as_ref().and_then(|c| c.variant.as_deref()) {\n",
+        "    if !crate::dak_free::is_router(&sel)\n"
+        "        && let Some(variant) = cur.as_ref().and_then(|c| c.variant.as_deref())\n"
+        "    {\n",
+        count=2,
+    )
+    replace(
+        root, preset_view,
+        "            .filter(|row| row.model.effort_levels().next().is_some() || !active_speeds.is_empty())\n",
+        "            .filter(|row| !crate::dak_free::is_router_id(row.model.provider(), row.model.id()))\n"
+        "            .filter(|row| row.model.effort_levels().next().is_some() || !active_speeds.is_empty())\n",
+    )
+    replace(
+        root, pickers + "presets/view/rows.rs",
+        "    if let Some(variant) = d.r.preset.variant.as_deref() {\n",
+        "    if !crate::dak_free::is_router_id(d.r.model.provider(), d.r.model.id())\n"
+        "        && let Some(variant) = d.r.preset.variant.as_deref()\n"
+        "    {\n",
+    )
+    replace(
+        root, pickers + "presets/keys.rs",
+        "                let scale = effort_scale(row.model.effort_levels());\n",
+        """                if crate::dak_free::is_router_id(row.model.provider(), row.model.id()) {
+                    return None;
+                }
+                let scale = effort_scale(row.model.effort_levels());
+""",
+    )
+
+    # Local catalog only, so headless validation needs no server or credentials.
+    replace(
+        root, app + "dialogs/model_picker/preset_story.rs",
+        '    ("model-presets", |s| {\n',
+        """    ("dak-free-controls", |s| {
+        crate::scenes::open_scene(s);
+        s.finish_stream();
+        let variants: Vec<_> = (0..5)
+            .flat_map(|tier| ["minimal", "low", "medium", "high", "xhigh"]
+                .map(move |effort| json!({ "id": format!("t{tier}-{effort}") })))
+            .collect();
+        let pk = &mut s.composer_ext.pickers;
+        pk.prefs = Default::default();
+        pk.presets_store = Default::default();
+        pk.load_live(&json!([{
+            "id": "dak-free", "providerID": "dak-free", "name": "DAK Free",
+            "variants": variants, "cost": [{ "input": 0.0 }]
+        }]), &json!([{ "id": "build" }]));
+        pk.load_providers(&json!([{ "id": "dak-free", "name": "DAK Free" }]));
+        apply_preset(s, &preset("dak-free", "dak-free", "t4-medium"));
+        s.open_picker(Kind::Effort);
+    }),
+    ("model-presets", |s| {
+""",
+    )

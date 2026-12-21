@@ -142,6 +142,13 @@ export default Runtime.handler(Commands.commands.{command}, () => Effect.fail(ne
     for asset in (branding / "packages/identity").glob("mark*"):
         if asset.is_file():
             shutil.copy2(asset, root / "packages/identity" / asset.name)
+    from provider_overlay import apply_provider_overlay
+    from slider_overlay import apply as apply_slider_overlay
+    from footer_overlay import apply_footer_overlay
+
+    apply_provider_overlay(root, replace)
+    apply_slider_overlay(root, replace)
+    apply_footer_overlay(root)
     print("DAK overlay applied; upstream dependency and protocol names retained.")
 
 
@@ -151,3 +158,4 @@ if __name__ == "__main__":
     parser.add_argument("branding", type=Path)
     args = parser.parse_args()
     overlay(args.source.resolve(), args.branding.resolve())
+

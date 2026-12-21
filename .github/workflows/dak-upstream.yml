@@ -108,12 +108,15 @@ jobs:
       - name: Install pinned JS dependencies
         working-directory: source
         run: bun install --frozen-lockfile
+      - name: Test DAK Free provider and consent
+        working-directory: source/packages/core
+        run: bun test test/dak-free-provider.test.ts
       - name: Restore branded web build
         id: web-cache
         uses: actions/cache/restore@v4
         with:
           path: source/packages/desktop/target/web
-          key: dak-web-${{ needs.plan.outputs.sha }}-${{ hashFiles('dak-release/overlay.py', 'packages/identity/mark*', 'packages/desktop/apps/desktop/assets/icon*/**') }}
+          key: dak-web-${{ needs.plan.outputs.sha }}-${{ hashFiles('dak-release/**', 'packages/identity/mark*', 'packages/desktop/apps/desktop/assets/icon*/**') }}
       - name: Install web build toolchain
         if: steps.web-cache.outputs.cache-hit != 'true'
         working-directory: source/packages/desktop
@@ -189,7 +192,7 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: source/packages/desktop/target/release-thin/opencode-desktop
-          key: dak-native-${{ needs.plan.outputs.sha }}-${{ hashFiles('dak-release/overlay.py', 'packages/identity/mark*', 'packages/desktop/apps/desktop/assets/icon*/**') }}
+          key: dak-native-${{ needs.plan.outputs.sha }}-${{ hashFiles('dak-release/**', 'packages/identity/mark*', 'packages/desktop/apps/desktop/assets/icon*/**') }}
       - name: Install native build dependencies
         run: |
           sudo apt-get update
@@ -213,6 +216,10 @@ jobs:
           for pin in "$b" "$c" "$o"; do [[ $pin =~ ^[0-9a-f]{64}$ ]]; done
           export OPENCODE_BROWSER_ENGINE_TRUST="sha256:$b" OPENCODE_BROWSER_CEF_TRUST="sha256:$c" OPENCODE_OFFICE_ENGINE_TRUST="sha256:$o"
           cargo build --locked -p opencode-desktop --profile release-thin
+      - name: Verify DAK Free response footer metadata and timing
+        if: steps.native-cache.outputs.cache-hit != 'true'
+        working-directory: source/packages/desktop
+        run: cargo test --locked --profile release-thin -p session-view --lib dak_response_footer
       - name: Cache native desktop
         if: steps.native-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@v4
@@ -344,3 +351,4 @@ jobs:
         uses: actions/deploy-pages@v4
       - name: Verify live signed archive and package
         run: bash dak-release/verify-live.sh dist/dak-desktop-linux-amd64.deb site/apt
+

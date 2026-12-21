@@ -19,13 +19,13 @@ DAK brings a native desktop workspace, terminal-based coding agent, and local we
 - **DAK Desktop:** Native Rust desktop application with a built-in terminal and code review.
 - **DAK CLI:** Run `dak` from a terminal in your project.
 - **DAK Web:** Run `dak serve` to use the embedded interface in a browser.
-- **Models:** Choose a supported provider and connect your own account or API key.
+- **Models:** Start with DAK Free (no API key after accepting its data notice), or connect your own supported provider, account or API key.
 
 ## Install DAK
 
 DAK is distributed as its own native Linux amd64 package, `dak-desktop`. It does not require a separate OpenCode installation.
 
-Download `dak-desktop-linux-amd64.deb` from [DAK Releases](https://github.com/dvkramer/DAK/releases), once the first release has completed, and install it on Kramer OS or a compatible Ubuntu system:
+Download the [latest Linux installer](https://github.com/dvkramer/DAK/releases/latest/download/dak-desktop-linux-amd64.deb) and install it on Kramer OS or a compatible amd64 Ubuntu-based system:
 
 ```sh
 sudo apt install ./dak-desktop-linux-amd64.deb
@@ -38,7 +38,27 @@ dak-desktop
 dak --help
 ```
 
-The distribution workflow is being validated; a downloadable package is not available until the first successful release.
+The package installs a signed, narrowly pinned DAK APT source and an unattended-upgrades rule. New validated upstream releases arrive through your distribution's normal APT update mechanism. You can also run:
+
+```sh
+sudo apt update && sudo apt upgrade dak-desktop
+```
+
+## DAK Free
+
+Open the provider connection picker and enable **DAK Free**. No Gemini API key is shipped with the app. DAK's managed gateway uses Google's unpaid Gemini API and requires first-use consent. Initial access is for eligible adult developers in the US. Prompts, code, and tool context pass through DAK's gateway to Google and may be used to improve Google's products or reviewed by humans. Do not send personal, sensitive, or confidential information. Read [Gemini API terms](https://ai.google.dev/gemini-api/terms).
+
+Set model preference and reasoning effort independently. The router tries free Gemini candidates at or below your preferred quality tier, falling back on quota or availability errors. Reasoning is mapped to each model's supported efforts. Completed responses show their actual model and elapsed time. Shared free quotas are limited; connect your own supported provider for independent capacity.
+
+CLI users can enable the same service:
+
+```sh
+dak auth login dak-free
+dak run "Explain this project"
+dak run --model 'dak-free/dak-free#t2-medium' "Explain this project"
+```
+
+The [gateway documentation](dak-proxy/README.md) records the routing methodology and operational limits.
 
 ## Configuration
 
@@ -48,8 +68,9 @@ DAK stores user configuration in `~/.config/dak/dak.json` (or `dak.jsonc`), proj
 
 DAK follows stable upstream releases, applying its own identity and packaging overlay every week. The release pipeline builds the desktop app, terminal agent, and embedded web UI from source and publishes a versioned Debian package after installation and smoke checks pass.
 
-See the [DAK distribution pipeline](https://github.com/dvkramer/DAK/tree/upstream-pipeline/dak-release) for maintainer documentation and the [first release workflow PR](https://github.com/dvkramer/DAK/pull/1) for current validation status.
+See the [DAK distribution pipeline](dak-release) for maintainer documentation and [GitHub Actions](https://github.com/dvkramer/DAK/actions) for status.
 
 ## License
 
 DAK is an independent downstream of [OpenCode](https://github.com/anomalyco/opencode) by Anomaly. The upstream MIT license and copyright notices are preserved in [LICENSE](LICENSE). DAK is not an official OpenCode distribution. Third-party model services remain independently operated.
+

@@ -1,0 +1,8 @@
+{
+  "events": [
+    {"t": 0.2, "focus_key": "dak-free-tier"},
+    {"t": 0.3, "type": "key", "name": "Left"},
+    {"t": 0.9, "focus_key": "dak-free-effort"},
+    {"t": 1.0, "type": "key", "name": "Right"}
+  ]
+}

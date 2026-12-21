@@ -40,6 +40,9 @@ grep -F 'DAK command line interface' "$home/help"
 dak-desktop --version | grep -F "dak $version"
 if dak upgrade > "$home/upgrade" 2>&1; then echo 'Unexpected success from self-upgrade' >&2; exit 1; fi
 grep -F 'managed by APT' "$home/upgrade"
+# Do not send repository or home contents to the free gateway during testing.
+mkdir -p "$home/project"
+cd "$home/project"
 dak serve --hostname 127.0.0.1 --port 41991 > "$home/server.log" 2>&1 &
 server_pid=$!
 for _ in $(seq 1 60); do
@@ -53,7 +56,40 @@ curl --silent --fail http://127.0.0.1:41991/app.js -o "$home/app.js"
 test -s "$home/app.js"
 test -d "$XDG_DATA_HOME/dak"
 test ! -d "$XDG_DATA_HOME/opencode"
+# Mandatory consent: do not expose DAK Free as usable prior to explicit enablement.
+server=http://127.0.0.1:41991
+dak models --server "$server" > "$home/models-before"
+if grep -Fx 'dak-free/dak-free' "$home/models-before"; then
+  echo 'DAK Free unexpectedly enabled before consent' >&2; exit 1
+fi
+if dak auth login dak-free --server "$server" --method dak-free-consent-v1 --answer consent=declined > "$home/declined" 2>&1; then
+  echo 'DAK Free accepted invalid consent' >&2; exit 1
+fi
+dak auth login dak-free --server "$server" --method dak-free-consent-v1 --answer consent=2026-12-20 > "$home/accepted"
+dak models --server "$server" > "$home/models-after"
+grep -Fx 'dak-free/dak-free' "$home/models-after"
+dak api model.default --server "$server" > "$home/default-model.json"
+jq -e '.data.providerID == "dak-free" and .data.id == "dak-free" and .data.experimental.defaultVariant == "t4-medium" and (.data.variants|length) == 25' "$home/default-model.json"
+# Synthetic prompt from an empty directory. Test a lower preferred tier + minimal reasoning.
+timeout 240 dak run --server "$server" --archived --format json --model 'dak-free/dak-free#t0-minimal' 'Respond exactly DAK_FREE_SMOKE_OK. Do not use tools.' > "$home/free-response.jsonl"
+jq -s -e '[.[] | select(.type == "text") | .part.text] | join("") | contains("DAK_FREE_SMOKE_OK")' "$home/free-response.jsonl"
+session_id=$(jq -sr '[.[] | select(.type == "text") | .sessionID] | last' "$home/free-response.jsonl")
+message_id=$(jq -sr '[.[] | select(.type == "text") | .part.messageID] | last' "$home/free-response.jsonl")
+[[ $session_id != null && $message_id != null ]]
+dak api session.message --server "$server" --param "sessionID=$session_id" --param "messageID=$message_id" > "$home/response-message.json"
+jq -e '(.data.native.dakResponseModel | type == "string" and startswith("gemini-")) and (.data.time.completed >= .data.time.created)' "$home/response-message.json"
+# Actual local tool-result round trip using the default route. The marker is not in the prompt.
+nonce="DAK_FIXTURE_$(openssl rand -hex 8)"
+printf '%s\n' "$nonce" > fixture.txt
+timeout 300 dak run --server "$server" --auto --archived --format json 'Read fixture.txt using the local file read tool, then reply with its exact contents. Do not use other tools.' > "$home/tool-response.jsonl"
+jq -s -e --arg nonce "$nonce" 'any(.[]; .type == "tool_use" and .part.state.status == "completed") and ([.[] | select(.type == "text") | .part.text] | join("") | contains($nonce))' "$home/tool-response.jsonl"
+echo 'DAK Free consent, default model, routed CLI and local tool round trip verified.'
 # Native rendering smoke using Mesa software Vulkan (no credentials needed).
 timeout 180 dak-desktop --server http://127.0.0.1:9 --scene no-server --snap "$home/no-server.png" > "$home/desktop.log" 2>&1 || { cat "$home/desktop.log"; exit 1; }
 test -s "$home/no-server.png"
+# A deterministic local scene exercises both independent sliders without a model request.
+timeout 180 dak-desktop --server http://127.0.0.1:9 --scene dak-free-controls --size 1100x800 --script "$release_dir/desktop-controls.json" --at 1.4 --snap "$home/dak-free-controls.png" --tree "$home/dak-free-controls.json" > "$home/controls.log" 2>&1 || { cat "$home/controls.log"; exit 1; }
+test -s "$home/dak-free-controls.png"
+jq -e '.elements | any(.key == "dak-free-tier-value" and .text == "Advanced") and any(.key == "dak-free-effort-value" and .text == "High")' "$home/dak-free-controls.json"
 echo 'Installed DAK CLI, embedded web UI and native desktop render verified.'
+
