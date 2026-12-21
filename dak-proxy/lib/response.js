@@ -25,7 +25,10 @@ function labelEvent(event, model) {
 // A real fetch observes AbortSignal, but a body read (or an intermediary) may
 // still be waiting. Bound the read explicitly and detach its abort listener.
 export async function untilAbort(promise, signal) {
-  if (signal.aborted) throw signal.reason;
+  if (signal.aborted) {
+    void Promise.resolve(promise).catch(() => {});
+    throw signal.reason;
+  }
   let onAbort;
   try {
     return await Promise.race([promise, new Promise((_, reject) => {
@@ -66,8 +69,10 @@ export async function primeStream(response, signal, idleMs) {
     start(controller) { controller.enqueue(record(first)); },
     async pull(controller) {
       if (doneMarker) { controller.close(); void reader.cancel().catch(() => {}); return; }
+      const idle = new AbortController();
+      const timer = setTimeout(() => idle.abort(new Error("Gemini stream idle deadline")), idleMs);
       try {
-        const {done, value} = await untilAbort(reader.read(), AbortSignal.any([signal, AbortSignal.timeout(idleMs)]));
+        const {done, value} = await untilAbort(reader.read(), AbortSignal.any([signal, idle.signal]));
         if (done) throw new Error("Gemini stream ended before completion");
         controller.enqueue(record(value));
       } catch {
@@ -80,7 +85,7 @@ export async function primeStream(response, signal, idleMs) {
           message:"DAK Free response interrupted. Send a new message to continue, or choose another provider.",
         }}) + '\n\ndata: [DONE]\n\n'));
         controller.close();
-      }
+      } finally { clearTimeout(timer); }
     },
     cancel(reason) { return reader.cancel(reason); },
   });
