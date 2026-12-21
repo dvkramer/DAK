@@ -41,6 +41,8 @@ def overlay(root, branding):
     replace(root, "packages/util/src/global.ts", 'const app = "opencode"', 'const app = "dak"')
     replace(root, "packages/client/src/service-probe.ts", '"opencode", "service.json"', '"dak", "service.json"')
     replace(root, desktop + "crates/opencode-kit/src/local_service.rs", '.join("opencode")', '.join("dak")', 2)
+    replace(root, app + "src/workspace/servers/sidecar/mod.rs", '.join("opencode")', '.join("dak")', 2)
+    replace(root, app + "src/workspace/servers/sidecar/shell_env.rs", '.join("opencode")', '.join("dak")', 1)
 
     # Public project config names and managed Linux paths. Preserve protocol identifiers,
     # package imports, upstream provider/service IDs and upstream schema URLs.
