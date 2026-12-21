@@ -1,2 +1,2 @@
 import {makeHandler} from "../lib/proxy.js";
-export default makeHandler();
+export const GET = makeHandler();
