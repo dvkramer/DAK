@@ -10,23 +10,20 @@ from PIL import Image, ImageDraw
 
 
 def build_art():
-    # Warm amber against plum-black: deliberately distinct from Kramer OS's K.
+    # Kramer OS blue, with independent DAK geometry rather than the OS K.
     size = 1024
     art = Image.new("RGBA", (size, size))
     draw = ImageDraw.Draw(art)
-    draw.rounded_rectangle((38, 38, 986, 986), radius=218, fill="#251c2e", outline="#584057", width=14)
+    draw.rounded_rectangle((38, 38, 986, 986), radius=218, fill="#14202e", outline="#334e67", width=14)
     # An angular D built as a single silhouette with an open terminal counter.
-    draw.polygon([(255, 247), (561, 247), (769, 423), (769, 601), (561, 777), (255, 777)], fill="#ffc266")
-    draw.polygon([(363, 355), (521, 355), (661, 472), (661, 552), (521, 669), (363, 669)], fill="#251c2e")
-    # A bright prompt cursor gives the D its coding/agent identity.
-    draw.rounded_rectangle((410, 533, 522, 567), radius=11, fill="#f6f1f8")
+    draw.polygon([(255, 247), (561, 247), (769, 423), (769, 601), (561, 777), (255, 777)], fill="#3da9ff")
+    draw.polygon([(363, 355), (521, 355), (661, 472), (661, 552), (521, 669), (363, 669)], fill="#14202e")
     return art
 
 
 SVG = '''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
-  <rect x="38" y="38" width="948" height="948" rx="218" fill="#251c2e" stroke="#584057" stroke-width="14"/>
-  <path d="M255 247H561L769 423V601L561 777H255Z M363 355V669H521L661 552V472L521 355Z" fill="#ffc266" fill-rule="evenodd"/>
-  <rect x="410" y="533" width="112" height="34" rx="11" fill="#f6f1f8"/>
+  <rect x="38" y="38" width="948" height="948" rx="218" fill="#14202e" stroke="#334e67" stroke-width="14"/>
+  <path d="M255 247H561L769 423V601L561 777H255Z M363 355V669H521L661 552V472L521 355Z" fill="#3da9ff" fill-rule="evenodd"/>
 </svg>\n'''
 
 
