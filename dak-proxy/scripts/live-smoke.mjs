@@ -80,12 +80,13 @@ async function probeStream(model) {
   return tool;
 }
 
+const unavailable = new Set([408, 429, 500, 502, 503, 504]);
 const toolsByModel = new Map();
 for (const model of MODELS) {
   try { toolsByModel.set(model.id, await probeStream(model.id)); }
   catch (error) {
-    if (error.upstreamStatus !== 429) throw error;
-    console.log("DAK Free Gemini candidate quota-limited (Google HTTP 429): " + model.id);
+    if (!unavailable.has(error.upstreamStatus)) throw error;
+    console.log("DAK Free candidate temporarily unavailable (Google HTTP " + error.upstreamStatus + "): " + model.id);
   }
 }
 
@@ -108,8 +109,8 @@ let verifiedModel;
 for (const [model, tool] of toolsByModel) {
   try { await follow(model, tool); verifiedModel = model; break; }
   catch (error) {
-    if (error.upstreamStatus !== 429) throw error;
-    console.log("DAK Free tool follow-up quota-limited (Google HTTP 429): " + model);
+    if (!unavailable.has(error.upstreamStatus)) throw error;
+    console.log("DAK Free tool follow-up temporarily unavailable (Google HTTP " + error.upstreamStatus + "): " + model);
   }
 }
 assert.ok(verifiedModel, "DAK Free needs one live streamed tool call and follow-up; all candidates exhausted");
@@ -119,10 +120,10 @@ for (const model of toolsByModel.keys()) {
   if (model === verifiedModel) continue;
   try { await follow(model, toolsByModel.get(verifiedModel)); crossModel = model; break; }
   catch (error) {
-    if (error.upstreamStatus !== 429) throw error;
-    console.log("DAK Free cross-model follow-up quota-limited (Google HTTP 429): " + model);
+    if (!unavailable.has(error.upstreamStatus)) throw error;
+    console.log("DAK Free cross-model follow-up temporarily unavailable (Google HTTP " + error.upstreamStatus + "): " + model);
   }
 }
 console.log("DAK Free LIVE SMOKE PASSED: " + toolsByModel.size + "/" + MODELS.length +
   " Gemini streams, real tool round trip with " + verifiedModel +
-  (crossModel ? ", cross-model fallback to " + crossModel : ", cross-model check quota-limited"));
+  (crossModel ? ", cross-model fallback to " + crossModel : ", cross-model check temporarily unavailable"));
