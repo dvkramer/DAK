@@ -1,8 +1,11 @@
+import {candidates, effortFor, preferences, routingMetadata} from "./routing.js";
+import {labelCompletion} from "./response.js";
+
 const UPSTREAM = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions";
 export const MODEL_ID = "dak-free";
-const FREE_MODELS = new Set(["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-helium"]);
 const MAX_BODY = 1_500_000;
-const MAX_OUTPUT = 8192;
+const MAX_OUTPUT = {minimal:8192, low:8192, medium:8192, high:16384, xhigh:32768};
+const RETRYABLE = new Set([408, 404, 429, 500, 502, 503, 504]);
 const CONSENT = "2026-12-20";
 const HEADERS = { "cache-control": "no-store", "x-content-type-options": "nosniff" };
 
@@ -13,12 +16,10 @@ function error(status, message, code, headers = {}) {
   return json({error: {message, type: "dak_free_error", code}}, status, headers);
 }
 function settings(env) {
-  const model = env.DAK_GEMINI_MODEL || "gemini-3.5-flash-lite";
   return {
-    model,
     key: env.GEMINI_API_KEY,
     enabled: env.DAK_FREE_ENABLED === "true",
-    configured: Boolean(env.GEMINI_API_KEY) && FREE_MODELS.has(model)
+    configured: Boolean(env.GEMINI_API_KEY)
   };
 }
 async function readJson(req) {
@@ -37,8 +38,8 @@ async function readJson(req) {
   } finally { reader.releaseLock(); }
   return JSON.parse(Buffer.concat(chunks).toString("utf8"));
 }
-const allowed = new Set(["messages","tools","tool_choice","temperature","top_p","stop","stream","stream_options","response_format","parallel_tool_calls","reasoning_effort","max_tokens","max_completion_tokens","n"]);
-function payload(value, model) {
+const allowed = new Set(["messages","tools","tool_choice","temperature","top_p","stop","stream","stream_options","response_format","parallel_tool_calls"]);
+function payload(value) {
   if (!value || typeof value !== "object" || Array.isArray(value) || value.model !== MODEL_ID || !Array.isArray(value.messages) || !value.messages.length) throw new Error("model");
   if (value.n !== undefined && value.n !== 1) throw new Error("n");
   if (value.tools !== undefined && (!Array.isArray(value.tools) || value.tools.some(t => t?.type !== "function" || !t.function?.name))) throw new Error("tools");
@@ -47,16 +48,21 @@ function payload(value, model) {
     if (Array.isArray(m.content) && m.content.some(part => part?.type !== "text")) throw new Error("text_only");
     if (m.content != null && typeof m.content !== "string" && !Array.isArray(m.content)) throw new Error("messages");
   }
-  const output = value.max_completion_tokens ?? value.max_tokens ?? MAX_OUTPUT;
-  if (!Number.isInteger(output) || output <= 0) throw new Error("tokens");
+  const output = value.max_completion_tokens ?? value.max_tokens;
+  if (output !== undefined && (!Number.isInteger(output) || output <= 0)) throw new Error("tokens");
   // Block extra_body and all server-side Google tools; only local function declarations are permitted.
   const out = Object.fromEntries(Object.entries(value).filter(([key]) => allowed.has(key)));
-  delete out.max_completion_tokens;
-  out.model = model; out.n = 1; out.max_tokens = Math.min(output, MAX_OUTPUT);
-  if (out.reasoning_effort === "xhigh" || out.reasoning_effort === "high") out.reasoning_effort = "medium";
-  return out;
+  return {output, body:out};
 }
-export function makeHandler({env=process.env, fetcher=fetch} = {}) {
+
+function retrySeconds(header, now, fallback) {
+  if (!header) return fallback;
+  const seconds = /^\d+$/.test(header) ? Number(header) : (Date.parse(header) - now) / 1000;
+  return Number.isFinite(seconds) ? Math.max(1, Math.ceil(seconds)) : fallback;
+}
+export function makeHandler({env=process.env, fetcher=fetch, now=Date.now} = {}) {
+  // Cooldown is local to a warm function. Google's project limits stay authoritative.
+  const cooldowns = new Map();
   return async function handler(req) {
     const {pathname} = new URL(req.url);
     const cfg = settings(env);
@@ -65,6 +71,9 @@ export function makeHandler({env=process.env, fetcher=fetch} = {}) {
     }
     if (req.method === "GET" && ["/v1/models", "/api/models"].includes(pathname)) {
       return json({object:"list", data:cfg.enabled && cfg.configured ? [{id:MODEL_ID, object:"model", owned_by:"dak"}] : []});
+    }
+    if (req.method === "GET" && ["/v1/routing", "/api/routing"].includes(pathname)) {
+      return json(routingMetadata(cfg.enabled && cfg.configured));
     }
     if (!["/v1/chat/completions", "/api/chat/completions"].includes(pathname)) return error(404,"Unknown endpoint.","not_found");
     if (req.method !== "POST") return error(405,"Use POST.","method_not_allowed");
@@ -77,27 +86,65 @@ export function makeHandler({env=process.env, fetcher=fetch} = {}) {
     let value;
     try { value = await readJson(req); }
     catch(e) {return e instanceof RangeError ? error(413,"The request is too large.","payload_too_large") : error(400,"Invalid JSON request.","invalid_json");}
-    let body;
-    try { body = payload(value, cfg.model); }
-    catch { return error(400,"Use the dak-free model with text messages and optional function tools.","invalid_request"); }
-    try {
-      const response = await fetcher(UPSTREAM, {
-        method:"POST", headers:{"authorization":"Bearer "+cfg.key,"content-type":"application/json","accept":body.stream ? "text/event-stream":"application/json"},
-        body:JSON.stringify(body), redirect:"error", signal:AbortSignal.any([req.signal,AbortSignal.timeout(240_000)])
-      });
-      if (!response.ok) {
-        await response.body?.cancel();
-        if (response.status === 429) return error(429,"The shared free Gemini quota is exhausted. Try later or connect your own provider.","quota_exhausted",{"retry-after":"60"});
-        if (response.status === 400) return error(400,"Gemini rejected this request. Try a shorter conversation or another provider.","upstream_invalid_request");
-        return error(503,"DAK Free is temporarily unavailable. Try a different provider.","upstream_unavailable");
+    let request;
+    let preference;
+    try { request = payload(value); }
+    catch { return error(400, "Use the dak-free model with text messages and optional function tools.", "invalid_request"); }
+    try { preference = preferences(req.headers, value.reasoning_effort); }
+    catch { return error(400, "Use a DAK Free tier from 0 to 4 and a supported reasoning effort.", "invalid_preference"); }
+
+    const models = candidates(preference.tier);
+    const signal = AbortSignal.any([req.signal, AbortSignal.timeout(240_000)]);
+    let quotaReset = Infinity;
+    for (const model of models) {
+      if (signal.aborted) break;
+      const time = now();
+      const prior = cooldowns.get(model.id);
+      if (prior?.until > time) {
+        if (prior.status === 429) quotaReset = Math.min(quotaReset, prior.until);
+        continue;
       }
-      const type = response.headers.get("content-type") || "";
-      if (!type.includes(body.stream ? "text/event-stream" : "application/json")) { await response.body?.cancel(); return error(502,"Invalid upstream response.","upstream_protocol"); }
-      return new Response(response.body,{status:200,headers:{...HEADERS,"content-type":type}});
-    } catch {
-      // Never log request bodies, provider headers or credentials.
-      console.error("DAK Free upstream request failed");
-      return error(503,"DAK Free is temporarily unavailable.","upstream_unavailable");
+      cooldowns.delete(model.id);
+
+      const effort = effortFor(model, preference.effort);
+      const cap = MAX_OUTPUT[effort];
+      const body = {...request.body, model:model.id, n:1, reasoning_effort:effort, max_tokens:Math.min(request.output ?? cap, cap)};
+      let response;
+      try {
+        response = await fetcher(UPSTREAM, {
+          method:"POST",
+          headers:{authorization:"Bearer "+cfg.key, "content-type":"application/json", accept:body.stream ? "text/event-stream" : "application/json"},
+          body:JSON.stringify(body), redirect:"error", signal,
+        });
+      } catch {
+        // Avoid logging provider error messages, request data, or credentials.
+        continue;
+      }
+      if (response.ok) {
+        const headers = {
+          ...HEADERS, "x-dak-model-used":model.id, "x-dak-effort-used":effort,
+          "x-dak-tier-requested":String(preference.tier), "x-dak-fallback":String(model.id !== models[0].id),
+        };
+        // Once a successful stream starts, never replay it on another model.
+        const completion = await labelCompletion(response, body.stream, model.id, headers);
+        if (completion) return completion;
+        continue;
+      }
+      await response.body?.cancel().catch(() => {});
+      if (!RETRYABLE.has(response.status)) {
+        return response.status === 400
+          ? error(400, "Gemini rejected this request. Try a shorter conversation or another provider.", "upstream_invalid_request")
+          : error(503, "DAK Free is temporarily unavailable. Try a different provider.", "upstream_unavailable");
+      }
+      const delay = response.status === 429 ? 30 : response.status === 404 ? 300 : 5;
+      const until = now() + retrySeconds(response.headers.get("retry-after"), time, delay) * 1000;
+      cooldowns.set(model.id, {status:response.status, until});
+      if (response.status === 429) quotaReset = Math.min(quotaReset, until);
     }
+    if (Number.isFinite(quotaReset)) {
+      return error(429, "DAK Free reached the shared Gemini quota for your selected tier. Try later or connect your own provider.",
+        "quota_exhausted", {"retry-after":String(Math.max(1, Math.ceil((quotaReset - now()) / 1000)))});
+    }
+    return error(503, "DAK Free is temporarily unavailable. Try a different provider.", "upstream_unavailable");
   };
 }
