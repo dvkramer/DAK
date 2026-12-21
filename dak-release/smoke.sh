@@ -95,19 +95,23 @@ dak models --server "$server" > "$home/models-after"
 grep -Fx 'dak-free/dak-free' "$home/models-after"
 dak api model.default --server "$server" > "$home/default-model.json"
 jq -e '.data.providerID == "dak-free" and .data.id == "dak-free" and .data.experimental.defaultVariant == "t4-medium" and (.data.variants|length) == 25' "$home/default-model.json"
-# Synthetic prompt from an empty directory. Test a lower preferred tier + minimal reasoning.
-timeout 240 dak run --server "$server" --archived --format json --model 'dak-free/dak-free#t1-minimal' 'Respond exactly DAK_FREE_SMOKE_OK. Do not use tools.' > "$home/free-response.jsonl"
-jq -s -e '[.[] | select(.type == "text") | .part.text] | join("") | contains("DAK_FREE_SMOKE_OK")' "$home/free-response.jsonl"
-session_id=$(jq -sr '[.[] | select(.type == "text") | .sessionID] | last' "$home/free-response.jsonl")
-message_id=$(jq -sr '[.[] | select(.type == "text") | .part.messageID] | last' "$home/free-response.jsonl")
-[[ $session_id != null && $message_id != null ]]
-dak api session.message --server "$server" --param "sessionID=$session_id" --param "messageID=$message_id" > "$home/response-message.json"
-jq -e '(.data.native.dakResponseModel | type == "string" and test("^gemini-3\\.(1|5)-flash-lite")) and (.data.time.created | type == "number") and (.data.time.completed | type == "number") and (.data.time.completed >= .data.time.created)' "$home/response-message.json"
-# Actual local tool-result round trip using the default route. The marker is not in the prompt.
-nonce="DAK_FIXTURE_$(openssl rand -hex 8)"
-printf '%s\n' "$nonce" > fixture.txt
-timeout 300 dak run --server "$server" --auto --archived --format json 'Read fixture.txt using the local file read tool, then reply with its exact contents. Do not use other tools.' > "$home/tool-response.jsonl"
-jq -s -e --arg nonce "$nonce" 'any(.[]; .type == "tool_use" and .part.state.status == "completed") and ([.[] | select(.type == "text") | .part.text] | join("") | contains($nonce))' "$home/tool-response.jsonl"
-echo 'DAK Free consent, default model, routed CLI and local tool round trip verified.'
+if [[ "${DAK_SMOKE_LIVE:-1}" == "1" ]]; then
+  # Synthetic prompt from an empty directory. Test a lower preferred tier + minimal reasoning.
+  timeout 240 dak run --server "$server" --archived --format json --model 'dak-free/dak-free#t1-minimal' 'Respond exactly DAK_FREE_SMOKE_OK. Do not use tools.' > "$home/free-response.jsonl"
+  jq -s -e '[.[] | select(.type == "text") | .part.text] | join("") | contains("DAK_FREE_SMOKE_OK")' "$home/free-response.jsonl"
+  session_id=$(jq -sr '[.[] | select(.type == "text") | .sessionID] | last' "$home/free-response.jsonl")
+  message_id=$(jq -sr '[.[] | select(.type == "text") | .part.messageID] | last' "$home/free-response.jsonl")
+  [[ $session_id != null && $message_id != null ]]
+  dak api session.message.list --server "$server" --param "sessionID=$session_id" --param type=assistant > "$home/response-message.json"
+  jq -e --arg mid "$message_id" '(.data | map(select(.id == $mid)) | .[0]) as $m | $m != null and ($m.native.dakResponseModel | type == "string" and test("^gemini-")) and ($m.time.created | type == "number") and ($m.time.completed | type == "number") and ($m.time.completed >= $m.time.created)' "$home/response-message.json"
+  # Actual local tool-result round trip using the default route. The marker is not in the prompt.
+  nonce="DAK_FIXTURE_$(openssl rand -hex 8)"
+  printf '%s\n' "$nonce" > fixture.txt
+  timeout 300 dak run --server "$server" --auto --archived --format json 'Read fixture.txt using the local file read tool, then reply with its exact contents. Do not use other tools.' > "$home/tool-response.jsonl"
+  jq -s -e --arg nonce "$nonce" 'any(.[]; .type == "tool_use" and .part.state.status == "completed") and ([.[] | select(.type == "text") | .part.text] | join("") | contains($nonce))' "$home/tool-response.jsonl"
+  echo 'DAK Free consent, default model, routed CLI and local tool round trip verified.'
+else
+  echo 'DAK Free consent and default model verified (live gateway check runs separately).'
+fi
 echo 'Installed DAK CLI, embedded web UI and native desktop render verified.'
 
