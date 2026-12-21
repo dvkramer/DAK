@@ -153,10 +153,37 @@ export default Runtime.handler(Commands.commands.{command}, () => Effect.fail(ne
         (135., 6., 6., 30., false), (141., 18., 6., 6., false), (147., 12., 6., 6., false), (153., 6., 6., 6., false), (147., 24., 6., 6., false), (153., 30., 6., 6., false),
     ];"""
     replace(root, desktop + "features/egg/src/view.rs", oc_rects, dak_rects)
+    replace(root, app + "src/surfaces/egg.rs", "\n".join("        " + line for line in oc_rects.splitlines()), "\n".join("        " + line for line in dak_rects.splitlines()))
     replace(root, app + "src/workspace/servers/connect_screen/view.rs", oc_rects, dak_rects)
     replace(root, app + "src/workspace/servers/connect_screen/view.rs", 'label("OpenCode")', 'label("DAK")')
     replace(root, app + "src/workspace/servers/connect_screen/view.rs", 'text("opencode pair")', 'text("dak pair")')
     replace(root, app + "src/shell/view/home.rs", 'const SERVE_CMD: &str = "opencode serve --service";', 'const SERVE_CMD: &str = "dak serve --service";')
+    oc_splash = """const WORDMARK_PATHS: [&str; 8] = [
+    "M18 12H6V30H18V12ZM24 36H0V6H24V36Z",
+    "M36 30H48V12H36V30ZM54 36H36V42H30V6H54V36Z",
+    "M84 24H66V30H84V36H60V6H84V24ZM66 18H78V12H66V18Z",
+    "M108 12H96V36H90V6H108V12ZM114 36H108V12H114V36Z",
+    "M144 12H126V30H144V36H120V6H144V12Z",
+    "M168 12H156V30H168V12ZM174 36H150V6H174V36Z",
+    "M198 12H186V30H198V12ZM204 36H180V6H198V0H204V36Z",
+    "M216 12V18H228V12H216ZM234 24H216V30H234V36H210V6H234V24Z",
+];
+
+fn wordmark_paths() -> &'static [Path; 8] {
+    static PARSED: OnceLock<[Path; 8]> = OnceLock::new();
+    PARSED.get_or_init(|| std::array::from_fn(|i| Path::from_svg(WORDMARK_PATHS[i])))
+}"""
+    dak_splash = """const WORDMARK_PATHS: [&str; 3] = [
+    "M81 12V30H89L93 26V16L89 12H81ZM91 6L99 14V28L91 36H75V6H91Z",
+    "M111 12V18H123V12H111ZM129 36H123V24H111V36H105V6H129V36Z",
+    "M141 6V18L151 6H159L147 21L159 36H151L141 24V36H135V6H141Z",
+];
+
+fn wordmark_paths() -> &'static [Path; 3] {
+    static PARSED: OnceLock<[Path; 3]> = OnceLock::new();
+    PARSED.get_or_init(|| std::array::from_fn(|i| Path::from_svg(WORDMARK_PATHS[i])))
+}"""
+    replace(root, app + "src/shell/view/splash.rs", oc_splash, dak_splash)
 
     # Copy only identity artwork: never copy the old downstream implementation.
     for rel in (app + "assets/icon", app + "assets/icon-prod", app + "assets/icon-dev"):
