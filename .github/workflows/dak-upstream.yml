@@ -2,7 +2,7 @@ name: DAK upstream release
 
 on:
   schedule:
-    - cron: '17 8 3 * *'
+    - cron: '17 8 * * 3'
   workflow_dispatch:
     inputs:
       upstream_tag:
@@ -285,8 +285,7 @@ jobs:
         env:
           DAK_SMOKE_LIVE: '0'
         run: bash dak-release/smoke.sh dist/dak-desktop-linux-amd64.deb "$OPENCODE_VERSION"
-      - name: Verify live DAK Free gateway (non-blocking)
-        continue-on-error: true
+      - name: Verify live DAK Free gateway and same-session follow-up
         env:
           DAK_SMOKE_LIVE: '1'
         run: bash dak-release/smoke.sh dist/dak-desktop-linux-amd64.deb "$OPENCODE_VERSION"
