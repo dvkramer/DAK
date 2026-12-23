@@ -190,9 +190,14 @@ map_visitor!('de, WireMessageNative, WireMessageNative::default(), |map| {
     replace(kit + "cold_chunks.rs", "const COLD_VERSION: u8 = 1;", "const COLD_VERSION: u8 = 2;")
     preview = kit + "preview.rs"
     replace(preview, "pub const VERSION: u8 = 7;", "pub const VERSION: u8 = 8;")
-    replace(preview, "(`[7, count, codec, payload]`,", "(`[8, count, codec, payload]`,")
-    replace(preview, "valid `v7` wire bytes", "valid versioned wire bytes")
-    replace(preview, "valid empty `v7` payload", "valid empty preview payload")
+    preview_source = root / preview
+    source = preview_source.read_text(encoding="utf-8")
+    preview_source.write_text(
+        source.replace("`[7, count, codec, payload]`", "`[VERSION, count, codec, payload]`")
+        .replace("valid `v7` wire bytes", "valid versioned wire bytes")
+        .replace("valid empty `v7` payload", "valid empty preview payload"),
+        encoding="utf-8",
+    )
 
     parts = timeline + "parts_ui.rs"
     replace(

@@ -31,15 +31,14 @@ def apply(root, replace):
     )
     replace(
         root, pickers + "view.rs",
-        "    let active = s.picker_active();\n    let selected = s.picker_current(kind);\n",
-        """    if kind == Kind::Effort {
+        "pub fn picker<S: PickerHost>(s: &S, p: &Pal) -> El {\n",
+        """pub fn picker<S: PickerHost>(s: &S, p: &Pal) -> El {
+    if s.pickers().open() == Some(Kind::Effort) {
         let model = s.selection().model;
         if super::dak_free::is_router(&model) {
             return super::dak_free::popover(s, p, &model);
         }
     }
-    let active = s.picker_active();
-    let selected = s.picker_current(kind);
 """,
     )
     replace(
@@ -183,14 +182,24 @@ def apply(root, replace):
     )
     # Keep the preset composer from showing encoded combinations as reasoning levels.
     preset_view = pickers + "presets/view.rs"
-    replace(
-        root, preset_view,
-        "    if let Some(variant) = cur.as_ref().and_then(|c| c.variant.as_deref()) {\n",
-        "    if !crate::dak_free::is_router(&sel)\n"
-        "        && let Some(variant) = cur.as_ref().and_then(|c| c.variant.as_deref())\n"
-        "    {\n",
-        count=2,
-    )
+    shared_effort = "        effort: (item.is_some() && !variant.is_empty()).then(|| effort_label(variant)),\n"
+    if shared_effort in (root / preset_view).read_text(encoding="utf-8"):
+        # The shared label drives display, accessibility, and width measurement.
+        replace(
+            root, preset_view,
+            shared_effort,
+            "        effort: (!crate::dak_free::is_router(sel) && item.is_some() && !variant.is_empty())\n"
+            "            .then(|| effort_label(variant)),\n",
+        )
+    else:
+        replace(
+            root, preset_view,
+            "    if let Some(variant) = cur.as_ref().and_then(|c| c.variant.as_deref()) {\n",
+            "    if !crate::dak_free::is_router(&sel)\n"
+            "        && let Some(variant) = cur.as_ref().and_then(|c| c.variant.as_deref())\n"
+            "    {\n",
+            count=2,
+        )
     replace(
         root, preset_view,
         "            .filter(|row| row.model.effort_levels().next().is_some() || !active_speeds.is_empty())\n",
@@ -203,6 +212,7 @@ def apply(root, replace):
         "    if !crate::dak_free::is_router_id(d.r.model.provider(), d.r.model.id())\n"
         "        && let Some(variant) = d.r.preset.variant.as_deref()\n"
         "    {\n",
+        count=None,
     )
     replace(
         root, pickers + "presets/keys.rs",

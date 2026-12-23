@@ -66,7 +66,7 @@ DAK stores user configuration in `~/.config/dak/dak.json` (or `dak.jsonc`), proj
 
 ## Releases and development
 
-DAK follows stable upstream releases, applying its own identity and packaging overlay every week. The release pipeline builds the desktop app, terminal agent, and embedded web UI from source and publishes a versioned Debian package after installation and smoke checks pass.
+DAK checks for stable upstream releases monthly and applies its own identity and packaging overlay. The release pipeline builds the desktop app, terminal agent, and embedded web UI from source and publishes a versioned Debian package after installation and smoke checks pass.
 
 See the [DAK distribution pipeline](dak-release) for maintainer documentation and [GitHub Actions](https://github.com/dvkramer/DAK/actions) for status.
 
