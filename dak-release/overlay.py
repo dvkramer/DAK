@@ -10,13 +10,16 @@ import re
 import shutil
 import subprocess
 from pathlib import Path
+from textwrap import indent
 
 
 def replace(root, rel, old, new, count=1):
     path = root / rel
     source = path.read_text(encoding="utf-8")
-    if source.count(old) != count:
-        raise RuntimeError(f"{rel}: expected {count} occurrences of {old!r}, found {source.count(old)}")
+    found = source.count(old)
+    if not found or (count is not None and found != count):
+        expected = "at least one" if count is None else count
+        raise RuntimeError(f"{rel}: expected {expected} occurrences of {old!r}, found {found}")
     path.write_text(source.replace(old, new), encoding="utf-8")
 
 
@@ -134,56 +137,67 @@ export default Runtime.handler(Commands.commands.{command}, () => Effect.fail(ne
         if "icon-interactive-base" in default[mode]:
             default[mode]["icon-interactive-base"] = "#0085fcff"
     write_json(themes, data)
-    replace(root, desktop + "crates/opencode-ui/src/themes.rs", 'name: "OpenCode".into()', 'name: "DAK".into()')
 
-    # Replace the hardcoded OpenCode pixel wordmark and leftover CLI hints with DAK.
-    oc_rects = """    const RECTS: [(f32, f32, f32, f32, bool); 40] = [
-        (0., 6., 24., 6., false), (0., 12., 6., 24., false), (18., 12., 6., 24., false), (6., 30., 12., 6., false), (6., 18., 12., 12., true),
-        (30., 6., 24., 6., false), (30., 12., 6., 30., false), (48., 12., 6., 24., false), (36., 30., 12., 6., false), (36., 18., 12., 12., true),
-        (60., 6., 24., 6., false), (60., 12., 6., 24., false), (78., 12., 6., 12., false), (66., 18., 12., 6., false), (66., 30., 18., 6., false), (66., 24., 18., 6., true),
-        (90., 6., 18., 6., false), (90., 12., 6., 24., false), (108., 12., 6., 24., false), (96., 18., 12., 18., true),
-        (120., 6., 24., 6., false), (120., 12., 6., 18., false), (120., 30., 24., 6., false), (126., 18., 18., 12., true),
-        (150., 6., 24., 6., false), (150., 12., 6., 24., false), (168., 12., 6., 24., false), (156., 30., 12., 6., false), (156., 18., 12., 12., true),
-        (180., 6., 18., 6., false), (198., 0., 6., 36., false), (180., 12., 6., 24., false), (186., 30., 12., 6., false), (186., 18., 12., 12., true),
-        (210., 6., 24., 6., false), (210., 12., 6., 24., false), (228., 12., 6., 12., false), (216., 18., 12., 6., false), (216., 30., 18., 6., false), (216., 24., 18., 6., true),
-    ];"""
-    dak_rects = """    const RECTS: [(f32, f32, f32, f32, bool); 16] = [
-        (75., 6., 18., 6., false), (93., 12., 6., 18., false), (75., 12., 6., 24., false), (81., 30., 12., 6., false), (81., 18., 12., 12., true),
-        (105., 6., 24., 6., false), (105., 12., 6., 24., false), (123., 12., 6., 24., false), (111., 18., 12., 6., false), (111., 24., 12., 12., true),
-        (135., 6., 6., 30., false), (141., 18., 6., 6., false), (147., 12., 6., 6., false), (153., 6., 6., 6., false), (147., 24., 6., 6., false), (153., 30., 6., 6., false),
-    ];"""
-    replace(root, desktop + "features/egg/src/view.rs", oc_rects, dak_rects)
-    replace(root, app + "src/surfaces/egg.rs", "\n".join("        " + line for line in oc_rects.splitlines()), "\n".join("        " + line for line in dak_rects.splitlines()))
-    replace(root, app + "src/workspace/servers/connect_screen/view.rs", oc_rects, dak_rects)
+    # The catalog supplies the name to packed themes. Some loaders also hardcode
+    # the bundled default name, including Web before and after loading its catalog.
+    theme_source = root / (desktop + "crates/opencode-ui/src/themes.rs")
+    default_name = re.compile(r'(\bid\s*:\s*DEFAULT\.into\(\)\s*,\s*name\s*:\s*)"OpenCode"(?=\s*\.into\(\))')
+    for path in (theme_source, *sorted(theme_source.with_suffix("").rglob("*.rs"))):
+        if not path.is_file():
+            continue
+        source = path.read_text(encoding="utf-8")
+        changed, count = default_name.subn(r'\1"DAK"', source)
+        if count:
+            path.write_text(changed, encoding="utf-8")
+
+    # Match decorative wordmarks by their declarations instead of copying the
+    # upstream geometry and surrounding implementation into the overlay.
+    dak_rects = """const RECTS: [(f32, f32, f32, f32, bool); 16] = [
+    (75., 6., 18., 6., false), (93., 12., 6., 18., false), (75., 12., 6., 24., false), (81., 30., 12., 6., false), (81., 18., 12., 12., true),
+    (105., 6., 24., 6., false), (105., 12., 6., 24., false), (123., 12., 6., 24., false), (111., 18., 12., 6., false), (111., 24., 12., 12., true),
+    (135., 6., 6., 30., false), (141., 18., 6., 6., false), (147., 12., 6., 6., false), (153., 6., 6., 6., false), (147., 24., 6., 6., false), (153., 30., 6., 6., false),
+];"""
+    rects = re.compile(
+        r"(?m)^([ \t]*)const RECTS\s*:\s*\[\s*\(\s*f32\s*,\s*f32\s*,\s*f32\s*,\s*f32\s*,\s*bool\s*\)"
+        r"\s*;\s*\d+\s*\]\s*=\s*\[[^\[\]]*\];"
+    )
+    for rel in (
+        desktop + "features/egg/src/view.rs",
+        app + "src/surfaces/egg.rs",
+        app + "src/workspace/servers/connect_screen/view.rs",
+    ):
+        path = root / rel
+        source = path.read_text(encoding="utf-8") if path.is_file() else ""
+        changed, count = rects.subn(lambda match: indent(dak_rects, match[1]), source)
+        if count == 1:
+            path.write_text(changed, encoding="utf-8")
+        else:
+            print(f"::warning file={rel}::Could not identify a single upstream pixel wordmark")
+
     replace(root, app + "src/workspace/servers/connect_screen/view.rs", 'label("OpenCode")', 'label("DAK")')
     replace(root, app + "src/workspace/servers/connect_screen/view.rs", 'text("opencode pair")', 'text("dak pair")')
     replace(root, app + "src/shell/view/home.rs", 'const SERVE_CMD: &str = "opencode serve --service";', 'const SERVE_CMD: &str = "dak serve --service";')
-    oc_splash = """const WORDMARK_PATHS: [&str; 8] = [
-    "M18 12H6V30H18V12ZM24 36H0V6H24V36Z",
-    "M36 30H48V12H36V30ZM54 36H36V42H30V6H54V36Z",
-    "M84 24H66V30H84V36H60V6H84V24ZM66 18H78V12H66V18Z",
-    "M108 12H96V36H90V6H108V12ZM114 36H108V12H114V36Z",
-    "M144 12H126V30H144V36H120V6H144V12Z",
-    "M168 12H156V30H168V12ZM174 36H150V6H174V36Z",
-    "M198 12H186V30H198V12ZM204 36H180V6H198V0H204V36Z",
-    "M216 12V18H228V12H216ZM234 24H216V30H234V36H210V6H234V24Z",
-];
 
-fn wordmark_paths() -> &'static [Path; 8] {
-    static PARSED: OnceLock<[Path; 8]> = OnceLock::new();
-    PARSED.get_or_init(|| std::array::from_fn(|i| Path::from_svg(WORDMARK_PATHS[i])))
-}"""
     dak_splash = """const WORDMARK_PATHS: [&str; 3] = [
     "M81 12V30H89L93 26V16L89 12H81ZM91 6L99 14V28L91 36H75V6H91Z",
     "M111 12V18H123V12H111ZM129 36H123V24H111V36H105V6H129V36Z",
     "M141 6V18L151 6H159L147 21L159 36H151L141 24V36H135V6H141Z",
-];
-
-fn wordmark_paths() -> &'static [Path; 3] {
-    static PARSED: OnceLock<[Path; 3]> = OnceLock::new();
-    PARSED.get_or_init(|| std::array::from_fn(|i| Path::from_svg(WORDMARK_PATHS[i])))
-}"""
-    replace(root, app + "src/shell/view/splash.rs", oc_splash, dak_splash)
+];"""
+    rel = app + "src/shell/view/splash.rs"
+    path = root / rel
+    source = path.read_text(encoding="utf-8") if path.is_file() else ""
+    changed, words = re.subn(
+        r"(?m)^const WORDMARK_PATHS\s*:\s*\[&str\s*;\s*\d+\s*\]\s*=\s*\[[^\[\]]*\];",
+        dak_splash, source,
+    )
+    changed, path_types = re.subn(
+        r"(?m)^([ \t]*(?:fn wordmark_paths\(\)\s*->\s*&'static\s*|static PARSED\s*:\s*OnceLock<\s*)\[Path\s*;\s*)\d+(\s*\])",
+        r"\g<1>WORDMARK_PATHS.len()\2", changed,
+    )
+    if words == 1 and path_types == 2:
+        path.write_text(changed, encoding="utf-8")
+    else:
+        print(f"::warning file={rel}::Could not match the upstream startup wordmark declarations")
 
     # Copy only identity artwork: never copy the old downstream implementation.
     for rel in (app + "assets/icon", app + "assets/icon-prod", app + "assets/icon-dev"):
