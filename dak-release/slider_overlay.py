@@ -1,7 +1,49 @@
 """Add the DAK Free router controls to the native desktop snapshot."""
 
-from pathlib import Path
+import re
 import shutil
+from pathlib import Path
+
+
+# Match the behavior boundary rather than a release, file name, indentation,
+# or keyboard shortcut. Both mouse and keyboard controls call set_effort.
+_EFFORT_VALIDATION = re.compile(
+    r"\bfn\s+set_effort\s*\([^{}]*\)\s*\{"
+    r"\s*(?://[^\n]*\n\s*)*let\s+[A-Za-z_][A-Za-z_0-9]*\s*=\s*"
+    r"\bactive_row\s*\([^{}]*?\)\s*\.\s*and_then\s*\("
+    r"\s*\|\s*(?P<row>[A-Za-z_][A-Za-z_0-9]*)\s*\|\s*\{"
+    r"(?P<space>\s*)(?=if\s+!\s*(?P=row)\s*\.\s*model\s*"
+    r"\.\s*effort_levels\s*\()"
+)
+
+
+def guard_preset_effort(presets: Path) -> None:
+    """Block encoded router variants at the shared preset-effort setter.
+
+    Locate the Option-returning validation closure structurally across the
+    preset module. If the mutation pathway changes, fail closed instead of
+    silently losing the custom controls or guessing a new source anchor.
+    """
+    matches = []
+    for path in sorted(presets.rglob("*.rs")):
+        source = path.read_text(encoding="utf-8")
+        for match in _EFFORT_VALIDATION.finditer(source):
+            matches.append((path, source, match))
+    if len(matches) != 1:
+        raise RuntimeError(
+            f"{presets}: expected one shared preset set_effort validation; found {len(matches)}. "
+            "Review the router mutation contract before building."
+        )
+    path, source, match = matches[0]
+    row = match.group("row")
+    space = match.group("space")
+    indent = space.rsplit("\n", 1)[-1] if "\n" in space else "        "
+    guard = (
+        f"if crate::dak_free::is_router_id({row}.model.provider(), {row}.model.id()) {{\n"
+        f"{indent}    return None;\n"
+        f"{indent}}}\n{indent}"
+    )
+    path.write_text(source[:match.end()] + guard + source[match.end():], encoding="utf-8")
 
 
 def apply(root, replace):
@@ -214,15 +256,9 @@ def apply(root, replace):
         "    {\n",
         count=None,
     )
-    replace(
-        root, pickers + "presets/keys.rs",
-        "                let scale = effort_scale(row.model.effort_levels());\n",
-        """                if crate::dak_free::is_router_id(row.model.provider(), row.model.id()) {
-                    return None;
-                }
-                let scale = effort_scale(row.model.effort_levels());
-""",
-    )
+    # Guard the shared preset mutation, not an individual keyboard shortcut.
+    # The keyboard handler is free to change or disappear upstream.
+    guard_preset_effort(root / pickers / "presets")
 
     # Local catalog only, so headless validation needs no server or credentials.
     replace(

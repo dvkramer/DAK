@@ -72,6 +72,21 @@ jobs:
           if [[ $exists == true && $REBUILD != true && ( $GITHUB_REF == refs/heads/dev || $GITHUB_EVENT_NAME != push ) ]]; then build=false; fi
           for key in tag sha version revision release build exists publishable; do printf '%s=%s\n' "$key" "${!key}" >> "$GITHUB_OUTPUT"; done
           printf 'Upstream %s (%s); DAK package %s-%s; build=%s\n' "$tag" "$sha" "$version" "$revision" "$build" >> "$GITHUB_STEP_SUMMARY"
+      - name: Test release overlay compatibility logic
+        run: python3 -m unittest discover -s dak-release -p 'test_*.py'
+      - name: Check out the resolved upstream release for preflight
+        if: steps.plan.outputs.build == 'true'
+        uses: actions/checkout@v4
+        with:
+          repository: anomalyco/opencode
+          ref: ${{ steps.plan.outputs.sha }}
+          path: source-preflight
+          persist-credentials: false
+      - name: Validate overlay against upstream before either build
+        if: steps.plan.outputs.build == 'true'
+        run: |
+          python3 dak-release/overlay.py source-preflight .
+          git -C source-preflight diff --check
 
   cli:
     needs: plan
