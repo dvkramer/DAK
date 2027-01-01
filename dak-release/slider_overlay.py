@@ -1,7 +1,6 @@
 """Add the DAK Free router controls to the native desktop snapshot."""
 
 import re
-import shutil
 from pathlib import Path
 
 
@@ -46,6 +45,35 @@ def guard_preset_effort(presets: Path) -> None:
     path.write_text(source[:match.end()] + guard + source[match.end():], encoding="utf-8")
 
 
+def picker_selection_accessor(source: str) -> str:
+    """Use the selection exposed by the actual dynamic picker host.
+
+    The keyboard dispatcher takes dyn HostOps, not PickerHost. Newer picker
+    hosts can target another composer; its selection must drive rendering and
+    slider mutations as well. Require a matching PickerHost delegation rather
+    than guessing from the upstream tag.
+    """
+    trait = re.search(
+        r"\btrait\s+HostOps\b[^{}]*\{(?P<body>[^{}]*)\}", source, re.S
+    )
+    if not trait:
+        raise RuntimeError("Cannot locate HostOps selection contract")
+    methods = re.findall(
+        r"\bfn\s+(\w+)\s*\(\s*&self\s*\)\s*->\s*Selection\s*;",
+        trait.group("body"),
+    )
+    if len(methods) != 1 or methods[0] not in ("selection", "picker_selection"):
+        raise RuntimeError(f"Ambiguous or unsupported HostOps selection contract: {methods}")
+    method = methods[0]
+    if not re.search(
+        rf"\bfn\s+{method}\s*\(\s*&self\s*\)\s*->\s*Selection\s*\{{"
+        rf"\s*<S\s+as\s+PickerHost>\s*::\s*{method}\s*\(\s*self\s*\)\s*\}}",
+        source,
+    ):
+        raise RuntimeError(f"HostOps::{method} no longer delegates to PickerHost")
+    return method
+
+
 def apply(root, replace):
     desktop = "packages/desktop/"
     pickers = desktop + "crates/opencode-pickers/src/"
@@ -57,7 +85,17 @@ def apply(root, replace):
         "    pub header_menu: workspace::HeaderMenu,\n"
         "    pub(crate) dak_free_preview: Option<dak_free::Preferences>,\n",
     )
-    shutil.copyfile(Path(__file__).with_name("dak-free-controls.rs"), root / pickers / "dak_free.rs")
+    accessor = picker_selection_accessor((root / pickers / "host.rs").read_text(encoding="utf-8"))
+
+    def selected_picker(fragment):
+        # Only our snippets are adapted. Leave upstream code, including the
+        # toolbar's routed-page selection, unchanged.
+        return fragment.replace("s.selection()", f"s.{accessor}()").replace(
+            "self.selection()", f"self.{accessor}()"
+        )
+
+    controls = Path(__file__).with_name("dak-free-controls.rs").read_text(encoding="utf-8")
+    (root / pickers / "dak_free.rs").write_text(selected_picker(controls), encoding="utf-8")
 
     replace(
         root, pickers + "view.rs",
@@ -74,33 +112,33 @@ def apply(root, replace):
     replace(
         root, pickers + "view.rs",
         "pub fn picker<S: PickerHost>(s: &S, p: &Pal) -> El {\n",
-        """pub fn picker<S: PickerHost>(s: &S, p: &Pal) -> El {
+        selected_picker("""pub fn picker<S: PickerHost>(s: &S, p: &Pal) -> El {
     if s.pickers().open() == Some(Kind::Effort) {
         let model = s.selection().model;
         if super::dak_free::is_router(&model) {
             return super::dak_free::popover(s, p, &model);
         }
     }
-""",
+"""),
     )
     replace(
         root, pickers + "drawer.rs",
         "fn menu<S: PickerHost>(s: &S, p: &Pal, kind: Kind) -> El {\n",
-        """fn menu<S: PickerHost>(s: &S, p: &Pal, kind: Kind) -> El {
+        selected_picker("""fn menu<S: PickerHost>(s: &S, p: &Pal, kind: Kind) -> El {
     if kind == Kind::Effort {
         let model = s.selection().model;
         if super::dak_free::is_router(&model) {
             return super::dak_free::controls(s, p, &model);
         }
     }
-""",
+"""),
     )
     replace(
         root, pickers + "host.rs",
         "        let item_keys: Vec<String> = if menu::MenuKind::from_kind(kind).is_some() {\n",
-        """        let is_router_preferences = kind == Kind::Effort && super::dak_free::is_router(&self.selection().model);
+        selected_picker("""        let is_router_preferences = kind == Kind::Effort && super::dak_free::is_router(&self.selection().model);
         let item_keys: Vec<String> = if menu::MenuKind::from_kind(kind).is_some() && !is_router_preferences {
-""",
+"""),
     )
     replace(
         root, pickers + "host.rs",
@@ -129,7 +167,7 @@ def apply(root, replace):
     replace(
         root, pickers + "host/keys.rs",
         "    if let Some(open) = s.pickers().open() {\n",
-        """    if let Some(open) = s.pickers().open() {
+        selected_picker("""    if let Some(open) = s.pickers().open() {
         if open == Kind::Effort && crate::dak_free::is_router(&s.selection().model) {
             if matches!(nav_tx(ev, tx), Some(Nav::Close)) {
                 s.close_picker_with(menu::CloseReason::Escape, tx);
@@ -138,17 +176,17 @@ def apply(root, replace):
             // Leave Tab and arrows to the native sliders and focus traversal.
             return false;
         }
-""",
+"""),
     )
     replace(
         root, pickers + "host/keys.rs",
         "    let cycle = match () {\n",
-        """    if Bind::Variant.matches_tx(ev, tx) && s.has_effort() && crate::dak_free::is_router(&s.selection().model) {
+        selected_picker("""    if Bind::Variant.matches_tx(ev, tx) && s.has_effort() && crate::dak_free::is_router(&s.selection().model) {
         s.open_picker_with(Kind::Effort, menu::Gesture::Keyboard(menu::EntryFocus::First), tx);
         return true;
     }
     let cycle = match () {
-""",
+"""),
     )
     replace(
         root, pickers + "host.rs",

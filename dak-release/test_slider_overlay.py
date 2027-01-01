@@ -4,7 +4,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from slider_overlay import guard_preset_effort
+from slider_overlay import guard_preset_effort, picker_selection_accessor
 
 SOURCE = """pub(in super::super) fn set_effort(s: &mut dyn PresetOps, variant: String, apply_now: bool) {
     let info = active_row(s).and_then(|row| {
@@ -67,6 +67,47 @@ class PresetEffortGuardTest(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "found 0"):
             guard_preset_effort(self.root)
         self.assertNotIn("dak_free", file.read_text())
+
+
+class PickerSelectionContractTest(unittest.TestCase):
+    @staticmethod
+    def host(method):
+        return f"""
+        pub(super) trait HostOps: 'static {{
+            fn pickers(&self) -> &Pickers;
+            fn {method}(&self) -> Selection;
+        }}
+        impl<S: PickerHost> HostOps for S {{
+            fn {method}(&self) -> Selection {{ <S as PickerHost>::{method}(self) }}
+        }}
+        """
+
+    def test_legacy_host(self):
+        self.assertEqual(picker_selection_accessor(self.host("selection")), "selection")
+
+    def test_targeted_host_ignores_routed_page_selection(self):
+        src = self.host("picker_selection") + """
+        pub trait PickerHost {{
+            fn selection(&self) -> Selection {{ todo!() }}
+            fn picker_selection(&self) -> Selection {{ self.selection() }}
+        }}
+        """
+        self.assertEqual(picker_selection_accessor(src), "picker_selection")
+
+    def test_missing_delegation_fails_closed(self):
+        src = self.host("picker_selection").replace(
+            "<S as PickerHost>::picker_selection(self)", "self.other_method()"
+        )
+        with self.assertRaisesRegex(RuntimeError, "no longer delegates"):
+            picker_selection_accessor(src)
+
+    def test_ambiguous_host_fails_closed(self):
+        src = self.host("selection").replace(
+            "fn selection(&self) -> Selection;",
+            "fn selection(&self) -> Selection; fn picker_selection(&self) -> Selection;",
+        )
+        with self.assertRaisesRegex(RuntimeError, "Ambiguous"):
+            picker_selection_accessor(src)
 
 
 if __name__ == "__main__":
